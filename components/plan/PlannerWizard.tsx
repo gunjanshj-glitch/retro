@@ -412,7 +412,7 @@ function TripBar({ quote, request, freeDays, onContinue }: { quote: Quotation | 
   const stops = quote ? new Set(quote.stays.map((s) => s.placeId)).size : request.placeIds.length;
   return (
     <div
-      className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[1.5px] px-4 py-3 shadow-[var(--shadow-lg)] backdrop-blur sm:px-5"
+      className="sticky bottom-3 z-20 flex items-center justify-between gap-3 rounded-2xl border-[1.5px] px-4 py-3 shadow-[var(--shadow-lg)] backdrop-blur sm:px-5"
       style={{
         borderColor: free ? "var(--danger)" : "var(--line)",
         background: free ? "color-mix(in srgb, var(--danger-soft) 92%, transparent)" : "var(--glass-strong)",
@@ -420,25 +420,26 @@ function TripBar({ quote, request, freeDays, onContinue }: { quote: Quotation | 
       data-testid="trip-bar"
       aria-live="polite"
     >
-      <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-0.5 text-xs sm:text-sm">
         <span className="font-bold" style={{ color: "var(--ink)" }}>
           {request.nights} nights · {stops} stop{stops === 1 ? "" : "s"}
         </span>
-        <span style={{ color: "var(--muted)" }}>{quote ? `${outings} outing${outings === 1 ? "" : "s"} planned` : "Planning…"}</span>
+        <span className="hidden sm:inline" style={{ color: "var(--muted)" }}>{quote ? `${outings} outing${outings === 1 ? "" : "s"} planned` : "Planning…"}</span>
         <span className="font-semibold" style={{ color: free ? "var(--danger)" : "var(--success)" }}>
           {quote ? (free ? `${free} free day${free > 1 ? "s" : ""}` : "No empty days") : ""}
         </span>
         {quote && (
-          <span style={{ color: "var(--muted)" }}>
-            Rough estimate{" "}
+          <span className="basis-full sm:basis-auto" style={{ color: "var(--muted)" }}>
+            <span className="hidden sm:inline">Rough estimate </span>
+            <span className="sm:hidden">≈ </span>
             <strong className="tabular-nums" style={{ color: "var(--ink)" }}>
               {formatInr(Math.round(quote.totals.perPerson / 500) * 500)}
             </strong>{" "}
-            per person{request.includeFlight ? " with flights" : ", land only"}
+            pp{request.includeFlight ? " with flights" : ", land only"}
           </span>
         )}
       </div>
-      <button type="button" onClick={onContinue} className={btnPrimary}>
+      <button type="button" onClick={onContinue} className={`${btnPrimary} shrink-0 px-4 sm:px-6`}>
         See my trip <span aria-hidden="true">→</span>
       </button>
     </div>

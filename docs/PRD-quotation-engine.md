@@ -152,7 +152,7 @@ Tours, not areas; each excursion once; one daytime tour a day and no tour on dep
   - Stops with free days are outlined in red, in the nights controls and on the day cards.
 - **Photos.** Each outing and stop has a Wikimedia photo.
   - Matching: CirrusSearch `nearcoord:` restricts the search to articles within 45 km of our pin, and only freely licensed lead images are used.
-  - Storage: we store the URL with the photographer and licence (`content/activity-photos.json`, split per stop into `public/atlas/photos/`) rather than about 60 MB of files.
+  - Storage: we store the URL with the photographer and licence (`content/activity-photos.json`, split per stop into `public/atlas/photos/` by `npm run build-trip-photos`, part of the build) rather than about 60 MB of files.
   - Display: shown as a thumbnail with a larger hover/tap card that carries the credit. Stops get a banner on their first day.
   - Refresh with `npm run fetch-activity-photos`.
   - Trade-off: visitors' browsers fetch from Wikimedia. If that is unacceptable, the same manifest can drive a download-and-self-host step.

@@ -89,7 +89,9 @@ async function search(term: string, lat: number, lon: number, avoid?: string) {
     (p) =>
       p.thumbnail?.source && p.pageimage && !/\.svg$/i.test(p.pageimage) && !/map|locator|flag|logo|coat_of_arms/i.test(p.pageimage) &&
       // A hotel's article is an advert for somewhere else to stay, and the town's own article says nothing about the outing.
-      !/\b(hotel|resort|hostel|W [A-Z]|Marriott|Hilton|Hyatt|Sheraton)\b/.test(p.title) && p.title !== avoid,
+      !/\b(hotel|resort|hostel|W [A-Z]|Marriott|Hilton|Hyatt|Sheraton)\b/.test(p.title) && p.title !== avoid &&
+      // Places nobody goes to see that happen to sit near the stop.
+      !/\b(Airport|Airfield|Air Base|Aerodrome|School|College|Hospital|Constituency|Cemetery|Prison|Power Station|Railway station|Metro station|Bus station)\b/i.test(p.title),
   );
   const out = hit ? { title: hit.title as string, thumb: hit.thumbnail.source as string, file: hit.pageimage as string } : null;
   termCache.set(cacheKey, out);
@@ -128,12 +130,16 @@ async function credits(files: string[]): Promise<Map<string, { credit: string; l
 function jobs(): Job[] {
   const core = JSON.parse(readFileSync(path.join(ATLAS, "core.json"), "utf8"));
   const list: Job[] = [];
+  const countryNames = new Set<string>(core.countries.map((c: any) => String(c.name).toLowerCase()));
   for (const f of readdirSync(path.join(ATLAS, "destinations"))) {
     const bundle = JSON.parse(readFileSync(path.join(ATLAS, "destinations", f), "utf8"));
     const place = core.places.find((p: any) => p.id === bundle.place?.id);
     if (!place || place.lat == null) continue;
     const at = { lat: place.lat, lon: place.lon };
     list.push({ key: `place:${place.id}`, ...at, terms: [place.name] });
+    // A whole-country stop is pinned at the country's middle, so a radius search around it finds the wrong town
+    // (Zermatt's outing matched a station in central Switzerland). Its outings get no photo rather than a wrong one.
+    if (countryNames.has(String(place.name).toLowerCase())) continue;
     const clusters = [...(bundle.clusters ?? []), ...tourClusters(place.id)];
     for (const c of clusters) {
       const terms = [...(c.attractions ?? []), c.name].filter(Boolean).slice(0, MAX_TERMS);

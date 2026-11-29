@@ -483,7 +483,7 @@ export function DecisionMatrix({ core, value, onChange, adopt = false, fillableN
       </Section>
 
       <Section n={3} title="How you like to travel" hint="One choice sets hotels, tours, transfers and meals together. Fine-tune any of them below.">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup" aria-label="Package level">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4" role="radiogroup" aria-label="Package level">
           {TIERS.map((t) => {
             const on = tier === t.value;
             return (
@@ -493,7 +493,7 @@ export function DecisionMatrix({ core, value, onChange, adopt = false, fillableN
                 role="radio"
                 aria-checked={on}
                 onClick={() => applyTier(t.value)}
-                className="relative flex min-h-28 flex-col items-start gap-1 rounded-2xl border-[1.5px] p-4 text-left transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-[var(--ink-2)]"
+                className="relative flex min-h-24 flex-col items-start gap-1 rounded-2xl border-[1.5px] p-3 text-left sm:min-h-28 sm:p-4 transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-[var(--ink-2)]"
                 style={{
                   borderColor: on ? "var(--sun-deep)" : "var(--line-strong)",
                   background: on ? "var(--sun)" : "var(--card)",
@@ -504,7 +504,7 @@ export function DecisionMatrix({ core, value, onChange, adopt = false, fillableN
                 <span className="text-base font-bold">{t.label}</span>
                 <span className="text-xs leading-snug" style={{ opacity: 0.85 }}>{t.blurb}</span>
                 {t.value === "comfort" && (
-                  <span className="absolute right-3 top-3 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ background: on ? "var(--card)" : "var(--coral-soft)", color: "var(--accent)" }}>
+                  <span className="absolute right-2 top-2 sm:right-3 sm:top-3 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ background: on ? "var(--card)" : "var(--coral-soft)", color: "var(--accent)" }}>
                     Popular
                   </span>
                 )}
