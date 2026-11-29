@@ -12837,8 +12837,8 @@ INSERT INTO flight_band (id, origin_city, dest_country_id, carrier, cabin, trip_
   ('africa-south-africa:GOI:FSC:Economy', 'GOI', 'africa-south-africa', 'FSC', 'Economy', 'Round Trip', 38791, 80567, 'INR', 551, 'estimated'),
   ('africa-south-africa:GOI:FSC:Premium-Economy', 'GOI', 'africa-south-africa', 'FSC', 'Premium Economy', 'Round Trip', 65945, 136964, 'INR', 551, 'estimated'),
   ('africa-south-africa:GOI:FSC:Business', 'GOI', 'africa-south-africa', 'FSC', 'Business', 'Round Trip', 124133, 257814, 'INR', 551, 'estimated'),
-  ('eurasia-cis-georgia:DEL:LCC:Economy', 'DEL', 'eurasia-cis-georgia', 'LCC', 'Economy', 'Round Trip', 55268, 79832, 'INR', 288, 'live'),
-  ('eurasia-cis-georgia:DEL:LCC:Premium-Economy', 'DEL', 'eurasia-cis-georgia', 'LCC', 'Premium Economy', 'Round Trip', 93956, 135714, 'INR', 288, 'live'),
+  ('eurasia-cis-georgia:DEL:LCC:Economy', 'DEL', 'eurasia-cis-georgia', 'LCC', 'Economy', 'Round Trip', 56467, 81563, 'INR', 288, 'live'),
+  ('eurasia-cis-georgia:DEL:LCC:Premium-Economy', 'DEL', 'eurasia-cis-georgia', 'LCC', 'Premium Economy', 'Round Trip', 95994, 138658, 'INR', 288, 'live'),
   ('eurasia-cis-georgia:DEL:FSC:Economy', 'DEL', 'eurasia-cis-georgia', 'FSC', 'Economy', 'Round Trip', 44024, 63590, 'INR', 288, 'live'),
   ('eurasia-cis-georgia:DEL:FSC:Premium-Economy', 'DEL', 'eurasia-cis-georgia', 'FSC', 'Premium Economy', 'Round Trip', 74840, 108102, 'INR', 288, 'live'),
   ('eurasia-cis-georgia:DEL:FSC:Business', 'DEL', 'eurasia-cis-georgia', 'FSC', 'Business', 'Round Trip', 140875, 203486, 'INR', 288, 'live'),
@@ -44018,6 +44018,20 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('linchestine', 'LIECHTENSTEIN_A_RUGGELL_UNTERLAND', 'Person/Group', 1800, 20, 'EUR', 'workbook'),
   ('linchestine', 'LIECHTENSTEIN_A_SCHELLENBERG', 'Person/Group', 2250, 25, 'EUR', 'workbook'),
   ('linchestine', 'LIECHTENSTEIN_A_LIECHTENSTEIN_TRAIL', 'Person/Group', 1350, 15, 'EUR', 'workbook'),
+  ('czech', 'CZECH_A_PRAGUE_HISTORIC_CULTURAL_CORE', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_ESK_KRUMLOV_SOUTH_BOHEMIAN_HERITAGE_CORE', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_KARLOVY_VARY_WEST_BOHEMIAN_SPA_CORE', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_BRNO_SOUTH_MORAVIAN_URBAN_CORE', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_KUTN_HORA_UNESCO_HERITAGE_EXTENSION', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_SOUTH_MORAVIA_LEDNICE_VALTICE_WINE_REGION', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_BOHEMIAN_SWITZERLAND_SANDSTONE_NATIONAL_PARK', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_BOHEMIAN_PARADISE_ROCK_TOWNS_CASTLES', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_KRKONO_E_CZECH_MOUNTAIN_CORE', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_PLZE_BEER_WEST_BOHEMIAN_CULTURE', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_OLOMOUC_MORAVIAN_BAROQUE_CORE', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_UMAVA_SOUTHWESTERN_NATURE_REGION', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_KARL_TEJN_CENTRAL_BOHEMIAN_CASTLE_EXTENSION', 'per person', 1800, NULL, NULL, 'estimated'),
+  ('czech', 'CZECH_A_TEREZ_N_WWII_MEMORY_HERITAGE', 'per person', 1800, NULL, NULL, 'estimated'),
   ('hungery', 'HUNGARY_A_BUDAPEST_DANUBE_THERMAL_CORE', 'Person/Group', 3840.8, 35, 'EUR', 'workbook'),
   ('hungery', 'HUNGARY_A_LAKE_BALATON_RESORT_WINE_CORE', 'Person/Group', 3292.11, 30, 'EUR', 'workbook'),
   ('hungery', 'HUNGARY_A_EGER_CASTLE_WINE_CORE', 'Person/Group', 2743.43, 25, 'EUR', 'workbook'),
@@ -44174,6 +44188,22 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('iceland', 'ICELAND_A_EAST_ICELAND_EASTFJORDS_CORE', 'Person/Group', 3840.8, 35, 'EUR', 'workbook'),
   ('iceland', 'ICELAND_A_REYKJANES_VOLCANIC_GEOTHERMAL_GATEWAY', 'Person/Group', 3840.8, 35, 'EUR', 'workbook'),
   ('iceland', 'ICELAND_A_HIGHLANDS_LANDMANNALAUGAR_WILDERNESS', 'Person/Group', 4938.17, 45, 'EUR', 'workbook'),
+  ('manchester', 'MANCHESTER_A_CIVIC_HEART_HISTORIC_CORE_VICTORIAN_ARCHITECTURE_LIBRARIES_GRAND_PLAZAS', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('manchester', 'MANCHESTER_A_NORTHERN_QUARTER_ANCOATS_INDIE_CULTURE_STREET_ART_HERITAGE_MILLS_CRAFT_FOOD', 'per person', 2500, NULL, NULL, 'estimated');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('manchester', 'MANCHESTER_A_SCIENCE_INDUSTRY_CASTLEFIELD_ROMAN_RUINS_CANALS_TECHNOLOGICAL_HERITAGE', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('manchester', 'MANCHESTER_A_MODERN_WATERFRONT_DOCKLANDS_ARTS_MEDIA_MARITIME_TRANSFORMATION', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('manchester', 'MANCHESTER_A_FOOTBALL_PILGRIMAGES_ICONIC_STADIUMS_GLOBAL_SPORTING_LANDMARKS', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('london', 'LONDON_A_WESTMINSTER_ROYAL_HERITAGE_PALACES_PARLIAMENT_ICONIC_LANDMARKS', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('london', 'LONDON_A_SOUTH_BANK_MARITIME_CITY_RIVER_PROMENADES_MODERN_ICONS_HISTORIC_FORTRESSES', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('london', 'LONDON_A_WEST_END_SOHO_MUSEUM_MILE_SHOPPING_ARCADES_WEST_END_THEATRE_GLOBAL_TREASURES', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('london', 'LONDON_A_KENSINGTON_ROYAL_PARKS_MUSEUM_QUARTER_PALACES_PARKLAND_RETREATS', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('london', 'LONDON_A_GREENWICH_MARITIME_HISTORY_PRIME_MERIDIAN_ROYAL_OBSERVATORIES_NAVAL_HERITAGE', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('liverpool', 'LIVERPOOL_A_MARITIME_WATERFRONT_CIVIC_CORE_UNESCO_HERITAGE_PIER_HEAD_GRAND_NEOCLASSICAL_ARCHITECTURE', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('liverpool', 'LIVERPOOL_A_ROPEWALKS_CHINATOWN_CULTURE_BOHEMIAN_STREETS_VINTAGE_MARKETS_HISTORIC_LANDMARKS', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('liverpool', 'LIVERPOOL_A_BALTIC_TRIANGLE_CAINS_BREWERY_CREATIVE_HUB_STREET_ART_WAREHOUSE_MARKETS', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('liverpool', 'LIVERPOOL_A_BEATLES_HERITAGE_MUSIC_PILGRIMAGES_ICONIC_VENUES_MUSICAL_HISTORY', 'per person', 2500, NULL, NULL, 'estimated'),
+  ('liverpool', 'LIVERPOOL_A_FOOTBALL_PILGRIMAGES_ICONIC_STADIUMS_GLOBAL_SPORTING_LANDMARKS', 'per person', 2500, NULL, NULL, 'estimated'),
   ('glasgow', 'GLASGOW_A_MERCHANT_CITY_CATHEDRAL_QUARTER', 'Person', 0, 0, 'EUR', 'estimated'),
   ('glasgow', 'GLASGOW_A_WEST_END_MUSEUMS', 'Person', 0, 0, 'EUR', 'estimated'),
   ('glasgow', 'GLASGOW_A_RIVERSIDE_GLASGOW', 'Person', 0, 0, 'EUR', 'estimated'),
@@ -44189,8 +44219,7 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('edinburg', 'EDINBURGH_A_SOUTHSIDE_MEADOWS_CORE', 'Person/Group', 0, 0, 'EUR', 'workbook'),
   ('edinburg', 'EDINBURGH_A_PORTOBELLO_CORE', 'Person/Group', 0, 0, 'EUR', 'workbook'),
   ('edinburg', 'EDINBURGH_A_CORSTORPHINE_ZOO_CORE', 'Person/Group', 3511.58, 32, 'EUR', 'workbook'),
-  ('edinburg', 'EDINBURGH_A_MODERN_ART_WATER_OF_LEITH_CORE', 'Person/Group', 0, 0, 'EUR', 'workbook');
-INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('edinburg', 'EDINBURGH_A_MODERN_ART_WATER_OF_LEITH_CORE', 'Person/Group', 0, 0, 'EUR', 'workbook'),
   ('dublin', 'DUBLIN_A_TRINITY_GRAFTON_CORE', 'Person/Group', 219.47, 2, 'EUR', 'workbook'),
   ('dublin', 'DUBLIN_A_TEMPLE_BAR_LIFFEY_CORE', 'Person/Group', 219.47, 2, 'EUR', 'workbook'),
   ('dublin', 'DUBLIN_A_MEDIEVAL_CATHEDRALS_CORE', 'Person/Group', 219.47, 2, 'EUR', 'workbook'),
@@ -44361,7 +44390,8 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('hochiminh', 'SGN_A_NOTRE_DAME_CATHEDRAL', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('hochiminh', 'SGN_A_REUNIFICATION_PALACE', 'Person/Group', 245.68, 2.6, 'USD', 'workbook'),
   ('hochiminh', 'SGN_A_WAR_REMNANTS_MUSEUM', 'Person/Group', 151.18, 1.6, 'USD', 'workbook'),
-  ('hochiminh', 'SGN_A_NGUYEN_HUE_WALKING_STREET', 'Person/Group', 0, 0, 'USD', 'workbook'),
+  ('hochiminh', 'SGN_A_NGUYEN_HUE_WALKING_STREET', 'Person/Group', 0, 0, 'USD', 'workbook');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
   ('hochiminh', 'SGN_A_BUI_VIEN_STREET', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('hochiminh', 'SGN_A_SAIGON_RIVER_CRUISE', 'Person/Group', 944.91, 10, 'USD', 'workbook'),
   ('hochiminh', 'SGN_A_BITEXCO_SKYDECK', 'Person/Group', 897.66, 9.5, 'USD', 'workbook'),
@@ -44390,8 +44420,7 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('phu-quoc', 'PQC_A_LONG_BEACH', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('phu-quoc', 'PQC_A_DAI_BEACH', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('phu-quoc', 'PQC_A_PEPPER_FARM', 'Person/Group', 0, 0, 'USD', 'workbook'),
-  ('phu-quoc', 'PQC_A_PEANL_FARM', 'Person/Group', 0, 0, 'USD', 'workbook');
-INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('phu-quoc', 'PQC_A_PEANL_FARM', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('phu-quoc', 'PQC_A_FISH_SAUCE_FACTORY', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('phu-quoc', 'PQC_A_NIGHT_MARKET', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('phu-quoc', 'PQC_A_SUOI_TRANH_WATERFALL', 'Person/Group', 113.39, 1.2, 'USD', 'workbook'),
@@ -44562,7 +44591,8 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('manila', 'MANILA_A_MAKATI (CBD & POBLACION)', 'Person/Group', 1512, 0, 'USD', 'estimated'),
   ('manila', 'MANILA_A_BAY CITY (PASAY & MANILA BAYWALK)', 'Person/Group', 1512, 0, 'USD', 'estimated'),
   ('cochin', 'KOCHI_FORT_KOCHI', 'Person/Group', 566.94, 6, 'USD', 'workbook'),
-  ('cochin', 'KOCHI_CHINESE_FISHING_NETS', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
+  ('cochin', 'KOCHI_CHINESE_FISHING_NETS', 'Person/Group', 188.98, 2, 'USD', 'workbook');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
   ('cochin', 'KOCHI_MATTANCHERRY', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('cochin', 'KOCHI_MATTANCHERRY_PALACE', 'Person/Group', 566.94, 6, 'USD', 'workbook'),
   ('cochin', 'KOCHI_SANTA_CRUZ_BASILICA', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
@@ -44591,8 +44621,7 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('thekkady', 'THEKKADY_PERIYAR_WILDLIFE_SANCTUARY', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('thekkady', 'THEKKADY_PERIYAR_LAKE_BOAT_SAFARI', 'Person/Group', 3779.62, 40, 'USD', 'workbook'),
   ('thekkady', 'THEKKADY_SPICE_PLANTATION_TOURS', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
-  ('thekkady', 'THEKKADY_GUIDED_NATURE_WALK', 'Person/Group', 188.98, 2, 'USD', 'workbook');
-INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('thekkady', 'THEKKADY_GUIDED_NATURE_WALK', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('thekkady', 'THEKKADY_BAMBOO_RAFTING', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('thekkady', 'THEKKADY_MURICKADY_VIEWPOINT', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('thekkady', 'THEKKADY_GAVI_FOREST_TREK', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
@@ -44763,7 +44792,8 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('dharamshala', 'DHARAMSHALA_A_UPPER DHARAMSHALA / ADMINISTRATIVE SIDE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('dharamshala', 'DHARAMSHALA_A_KANGRA VALLEY SIDE (DAY-TRIP ZONE)', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('dharamshala', 'DHARAMSHALA_A_TRIUND / TREK ROUTE BASE AREAS', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
-  ('mcleod-ganj', 'MCLEOD_A_MCLEOD GANJ MAIN SQUARE & TEMPLE ROAD', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
+  ('mcleod-ganj', 'MCLEOD_A_MCLEOD GANJ MAIN SQUARE & TEMPLE ROAD', 'Person/Group', 188.98, 2, 'USD', 'workbook');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
   ('mcleod-ganj', 'MCLEOD_A_TSHUGLAGKHANG & NAMGYAL MONASTERY', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('mcleod-ganj', 'MCLEOD_A_BHAGSU', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('mcleod-ganj', 'MCLEOD_A_DHARAMKOT', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
@@ -44792,8 +44822,7 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('kinnaur-and-kalpa', 'KNR_A_NAKO_LAKE_100KM_MONASTERY_3662M_NAKO_VILLAGE_SPITI_GATEWAY_TABO_65KM_NAKO_KAZA_115KM_NAKO', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('kinnaur-and-kalpa', 'KNR_A_BATSERI_VILLAGE_15KM_SANGLA_RAKCHHAM_VILLAGE_10KM_SANGLA_MEADOWS_PINE_DEODAR_BASPA_RIVER_KAMRU_FORT_1000YR', 'Person/Group', 566.94, 6, 'USD', 'workbook'),
   ('tabo', 'TAB_A_TABO_MONASTERY_996_AD_AJANTA_HIMALAYAS_9_TEMPLES_23_CHORTENS_FRESCOES_THANGKAS_UNESCO_TENTATIVE_OLDEST', 'Person/Group', 0, 0, 'USD', 'workbook'),
-  ('tabo', 'TAB_A_TABO_CAVES_MEDITATION_CAVES_MUD_CAVES_1KM_TREK_BUDDHIST_MONKS_HISTORY', 'Person/Group', 188.98, 2, 'USD', 'workbook');
-INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('tabo', 'TAB_A_TABO_CAVES_MEDITATION_CAVES_MUD_CAVES_1KM_TREK_BUDDHIST_MONKS_HISTORY', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('tabo', 'TAB_A_SPITI_RIVER_COLD_DESERT_VALLEY_TABO_VILLAGE_OLD_MUD_VILLAGE_HELIPAD_SUNSET', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('tabo', 'TAB_A_DHANKAR_MONASTERY_30KM_FORT_3894M_DHANKAR_LAKE_2KM_TREK_4140M_PIN_VALLEY_50KM_MUDH_KUNGRI', 'Person/Group', 566.94, 6, 'USD', 'workbook'),
   ('tabo', 'TAB_A_KAZA_50KM_KEY_MONASTERY_65KM_KIBBER_70KM_CHICHAM_BRIDGE_LANGZA_BUDDHA_HIKKIM_KOMIC_HIGHEST', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
@@ -44886,6 +44915,11 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('adi-kailash', 'ADI_KAILASH_A_GUNJI VILLAGE (THE ACCLIMATIZATION & ROUTE JUNCTION)', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('adi-kailash', 'ADI_KAILASH_A_NABI & KUTI VILLAGES (THE HERITAGE HOMESTAY HUB)', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('adi-kailash', 'ADI_KAILASH_A_JOLINGKONG & PARVATI SAROVAR (ADI KAILASH BASE CAMP)', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
+  ('om-parvat', 'OM_PARVAT_A_HAR_KI_PAURI_RIVERFRONT_HEART_SACRED_GHATS_AARTI_HERITAGE_BAZAARS', 'per person', 189, NULL, NULL, 'estimated'),
+  ('om-parvat', 'OM_PARVAT_A_SIDDHA_PEETH_HILL_RIDGE_CABLE_CAR_CIRCUIT_PANORAMIC_VIEWPOINTS_HILLTOP_SHRINES', 'per person', 189, NULL, NULL, 'estimated'),
+  ('om-parvat', 'OM_PARVAT_A_BHUPATWALA_NORTHERN_ASHRAM_CORRIDOR_YOGA_MEDITATION_LANDMARK_TEMPLES', 'per person', 189, NULL, NULL, 'estimated'),
+  ('om-parvat', 'OM_PARVAT_A_KANKHAL_HISTORIC_TOWN_VEDIC_MYTHOLOGY_HERITAGE_SPIRITUAL_RETREATS', 'per person', 189, NULL, NULL, 'estimated'),
+  ('om-parvat', 'OM_PARVAT_A_MOTICHUR_RAJAJI_FOREST_BELT_NATURE_RESERVES_SAFARIS_ECO_RESORTS', 'per person', 189, NULL, NULL, 'estimated'),
   ('haridwar', 'HARIDWAR_A_HAR KI PAURI (THE SACRED GHAT & HEART OF HARIDWAR)', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('haridwar', 'HARIDWAR_A_KANKHAL (THE ANCIENT TEMPLE & HERITAGE TOWN)', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('haridwar', 'HARIDWAR_A_MOTICHUR & RAIWALA (THE NATURE & WILDLIFE GATEWAY)', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
@@ -44958,6 +44992,34 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('guwahati', 'GUWAHATI_A_REGIONAL SCIENCE CENTRE', 'Person/Group', 47.25, 0.5, 'USD', 'workbook'),
   ('guwahati', 'GUWAHATI_A_FANCY BAZAAR', 'Person/Group', 0, 0, 'USD', 'workbook'),
   ('guwahati', 'GUWAHATI_A_SUALKUCHI', 'Person/Group', 0, 0, 'USD', 'workbook'),
+  ('kaziranga', 'KAZIRANGA_A_CENTRAL_RANGE_KOHORA', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_WESTERN_RANGE_BAGORI', 'per person', 189, NULL, NULL, 'estimated');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('kaziranga', 'KAZIRANGA_A_EASTERN_RANGE_AHORATOLI', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_BURAPAHAR_RANGE_CHHORI', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_KAZIRANGA_NATIONAL_ORCHID_AND_BIODIVERSITY_PARK', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_KAKOCHANG_WATERFALLS', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_HATHIKULI_TEA_ESTATE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_PANBARI_RESERVE_FOREST', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_DIPHLU_RIVER_BANK', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_GOHPUR_HERITAGE_TOWN', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_AKADOHIA_PUKHURI', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_KALYANI_MANDIR', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_DEOPAHAR_ARCHAEOLOGICAL_RUINS', 'per person', 189, NULL, NULL, 'estimated'),
+  ('kaziranga', 'KAZIRANGA_A_MISHING_TRIBAL_VILLAGE_CIRCUIT', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_POLICE_BAZAR_DOWNTOWN', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_LAITUMKHRAH_CAFE_DISTRICT', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_UMIAM_LAKEFRONT', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_LAITLUM_CANYONS', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_ELEPHANT_FALLS_PRECINCT', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_MAWPHLANG_SACRED_GROVE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_WARDS_LAKE_PARK', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_DON_BOSCO_MUSEUM_AREA', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_SHILLONG_PEAK_LAITKOR', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_SHILLONG_GOLF_COURSE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_CATHEDRAL_OF_MARY_HELP_OF_CHRISTIANS', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_LADY_HYDARI_PARK_ZOO', 'per person', 189, NULL, NULL, 'estimated'),
+  ('shillong', 'SHILLONG_A_DAVID_SCOTT_TRAIL_HEAD', 'per person', 189, NULL, NULL, 'estimated'),
   ('bhalukpong', 'BHALUKPONG_A_BHALUKPONG FORT', 'Person/Group', 566.94, 6, 'USD', 'workbook'),
   ('bhalukpong', 'BHALUKPONG_A_KAMENG RIVER', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('bhalukpong', 'BHALUKPONG_A_TIPI ORCHID RESEARCH CENTRE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
@@ -44993,8 +45055,7 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('lucknow', 'LUCKNOW_A_HAZRATGANJ_SIKANDAR_BAGH_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('lucknow', 'LUCKNOW_A_CHOWK_AKBARI_GATE_CULINARY_CRAFT_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('lucknow', 'LUCKNOW_A_AMINABAD_OLD_BAZAAR_CORE', 'Person/Group', 0, 0, 'USD', 'workbook'),
-  ('lucknow', 'LUCKNOW_A_LA_MARTINIERE_DILKUSHA_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook');
-INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('lucknow', 'LUCKNOW_A_LA_MARTINIERE_DILKUSHA_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('lucknow', 'LUCKNOW_A_GOMTI_NAGAR_RIVERFRONT_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('lucknow', 'LUCKNOW_A_AMBEDKAR_MEMORIAL_JANESHWAR_PARK_CORE', 'Person/Group', 283.47, 3, 'USD', 'workbook'),
   ('lucknow', 'LUCKNOW_A_KUKRAIL_NATURE_FOREST_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
@@ -45035,6 +45096,18 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('ayodhya', 'AYODHYA_A_BAHU_BEGUM_FAIZABAD_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('ayodhya', 'AYODHYA_A_MANI_PARVAT_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('ayodhya', 'AYODHYA_A_JAIN_SHRINES_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
+  ('mumbai', 'MUMBAI_A_GATEWAY_COLABA_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_ELEPHANTA_ISLAND_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_FORT_CST_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_KALA_GHODA_MUSEUM_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_OVAL_MAIDAN_ART_DECO_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_MARINE_DRIVE_CHOWPATTY_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_MALABAR_HILL_SOUTH_COAST_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_WORLI_MAHALAXMI_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_BANDRA_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_BYCULLA_CENTRAL_HERITAGE_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_SANJAY_GANDHI_KANHERI_CORE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('mumbai', 'MUMBAI_A_JUHU_WESTERN_SUBURBS_CORE', 'per person', 189, NULL, NULL, 'estimated'),
   ('jaipur', 'JAIPUR_A_AMBER FORT', 'Person/Group', 566.94, 6, 'USD', 'workbook'),
   ('jaipur', 'JAIPUR_A_CITY PALACE', 'Person/Group', 566.94, 6, 'USD', 'workbook'),
   ('jaipur', 'JAIPUR_A_HAWA MAHAL', 'Person/Group', 566.94, 6, 'USD', 'workbook'),
@@ -45121,7 +45194,8 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('ahmedabad', 'AHMEDABAD_A_SARKHEJ_ROZA_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('ahmedabad', 'AHMEDABAD_A_ADALAJ_STEPWELL_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('ahmedabad', 'AHMEDABAD_A_MODERN_ARCHITECTURE_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
-  ('ahmedabad', 'AHMEDABAD_A_LAW_GARDEN_CG_ROAD_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
+  ('ahmedabad', 'AHMEDABAD_A_LAW_GARDEN_CG_ROAD_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
   ('jabalpur', 'JABALPUR_A_BHEDAGHAT_MARBLE_ROCKS', 'Person/Group', 472.45, 5, 'USD', 'workbook'),
   ('jabalpur', 'JABALPUR_A_DHUANDHAR_FALLS', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('jabalpur', 'JABALPUR_A_CHAUSATH_YOGINI_TEMPLE', 'Person/Group', 0, 0, 'USD', 'workbook'),
@@ -45194,8 +45268,7 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('puri', 'PURI_A_JAGANNATH_BADA_DANDA_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('puri', 'PURI_A_BEACH_SWARGADWAR_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('puri', 'PURI_A_GOLDEN_BEACH_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
-  ('puri', 'PURI_A_GUNDICHA_GRAND_ROAD_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook');
-INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('puri', 'PURI_A_GUNDICHA_GRAND_ROAD_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('puri', 'PURI_A_NARENDRA_TANK_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('puri', 'PURI_A_LOKANATH_OLD_CITY_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('puri', 'PURI_A_RAGHURAJPUR_CORE', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
@@ -45307,6 +45380,9 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('pelling', 'PEL_A_PEMAYANGTSE_MONASTERY_OLDEST_SIKKIM_1705 + SANGACHOELING_MONASTERY_OLDEST + KHECHEOPALRI_LAKE_SACRED_WISH_FULFILLING + RABDENTSE_RUINS_FIRST_CAPITAL', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('pelling', 'PEL_A_KANCHENJUNGA_CLOSEST_VIEW_BEST_VIEW_SIKKIM + KANCHENJUNGA_FALLS + RIMBI_FALLS + DARAP_VILLAGE + SINGSHORE_BRIDGE_HIGHEST_BRIDGE_SIKKIM + DENTAM_VALLEY', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
   ('pelling', 'PEL_A_YUKSOM_FIRST_CAPITAL_SIKKIM + TASHIDING_MONASTERY + UTTAREY + SINGSHORE + DARAP + DENTAM + KHECHEOPALRI + FOREST + HILLS + BEST_NATURE_WEST_SIKKIM', 'Person/Group', 188.98, 2, 'USD', 'workbook'),
+  ('ranchi', 'RANCHI_A_RANCHI_CITY_HUNDRU_FALLS_JONHA_FALLS_DASSAM_FALLS_PATRATU_VALLEY_ROCK_GARDEN_KANKE_DAM_CITY_CORE_NATURE_BEST_LOCATION_NATURE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('ranchi', 'RANCHI_A_DEOGHAR_BAIDYANATH_DHAM_JYOTIRLINGA_BASUKINATH_TRIKUT_PAHAR_TAPOVAN_PILGRIMAGE_BEST_LOCATION_PILGRIMAGE', 'per person', 189, NULL, NULL, 'estimated'),
+  ('ranchi', 'RANCHI_A_HAZARIBAGH_HAZARIBAGH_WILDLIFE_HAZARIBAGH_LAKE_CANARY_HILL_RAJRAPPA_NETARHAT_BETLA_WILDLIFE_HILL_BEST_LOCATION_WILDLIFE_HILL', 'per person', 189, NULL, NULL, 'estimated'),
   ('paris', 'PARIS_A_EIFFEL_TOWER_AND_SEINE_ICONS', 'Person', 4500, 45, 'EUR', 'estimated'),
   ('paris', 'PARIS_A_LOUVRE_AND_ROYAL_GARDENS', 'Person', 2200, 22, 'EUR', 'estimated'),
   ('paris', 'PARIS_A_NOTRE_DAME_AND_LATIN_QUARTER', 'Person', 2600, 26, 'EUR', 'estimated'),
@@ -45319,7 +45395,8 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('strasbourg', 'STRASBOURG_A_PETITE_FRANCE_AND_COVERED_BRIDGES', 'Person', 0, 0, 'EUR', 'estimated'),
   ('strasbourg', 'STRASBOURG_A_EUROPEAN_QUARTER_AND_ORANGERIE', 'Person', 1500, 15, 'EUR', 'estimated'),
   ('colmar', 'COLMAR_A_LITTLE_VENICE_AND_OLD_TOWN', 'Person', 0, 0, 'EUR', 'estimated'),
-  ('colmar', 'COLMAR_A_UNTERLINDEN_AND_BARTHOLDI_MUSEUMS', 'Person', 2200, 22, 'EUR', 'estimated'),
+  ('colmar', 'COLMAR_A_UNTERLINDEN_AND_BARTHOLDI_MUSEUMS', 'Person', 2200, 22, 'EUR', 'estimated');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
   ('colmar', 'COLMAR_A_ALSACE_WINE_ROUTE_VILLAGES', 'Person', 1200, 12, 'EUR', 'estimated'),
   ('lyon', 'LYON_A_VIEUX_LYON_AND_FOURVI_RE', 'Person', 1000, 10, 'EUR', 'estimated'),
   ('lyon', 'LYON_A_PRESQU_LE_AND_FINE_ARTS', 'Person', 1200, 12, 'EUR', 'estimated'),
@@ -45395,8 +45472,7 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('engelberg', 'ENGELBERG_A_ABBEY_AND_VILLAGE_CENTRE', 'Person', 800, 8, 'EUR', 'estimated'),
   ('engelberg', 'ENGELBERG_A_BRUNNI_AND_SUMMER_TRAILS', 'Person', 3500, 35, 'EUR', 'estimated'),
   ('jungfraujoch', 'JUNGFRAUJOCH_A_TOP_OF_EUROPE_ESSENTIALS', 'Person', 23000, 230, 'EUR', 'estimated'),
-  ('jungfraujoch', 'JUNGFRAUJOCH_A_ALPINE_SENSATION_AND_SNOW_FUN', 'Person', 3500, 35, 'EUR', 'estimated');
-INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('jungfraujoch', 'JUNGFRAUJOCH_A_ALPINE_SENSATION_AND_SNOW_FUN', 'Person', 3500, 35, 'EUR', 'estimated'),
   ('mount-titlis', 'MOUNTTITLIS_A_TITLIS_SUMMIT_HIGHLIGHTS', 'Person', 10800, 108, 'EUR', 'estimated'),
   ('mount-titlis', 'MOUNTTITLIS_A_TR_BSEE_AND_STAND_STOPOVERS', 'Person', 2800, 28, 'EUR', 'estimated'),
   ('luxembourg-city', 'LUXEMBOURGCITY_A_CASEMATES_AND_OLD_QUARTER', 'Person', 1800, 18, 'EUR', 'estimated'),
@@ -45520,7 +45596,8 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('haarlem', 'HAARLEM_A_DUNES_AND_WINDMILLS', 'Person', 1500, 15, 'EUR', 'estimated'),
   ('giethoorn', 'GIETHOORN_A_CANALS_BY_BOAT', 'Person', 2200, 22, 'EUR', 'estimated'),
   ('giethoorn', 'GIETHOORN_A_REED_AND_NATURE_RESERVE', 'Person', 1000, 10, 'EUR', 'estimated'),
-  ('eindhoven', 'EINDHOVEN_A_DESIGN_AND_INNOVATION', 'Person', 2400, 24, 'EUR', 'estimated'),
+  ('eindhoven', 'EINDHOVEN_A_DESIGN_AND_INNOVATION', 'Person', 2400, 24, 'EUR', 'estimated');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
   ('eindhoven', 'EINDHOVEN_A_STRIJP_S_AND_INDUSTRY', 'Person', 1800, 18, 'EUR', 'estimated'),
   ('maastricht', 'MAASTRICHT_A_VRIJTHOF_AND_OLD_TOWN', 'Person', 1500, 15, 'EUR', 'estimated'),
   ('maastricht', 'MAASTRICHT_A_CAVES_AND_RIVER', 'Person', 1900, 19, 'EUR', 'estimated'),
@@ -45596,8 +45673,7 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('lublin', 'LUBLIN_A_MULTICULTURAL_MEMORY', 'Person', 800, 8, 'EUR', 'estimated'),
   ('copenhagen', 'COPENHAGEN_A_NYHAVN_CANALS', 'Person', 4100, 41, 'EUR', 'estimated'),
   ('copenhagen', 'COPENHAGEN_A_ROYAL_COPENHAGEN', 'Person', 3800, 38, 'EUR', 'estimated'),
-  ('copenhagen', 'COPENHAGEN_A_TIVOLI_STR_GET', 'Person', 3200, 32, 'EUR', 'estimated');
-INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('copenhagen', 'COPENHAGEN_A_TIVOLI_STR_GET', 'Person', 3200, 32, 'EUR', 'estimated'),
   ('copenhagen', 'COPENHAGEN_A_N_RREBRO_LOCAL_LIFE', 'Person', 0, 0, 'EUR', 'estimated'),
   ('aarhus', 'AARHUS_A_LATIN_QUARTER_DOKK1', 'Person', 0, 0, 'EUR', 'estimated'),
   ('aarhus', 'AARHUS_A_AROS_CITY_CULTURE', 'Person', 2200, 22, 'EUR', 'estimated'),
@@ -45721,7 +45797,8 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('keflavik', 'KEFLAVIK_A_HARBOUR_MUSEUMS', 'Person', 2000, 20, 'EUR', 'estimated'),
   ('keflavik', 'KEFLAVIK_A_REYKJANES_PENINSULA_DRIVE', 'Person', 0, 0, 'EUR', 'estimated'),
   ('sn-fellsnes-peninsula', 'SNFELLSNESPENINSULA_A_KIRKJUFELL_NORTH_SHORE', 'Person', 3292, 0, 'EUR', 'estimated'),
-  ('sn-fellsnes-peninsula', 'SNFELLSNESPENINSULA_A_SN_FELLSJ_KULL_COAST', 'Person', 3292, 0, 'EUR', 'estimated'),
+  ('sn-fellsnes-peninsula', 'SNFELLSNESPENINSULA_A_SN_FELLSJ_KULL_COAST', 'Person', 3292, 0, 'EUR', 'estimated');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
   ('sn-fellsnes-peninsula', 'SNFELLSNESPENINSULA_A_ARNARSTAPI_TO_B_IR', 'Person', 3292, 0, 'EUR', 'estimated'),
   ('birmingham', 'BIRMINGHAM_A_CITY_CORE_LIBRARY', 'Person', 0, 0, 'EUR', 'estimated'),
   ('birmingham', 'BIRMINGHAM_A_CANALS_BRINDLEYPLACE', 'Person', 3000, 30, 'EUR', 'estimated'),
@@ -45797,8 +45874,7 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('cinque-terre', 'CINQUETERRE_A_RIOMAGGIORE_FINALE', 'Person', 0, 0, 'EUR', 'estimated'),
   ('cinque-terre', 'CINQUETERRE_A_NATIONAL_PARK_TRAILS', 'Person', 1900, 19, 'EUR', 'estimated'),
   ('amalfi', 'AMALFI_A_AMALFI_CORE', 'Person', 1000, 10, 'EUR', 'estimated'),
-  ('amalfi', 'AMALFI_A_COAST_BY_BOAT', 'Person', 2500, 25, 'EUR', 'estimated');
-INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
+  ('amalfi', 'AMALFI_A_COAST_BY_BOAT', 'Person', 2500, 25, 'EUR', 'estimated'),
   ('amalfi', 'AMALFI_A_PAPER_VALLEYS', 'Person', 1500, 15, 'EUR', 'estimated'),
   ('positano', 'POSITANO_A_SPIAGGIA_GRANDE', 'Person', 0, 0, 'EUR', 'estimated'),
   ('positano', 'POSITANO_A_UPPER_POSITANO_VIEWS', 'Person', 1800, 18, 'EUR', 'estimated'),
@@ -45922,7 +45998,8 @@ INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currenc
   ('lisbon', 'LISBON_A_CHIADO_BAIRRO_ALTO', 'Person', 700, 7, 'EUR', 'estimated'),
   ('lisbon', 'LISBON_A_TRAM_HILLS_GRA_A', 'Person', 400, 4, 'EUR', 'estimated'),
   ('lisbon', 'LISBON_A_RIVERSIDE_MODERN_LISBON', 'Person', 2000, 20, 'EUR', 'estimated'),
-  ('sintra', 'SINTRA_A_PENA_MOORISH_HEIGHTS', 'Person', 2000, 20, 'EUR', 'estimated'),
+  ('sintra', 'SINTRA_A_PENA_MOORISH_HEIGHTS', 'Person', 2000, 20, 'EUR', 'estimated');
+INSERT INTO activity_rate (place_id, code, unit, inr, baseline, baseline_currency, source) VALUES
   ('sintra', 'SINTRA_A_REGALEIRA_OLD_TOWN', 'Person', 1800, 18, 'EUR', 'estimated'),
   ('sintra', 'SINTRA_A_MONSERRATE_GARDENS', 'Person', 1200, 12, 'EUR', 'estimated'),
   ('sintra', 'SINTRA_A_ATLANTIC_COAST', 'Person', 0, 0, 'EUR', 'estimated'),

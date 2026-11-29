@@ -15,7 +15,7 @@ import { STYLE_FOR_TRAVELLER } from "@retro/core/atlas/engine";
 import { computeNightsBounds, hotelStarForStyle, isHotelStarAvailable } from "@retro/core/atlas/engine/bounds";
 import { isDomesticTrip, resolvePax } from "@retro/core/atlas/engine/pricing";
 import { chipClass, chipStyle, fieldClass, selectStyle } from "./theme";
-import { BestFor, NightsMeter, SeasonHint } from "./TripShape";
+import { BestFor, NightsMeter, SeasonHint, travellerTypeForParty } from "./TripShape";
 
 /** Pace nudged by trip style — pilgrimage itineraries plan gentler days by default. */
 const PACE_FOR_STYLE: Partial<Record<TripStyle, QuoteRequest["pace"]>> = {
@@ -234,6 +234,32 @@ export function DecisionMatrix({ core, value, onChange, adopt = false, fillableN
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value.travellerType]);
 
+  // Who is travelling follows the group, the way an agent reads it: children mean a family, one adult travels
+  // solo, two are a couple, three or more are friends. It is only a starting point. Once the traveller picks a
+  // type it stays theirs, unless the group stops making sense for it (a "couple" of three). Business, stag and
+  // pilgrimage trips are a purpose, not a head count, so a group change never overwrites them, except that
+  // children always make it a family trip. The destination plays no part: a couple and a family both book Bali.
+  const [autoType, setAutoType] = useState(true);
+  const party = useRef<{ adults: number; children: number } | null>(null);
+  useEffect(() => {
+    const prev = party.current;
+    const now = { adults: value.adults, children: value.childAges.length };
+    party.current = now;
+    // Never on first look: a request that arrives with a type (a saved quote, a deep link) keeps it.
+    if (!prev || (prev.adults === now.adults && prev.children === now.children)) return;
+    onChange((r) => {
+      const inferred = travellerTypeForParty(r.adults, r.childAges.length);
+      const contradicts =
+        (r.travellerType === "couple" && r.adults !== 2) ||
+        (r.travellerType === "solo" && r.adults !== 1);
+      const partyShaped = ["family", "couple", "friends", "solo"].includes(r.travellerType);
+      const next =
+        r.childAges.length > 0 ? "family" : (autoType && partyShaped) || contradicts ? inferred : r.travellerType;
+      return next === r.travellerType ? r : { ...r, travellerType: next };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value.adults, value.childAges.length]);
+
   // Hotel category and pace are suggested from trip style, exactly like trip
   // style is suggested from traveller type — a starting point, not a lock.
   // Tracking whether the current value was our own suggestion (rather than a
@@ -311,7 +337,6 @@ export function DecisionMatrix({ core, value, onChange, adopt = false, fillableN
     [core.places, value.placeIds],
   );
 
-  const isFamily = value.travellerType === "family";
   // The smallest and largest room counts this party can physically take; the
   // engine clamps to the same bounds, so the control never offers a dead end.
   const autoRooms = resolvePax(value.adults, value.childAges).rooms;
@@ -368,32 +393,30 @@ export function DecisionMatrix({ core, value, onChange, adopt = false, fillableN
   };
 
   const travellersField = (
-      <Field label="Travellers" hint={isFamily ? "Adults are 12 and over; we need each child's age" : "Adults are 12 and over"}>
+      <Field label="Travellers" hint={value.childAges.length ? "Adults are 12 and over; we need each child's age" : "Adults are 12 and over"}>
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-6">
             <span className="flex items-center gap-3 text-sm font-semibold" style={{ color: "var(--muted)" }}>
               Adults
               <Stepper label="adults" value={value.adults} min={1} max={40} onChange={(v) => set("adults", v)} />
             </span>
-            {isFamily && (
-              <span className="flex items-center gap-3 text-sm font-semibold" style={{ color: "var(--muted)" }}>
-                Children
-                <Stepper
-                  label="children"
-                  value={value.childAges.length}
-                  min={0}
-                  max={10}
-                  onChange={(count) => {
-                    const next = [...value.childAges];
-                    while (next.length < count) next.push(8);
-                    next.length = count;
-                    set("childAges", next);
-                  }}
-                />
-              </span>
-            )}
+            <span className="flex items-center gap-3 text-sm font-semibold" style={{ color: "var(--muted)" }}>
+              Children
+              <Stepper
+                label="children"
+                value={value.childAges.length}
+                min={0}
+                max={10}
+                onChange={(count) => {
+                  const next = [...value.childAges];
+                  while (next.length < count) next.push(8);
+                  next.length = count;
+                  set("childAges", next);
+                }}
+              />
+            </span>
           </div>
-          {isFamily && value.childAges.length > 0 && (
+          {value.childAges.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {value.childAges.map((age, i) => (
                 <label key={i} className="flex items-center gap-2 text-xs font-semibold">
@@ -427,15 +450,21 @@ export function DecisionMatrix({ core, value, onChange, adopt = false, fillableN
     <div className="flex flex-col gap-10">
       <Section n={1} title="Who's going" hint="Sets the trip style, hotel and pace for you. You can change any of them later.">
         <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
-          <Field label="Who is travelling?">
+          {travellersField}
+          <Field
+            label="Who is travelling?"
+            hint={autoType ? "Picked from your group. Tap another if it's a different kind of trip." : undefined}
+          >
             <ChipGroup
               ariaLabel="Traveller type"
               options={TRAVELLER_TYPES}
               value={value.travellerType}
-              onChange={(v) => set("travellerType", v)}
+              onChange={(v) => {
+                setAutoType(false);
+                set("travellerType", v);
+              }}
             />
           </Field>
-          {travellersField}
         </div>
         {value.placeIds.length > 0 && (
           <BestFor core={core} placeIds={value.placeIds} tripStyle={value.tripStyle} onStyle={(v) => set("tripStyle", v)} />

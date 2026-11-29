@@ -39,6 +39,7 @@ import { deriveTransport } from "./transport-derive";
 import transportPatch from "../../content/transport-patch.json";
 import manualActivityRates from "../../content/activity-rates.json";
 import { buildSupplement } from "./europe-cities";
+import { hasDmcTours } from "@retro/core/atlas/engine/dmc";
 
 const IN = {
   master: "input_files/travel_agency_dataset.json",
@@ -483,6 +484,26 @@ const typicalPaidRate = new Map<string, number>();
     typicalPaidRate.set(country, Math.round(values[values.length >> 1]));
   }
 }
+/** The same median by region, and across everything, for a country with no paid rates of its own. */
+const regionOfCountry = new Map(geo.countries.map((c) => [c.id, c.regionId]));
+const typicalByRegion = new Map<string, number>();
+let typicalAnywhere = 0;
+{
+  const median = (v: number[]) => Math.round([...v].sort((a, b) => a - b)[v.length >> 1]);
+  const byRegion = new Map<string, number[]>();
+  const all: number[] = [];
+  for (const place of places) {
+    for (const r of activityRatesByPlace.get(place.id) ?? []) {
+      if (r.inr <= 0) continue;
+      const region = regionOfCountry.get(place.countryId) ?? "";
+      byRegion.set(region, [...(byRegion.get(region) ?? []), r.inr]);
+      all.push(r.inr);
+    }
+  }
+  for (const [region, values] of byRegion) typicalByRegion.set(region, median(values));
+  typicalAnywhere = all.length ? median(all) : 0;
+}
+const estimatedOutingPlaces: string[] = [];
 
 /**
  * A place with priced activities but no authored day-plan content would
@@ -522,6 +543,24 @@ for (const place of places) {
     const activities = rates.some((r) => r.source !== "manual")
       ? pricing.activities.filter((a) => a.placeId === place.id)
       : (c?.activities ?? []);
+
+    if (!rates.length && c?.clusters?.length && !hasDmcTours(place.id)) {
+      // A destination file with no price list (London, Mumbai, Kaziranga) used to quote every outing at zero:
+      // a Kaziranga jeep safari for free. Until real rates arrive, each of its outings is charged the typical
+      // paid attraction in its country (or its region, or anywhere), marked as estimated so the quote says so.
+      const typical = typicalPaidRate.get(place.countryId) ?? typicalByRegion.get(regionOfCountry.get(place.countryId) ?? "") ?? typicalAnywhere;
+      const prefix = place.slug.toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+      rates = c.clusters.map((cl) => ({
+        placeId: place.id,
+        code: `${prefix}_A_${cl.name.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "")}`,
+        unit: "per person",
+        inr: typical,
+        baseline: null,
+        baselineCurrency: null,
+        source: "estimated" as const,
+      }));
+      estimatedOutingPlaces.push(place.name);
+    }
 
     // Guidance is the bulkiest thing these files carry — ~48KB per place once
     // all 21 previously-skipped sections are captured, which would triple the
@@ -564,6 +603,10 @@ for (const place of places) {
   console.log(
     `  bundles     core ${kb(coreBytes)}, routes ${kb(routeBytes)}, visa ${kb(visaBytes)}, ` +
       `${destinationBundles.length} destinations ${kb(destBytes)}`,
+  );
+  console.log(
+    `  outings     ${estimatedOutingPlaces.length} place(s) with a destination file but no price list, outings estimated` +
+      (estimatedOutingPlaces.length ? `: ${estimatedOutingPlaces.join(", ")}` : ""),
   );
   console.log(
     `  guidance    ${guidanceRows} blocks from the 21 previously-unread sections ` +

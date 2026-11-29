@@ -5,7 +5,7 @@
  * agent would across the desk: how long it should run and when it runs out of things to do (NightsMeter), whether
  * the date is a good time to go (SeasonHint), and what these places are best for (BestFor).
  */
-import type { CoreBundle, TripStyle } from "@retro/core/atlas/schema";
+import type { CoreBundle, TravellerType, TripStyle } from "@retro/core/atlas/schema";
 import type { QuoteRequest } from "@retro/core/atlas/engine/types";
 import { excursionOf } from "@retro/core/atlas/engine/dmc";
 
@@ -295,4 +295,16 @@ export function BestFor({ core, placeIds, tripStyle, onStyle }: { core: CoreBund
       <span style={{ color: "var(--muted)" }}>· strong on {themes.map((t) => THEME_LABEL[t.k]).join(" and ")}</span>
     </div>
   );
+}
+
+/**
+ * The kind of trip a group usually is, read from who is in it: children make it a family trip, one adult
+ * travels solo, two are a couple and three or more are friends. A default the traveller can change, never a
+ * rule; purposes such as business, stag or pilgrimage cannot be read from a head count.
+ */
+export function travellerTypeForParty(adults: number, children: number): TravellerType {
+  if (children > 0) return "family";
+  if (adults <= 1) return "solo";
+  if (adults === 2) return "couple";
+  return "friends";
 }
