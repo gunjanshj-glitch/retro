@@ -75,6 +75,18 @@ export const CustomCostLine = z.object({
 });
 export type CustomCostLine = z.infer<typeof CustomCostLine>;
 
+export const CustomOuting = z.object({
+  id: z.string().regex(/^[A-Za-z0-9-]{1,40}$/),
+  placeId: z.string(),
+  title: z.string().trim().min(1).max(120),
+  hours: z.number().min(0.5).max(12),
+  /** Agency cost per adult; children pay the usual child share. */
+  pricePerPersonInr: z.number().min(0).max(10_000_000),
+  /** Day of the trip to put it on (optional). */
+  day: z.number().int().min(1).max(120).optional(),
+});
+export type CustomOuting = z.infer<typeof CustomOuting>;
+
 export const QuoteRequest = z.object({
   /** Places chosen on the map, or resolved from the "explore" questionnaire. */
   placeIds: z.array(z.string()).min(1),
@@ -220,6 +232,18 @@ export const QuoteRequest = z.object({
    * destination; any other is ignored and reported.
    */
   clusterDays: z.record(z.string(), z.number().int().min(1).max(120)).default({}),
+  /**
+   * Outings the agency added by hand: anything not in the catalogue (a private guide, a cooking class, a
+   * temple the catalogue lacks). Planned on its stop like any outing, priced per person as typed.
+   */
+  customOutings: z.array(CustomOuting).max(40).default([]),
+  /**
+   * Move this quote towards what the agency did on earlier quotes for the same or similar trips (see
+   * learning.ts). On by default; the admin can switch it off for one quote.
+   */
+  useLearning: z.boolean().default(true),
+  /** Lines (by `lineLearningKey`, or `custom:<label>` for a learned charge) the admin told to ignore what was learned. */
+  learningOptOutKeys: z.array(z.string()).default([]),
 });
 export type QuoteRequest = z.infer<typeof QuoteRequest>;
 
@@ -393,6 +417,11 @@ export type LineItem = {
   override?: { unitPriceInr: number; quantity: number };
   /** True for a charge an admin added by hand rather than one the engine priced. */
   custom?: boolean;
+  /**
+   * Set when what the agency did on earlier quotes moved this line (learning.ts): a learned rate, the
+   * learned land factor, or a charge the agency keeps adding. `rawUnitInr` is the engine's own figure.
+   */
+  learned?: { kind: "rate" | "land" | "charge" | "excluded"; rawUnitInr: number; decisions: number; lastAt?: string };
 };
 
 /** Where a sightseeing outing stands in the itinerary (admin view). */
@@ -441,6 +470,16 @@ export type Quotation = {
   request: QuoteRequest;
   /** The published package this quote was built from, when one matched. */
   referencePackage: { id: string; name: string; priceFromInr: number; matchRatio: number } | null;
+  /** What earlier agency quotes changed in this one, when any applied. */
+  learning?: {
+    landFactor: number;
+    rateLines: number;
+    excludedLines: number;
+    customLines: number;
+    /** When the agency last planned this exact set of stops, if its plan was used. */
+    structureFrom: string | null;
+    matched: { records: number; sameTrip: number; similarTrips: number };
+  };
   /** The land-service basis the quote was priced on (resolved from `request.transferBasis`). */
   serviceBasis?: "SIC" | "PVT";
   stays: PlaceStay[];

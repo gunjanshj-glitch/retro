@@ -65,6 +65,9 @@ function defaultRequest(): QuoteRequest {
     placeOrder: [], routeMode: "auto",
     nightOverrides: {},
     clusterDays: {},
+    customOutings: [],
+    useLearning: true,
+    learningOptOutKeys: [],
   };
 }
 

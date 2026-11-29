@@ -31,6 +31,7 @@ import type {
 } from "./types";
 import { formatDuration } from "./text";
 import type { GatewayInfo } from "./gateway";
+import { lineLearningKey, VOLATILE_COMPONENTS, type LearnedGuidance } from "./learning";
 import {
   airportTransfer, dmcHotelRate, hasCountryTransferRates, intercityTransfer, sightseeingTransport, tourForCluster, tourIncludesTransport,
   type TransferBasis,
@@ -382,6 +383,8 @@ export type PricingInput = {
    * replaces the country-level airfare band: the ticket is priced for the real
    * journey (home to the port) in the mode the traveller picked, flight or train.
    */
+  /** What earlier agency quotes for similar trips teach (learning.ts). */
+  learned?: LearnedGuidance | null;
   /** Shared (SIC) or private (PVT) land services; see `resolveBasis` in dmc.ts. */
   serviceBasis?: TransferBasis;
   entry?: { mode: "flight" | "train" | "bus"; homeLabel: string; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number; live?: boolean; airline?: string } | null;
@@ -441,6 +444,10 @@ export function priceQuotation(input: PricingInput): {
   totals: QuoteTotals;
 } {
   const { request, pax, stays, days, core, summaries, visaRules, liveRates, activityPrices } = input;
+  // Requests saved before learning existed carry none of its fields: treat them as defaults.
+  const learning = input.learned && request.useLearning !== false
+    ? { guidance: input.learned, optOut: new Set(request.learningOptOutKeys ?? []) }
+    : null;
   const items: LineItem[] = [];
   // Lines an admin switched off: priced as usual but kept out of every total.
   const skipped: LineItem[] = [];
@@ -532,8 +539,29 @@ export function priceQuotation(input: PricingInput): {
           return { ...scope, placeId, countryId: own, regionId: core.countries.find((c) => c.id === own)?.regionId ?? null };
         })()
       : scope;
-    const calibrated = unitPriceInr * (calibrate ? calibrationFactor(component, lineScope) : 1);
-    if (quantity <= 0 || calibrated <= 0) return;
+    const engineUnit = unitPriceInr * (calibrate ? calibrationFactor(component, lineScope) : 1);
+    if (quantity <= 0 || engineUnit <= 0) return;
+    // What the agency did on earlier quotes (learning.ts): never for flights, hotels or live rates, and never
+    // over a line the admin opted out of. An admin override below still replaces whatever this sets.
+    let calibrated = engineUnit;
+    let learnedMark: LineItem["learned"];
+    let learnedOff = false;
+    const lk = lineLearningKey({ component, label });
+    if (learning && !VOLATILE_COMPONENTS.has(component) && source !== "live" && !learning.optOut.has(lk)) {
+      const g = learning.guidance;
+      const rate = g.rates[lk];
+      if (g.excludeKeys[lk]) {
+        learnedOff = true;
+        learnedMark = { kind: "excluded", rawUnitInr: Math.round(engineUnit), decisions: g.excludeKeys[lk].decisions, lastAt: g.excludeKeys[lk].lastAt };
+      } else if (rate) {
+        const target = rate.unitInr ?? engineUnit * (rate.ratio ?? 1);
+        calibrated = engineUnit + (target - engineUnit) * rate.weight;
+        learnedMark = { kind: "rate", rawUnitInr: Math.round(engineUnit), decisions: rate.decisions, lastAt: rate.lastAt };
+      } else if (g.landFactor !== 1) {
+        calibrated = engineUnit * g.landFactor;
+        learnedMark = { kind: "land", rawUnitInr: Math.round(engineUnit), decisions: g.landDecisions };
+      }
+    }
     // Same label twice (rare) gets a counter so each line has its own switch.
     const base = `${component}|${label}`;
     const seen = (keyCount.get(base) ?? 0) + 1;
@@ -544,6 +572,7 @@ export function priceQuotation(input: PricingInput): {
       unitPriceInr: Math.round(calibrated),
       totalInr: Math.round(quantity * calibrated),
       locked, source, placeId,
+      ...(learnedMark ? { learned: learnedMark } : {}),
     };
 
     // An admin's own rate or quantity replaces the engine's. The line is priced
@@ -559,7 +588,7 @@ export function priceQuotation(input: PricingInput): {
       line.totalInr = Math.round(qty * rate);
       line.source = "manual";
     }
-    (switchedOff.has(key) ? skipped : items).push(line);
+    (switchedOff.has(key) || (learnedOff && !line.override) ? skipped : items).push(line);
   };
 
   // --- hotel ---------------------------------------------------------------
@@ -894,6 +923,7 @@ export function priceQuotation(input: PricingInput): {
   if (!dayVehicle) {
     for (const day of days) {
       const uncovered = day.activities.filter((a) => {
+        if (a.clusterId?.startsWith("custom:")) return false; // the agency's typed price is all-in
         const tour = tourForCluster(a.clusterId);
         return !tour || !tourIncludesTransport(tour);
       });
@@ -998,7 +1028,9 @@ export function priceQuotation(input: PricingInput): {
         tour
           ? `Day ${day.dayNumber}, ${tour.hours >= 7 ? "full day" : tour.tags.includes("evening") ? "evening" : `${tour.hours}h`}, ${tour.basis === "TKT" ? "entry ticket" : tour.basis === "PVT" || basis === "PVT" ? "private tour with hotel pickup" : "shared tour (SIC) with hotel pickup"}`
           : `Day ${day.dayNumber}, ${activity.hours}h`,
-        pax.activityHeads, "person", priced.price, false, priced.source, day.placeId, !tour);
+        pax.activityHeads, "person", priced.price, false, priced.source, day.placeId,
+        // An outing the agency added carries its own typed price: never calibrated.
+        !tour && !activity.clusterId.startsWith("custom:"));
     }
   }
 
@@ -1115,6 +1147,26 @@ export function priceQuotation(input: PricingInput): {
       custom: true,
     };
     (switchedOff.has(key) ? skipped : items).push(line);
+  }
+
+  // --- charges the agency keeps adding on trips like this one (learned) ------
+  // A ferry, a permit, a guide the catalogue has no rate for: added at the agency's figure, scaled to the
+  // party, unless this quote already carries a charge of the same name or the admin opted out of it.
+  if (learning) {
+    const typed = new Set(request.customLines.map((c) => c.label.trim().toLowerCase()));
+    for (const c of learning.guidance.customLines) {
+      if (typed.has(c.label.trim().toLowerCase()) || learning.optOut.has(`custom:${c.label}`)) continue;
+      const quantity = Math.max(1, Math.round(c.quantityPerPax * pax.total));
+      const id = `learned-${c.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 30)}`;
+      const key = `custom|${id}`;
+      const line: LineItem = {
+        key, component: c.component, label: c.label, detail: `Added on ${c.decisions} earlier quote(s) for this trip`,
+        quantity, unit: "unit", unitPriceInr: Math.round(c.unitPriceInr), totalInr: Math.round(quantity * c.unitPriceInr),
+        locked: false, source: "manual", placeId: null, custom: true,
+        learned: { kind: "charge", rawUnitInr: Math.round(c.unitPriceInr), decisions: c.decisions },
+      };
+      (switchedOff.has(key) ? skipped : items).push(line);
+    }
   }
 
   // --- totals --------------------------------------------------------------

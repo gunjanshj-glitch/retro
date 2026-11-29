@@ -27,6 +27,7 @@ import type {
   Quotation,
   QuoteRequest,
   QuoteWarning,
+  LineItem,
 } from "./types";
 import { planDays, type GroupProfile } from "./dayplan";
 import { applyLiveFx, type FxAdjustment, type FxRates } from "./fx";
@@ -38,6 +39,7 @@ import { airportDistanceKm, chooseAirport, type GatewayInfo } from "./gateway";
 import { buildRoutePlanInput, describeRoutePlan } from "./routeplan-engine";
 import { OBJECTIVE_HOUR_VALUE_INR } from "./routeplan";
 import { choosePortOfEntry, clock, entryOptions, isHillPlace, pickEntry, roadLeg, type Hub } from "./entry";
+import { scaleNights, type LearnedGuidance } from "./learning";
 import { airportTransfer, intercityTransfer, excursionOf, hasDmcTours, isAdultZone, readableAreaName, tourClustersForTrip, resolveBasis, tourClusterId, tourClusters, tourForCluster, tourPricePp, tourSource } from "./dmc";
 
 /** Default trip style for each traveller type; the planner lets it be changed. */
@@ -66,6 +68,8 @@ export type EngineData = {
    * floor on, every package would trivially match its own published price.
    */
   ignorePackageFloor?: boolean;
+  /** What earlier agency quotes teach (learning.ts `aggregateLearning`), fetched by the caller. */
+  learned?: LearnedGuidance | null;
 };
 
 /**
@@ -235,7 +239,11 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
   // Caves, Ile aux Cerfs). Nobody books a hotel at a theme park: the stop becomes its hub city and the
   // attraction a pinned outing there.
   const request = foldExcursions(requested, warnings, new Map(data.core.places.map((p) => [p.id, p.name])));
-  const pinnedTours = request.pinnedClusterIds;
+  // The agency's own outings (anything not in the catalogue) are planned first on their stop.
+  const customOutings = (request.customOutings ?? []).filter((o) => request.placeIds.includes(o.placeId));
+  const pinnedTours = [...request.pinnedClusterIds, ...customOutings.map((o) => `custom:${o.id}`)];
+  const clusterDaysAll = { ...request.clusterDays };
+  for (const o of customOutings) if (o.day && clusterDaysAll[`custom:${o.id}`] == null) clusterDaysAll[`custom:${o.id}`] = o.day;
 
   // A stop with a tour catalogue is planned from its tours. Anywhere else keeps its destination file's
   // areas, minus the red-light streets those files list, which no agent puts in front of a family or a
@@ -258,6 +266,21 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
       if (place) bundles.set(id, emptyBundle(place, tripTours.get(id) ?? tourClusters(id)));
     }
   }
+  for (const o of customOutings) {
+    const bundle = bundles.get(o.placeId) ?? (() => {
+      const place = core.places.find((p) => p.id === o.placeId);
+      return place ? emptyBundle(place, []) : undefined;
+    })();
+    if (!bundle) continue;
+    const cluster: Cluster = {
+      id: `custom:${o.id}`, placeId: o.placeId, name: o.title, attractions: [],
+      recommendedDuration: o.hours >= 7 ? "Full day" : "Half day", durationHours: o.hours, walkingIntensity: "LOW_MEDIUM",
+      // Ranked like a tour, ahead of everything: the agency put it there on purpose.
+      rank: 0, tags: o.hours <= 3 ? ["evening"] : [],
+    };
+    bundles.set(o.placeId, { ...bundle, clusters: [cluster, ...bundle.clusters] });
+  }
+  const outingById = new Map(customOutings.map((o) => [`custom:${o.id}`, o]));
   const paxTotal = request.adults + request.childAges.length;
   const basis = resolveBasis(request.transferBasis, request.hotelStar, request.tripStyle, paxTotal);
 
@@ -671,7 +694,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
     g?.distanceKm != null ? Math.max(45, Math.round(((g.distanceKm * 1.3) / 50) * 60)) : null;
 
   const plan = planDays({
-    clusterDays: request.clusterDays,
+    clusterDays: clusterDaysAll,
     gateways:
       domesticGateways ??
       (arrivalGateway && departureGateway
@@ -698,6 +721,12 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
     roadFirst: indiaGroundApplies(core, stays.map((s) => s.placeId)) ? indiaRoadFirst() : null,
     clusterBiasFor: (placeId) => clusterBias(firedByPlace.get(placeId) ?? []),
     priceLookup: (placeId, cluster) => {
+      const outing = outingById.get(cluster.id);
+      if (outing) {
+        const priced = { code: cluster.id, price: outing.pricePerPersonInr, source: "manual" as RateSource };
+        activityPrices.set(cluster.id, priced);
+        return { code: priced.code, price: priced.price };
+      }
       const tour = tourForCluster(cluster.id);
       if (tour) {
         const priced = { code: tour.id, price: tourPricePp(tour, paxTotal, basis), source: tourSource(tour) };
@@ -895,6 +924,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
     gateways: arrivalGateway && departureGateway ? { arrival: arrivalGateway, departure: departureGateway } : null,
     entry: entryForPricing,
     serviceBasis: basis,
+    learned: data.learned ?? null,
   });
 
   // --- 5. reconcile against the published package --------------------------
@@ -1104,6 +1134,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
       : request,
     referencePackage,
     serviceBasis: basis,
+    ...learningSummary(data.learned, request, lineItems, excludedLineItems),
     stays,
     days: plan.days,
     lineItems,
@@ -1148,7 +1179,13 @@ const VERIFY_PLANS = 4;
  * best for the traveller's objective: price, journey time, or a balance (`transportPreference`). The sequencer's
  * own order is always among them and wins ties, so the planner only changes a route for a real saving.
  */
-export function generateQuotation(request: QuoteRequest, data: EngineData): Quotation {
+export function generateQuotation(requested: QuoteRequest, data: EngineData): Quotation {
+  // The way the agency planned this exact trip before, where the traveller has not decided otherwise.
+  const request = applyLearnedStructure(requested, data.learned);
+  if (request !== requested) {
+    // Planned from the learned order: the planner's own suggestion is worked out without it, once.
+    data = { ...data, learned: data.learned ? { ...data.learned, structure: null, structureUsed: data.learned.structure } as LearnedGuidance : data.learned };
+  }
   const base = generateOnce(request, data, null);
   const info = base.routePlan;
   if (!info || request.routeMode !== "auto" || !request.includeFlight) return base;
@@ -1232,4 +1269,52 @@ function emptyBundle(place: CoreBundle["places"][number], clusters: Cluster[]): 
     place, destination: null, suitability: [], tags: [], months: [], areas: [], attractions: [], activities: [],
     activityRates: [], purposeActivities: [], clusters, guidance: [], decisionRules: [],
   } as unknown as DestinationBundle;
+}
+
+/**
+ * Uses the agency's last plan for this exact set of stops: its order, its night split (scaled to the nights
+ * asked for), the outings it switched off, pinned or added, and the transport it chose. Only fields the
+ * request leaves at their defaults are filled, so the traveller's and the admin's own choices always win.
+ */
+function applyLearnedStructure(request: QuoteRequest, learned: LearnedGuidance | null | undefined): QuoteRequest {
+  const st = learned?.structure;
+  if (!st || request.useLearning === false || (request.learningOptOutKeys ?? []).includes("structure")) return request;
+  const unique = [...new Set(request.placeIds)];
+  if (st.order.length < 2 && unique.length < 2 && !st.customOutings.length && !st.excludedClusterIds.length) return request;
+  const orderOk = [...new Set(st.order)].length === unique.length && st.order.every((p) => unique.includes(p));
+  if (!orderOk) return request;
+  const patch: Partial<QuoteRequest> = {};
+  if (!request.placeOrder.length && unique.length > 1) patch.placeOrder = st.order;
+  if (!Object.keys(request.nightOverrides).length) {
+    const split = scaleNights(st.nights, unique, request.nights);
+    if (split) patch.nightOverrides = split;
+  }
+  if (!request.excludedClusterIds.length && st.excludedClusterIds.length) patch.excludedClusterIds = st.excludedClusterIds;
+  const pins = [...new Set([...request.pinnedClusterIds, ...st.pinnedClusterIds])];
+  if (pins.length !== request.pinnedClusterIds.length) patch.pinnedClusterIds = pins;
+  const legs = { ...st.legModes, ...request.legModes } as QuoteRequest["legModes"];
+  if (Object.keys(legs).length !== Object.keys(request.legModes).length) patch.legModes = legs;
+  if (!(request.customOutings ?? []).length && st.customOutings.length) patch.customOutings = st.customOutings;
+  return Object.keys(patch).length ? { ...request, ...patch } : request;
+}
+
+function learningSummary(
+  learned: LearnedGuidance | null | undefined,
+  request: QuoteRequest,
+  lines: LineItem[],
+  excluded: LineItem[],
+): { learning?: Quotation["learning"] } {
+  if (!learned || request.useLearning === false || !learned.matched.records) return {};
+  const all = [...lines, ...excluded];
+  const used = (learned as LearnedGuidance & { structureUsed?: LearnedGuidance["structure"] }).structureUsed ?? null;
+  return {
+    learning: {
+      landFactor: lines.some((l) => l.learned?.kind === "land") ? learned.landFactor : 1,
+      rateLines: all.filter((l) => l.learned?.kind === "rate").length,
+      excludedLines: excluded.filter((l) => l.learned?.kind === "excluded").length,
+      customLines: all.filter((l) => l.learned?.kind === "charge").length,
+      structureFrom: used?.createdAt ?? null,
+      matched: learned.matched,
+    },
+  };
 }
