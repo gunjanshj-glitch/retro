@@ -14,7 +14,7 @@ import { generateQuotation, STYLE_FOR_TRAVELLER } from "@retro/core/atlas/engine
 import { QuoteRequest } from "@retro/core/atlas/engine/types";
 import { computeNightsBounds } from "@retro/core/atlas/engine/bounds";
 import {
-  airportTransfer, dmcTours, excursionOf, isAdultZone, readableAreaName, resolveBasis, tourPricePp, tourVariantKey,
+  airportTransfer, dmcTours, excursionOf, isAdultZone, tourTitle, readableAreaName, resolveBasis, tourPricePp, tourVariantKey,
 } from "@retro/core/atlas/engine/dmc";
 
 const DIR = path.join("public", "atlas");
@@ -81,7 +81,7 @@ describe("tours, not area walks", () => {
   it("bills a tour at the catalogue's net price, uncalibrated", () => {
     const q = quote({ placeIds: ["sentosa-island"], nights: 3 });
     for (const line of q.lineItems.filter((l) => l.component === "sightseeing")) {
-      const tour = dmcTours("sentosa-island").find((t) => line.label.startsWith(t.name));
+      const tour = dmcTours("sentosa-island").find((t) => line.label.startsWith(`${tourTitle(t).title} — `));
       expect(tour, line.label).toBeDefined();
       expect(line.unitPriceInr).toBe(tourPricePp(tour!, 2, "SIC"));
     }
@@ -114,6 +114,14 @@ describe("transfers at DMC net", () => {
     const q = quote({ placeIds: ["bangkok", "pattaya"], nights: 4 });
     const leg = q.lineItems.find((l) => l.component === "intercity-transport" && /Bangkok to Pattaya|Pattaya to Bangkok/.test(l.label));
     expect(leg?.detail).toMatch(/hotel to hotel/);
+  });
+
+  it("shows on the leg card exactly what the bill charges for an agency transfer", () => {
+    const q = quote({ placeIds: ["bangkok", "pattaya"], nights: 4 });
+    const day = q.days.find((d) => d.isTransferDay && d.transfer && /Pattaya|Bangkok/.test(d.transfer.to))!;
+    const line = q.lineItems.find((l) => l.label === `${day.transfer!.from} to ${day.transfer!.to}`)!;
+    expect(day.transfer!.priceInr).toBe(Math.round(line.totalInr / q.pax.total));
+    expect(day.transfer!.alternatives.map((a) => a.mode)).toEqual(expect.arrayContaining(["shared_vehicle", "private_vehicle"]));
   });
 
   it("goes private at 5 star, on honeymoon and for a party of five", () => {
@@ -156,6 +164,12 @@ describe("customer-facing text", () => {
   it("keeps red-light streets out of a couple's day plan", () => {
     expect(isAdultZone({ name: "Lower Sukhumvit", attractions: ["Nana Plaza night zone", "Soi Cowboy"] })).toBe(true);
     expect(isAdultZone({ name: "Rattanakosin Island", attractions: ["Grand Palace"] })).toBe(false);
+  });
+
+  it("splits a tour's highlights out of its title", () => {
+    expect(tourTitle({ name: "Hanoi city tour — Ho Chi Minh Mausoleum, Temple of Literature" }))
+      .toEqual({ title: "Hanoi city tour", highlights: ["Ho Chi Minh Mausoleum", "Temple of Literature"] });
+    expect(tourTitle({ name: "Safari Park + Marine Park + Lunch" }).title).toBe("Safari Park + Marine Park + Lunch");
   });
 
   it("turns an internal area code into a readable name", () => {

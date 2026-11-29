@@ -938,7 +938,9 @@ export function priceQuotation(input: PricingInput): {
     }
     const roadLeg = ["bus", "private_vehicle", "shared_vehicle", "transfer"].includes(leg.mode);
     const fromId = stays.find((st) => st.placeName === leg.from)?.placeId;
-    const dmcLeg = roadLeg && fromId ? intercityTransfer(fromId, day.placeId, pax.total, basis) : null;
+    // The agency transfer, shared or private as the leg's mode says (the traveller may have pinned one).
+    const legBasis: TransferBasis = leg.mode === "private_vehicle" ? "PVT" : leg.mode === "shared_vehicle" || leg.mode === "bus" ? "SIC" : basis;
+    const dmcLeg = roadLeg && fromId ? intercityTransfer(fromId, day.placeId, pax.total, legBasis) : null;
     if (dmcLeg) {
       push("intercity-transport", `${leg.from} to ${leg.to}`,
         `${dmcLeg.detail} · about ${formatDuration(dmcLeg.minutes)}${distance}, hotel to hotel`,
@@ -963,7 +965,9 @@ export function priceQuotation(input: PricingInput): {
       // The hotel end of a flight is an airport transfer like any other: the DMC rate for that stop, shared
       // or private, unless the traveller picked a mode for it themselves.
       const linkPlace = link.direction === "to-airport" ? fromId : day.placeId;
-      const dmcLink = linkPlace && !link.userChosen ? airportTransfer(linkPlace, countryOf.get(linkPlace), pax.total, basis) : null;
+      const dmcLink = linkPlace && !link.userChosen && link.distanceKm <= 60
+        ? airportTransfer(linkPlace, countryOf.get(linkPlace), pax.total, basis)
+        : null;
       if (dmcLink) {
         push("intercity-transport", `${link.from} to ${link.to}`,
           `${dmcLink.detail} · ${formatDuration(link.minutes)} · ${link.distanceKm} km`,

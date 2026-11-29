@@ -97,12 +97,29 @@ export function tourForCluster(clusterId: string | null | undefined): DmcTour | 
 }
 
 /** How the day plan sees a tour. Rank decides the order a first-time visitor is offered them in. */
+/**
+ * A tour's display title and its highlights. "Hanoi city tour — Mausoleum, Temple of Literature" reads as
+ * the title "Hanoi city tour" over the list; "Bangkok City Tour (Golden Buddha + Marble Temple)" likewise.
+ */
+export function tourTitle(tour: Pick<DmcTour, "name">): { title: string; highlights: string[] } {
+  const dash = tour.name.split(" — ");
+  if (dash.length > 1 && dash[1].includes(",")) {
+    return { title: dash[0].trim(), highlights: dash.slice(1).join(" — ").split(/,\s*/).map((h) => h.trim()).filter(Boolean) };
+  }
+  const paren = tour.name.match(/^(.*?)\s*\(([^)]*\+[^)]*)\)\s*(.*)$/);
+  if (paren) {
+    const title = `${paren[1]} ${paren[3]}`.replace(/\s+/g, " ").trim();
+    return { title, highlights: paren[2].split(/\s*\+\s*/).map((h) => h.trim()).filter(Boolean) };
+  }
+  return { title: tour.name, highlights: [] };
+}
+
 export function tourClusters(placeId: string): Cluster[] {
   return dmcTours(placeId).map((t) => ({
     id: tourClusterId(t),
     placeId,
-    name: t.name,
-    attractions: [t.name],
+    name: tourTitle(t).title,
+    attractions: tourTitle(t).highlights,
     recommendedDuration: t.hours >= 7 ? "Full day" : t.hours >= 4 ? "Half day" : "2-3 hours",
     durationHours: t.hours,
     walkingIntensity: "LOW_MEDIUM",

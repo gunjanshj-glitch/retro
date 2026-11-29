@@ -38,7 +38,7 @@ import { airportDistanceKm, chooseAirport, type GatewayInfo } from "./gateway";
 import { buildRoutePlanInput, describeRoutePlan } from "./routeplan-engine";
 import { OBJECTIVE_HOUR_VALUE_INR } from "./routeplan";
 import { choosePortOfEntry, clock, entryOptions, isHillPlace, pickEntry, roadLeg, type Hub } from "./entry";
-import { excursionOf, hasDmcTours, isAdultZone, readableAreaName, tourClustersForTrip, resolveBasis, tourClusterId, tourClusters, tourForCluster, tourPricePp, tourSource } from "./dmc";
+import { airportTransfer, intercityTransfer, excursionOf, hasDmcTours, isAdultZone, readableAreaName, tourClustersForTrip, resolveBasis, tourClusterId, tourClusters, tourForCluster, tourPricePp, tourSource } from "./dmc";
 
 /** Default trip style for each traveller type; the planner lets it be changed. */
 export const STYLE_FOR_TRAVELLER: Record<TravellerType, TripStyle> = {
@@ -204,6 +204,9 @@ function groupProfile(request: QuoteRequest): GroupProfile {
  * a road home over six hours still adds a port night (see addPortNight), so nothing is lost.
  */
 const DOMESTIC_SATELLITE_ROAD_KM = 120;
+
+/** Longest airport-to-hotel run billed at the stop's DMC airport transfer rate; beyond it the route's own options apply. */
+export const DMC_AIRPORT_LINK_MAX_KM = 60;
 
 /** The order the quotation actually travels, and the earlier stop it returns to at the end, if any. */
 function shapeOf(stays: { placeId: string }[], input: { stops: { id: string }[] }) {
@@ -489,6 +492,26 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
       }
     }
   }
+  // An island trip ends where the airport is. Port Blair > Havelock > Neil used to fly home from Neil, with
+  // the 40 km of sea back to the airport billed as a road. Published Andaman circuits all spend the last
+  // night back in Port Blair, so the port city's nights are split around the islands (or, with one night
+  // there, the longest island stay gives one up).
+  if (port && portCityId && stays.length > 1 && !request.placeOrder.length) {
+    const last = stays[stays.length - 1];
+    const islandOf = (id: string) => placeById.get(id)?.island ?? null;
+    const portIsland = islandOf(portCityId);
+    const lastIsland = islandOf(last.placeId);
+    const portStay = stays.find((s) => s.placeId === portCityId);
+    if (portStay && last.placeId !== portCityId && lastIsland && lastIsland !== portIsland) {
+      const donor = portStay.nights >= 2
+        ? portStay
+        : [...stays].filter((s) => s.placeId !== portCityId && s.nights >= 2).sort((a, b) => b.nights - a.nights)[0];
+      if (donor) {
+        donor.nights -= 1;
+        stays = [...stays, { placeId: portCityId, placeName: portStay.placeName, nights: 1, position: stays.length, visit: 1 }];
+      }
+    }
+  }
   if (stays.length > placeIds.length) {
     const first = stays[0];
     const last = stays[stays.length - 1];
@@ -686,6 +709,51 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
       return { code: priced.code, price: priced.price };
     },
   });
+
+  // The leg cards show what the bill charges. Where the agency has its own transfer between two stops, or
+  // a DMC airport rate at the hotel end of a flight, that is what is billed (pricing.ts), so the leg shows it
+  // too instead of the route table's bus or train fare.
+  for (const day of plan.days) {
+    const leg = day.transfer;
+    if (!leg || !day.isTransferDay) continue;
+    const fromId = stays.find((st) => st.placeName === leg.from)?.placeId;
+    const perHead = (t: { quantity: number; unit: string; unitInr: number } | null) =>
+      t ? Math.round((t.unitInr * t.quantity) / Math.max(1, paxTotal)) : null;
+    const sic = fromId ? intercityTransfer(fromId, day.placeId, paxTotal, "SIC") : null;
+    const pvt = fromId ? intercityTransfer(fromId, day.placeId, paxTotal, "PVT") : null;
+    const road = ["bus", "private_vehicle", "shared_vehicle", "transfer"];
+    if (sic && pvt && road.includes(leg.mode)) {
+      // Both of the agency's options are offered; the trip's basis picks one unless the traveller pinned a mode.
+      const options = [
+        { mode: "shared_vehicle" as const, minutes: sic.minutes, priceInr: perHead(sic)!, estimated: false },
+        { mode: "private_vehicle" as const, minutes: pvt.minutes, priceInr: perHead(pvt)!, estimated: false },
+      ];
+      const pinned = leg.userChosen ? options.find((o) => o.mode === leg.mode || (leg.mode === "bus" && o.mode === "shared_vehicle")) : undefined;
+      const chosen = pinned ?? (basis === "SIC" ? options[0] : options[1]);
+      leg.mode = chosen.mode;
+      leg.priceInr = chosen.priceInr;
+      leg.durationMinutes = chosen.minutes;
+      leg.estimated = false;
+      leg.car = undefined;
+      leg.alternatives = [...options, ...leg.alternatives.filter((a) => !road.includes(a.mode))];
+    }
+    for (const link of leg.airportLinks ?? []) {
+      // A city's airport transfer rate covers the usual run into town, not Zurich airport to Interlaken.
+      if (link.userChosen || link.distanceKm > DMC_AIRPORT_LINK_MAX_KM) continue;
+      const placeId = link.direction === "to-airport" ? fromId : day.placeId;
+      const rate = placeId ? airportTransfer(placeId, core.places.find((p) => p.id === placeId)?.countryId, paxTotal, basis) : null;
+      const price = perHead(rate);
+      if (price == null) continue;
+      const mode = basis === "SIC" ? "shared_vehicle" : "private_vehicle";
+      link.mode = mode;
+      link.priceInr = price;
+      link.car = undefined;
+      link.alternatives = [
+        { mode, minutes: link.minutes, priceInr: price, estimated: false },
+        ...link.alternatives.filter((a) => a.mode !== mode && a.mode !== "private_vehicle" && a.mode !== "shared_vehicle"),
+      ];
+    }
+  }
 
   // Nights booked at a place beyond what there is to see become empty days —
   // no traveller wants "free day at leisure" as a surprise, only as something

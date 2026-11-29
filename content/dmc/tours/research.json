@@ -286,7 +286,8 @@
      "hours": 4,
      "tags": [
       "culture",
-      "romantic"
+      "romantic",
+      "evening"
      ],
      "basis": "SIC",
      "sicPpInr": 1500,
@@ -1384,7 +1385,8 @@
      "name": "Sunset ATV tour",
      "hours": 2.5,
      "tags": [
-      "adventure"
+      "adventure",
+      "evening"
      ],
      "basis": "SIC",
      "sicPpInr": 3800,
@@ -1532,7 +1534,8 @@
      "hours": 4,
      "tags": [
       "nature",
-      "romantic"
+      "romantic",
+      "evening"
      ],
      "basis": "TKT",
      "sicPpInr": 100,
@@ -1595,7 +1598,8 @@
      "hours": 4,
      "tags": [
       "beach",
-      "romantic"
+      "romantic",
+      "evening"
      ],
      "basis": "TKT",
      "sicPpInr": 0,
@@ -1654,7 +1658,8 @@
      "name": "Natural Bridge at Laxmanpur & sunset point",
      "hours": 2.5,
      "tags": [
-      "nature"
+      "nature",
+      "evening"
      ],
      "basis": "TKT",
      "sicPpInr": 0,

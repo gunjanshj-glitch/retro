@@ -585,6 +585,8 @@ export function planDays(input: DayPlanInput): DayPlanResult {
           // at a stop: a Phuket stay is not three cabarets.
           const allowed = Math.max(1, Math.ceil(stay.nights / 3)) + (pace === "packed" ? 1 : 0);
           if (evenings > 0 || (eveningsAt.get(stay.placeId) ?? 0) >= allowed) return false;
+          // On a day that starts with a transfer, a show only goes on if nothing else was planned.
+          if (kind !== "full" && daytime.length) return false;
           return used + c.durationHours <= Math.max(allowanceFor(c), budget + 3);
         }
         if (daytime.length >= tourDaytimeMax || daytime.some((p) => p.hours >= 7) || (daytime.length && c.durationHours >= 7)) return false;

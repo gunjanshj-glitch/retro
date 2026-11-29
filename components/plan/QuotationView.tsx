@@ -15,6 +15,7 @@ import { COMPONENT_LABEL, hiddenByComponent } from "@retro/core/quote-pricing";
 import { RouteBoard } from "./RouteBoard";
 import { freezeRoute } from "./route-board";
 import { SendForApprovalModal } from "./SendForApprovalModal";
+import { QuoteSummary } from "./QuoteSummary";
 import { btnGhost, btnInk, cardClass, chipClass, chipStyle, optionCardStyle } from "./theme";
 
 /** Traveller-facing mode names; the raw enum reads like a database column. */
@@ -278,7 +279,9 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
               {pricing ? "…" : formatInr(quote.totals.total)}
             </p>
             <p className="text-sm tabular-nums" style={{ color: "var(--muted)" }} role={pricing ? "status" : undefined}>
-              {pricing ? "Checking today's live fares…" : `${formatInr(quote.totals.perPerson)} per person`}
+              {pricing
+                ? "Checking today's live fares…"
+                : `${formatInr(quote.totals.perPerson)} per person${quote.pax.adults === quote.pax.rooms * 2 && quote.pax.children === 0 ? ", twin sharing" : ""}`}
             </p>
           </div>
         </div>
@@ -305,6 +308,9 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           </ul>
         )}
       </section>
+
+      {/* ---- the package at a glance: hotels, inclusions, exclusions, price basis ---- */}
+      <QuoteSummary quote={quote} request={request} />
 
       {/* ---- port of entry (trip inside the traveller's own country) ---- */}
       {quote.portOfEntry && (

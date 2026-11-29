@@ -12,6 +12,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { loadCore, loadDestinations, loadFxRates, loadQuoteLiveRates, loadRoutes, loadVisaRules } from "./client";
 import { generateQuotation } from "@retro/core/atlas/engine";
+import { excursionOf } from "@retro/core/atlas/engine/dmc";
 import type { FxRates } from "@retro/core/atlas/engine/fx";
 import type { LiveRate } from "@retro/core/atlas/engine/pricing";
 import type { CoreBundle, DestinationBundle, Route, VisaRule } from "@retro/core/atlas/schema";
@@ -60,7 +61,13 @@ export function useQuotation(request: QuoteRequest, enabled = true): QuotationEn
   const slugs = useMemo(
     () =>
       core
-        ? request.placeIds.map((id) => core.places.find((p) => p.id === id)?.slug).filter((slug): slug is string => Boolean(slug))
+        ? [...new Set(request.placeIds.flatMap((id) => {
+            // An attraction-place (Universal Studios) is planned at its hub city, so load the hub's content too.
+            const hub = excursionOf(id)?.hub;
+            return hub ? [id, hub] : [id];
+          }))]
+            .map((id) => core.places.find((p) => p.id === id)?.slug)
+            .filter((slug): slug is string => Boolean(slug))
         : [],
     [core, request.placeIds],
   );

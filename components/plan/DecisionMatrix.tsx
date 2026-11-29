@@ -330,8 +330,15 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
     ]
   ).filter((o) => o.value !== "Business" || value.carrier !== "LCC");
 
+  const tier = tierOf(value);
+  const applyTier = (t: Tier) => {
+    setAutoHotelStar(false);
+    onChange((r) => ({ ...r, ...TIERS.find((x) => x.value === t)!.patch(r) }));
+  };
+
   return (
-    <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+    <div className="flex flex-col gap-8">
+      <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
       <Field label="Who is travelling?">
         <ChipGroup
           ariaLabel="Traveller type"
@@ -341,91 +348,56 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
         />
       </Field>
 
-      <Field label="Trip style" hint="Preselected from who is travelling — change it if you like">
-        <ChipGroup
-          ariaLabel="Trip style"
-          options={TRIP_STYLES}
-          value={value.tripStyle}
-          onChange={(v) => set("tripStyle", v)}
-        />
-      </Field>
-
-      <Field label="Adults" hint="12 years and over">
-        <Stepper label="adults" value={value.adults} min={1} max={40} onChange={(v) => set("adults", v)} />
-      </Field>
-
-      <Field label="Children" hint={isFamily ? "We need each child's age" : "Only travelling with a family adds children"}>
-        {isFamily ? (
-          <div className="flex flex-col gap-3">
-            <Stepper
-              label="children"
-              value={value.childAges.length}
-              min={0}
-              max={10}
-              onChange={(count) => {
-                const next = [...value.childAges];
-                while (next.length < count) next.push(8);
-                next.length = count;
-                set("childAges", next);
-              }}
-            />
-            {value.childAges.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {value.childAges.map((age, i) => (
-                  <label key={i} className="flex items-center gap-2 text-xs font-semibold">
-                    <span style={{ color: "var(--muted)" }}>Child {i + 1}</span>
-                    <select
-                      aria-label={`Age of child ${i + 1}`}
-                      value={age}
-                      onChange={(e) => {
-                        const next = [...value.childAges];
-                        next[i] = Number(e.target.value);
-                        set("childAges", next);
-                      }}
-                      className="min-h-11 rounded-xl border-[1.5px] px-2.5 text-sm outline-none focus:border-[var(--ink)]"
-                      style={selectStyle}
-                    >
-                      {CHILD_AGES.map((a) => (
-                        <option key={a} value={a}>
-                          {a}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
-              </div>
+      <Field label="Travellers" hint={isFamily ? "Adults are 12 and over; we need each child's age" : "Adults are 12 and over"}>
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-6">
+            <span className="flex items-center gap-3 text-sm font-semibold" style={{ color: "var(--muted)" }}>
+              Adults
+              <Stepper label="adults" value={value.adults} min={1} max={40} onChange={(v) => set("adults", v)} />
+            </span>
+            {isFamily && (
+              <span className="flex items-center gap-3 text-sm font-semibold" style={{ color: "var(--muted)" }}>
+                Children
+                <Stepper
+                  label="children"
+                  value={value.childAges.length}
+                  min={0}
+                  max={10}
+                  onChange={(count) => {
+                    const next = [...value.childAges];
+                    while (next.length < count) next.push(8);
+                    next.length = count;
+                    set("childAges", next);
+                  }}
+                />
+              </span>
             )}
           </div>
-        ) : (
-          <p className="text-sm" style={{ color: "var(--muted)" }}>
-            —
-          </p>
-        )}
-      </Field>
-
-
-      <Field
-        label="Rooms"
-        hint="Choose a triple, family room or suite if you like — we adapt it if the hotel can't offer it"
-      >
-        <div className="flex flex-wrap items-center gap-4">
-          <ChipGroup
-            ariaLabel="Room allocation"
-            options={[
-              { value: "auto", label: `Auto (${autoRooms})` },
-              { value: "custom", label: "I'll choose" },
-            ]}
-            value={value.rooms === undefined ? "auto" : "custom"}
-            onChange={(v) => set("rooms", v === "auto" ? undefined : Math.min(roomRange.max, Math.max(roomRange.min, autoRooms)))}
-          />
-          {value.rooms !== undefined && (
-            <Stepper
-              label="rooms"
-              value={Math.min(roomRange.max, Math.max(roomRange.min, value.rooms))}
-              min={roomRange.min}
-              max={roomRange.max}
-              onChange={(v) => set("rooms", v)}
-            />
+          {isFamily && value.childAges.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {value.childAges.map((age, i) => (
+                <label key={i} className="flex items-center gap-2 text-xs font-semibold">
+                  <span style={{ color: "var(--muted)" }}>Child {i + 1}</span>
+                  <select
+                    aria-label={`Age of child ${i + 1}`}
+                    value={age}
+                    onChange={(e) => {
+                      const next = [...value.childAges];
+                      next[i] = Number(e.target.value);
+                      set("childAges", next);
+                    }}
+                    className="min-h-11 rounded-xl border-[1.5px] px-2.5 text-sm outline-none focus:border-[var(--ink)]"
+                    style={selectStyle}
+                  >
+                    {CHILD_AGES.map((a) => (
+                      <option key={a} value={a}>
+                        {a}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+            </div>
           )}
         </div>
       </Field>
@@ -439,35 +411,6 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
           style={selectStyle}
           aria-label="Departure date"
         />
-      </Field>
-
-      <Field
-        label="Your destinations"
-        hint={selectedPlaces.length ? "Deselect a place if you've changed your mind" : undefined}
-      >
-        {selectedPlaces.length ? (
-          <div className="flex flex-wrap gap-2">
-            {selectedPlaces.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => removePlace(p.id)}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] pl-4 pr-3 text-sm font-semibold transition-colors hover:border-[var(--ink)]"
-                style={{ borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" }}
-                aria-label={`Remove ${p.name}`}
-              >
-                {p.name}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ color: "var(--muted)" }}>
-                  <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                </svg>
-              </button>
-            ))}
-          </div>
-        ) : (
-          <p className="text-sm" style={{ color: "var(--muted)" }}>
-            No destinations selected.
-          </p>
-        )}
       </Field>
 
       <Field
@@ -499,38 +442,107 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
         )}
       </Field>
 
-      <Field label="Departing from">
-        <select
-          value={value.departureCity}
-          onChange={(e) => set("departureCity", e.target.value)}
-          className={fieldClass}
-          style={selectStyle}
-          aria-label="Departure city"
-        >
-          {DEPARTURE_CITIES.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label} ({c.value})
-            </option>
-          ))}
-        </select>
+        <div className="md:col-span-2">
+          <Field label="Package level" hint="Sets hotels, tours, transfers and meals together. Fine-tune any of them below.">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup" aria-label="Package level">
+              {TIERS.map((t) => {
+                const on = tier === t.value;
+                return (
+                  <button
+                    key={t.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => applyTier(t.value)}
+                    className="flex min-h-24 flex-col items-start gap-1 rounded-2xl border-[1.5px] p-4 text-left transition-colors hover:border-[var(--ink-2)]"
+                    style={{
+                      borderColor: on ? "var(--sun-deep)" : "var(--line-strong)",
+                      background: on ? "var(--sun)" : "var(--card)",
+                      color: on ? "var(--on-sun)" : "var(--ink)",
+                    }}
+                  >
+                    <span className="text-base font-bold">{t.label}</span>
+                    <span className="text-xs leading-snug" style={{ opacity: 0.85 }}>{t.blurb}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {tier === "custom" && (
+              <p className="text-xs" style={{ color: "var(--muted)" }}>
+                Customised: your own mix of the options below.
+              </p>
+            )}
+          </Field>
+        </div>
+
+      <Field
+        label="Your destinations"
+        hint={selectedPlaces.length ? "Deselect a place if you've changed your mind" : undefined}
+      >
+        {selectedPlaces.length ? (
+          <div className="flex flex-wrap gap-2">
+            {selectedPlaces.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => removePlace(p.id)}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] pl-4 pr-3 text-sm font-semibold transition-colors hover:border-[var(--ink)]"
+                style={{ borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" }}
+                aria-label={`Remove ${p.name}`}
+              >
+                {p.name}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ color: "var(--muted)" }}>
+                  <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                </svg>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm" style={{ color: "var(--muted)" }}>
+            No destinations selected.
+          </p>
+        )}
       </Field>
 
-      <Field label="Passport / nationality" hint="Determines visa requirement and fee">
-        <select
-          value={value.nationality}
-          onChange={(e) => set("nationality", e.target.value)}
-          className={fieldClass}
-          style={selectStyle}
-          aria-label="Nationality"
-        >
-          {NATIONALITIES.map((n) => (
-            <option key={n.value} value={n.value}>
-              {n.label}
-            </option>
-          ))}
-        </select>
+      <Field label="Flights" hint="Our package prices are land only. Add flights to see the full trip cost.">
+        <div className="flex flex-col gap-3">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
+            <input
+              type="checkbox"
+              className="h-5 w-5 shrink-0 accent-[var(--accent)]"
+              checked={value.includeFlight}
+              onChange={(e) => set("includeFlight", e.target.checked)}
+            />
+            Add return flights
+          </label>
+          <select
+            value={value.departureCity}
+            onChange={(e) => set("departureCity", e.target.value)}
+            className={fieldClass}
+            style={selectStyle}
+            aria-label="Departure city"
+          >
+            {DEPARTURE_CITIES.map((c) => (
+              <option key={c.value} value={c.value}>
+                From {c.label} ({c.value})
+              </option>
+            ))}
+          </select>
+        </div>
       </Field>
+      </div>
 
+      <details className="group rounded-2xl border-[1.5px] p-5" style={{ borderColor: "var(--line)" }}>
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold" style={{ color: "var(--ink)" }}>
+          <span>
+            Customise your package
+            <span className="mt-0.5 block text-xs font-normal" style={{ color: "var(--muted)" }}>
+              {summaryLine(value)}
+            </span>
+          </span>
+          <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
+        </summary>
+        <div className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
       <Field
         label="Hotel category"
         hint={
@@ -567,27 +579,25 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
         />
       </Field>
 
-      <Field label="Flight preference">
-        <ChipGroup
-          ariaLabel="Carrier type"
-          options={[
-            { value: "LCC" as const, label: "Low-cost carrier" },
-            { value: "FSC" as const, label: "Full-service carrier" },
-          ]}
-          value={value.carrier}
-          onChange={(v) => set("carrier", v)}
-        />
-      </Field>
-
       <Field
-        label="Cabin"
-        hint={value.carrier === "LCC" ? "Low-cost carriers don't offer a business cabin" : undefined}
+        label="Tours and transfers"
+        hint={
+          value.transferBasis === "auto"
+            ? "We choose: shared for 3-4 star couples and small families, private at 5 star, on honeymoon and for 5 or more"
+            : value.transferBasis === "SIC"
+              ? "Seat-in-coach: shared tours and transfers with hotel pickup, the best value"
+              : "Private car and driver for every transfer and tour"
+        }
       >
         <ChipGroup
-          ariaLabel="Cabin"
-          options={cabinOptions}
-          value={value.cabin}
-          onChange={(v) => set("cabin", v)}
+          ariaLabel="Tours and transfers"
+          options={[
+            { value: "auto" as const, label: "Recommended" },
+            { value: "SIC" as const, label: "Shared (SIC)" },
+            { value: "PVT" as const, label: "Private" },
+          ]}
+          value={value.transferBasis}
+          onChange={(v) => set("transferBasis", v)}
         />
       </Field>
 
@@ -604,19 +614,12 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
         />
       </Field>
 
-      <Field label="Dietary preference">
+      <Field label="Trip style" hint="Preselected from who is travelling — change it if you like">
         <ChipGroup
-          ariaLabel="Dietary preference"
-          options={[
-            { value: "no-preference" as const, label: "No preference" },
-            { value: "veg" as const, label: "Vegetarian" },
-            { value: "non-veg" as const, label: "Non-vegetarian" },
-            { value: "vegan" as const, label: "Vegan" },
-            { value: "jain" as const, label: "Jain" },
-            { value: "halal" as const, label: "Halal" },
-          ]}
-          value={value.food}
-          onChange={(v) => set("food", v)}
+          ariaLabel="Trip style"
+          options={TRIP_STYLES}
+          value={value.tripStyle}
+          onChange={(v) => set("tripStyle", v)}
         />
       </Field>
 
@@ -644,6 +647,32 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
       </Field>
 
       <Field
+        label="Rooms"
+        hint="Choose a triple, family room or suite if you like — we adapt it if the hotel can't offer it"
+      >
+        <div className="flex flex-wrap items-center gap-4">
+          <ChipGroup
+            ariaLabel="Room allocation"
+            options={[
+              { value: "auto", label: `Auto (${autoRooms})` },
+              { value: "custom", label: "I'll choose" },
+            ]}
+            value={value.rooms === undefined ? "auto" : "custom"}
+            onChange={(v) => set("rooms", v === "auto" ? undefined : Math.min(roomRange.max, Math.max(roomRange.min, autoRooms)))}
+          />
+          {value.rooms !== undefined && (
+            <Stepper
+              label="rooms"
+              value={Math.min(roomRange.max, Math.max(roomRange.min, value.rooms))}
+              min={roomRange.min}
+              max={roomRange.max}
+              onChange={(v) => set("rooms", v)}
+            />
+          )}
+        </div>
+      </Field>
+
+      <Field
         label="Getting between destinations"
         hint={
           value.transportPreference === "cheapest"
@@ -665,11 +694,66 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
         />
       </Field>
 
-      <Field label="Include in the quote">
+      <Field label="Dietary preference">
+        <ChipGroup
+          ariaLabel="Dietary preference"
+          options={[
+            { value: "no-preference" as const, label: "No preference" },
+            { value: "veg" as const, label: "Vegetarian" },
+            { value: "non-veg" as const, label: "Non-vegetarian" },
+            { value: "vegan" as const, label: "Vegan" },
+            { value: "jain" as const, label: "Jain" },
+            { value: "halal" as const, label: "Halal" },
+          ]}
+          value={value.food}
+          onChange={(v) => set("food", v)}
+        />
+      </Field>
+
+      <Field label="Flight preference">
+        <ChipGroup
+          ariaLabel="Carrier type"
+          options={[
+            { value: "LCC" as const, label: "Low-cost carrier" },
+            { value: "FSC" as const, label: "Full-service carrier" },
+          ]}
+          value={value.carrier}
+          onChange={(v) => set("carrier", v)}
+        />
+      </Field>
+
+      <Field
+        label="Cabin"
+        hint={value.carrier === "LCC" ? "Low-cost carriers don't offer a business cabin" : undefined}
+      >
+        <ChipGroup
+          ariaLabel="Cabin"
+          options={cabinOptions}
+          value={value.cabin}
+          onChange={(v) => set("cabin", v)}
+        />
+      </Field>
+
+      <Field label="Passport / nationality" hint="Determines visa requirement and fee">
+        <select
+          value={value.nationality}
+          onChange={(e) => set("nationality", e.target.value)}
+          className={fieldClass}
+          style={selectStyle}
+          aria-label="Nationality"
+        >
+          {NATIONALITIES.map((n) => (
+            <option key={n.value} value={n.value}>
+              {n.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+
+      <Field label="Visa and insurance">
         <div className="flex flex-col gap-2 text-sm">
           {(
             [
-              ["includeFlight", "Return flights"],
               ["includeVisa", "Visa support"],
               ["includeInsurance", "Travel insurance"],
             ] as const
@@ -688,13 +772,56 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
             </label>
           ))}
           <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-            Airport, sightseeing and intercity transfers are part of the land package and are
-            always included. Travel insurance is priced from a typical daily rate pending the
-            agency&apos;s own provider figures — untick it and the quote will clearly show it as
-            excluded.
+            Airport transfers, tours and the drives between stops are part of the land package and
+            always included. Insurance is priced from a typical daily rate; untick it and the quote
+            shows it as excluded.
           </p>
         </div>
       </Field>
+        </div>
+      </details>
     </div>
   );
+}
+
+type Tier = "value" | "comfort" | "premium" | "luxury";
+
+/**
+ * The four ways DMCs package the same itinerary. Each sets the handful of fields that decide the price
+ * tier; everything else stays as the traveller left it.
+ */
+const TIERS: { value: Tier; label: string; blurb: string; patch: (r: QuoteRequest) => Partial<QuoteRequest> }[] = [
+  {
+    value: "value", label: "Value", blurb: "3★ hotels, shared tours and transfers, breakfast",
+    patch: (r) => ({ hotelStar: "3 Star", hotelZone: "Central", transferBasis: "SIC", mealPlan: "breakfast", tripStyle: r.tripStyle === "luxury" ? STYLE_FOR_TRAVELLER[r.travellerType] : r.tripStyle }),
+  },
+  {
+    value: "comfort", label: "Comfort", blurb: "4★ hotels in the centre, recommended tours, breakfast. Most popular",
+    patch: (r) => ({ hotelStar: "4 Star", hotelZone: "Central", transferBasis: "auto", mealPlan: "breakfast", tripStyle: r.tripStyle === "luxury" ? STYLE_FOR_TRAVELLER[r.travellerType] : r.tripStyle }),
+  },
+  {
+    value: "premium", label: "Premium", blurb: "5★ hotels, private car and tours, breakfast",
+    patch: (r) => ({ hotelStar: "5 Star", hotelZone: "Central", transferBasis: "PVT", mealPlan: "breakfast", tripStyle: r.tripStyle === "luxury" ? STYLE_FOR_TRAVELLER[r.travellerType] : r.tripStyle }),
+  },
+  {
+    value: "luxury", label: "Luxury", blurb: "Luxury 5★ resorts, private throughout, half board",
+    patch: () => ({ hotelStar: "Luxury 5 Star", hotelZone: "Central", transferBasis: "PVT", mealPlan: "half-board", tripStyle: "luxury" }),
+  },
+];
+
+function tierOf(r: QuoteRequest): Tier | "custom" {
+  if (r.hotelStar === "Luxury 5 Star" && r.transferBasis === "PVT" && r.mealPlan === "half-board") return "luxury";
+  if (r.hotelZone !== "Central" || r.mealPlan !== "breakfast") return "custom";
+  if (r.hotelStar === "5 Star" && r.transferBasis === "PVT") return "premium";
+  if (r.hotelStar === "4 Star" && r.transferBasis === "auto") return "comfort";
+  if (r.hotelStar === "3 Star" && r.transferBasis === "SIC") return "value";
+  return "custom";
+}
+
+/** One line under "Customise your package" so the defaults are visible without opening it. */
+function summaryLine(r: QuoteRequest): string {
+  const basis = r.transferBasis === "auto" ? "recommended tours" : r.transferBasis === "SIC" ? "shared tours" : "private tours";
+  const meals = r.mealPlan === "breakfast" ? "breakfast" : r.mealPlan === "half-board" ? "half board" : "full board";
+  const zone = r.hotelZone === "Central" ? "city centre" : "outskirts";
+  return `${r.hotelStar.replace("Luxury 5 Star", "Luxury 5★").replace(" Star", "★")} ${zone} · ${basis} · ${meals} · ${r.pace} pace · ${r.tripStyle} style`;
 }
