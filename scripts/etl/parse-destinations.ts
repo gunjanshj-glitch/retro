@@ -641,6 +641,8 @@ export type DestinationParse = {
   byPlaceId: Map<string, DestinationContent>;
   /** Files whose name matched no place in the master catalogue. */
   orphanFiles: string[];
+  /** Supplement files and the place each is for, applied later with applySupplements. */
+  supplements: { placeId: string; file: string }[];
 };
 
 export function parseDestinations(
@@ -676,23 +678,38 @@ export function parseDestinations(
     byPlaceId.set(hit.value.id, parseFile(readFileSync(file, "utf8"), hit.value.id));
   }
 
-  // A supplement adds researched outings (section 27 only) to a place whose file has too few for the nights it
-  // allows. It never replaces anything in the file: its clusters are appended after the file's own.
+  const pending: { placeId: string; file: string }[] = [];
   for (const file of supplements) {
     const base = path.basename(file).replace(/\.md$/i, "");
     const hit = matcher.match(base);
-    const target = hit && byPlaceId.get(hit.value.id);
-    if (!hit || !target) {
-      orphanFiles.push(`${base} (supplement)`);
-      continue;
-    }
-    const extra = parseFile(readFileSync(file, "utf8"), hit.value.id);
-    const have = new Set(target.clusters.map((c) => c.id));
-    target.clusters.push(...extra.clusters.filter((c) => !have.has(c.id)));
-    Object.assign(target.clusterPrices, extra.clusterPrices);
+    if (hit) pending.push({ placeId: hit.value.id, file });
+    else orphanFiles.push(`${base} (supplement)`);
   }
 
-  return { byPlaceId, orphanFiles };
+  return { byPlaceId, orphanFiles, supplements: pending };
 }
+
+/**
+ * A supplement adds researched outings (section 27 only) to a place whose content has too few for the nights it
+ * allows, or prices outings an agency file left unpriced. It never replaces anything: new clusters are appended
+ * after the place's own, and a cluster it re-declares by name only gains a price. Applied after every other
+ * content source (agency files, researched files, the Europe city set), so it reaches all of them.
+ */
+export function applySupplements(byPlaceId: Map<string, DestinationContent>, supplements: { placeId: string; file: string }[]): string[] {
+  const unmatched: string[] = [];
+  for (const { placeId, file } of supplements) {
+    const target = byPlaceId.get(placeId);
+    if (!target) {
+      unmatched.push(path.basename(file));
+      continue;
+    }
+    const extra = parseFile(readFileSync(file, "utf8"), placeId);
+    const have = new Set(target.clusters.map((c) => c.id));
+    target.clusters.push(...extra.clusters.filter((c) => !have.has(c.id)));
+    target.clusterPrices = { ...(target.clusterPrices ?? {}), ...extra.clusterPrices };
+  }
+  return unmatched;
+}
+
 
 export { SUITABILITY_TO_STYLE };

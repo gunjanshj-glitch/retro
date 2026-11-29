@@ -5,6 +5,7 @@
  * The same engine and the same content files price the website and the phone app, so this is the one
  * place those figures are checked for both.
  */
+import { excursionOf } from "@retro/core/atlas/engine/dmc";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -194,7 +195,8 @@ describe("Vietnam: Ha Noi, Danang, Hochiminh, Phu Quoc", () => {
 });
 
 describe("India 3 Star hotels", () => {
-  const india = core.places.filter((p) => p.countryId === "india-india" && p.hasRates && p.id !== "india");
+  // A place planned from another stop (Thane from Mumbai) is priced at that stop's hotels, so it is that stop's test.
+  const india = core.places.filter((p) => p.countryId === "india-india" && p.hasRates && p.id !== "india" && !excursionOf(p.id));
 
   it("prices a 3 Star room between 2,500 and 6,500 in every Indian place in every season (Mumbai excepted)", () => {
     const rooms: { id: string; rate: number }[] = [];

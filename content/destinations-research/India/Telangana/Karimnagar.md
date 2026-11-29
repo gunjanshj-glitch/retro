@@ -266,7 +266,7 @@ Optional based on interests:
 
 * Vemulawada Raja Rajeshwara (Dakshina Kashi)
 * Kondagattu Anjaneya Swamy
-* Kaleshwaram Jyotirlinga-style twin linga shrine
+* Kaleshwara Mukteswara Swamy Temple at Kaleshwaram (two lingas on one pedestal)
 
 ---
 

@@ -22,7 +22,7 @@ timezone: Indian Standard Time (IST, UTC+5:30)
 
 short_description:
 
-Deoghar in Jharkhand is home to Baba Baidyanath Dham, one of the twelve Jyotirlingas and a Shakti Peeth, which draws millions during the Shravani Mela in July-August. Around the town are Trikut Pahar with its ropeway, Tapovan caves, Naulakha Mandir and the Basukinath temple 45 km away.
+Deoghar in Jharkhand is home to Baba Baidyanath Dham, one of the twelve Jyotirlingas and a Shakti Peeth, which draws millions during the Shravani Mela in July-August. Around the town are Trikut Pahar (its ropeway closed since 2022), Tapovan caves, Naulakha Mandir and the Basukinath temple 45 km away.
 
 travel_agent_summary:
 
@@ -40,7 +40,7 @@ Sell Deoghar as a 1-night pilgrimage stop (2 with Basukinath and Trikut), usuall
 | Romantic | 20 | Not romantic |
 | Luxury | 25 | Few upscale hotels |
 | Budget | 80 | Cheap dharamshalas and hotels |
-| Adventure | 25 | Trikut ropeway and hill walk only |
+| Adventure | 20 | Trikut hill walk only (ropeway closed since the 2022 accident) |
 | Culture | 75 | Major Shaiva pilgrimage and Shravani Mela |
 | History | 55 | Temple legends, Naulakha Mandir |
 | Food | 50 | Peda is famous; simple veg food |
@@ -229,7 +229,7 @@ DEOGHAR_A_BABA_BAIDYANATH_DHAM
 
 DEOGHAR_A_BASUKINATH_TEMPLE
 
-DEOGHAR_A_TRIKUT_PAHAR_ROPEWAY
+DEOGHAR_A_TRIKUT_PAHAR
 
 DEOGHAR_A_NAULAKHA_MANDIR
 
@@ -250,7 +250,7 @@ Priority 90–100:
 
 Priority 75–89:
 
-* Trikut Pahar ropeway
+* Trikut Pahar hill walk
 * Naulakha Mandir
 * Tapovan caves
 
@@ -265,7 +265,7 @@ Optional based on interests:
 
 ## Family
 
-* Trikut Pahar ropeway
+* Trikut Pahar hill walk
 * Nandan Pahar park
 
 ## Honeymoon
@@ -322,7 +322,7 @@ HALF DAY / NATURE AND TEMPLES
 
 attractions:
 
-* Trikut Pahar ropeway
+* Trikut Pahar hill and Trikutachal Mahadev temple walk
 * Tapovan caves and hill
 * Naulakha Mandir
 * Satsang Ashram
@@ -337,9 +337,9 @@ MEDIUM
 
 price_per_person_inr:
 
-450
+300
 
-Trikut is 16 km out; check that the ropeway is operating before selling it.
+Trikut is 16 km out. Its ropeway has been shut since the April 2022 accident, so this is the hill and temple on foot; check before promising a ride.
 
 ---
 

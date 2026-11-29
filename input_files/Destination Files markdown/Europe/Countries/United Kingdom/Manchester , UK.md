@@ -878,7 +878,7 @@ Manchester is globally famous for its legendary nightlife, deeply rooted in its 
 
 ## Cluster 4 — Modern Waterfront & Docklands (Arts, Media & Maritime Transformation)
 
-**attractions:** Imperial War Museum North, The Lowry Arts Centre, MediaCityUK, Dock 9 & Salford Quays Promenade, Coronation Street Experience
+**attractions:** Imperial War Museum North, The Lowry Arts Centre, MediaCityUK, Dock 9 & Salford Quays Promenade, The Lowry Outlet and waterside cafés
 
 **duration:** Full day (1 day)
 

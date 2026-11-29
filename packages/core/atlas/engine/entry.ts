@@ -25,7 +25,8 @@ type Patch = {
   portSubstitutes: Record<string, string>;
   railheads: Record<string, string>;
   hillStates: string[];
-  roadHops: { hub: string; place: string; km: number; minutes: number }[];
+  /** `via` names the mode when it is not a road (a helicopter to Minicoy, a ferry to Havelock). */
+  roadHops: { hub: string; place: string; km: number; minutes: number; via?: string }[];
 };
 const PATCH = patch as Patch;
 
@@ -119,9 +120,9 @@ export function roadLeg(
   core: CoreBundle,
   hub: Hub,
   placeId: string,
-): { km: number | null; minutes: number | null } {
+): { km: number | null; minutes: number | null; via?: string } {
   const curated = PATCH.roadHops.find((h) => h.hub === hub.code && h.place === placeId);
-  if (curated) return { km: curated.km, minutes: curated.minutes };
+  if (curated) return { km: curated.km, minutes: curated.minutes, via: curated.via };
   const p = core.places.find((x) => x.id === placeId);
   if (!p || p.lat == null || p.lon == null) return { km: null, minutes: null };
   const km = haversineKm({ lat: p.lat, lon: p.lon }, hub);

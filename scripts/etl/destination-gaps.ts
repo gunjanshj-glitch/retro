@@ -16,7 +16,7 @@
  *                        added to the master later lands here until it is researched.
  * Prices are graded separately: supplier rates (the rate sheet or the agency workbook) or estimates.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { CoreBundle, DestinationBundle, Place } from "@retro/core/atlas/schema";
 import { dmcHotelRate, excursionOf, hasDmcTours } from "@retro/core/atlas/engine/dmc";
@@ -41,7 +41,7 @@ for (const f of ["a-western", "b-central", "c-nordic", "d-isles-italy", "e-south
 }
 const supplementNames = new Set(
   existsSync("content/destinations-research/_supplements")
-    ? (require("node:fs") as typeof import("node:fs")).readdirSync("content/destinations-research/_supplements").map((f) => f.replace(/\.md$/i, "").toLowerCase())
+    ? readdirSync("content/destinations-research/_supplements").filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/i, "").toLowerCase())
     : [],
 );
 
@@ -78,7 +78,7 @@ for (const p of core.places) {
     region: regionName.get(c?.regionId ?? "") ?? "Other",
     source,
     outingPrices: source === "planned elsewhere" ? "n/a" : supplierOutings ? "supplier" : "estimated",
-    hotels: workbookHotel.has(p.id) || dmcHotelRate(p.id, null, "3 Star") != null || dmcHotelRate(p.id, p.countryId, "3 Star") != null ? "supplier" : "estimated",
+    hotels: excursionOf(p.id) || workbookHotel.has(p.id) || dmcHotelRate(p.id, null, "3 Star") != null || dmcHotelRate(p.id, p.countryId, "3 Star") != null ? "supplier" : "estimated",
   });
 }
 
@@ -132,6 +132,18 @@ for (const [reg, list] of byRegion(rows.filter((r) => r.outingPrices === "estima
   }
   push("");
 }
+push(
+  "## Corrections made to your data",
+  "",
+  "Changes to files you own, so you can check them:",
+  "",
+  "- **Om Parvat** (`input_files/Destination Files markdown/India/Uttarakhand/Om Parvat.md`): about half the file had been pasted from a Haridwar file, including its outings (section 27) and decision rules (33). Sections 12, 13, 16 to 22, 24 to 28, 32, 33 and 35 were rewritten for the Om Parvat and Adi Kailash yatra; sections 1 to 11, 14, 15, 23, 29 to 31 and 34 are yours, unchanged. Haridwar keeps its own file.",
+  "- **Manchester** (docklands outing): the Coronation Street tour at MediaCityUK is reported closed, so it was replaced with The Lowry Outlet; confirm with your UK supplier.",
+  "- **Map pins** in `content/destinations`: Losar (was in Kashmir, now Spiti), Mandu (was in Jharkhand, now Dhar, MP), Yale (was near Gampaha, now Yala National Park) and Berhampur (was near Balasore, now Brahmapur, Ganjam). The geocode cache had the same errors and was corrected.",
+  "- **Havelock 3 Star** in `content/dmc/hotels.json`: ₹6,000 to ₹5,200, so peak season stays inside your India 3 Star band of ₹2,500–6,500.",
+  "- **Deoghar** (researched): the Trikut Pahar ropeway has been shut since the April 2022 accident, so the outing is the hill and temple on foot.",
+  "",
+);
 push("## Planned from another stop", "", "| Place | Where | Planned at | What the traveller is told |", "| --- | --- | --- | --- |");
 const nameOf = new Map(core.places.map((p) => [p.id, p.name]));
 for (const r of rows.filter((x) => x.source === "planned elsewhere").sort((a, b) => a.where.localeCompare(b.where) || a.name.localeCompare(b.name))) {

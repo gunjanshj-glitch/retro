@@ -132,9 +132,9 @@ Two nights covers Radhanagar and Elephant Beach; a third night for scuba or pure
 
 Overall cost level:
 
-MEDIUM → HIGH
+MEDIUM
 
-Resorts and ferries are pricier than mainland beaches; water activities add up fast.
+3 Star rooms sit within the agency's India band; the island premium is in the ferries and water activities, which add up fast.
 
 ---
 

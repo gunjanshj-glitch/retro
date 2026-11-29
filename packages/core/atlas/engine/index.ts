@@ -639,8 +639,10 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
     domesticGateways = {
       arrival: { iata: hub.code, name: hub.name, kind: hub.kind },
       arrivalMinutes: inbound.minutes,
+      arrivalVia: inbound.via,
       departure: { iata: hub.code, name: hub.name, kind: hub.kind },
       departureMinutes: outbound.minutes,
+      departureVia: outbound.via,
       arrivalClockMin: chosen?.arrivesAtMin ?? null,
       daysEnRoute: chosen?.daysEnRoute ?? 0,
     };

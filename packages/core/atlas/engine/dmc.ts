@@ -289,9 +289,9 @@ export function resolveBasis(
 
 /**
  * Areas a destination file lists that an agency would never put in a family's
- * or a couple's itinerary unprompted: red-light streets and go-go bars.
+ * or a couple's itinerary unprompted: red-light streets, go-go bars and casinos (no entry under 21 in Goa).
  */
-const ADULT_ZONE = /nana plaza|soi cowboy|patpong|red[- ]light|go-?go|walking street|bangla road|night zone|ladyboy|strip club|soi 6\b|adult entertainment/i;
+const ADULT_ZONE = /nana plaza|soi cowboy|patpong|red[- ]light|go-?go|walking street|bangla road|night zone|ladyboy|strip club|soi 6\b|adult entertainment|casino/i;
 export function isAdultZone(cluster: Pick<Cluster, "name" | "attractions">): boolean {
   return ADULT_ZONE.test(`${cluster.name} ${cluster.attractions.join(" ")}`);
 }

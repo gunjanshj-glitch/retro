@@ -20,7 +20,7 @@ import {
 } from "@retro/core/atlas/schema";
 import { parseMaster, parseTransport } from "./parse-master";
 import { parsePricing } from "./parse-pricing";
-import { parseDestinations, type DestinationContent } from "./parse-destinations";
+import { applySupplements, parseDestinations, type DestinationContent } from "./parse-destinations";
 import {
   estimateInsuranceAndTax,
   estimatePlaceRates,
@@ -93,6 +93,21 @@ const ASIA_ISLANDS: Record<string, string> = {
   "havelock-island": "Havelock",
   "neil-island": "Neil",
   "koh-samui": "Samui",
+  // Lakshadweep, the Maldives and Seychelles: every island is reached by boat, seaplane or helicopter.
+  kavaratti: "Kavaratti",
+  agatti: "Agatti",
+  bangaram: "Bangaram",
+  kadmat: "Kadmat",
+  minicoy: "Minicoy",
+  maafushi: "Maafushi",
+  "addu-city": "Addu",
+  hithadoo: "Addu",
+  naifaru: "Naifaru",
+  "mahe-island": "Mahe",
+  "praslin-island": "Praslin",
+  "la-digue-island": "La Digue",
+  "el-nido": "Palawan",
+  "puerto-princesa": "Palawan",
 };
 
 const refresh = process.argv.includes("--refresh");
@@ -166,6 +181,11 @@ async function main() {
   const suppContent = supplement.applyContent(content.byPlaceId);
   const suppRates = supplement.applyPricing(pricing);
   console.log(`  cities+     ${suppContent} destination(s) and ${suppRates} activity rate set(s) authored`);
+  const unmatchedSupplements = applySupplements(content.byPlaceId, content.supplements);
+  console.log(
+    `  supplements ${content.supplements.length - unmatchedSupplements.length} researched outing set(s) applied` +
+      (unmatchedSupplements.length ? `; no content to add to for ${unmatchedSupplements.join(", ")}` : ""),
+  );
   const floored = addFloorContent(content.byPlaceId, geo.places, new Set(pricing.activityRates.map((r) => r.placeId)));
   console.log(
     `  floor       ${floored.length} place(s) with no file, rates or tours planned with a generic guided tour` +

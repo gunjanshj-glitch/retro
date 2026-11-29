@@ -424,7 +424,8 @@ describe("geographic routing", () => {
     // to one country because an intercontinental pair genuinely has only one
     // sane mode, and counting those would measure geography, not coverage.
     const india = core.countries.find((c) => c.name === "India")!;
-    const sample = core.places.filter((p) => p.countryId === india.id).slice(0, 50).map((p) => p.id);
+    // Islands are left out for the same reason: Minicoy or Havelock is reached by boat or air and nothing else.
+    const sample = core.places.filter((p) => p.countryId === india.id && !p.island).slice(0, 50).map((p) => p.id);
     let withChoice = 0;
     let total = 0;
     for (let i = 0; i < sample.length; i++) {
@@ -966,11 +967,10 @@ describe("planner guidance reaches the quotation", () => {
 });
 
 describe("published package price is land-only", () => {
-  // Lakshadweep publishes ₹40,000 for 4 nights, and a couple's bottom-up land
-  // cost comes in well under that (the agency's price carries island permits and
-  // boat transfers the rate card does not price), so it reliably exercises the
-  // package floor. Hong Kong used to; its rates were raised and it no longer does.
-  const pkgName = "Lakshadweep";
+  // Jewels of Russia publishes ₹1,55,000, and a couple's bottom-up land cost comes in well under that (about 60%),
+  // so it reliably exercises the package floor. Lakshadweep used to; once its islands had priced outings and
+  // proper boat and helicopter transfers, its land cost came close to the published price and no longer did.
+  const pkgName = "Jewels of Russia";
   const lak = core.packages.find((p) => p.name === pkgName)!;
   const placeIds = lak.placeIds;
   const nights = lak.nights;
@@ -1847,7 +1847,7 @@ describe("admin overriding rates, quantities and adding charges", () => {
   });
 
   it("does not undo a hand edit by raising the total back to the published package price", () => {
-    const lak = core.packages.find((p) => p.name === "Lakshadweep")!;
+    const lak = core.packages.find((p) => p.name === "Jewels of Russia")!;
     const args = { placeIds: lak.placeIds, nights: lak.nights, includeFlight: false };
     const plain = quote(args);
     expect(plain.totals.flooredToPackage).toBeTruthy();

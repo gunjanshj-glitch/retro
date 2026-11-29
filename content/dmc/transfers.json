@@ -808,6 +808,45 @@
    "hub": "dead-sea",
    "tourMatch": null,
    "cluster": "dead-sea:cluster:baptism-site-bethany-beyond-the-jordan"
+  },
+  "suncity": {
+   "hub": "pilanesberg",
+   "tourMatch": null,
+   "cluster": "pilanesberg:cluster:sun-city-resort-and-valley-of-waves",
+   "note": "Sun City is the resort beside Pilanesberg, so the stop is planned in Pilanesberg with a day at Sun City. Ask us to book your nights at Sun City itself"
+  },
+  "garden-route": {
+   "hub": "knysna",
+   "tourMatch": null,
+   "cluster": "knysna:cluster:garden-route-drive-wilderness-plettenberg-bay-tsitsikamma",
+   "note": "The Garden Route is the coastal drive through Wilderness, Knysna and Plettenberg Bay, so it is planned from a Knysna base with the Garden Route drive"
+  },
+  "dolma-la-pass": {
+   "hub": "zuthulphuk",
+   "tourMatch": null,
+   "cluster": "zuthulphuk:cluster:dolma-la-pass-crossing",
+   "note": "Dolma La is the pass crossed on the second day of the Kailash kora, so it is planned on the trek day into Zuthulphuk, not as a night of its own"
+  },
+  "golgulsa": {
+   "hub": "gyeongju",
+   "tourMatch": null,
+   "cluster": "gyeongju:cluster:golgulsa-temple"
+  },
+  "dudhsagar-falls": {
+   "hub": "south-goa",
+   "tourMatch": null,
+   "cluster": "south-goa:cluster:dudhsagar-falls"
+  },
+  "old-goa": {
+   "hub": "panaji",
+   "tourMatch": null,
+   "cluster": "panaji:cluster:old-goa-churches-basilica-of-bom-jesus-se-cathedral"
+  },
+  "kuari-pass": {
+   "hub": "auli",
+   "tourMatch": null,
+   "cluster": "auli:cluster:kuari-pass-trek-day-hike-section",
+   "note": "Kuari Pass is a trek from Auli, so it is planned as a day hike from your Auli hotel"
   }
  }
 }

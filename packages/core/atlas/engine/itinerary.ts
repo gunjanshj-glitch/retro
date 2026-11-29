@@ -166,6 +166,16 @@ export function allocateNights(
     }
     // Every place is at its clamp; relax the floor so the total still balances.
     if (!moved) {
+      // Too few nights for every stop's minimum: take nights from the longest stays first, one at a time, so a
+      // stop is only dropped (to 0) once every other stop is down to one night. An 8-night Kashmir trip over seven
+      // stops keeps Gulmarg and gives Srinagar fewer nights, rather than keeping Srinagar's three and losing Gulmarg.
+      while (assigned > remaining) {
+        let longest = -1;
+        for (const i of order) if (floors[i] > 1 && (longest < 0 || floors[i] > floors[longest])) longest = i;
+        if (longest < 0) break;
+        floors[longest]--;
+        assigned--;
+      }
       for (const i of order) {
         if (assigned > remaining && floors[i] > 0) {
           floors[i]--;

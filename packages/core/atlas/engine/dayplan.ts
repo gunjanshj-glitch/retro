@@ -140,7 +140,7 @@ export function isLeisureStop(bundle: DestinationBundle | undefined): boolean {
   if (!bundle?.destination) return false;
   const types = bundle.destination.destinationTypes.join(" ");
   const relaxation = bundle.suitability.find((s) => /^relaxation$/i.test(s.category.trim()))?.score ?? 0;
-  return /BEACH|ISLAND|BACKWATER|LAGOON|ATOLL/i.test(types) && relaxation >= 75;
+  return /BEACH|ISLAND|BACKWATER|LAGOON|ATOLL/i.test(types) && relaxation >= 70;
 }
 
 function toActivity(cluster: Cluster, priceLookup: (cluster: Cluster) => { code: string | null; price: number }): PlannedActivity {
@@ -206,6 +206,9 @@ export type DayPlanInput = {
   gateways?: {
     arrival: AirportRef & { kind?: "airport" | "rail" };
     arrivalMinutes: number | null;
+    /** How the airport-to-hotel leg is made when it is not by road ("helicopter", "ferry"). */
+    arrivalVia?: string;
+    departureVia?: string;
     departure: AirportRef & { kind?: "airport" | "rail" };
     departureMinutes: number | null;
     /**
@@ -641,7 +644,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         notes.push(
           gateways
             ? `${verb} ${gateways.arrival.name} (${gateways.arrival.iata}), transfer to ${stay.placeName} and check in` +
-                (gateways.arrivalMinutes ? ` — about ${formatDuration(gateways.arrivalMinutes)} by road` : "")
+                (gateways.arrivalMinutes ? ` — about ${formatDuration(gateways.arrivalMinutes)} by ${gateways.arrivalVia ?? "road"}` : "")
             : "Arrival and hotel check-in",
         );
         if (arrival) {
@@ -671,7 +674,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         notes.push(
           gateways
             ? `Check out and transfer to ${gateways.departure.name} (${gateways.departure.iata}) for the ${gateways.departure.kind === "rail" ? "train or coach" : "flight"} home` +
-                (gateways.departureMinutes ? ` — about ${formatDuration(gateways.departureMinutes)} by road` : "")
+                (gateways.departureMinutes ? ` — about ${formatDuration(gateways.departureMinutes)} by ${gateways.departureVia ?? "road"}` : "")
             : "Check-out and departure transfer",
         );
       }

@@ -93,7 +93,7 @@ secondary_purposes:
 
 minimum_nights:
 
-2
+1
 
 ideal_nights:
 

@@ -199,6 +199,48 @@
       "place": "namchi",
       "km": 100,
       "minutes": 240
+    },
+    {
+      "hub": "AGX",
+      "place": "minicoy",
+      "km": 400,
+      "minutes": 90,
+      "via": "helicopter"
+    },
+    {
+      "hub": "AGX",
+      "place": "kavaratti",
+      "km": 55,
+      "minutes": 150,
+      "via": "speedboat"
+    },
+    {
+      "hub": "AGX",
+      "place": "bangaram",
+      "km": 10,
+      "minutes": 75,
+      "via": "boat"
+    },
+    {
+      "hub": "AGX",
+      "place": "kadmat",
+      "km": 95,
+      "minutes": 180,
+      "via": "speedboat"
+    },
+    {
+      "hub": "IXZ",
+      "place": "havelock-island",
+      "km": 60,
+      "minutes": 150,
+      "via": "ferry"
+    },
+    {
+      "hub": "IXZ",
+      "place": "neil-island",
+      "km": 40,
+      "minutes": 120,
+      "via": "ferry"
     }
   ],
   "vehicleFerries": [
