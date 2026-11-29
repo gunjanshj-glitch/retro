@@ -15,6 +15,7 @@
  * Rupees typed here are the agency's own cost. The traveller's quote page only
  * ever shows the category totals, never these lines.
  */
+import { lineLearningKey } from "@retro/core/atlas/engine/learning";
 import { formatInr } from "@retro/core/atlas/engine/text";
 import type { CostComponent, LineItem, LineOverride, QuoteRequest, Quotation } from "@retro/core/atlas/engine/types";
 import { COMPONENT_LABEL, emptyAdjustments, summariseMargin, type QuoteAdjustments } from "@retro/core/quote-pricing";
@@ -161,6 +162,20 @@ export function PriceSplitPanel({ quote, adjustments, onChange, disabled }: Prop
       return { ...r, excludedLineKeys: [...next] };
     });
 
+  /** Ignore what earlier quotes taught for one line (its rate, its switching off, or a charge they added). */
+  const optOut = (key: string) =>
+    onChange((r) => ({ ...r, learningOptOutKeys: [...new Set([...(r.learningOptOutKeys ?? []), key])] }));
+
+  /** Keep a learned charge as the agency's own, with whatever was just typed. */
+  const adoptCharge = (item: LineItem, patch: { quantity?: number; unitPriceInr?: number }) =>
+    onChange((r) => ({
+      ...r,
+      customLines: [
+        ...r.customLines,
+        { id: newId(), component: item.component, label: item.label, quantity: patch.quantity ?? item.quantity, unitPriceInr: patch.unitPriceInr ?? item.unitPriceInr },
+      ],
+    }));
+
   /** Replace a line's rate and/or quantity. Values equal to the engine's own are dropped, so "no override" stays truly empty. */
   const setOverride = (item: LineItem, patch: LineOverride) =>
     onChange((r) => {
@@ -276,7 +291,9 @@ export function PriceSplitPanel({ quote, adjustments, onChange, disabled }: Prop
                 {all.map((item) => {
                   const included = !off.includes(item);
                   const struck = included ? undefined : { color: "var(--ink-2)", textDecoration: "line-through" };
-                  const customId = item.custom ? item.key.slice("custom|".length) : null;
+                  // A charge added from earlier quotes is not in the request yet: editing it makes it a real one.
+                  const learnedCharge = item.learned?.kind === "charge";
+                  const customId = item.custom && !learnedCharge ? item.key.slice("custom|".length) : null;
                   const edited = item.override != null;
                   return (
                     <li key={item.key} className="flex items-start gap-3 py-3">
@@ -285,7 +302,10 @@ export function PriceSplitPanel({ quote, adjustments, onChange, disabled }: Prop
                         className="mt-1.5 h-5 w-5 shrink-0 accent-[var(--accent)]"
                         checked={included}
                         disabled={disabled}
-                        onChange={() => setKeys([item.key], included)}
+                        onChange={() =>
+                          // Switched off because the agency switched it off on earlier quotes: ticking it ignores that lesson here.
+                          !included && item.learned?.kind === "excluded" ? optOut(lineLearningKey(item)) : setKeys([item.key], included)
+                        }
                         aria-label={`Charge for ${item.label}`}
                       />
                       <div className="min-w-0 flex-1">
@@ -320,7 +340,7 @@ export function PriceSplitPanel({ quote, adjustments, onChange, disabled }: Prop
                             disabled={disabled}
                             label={`Quantity for ${item.label}`}
                             className="w-16"
-                            onCommit={(n) => (customId ? editCustom(customId, { quantity: n }) : setOverride(item, { quantity: n }))}
+                            onCommit={(n) => (customId ? editCustom(customId, { quantity: n }) : learnedCharge ? adoptCharge(item, { quantity: n }) : setOverride(item, { quantity: n }))}
                           />
                           <span aria-hidden="true">×</span>
                           <span className="flex items-center gap-1">
@@ -332,7 +352,7 @@ export function PriceSplitPanel({ quote, adjustments, onChange, disabled }: Prop
                               disabled={disabled}
                               label={`Rate in rupees for ${item.label}`}
                               className="w-28"
-                              onCommit={(n) => (customId ? editCustom(customId, { unitPriceInr: n }) : setOverride(item, { unitPriceInr: n }))}
+                              onCommit={(n) => (customId ? editCustom(customId, { unitPriceInr: n }) : learnedCharge ? adoptCharge(item, { unitPriceInr: n }) : setOverride(item, { unitPriceInr: n }))}
                             />
                           </span>
                           {edited && (
@@ -344,6 +364,9 @@ export function PriceSplitPanel({ quote, adjustments, onChange, disabled }: Prop
                                 Reset
                               </button>
                             </>
+                          )}
+                          {item.learned && !edited && (
+                            <LearnedNote item={item} disabled={disabled} onIgnore={() => optOut(item.learned!.kind === "charge" ? `custom:${item.label}` : lineLearningKey(item))} />
                           )}
                           {customId && (
                             <button
@@ -390,5 +413,31 @@ export function PriceSplitPanel({ quote, adjustments, onChange, disabled }: Prop
         </select>
       </div>
     </div>
+  );
+}
+
+/** Why a line moved: what earlier quotes taught, with a one-click way back to the engine's own figure. */
+function LearnedNote({ item, disabled, onIgnore }: { item: LineItem; disabled?: boolean; onIgnore: () => void }) {
+  const l = item.learned!;
+  const text =
+    l.kind === "rate"
+      ? `learned from ${l.decisions} earlier quote${l.decisions === 1 ? "" : "s"}; engine said ${formatInr(l.rawUnitInr)}`
+      : l.kind === "land"
+        ? `adjusted to match ${l.decisions} similar quote${l.decisions === 1 ? "" : "s"}; engine said ${formatInr(l.rawUnitInr)}`
+        : l.kind === "excluded"
+          ? `switched off on ${l.decisions} earlier quote${l.decisions === 1 ? "" : "s"}; tick to charge it`
+          : `added on ${l.decisions} earlier quote${l.decisions === 1 ? "" : "s"} for this trip`;
+  return (
+    <>
+      <span className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ background: "var(--surface)", color: "var(--ink-2)" }}>
+        learned
+      </span>
+      <span>{text}</span>
+      {l.kind !== "excluded" && (
+        <button type="button" disabled={disabled} onClick={onIgnore} className="min-h-9 px-1 font-semibold underline underline-offset-2 hover:text-[var(--ink)]">
+          {l.kind === "charge" ? "Don't add" : "Use engine rate"}
+        </button>
+      )}
+    </>
   );
 }

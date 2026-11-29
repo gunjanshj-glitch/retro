@@ -10,7 +10,8 @@
  * the trip is priced again with whatever came back.
  */
 import { useEffect, useMemo, useState } from "react";
-import { loadCore, loadDestinations, loadFxRates, loadQuoteLiveRates, loadRoutes, loadVisaRules } from "./client";
+import { loadCore, loadDestinations, loadFxRates, loadLearning, loadQuoteLiveRates, loadRoutes, loadVisaRules } from "./client";
+import { aggregateLearning, type LearnedGuidance, type StoredLearning } from "@retro/core/atlas/engine/learning";
 import { generateQuotation } from "@retro/core/atlas/engine";
 import { excursionOf } from "@retro/core/atlas/engine/dmc";
 import type { FxRates } from "@retro/core/atlas/engine/fx";
@@ -108,14 +109,35 @@ export function useQuotation(request: QuoteRequest, enabled = true): QuotationEn
     };
   }, []);
 
+  // What the agency changed on earlier quotes through these stops. Fetched per set of stops; until it
+  // arrives (or if the API is unreachable) the quote is priced without it.
+  const placeKey = [...new Set(request.placeIds)].sort().join(",");
+  const [lessons, setLessons] = useState<{ key: string; records: StoredLearning[] } | null>(null);
+  useEffect(() => {
+    if (!enabled || !placeKey) return;
+    let cancelled = false;
+    loadLearning(placeKey.split(",")).then((records) => {
+      if (!cancelled) setLessons({ key: placeKey, records });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled, placeKey]);
+  const learned: LearnedGuidance | null = useMemo(
+    () => (lessons && lessons.key === placeKey && lessons.records.length ? aggregateLearning(lessons.records, request.placeIds) : null),
+    // request.placeIds is represented by placeKey.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lessons, placeKey],
+  );
+
   const baseQuote: Quotation | null = useMemo(() => {
     if (!enabled || !core || !routes || !visaRules || !request.placeIds.length || !bundlesReady) return null;
     try {
-      return generateQuotation(request, { core, routes, visaRules, bundles, fxRates: fx });
+      return generateQuotation(request, { core, routes, visaRules, bundles, fxRates: fx, learned });
     } catch {
       return null;
     }
-  }, [core, routes, visaRules, bundles, bundlesReady, request, enabled, fx]);
+  }, [core, routes, visaRules, bundles, bundlesReady, request, enabled, fx, learned]);
 
   // Everything the hotel and flight searches depend on. Live prices never feed
   // back into it (stays and rooms do not move with price), so the second pass
@@ -149,11 +171,11 @@ export function useQuotation(request: QuoteRequest, enabled = true): QuotationEn
     if (!baseQuote || !core || !routes || !visaRules) return baseQuote;
     if (!liveRates?.size) return baseQuote;
     try {
-      return generateQuotation(request, { core, routes, visaRules, bundles, liveRates, fxRates: fx });
+      return generateQuotation(request, { core, routes, visaRules, bundles, liveRates, fxRates: fx, learned });
     } catch {
       return baseQuote;
     }
-  }, [baseQuote, liveRates, core, routes, visaRules, bundles, request, fx]);
+  }, [baseQuote, liveRates, core, routes, visaRules, bundles, request, fx, learned]);
 
   // The search has answered for this request (an empty answer counts), and so have
   // the exchange rates. Until then the number on screen is going to move.

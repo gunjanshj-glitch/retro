@@ -13,6 +13,7 @@
 import type { Env } from "./http";
 import { badRequest, field, json, notFound, readJson } from "./http";
 import { getAdminUser } from "./admin";
+import { recordLearning } from "./learning";
 import { after, notifyUser } from "./push";
 import { formatInr, sendNotice, siteUrl } from "./email";
 import {
@@ -33,6 +34,7 @@ import {
 import { canTransition, DEFAULT_QUOTE_VALIDITY_DAYS, isQuotable, type RequestStatus } from "@retro/core/quote-workflow";
 import { buildPublicQuote, parseAdjustments, priceQuote, type QuoteAdjustments } from "@retro/core/quote-pricing";
 import type { Quotation } from "@retro/core/atlas/engine/types";
+import { QuoteRequest, type QuoteRequest as QuoteRequestT } from "@retro/core/atlas/engine/types";
 
 /** A quotation payload is itinerary-sized; admins send it back whole. */
 const MAX_BODY_BYTES = 1024 * 1024;
@@ -449,6 +451,14 @@ export async function handleAdminSendQuote(id: string, request: Request, env: En
     await env.DB.prepare(`UPDATE quotation_request SET status = ?, updated_at = ? WHERE id = ? AND status = 'quoted'`).bind(from, new Date().toISOString(), id).run();
     return json({ error: "The quote could not be saved. Nothing was sent. Please try again." }, { status: 500 });
   }
+
+  // Keep what the agency changed, so the next quote for a trip like this one starts closer to it.
+  const typed = QuoteRequest.safeParse(req);
+  await recordLearning(env, {
+    requestId: id, revisionId, createdBy: admin.email,
+    request: typed.success ? typed.data : (req as unknown as QuoteRequestT),
+    quotation, packageInr: priced.packageInr,
+  });
 
   const reopened = from === "accepted";
   await addEvent(env, id, {

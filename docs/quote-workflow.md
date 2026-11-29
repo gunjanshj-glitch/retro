@@ -92,6 +92,42 @@ traveller. Earlier revisions are kept. Sending again after the traveller accepte
 (before any payment) clears their acceptance — the confirm dialog says so.
 Internal notes are never shown to the traveller.
 
+## Estimates, final prices, and learning from the agency
+
+**What the traveller sees is an estimate.** The planner's price is labelled "Estimated total" and
+"approx. per person", with a notice under it: flights and hotels move daily, and the final price is
+confirmed by the agency after review. The button is "Send for final price review". Only the quote the
+agency sends (`PublicQuote`) is a price the traveller can accept and pay.
+
+**The agency can redesign anything.** Stops (section 3), order, nights, outings between days and each
+leg's transport (section 2), every catalogue outing on or off (section 5), **its own outings** the
+catalogue lacks, with a price per person and a day (section 5, "Your own outings"), every rate and
+quantity, added charges, a pinned package price (sections 6-7). Every change re-prices with the engine;
+any figure the admin types wins over the engine.
+
+**Every sent quote teaches the planner** (`packages/core/atlas/engine/learning.ts`). On *Send final
+quote* the Worker saves a lesson (`quote_learning`, one per request, replaced by a newer revision): the
+rates the admin typed over, the lines switched off, the charges added, the final package price on the
+part the agency controls, and how the trip was planned (order, night split, outings, transport). The
+planner fetches lessons for the chosen stops (`GET /api/learning?places=…`, no names or emails) and:
+
+| What | How it is used |
+|---|---|
+| A rate the agency typed over | Next quote through that place moves to it: 75% with one decision, about 90% with three, recent decisions weigh more (180-day half-life). Per-head lines learn the rupee figure; per-vehicle lines learn the ratio, so a larger party still gets a larger vehicle |
+| A line switched off | Switched off when the agency removed it on most trips that had it |
+| A charge added (ferry, permit, guide) | Added, scaled to the party, on trips containing all the stops it was added for |
+| The final package price | A land factor (0.7-1.5) on the agency-controlled part of trips with mostly the same stops |
+| Order, nights, outings, transport | Reused for the identical set of stops, nights scaled to the trip length, unless the traveller or admin set them |
+
+**Never learned:** flights and hotels (live prices), live rates, and lines the admin left alone (learning
+from those would only teach the engine its own number). Learning is measured against the engine's own
+figure, so it never compounds. In the editor, a banner says what was learned and from how many quotes;
+each affected line is tagged *learned* with *Use engine rate*; *Price without learning* switches it off
+for one quote. **Admin → What we've learned** lists every lesson; *Forget* deletes one (use it for a
+one-off deal).
+
+Apply the migration before deploying: `npm run cf:d1:migrate` (adds `quote_learning`, migration 0009).
+
 ## Money
 
 * The browser never decides a price. At acceptance the Worker recomputes the

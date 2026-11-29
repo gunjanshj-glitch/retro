@@ -17,6 +17,7 @@
  * applies. `ALLOWED_ORIGINS` exists only for local development against
  * `next dev`.
  */
+import { handleAdminDeleteLearning, handleAdminListLearning, handleGetLearning } from "./learning";
 import type { Env } from "./http";
 import { corsHeaders, json, normalisePath, notFound, withErrorCode } from "./http";
 import { withIdempotency } from "./idempotency";
@@ -72,6 +73,7 @@ const ROUTES: Route[] = [
   { method: "GET", pattern: /^\/health$/, handle: (_r, env) => json({ ok: true, environment: env.ENVIRONMENT ?? "unknown", time: new Date().toISOString() }) },
   { method: "GET", pattern: /^\/app-config$/, handle: (r, env) => handleAppConfig(r, env) },
   { method: "GET", pattern: /^\/live-rates$/, handle: (r, env, ctx) => handleLiveRates(r, env, ctx) },
+  { method: "GET", pattern: /^\/learning$/, handle: (r, env) => handleGetLearning(r, env) },
   { method: "GET", pattern: /^\/google-reviews$/, handle: (r, env, ctx) => handleGoogleReviews(r, env, ctx) },
 
   // ---- public capture ----
@@ -112,6 +114,8 @@ const ROUTES: Route[] = [
   { method: "POST", pattern: new RegExp(`^/admin/package-requests/${ID}/(quote|close)$`), handle: (r, env, _c, [id, a]) => handleAdminQuote(id, a as "quote" | "close", r, env) },
   { method: "GET", pattern: /^\/admin\/enquiries$/, handle: (r, env) => handleAdminListEnquiries(r, env) },
   { method: "GET", pattern: /^\/admin\/requests$/, handle: (r, env) => handleAdminListRequests(r, env) },
+  { method: "GET", pattern: /^\/admin\/learning$/, handle: (r, env) => handleAdminListLearning(r, env) },
+  { method: "DELETE", pattern: new RegExp(`^/admin/learning/${ID}$`), handle: (r, env, _c, [id]) => handleAdminDeleteLearning(id, r, env) },
   { method: "GET", pattern: new RegExp(`^/admin/requests/${ID}$`), handle: (r, env, _c, [id]) => handleAdminGetRequest(id, r, env) },
   { method: "POST", pattern: new RegExp(`^/admin/requests/${ID}/review$`), handle: (r, env, _c, [id]) => handleAdminStartReview(id, r, env) },
   { method: "POST", pattern: new RegExp(`^/admin/requests/${ID}/draft$`), handle: (r, env, _c, [id]) => handleAdminSaveDraft(id, r, env) },

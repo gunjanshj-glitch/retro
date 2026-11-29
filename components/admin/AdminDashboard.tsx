@@ -10,8 +10,9 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { btnPrimary } from "@/components/plan/theme";
 import { AdminRequests } from "./AdminRequests";
 import { AdminTripRequests } from "./AdminTripRequests";
+import { AdminLessons } from "./AdminLessons";
 
-type Tab = "trips" | "packages";
+type Tab = "trips" | "packages" | "lessons";
 
 export function AdminDashboard() {
   const { user, loading, openLogin } = useAuth();
@@ -33,6 +34,7 @@ export function AdminDashboard() {
           [
             ["trips", "Trip requests"],
             ["packages", "Package requests"],
+            ["lessons", "What we've learned"],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -48,7 +50,7 @@ export function AdminDashboard() {
           </button>
         ))}
       </div>
-      {tab === "trips" ? <AdminTripRequests /> : <AdminRequests />}
+      {tab === "trips" ? <AdminTripRequests /> : tab === "packages" ? <AdminRequests /> : <AdminLessons />}
     </div>
   );
 }

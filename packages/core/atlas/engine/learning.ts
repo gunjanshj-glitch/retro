@@ -98,10 +98,10 @@ const isLearnable = (l: Pick<LineItem, "component" | "source" | "custom">) =>
 /** The sell price of the volatile part of a quote (flights and hotels with their margin and tax). */
 function volatileSellInr(q: Pick<Quotation, "lineItems" | "totals">): number {
   const cost = q.lineItems.filter((l) => VOLATILE_COMPONENTS.has(l.component)).reduce((a, l) => a + l.totalInr, 0);
-  const direct = Math.max(1, q.totals.directCost);
+  const direct = Math.max(1, q.totals.directCost ?? 0);
   // Each rupee of cost carries its share of margin and GST into the total.
   const margin = (q.totals.marginByComponent?.hotel ?? 0) + (q.totals.marginByComponent?.flight ?? 0);
-  return (cost + margin) * (q.totals.total / Math.max(1, direct + q.totals.agentMarkup));
+  return (cost + margin) * ((q.totals.total ?? 0) / Math.max(1, direct + (q.totals.agentMarkup ?? 0)));
 }
 
 /**
@@ -116,7 +116,9 @@ export function extractLearning(
   finalPackageInr: number,
   createdAt: string,
 ): LearningRecord {
-  const learnable = quotation.lineItems.filter(isLearnable);
+  const lineItems = quotation.lineItems ?? [];
+  const stays = quotation.stays ?? [];
+  const learnable = lineItems.filter(isLearnable);
   const lines: LearnedLine[] = learnable
     .filter((l) => l.override && l.override.unitPriceInr !== l.unitPriceInr)
     .map((l) => ({
@@ -129,25 +131,25 @@ export function extractLearning(
     }));
 
   const excluded = (quotation.excludedLineItems ?? []).filter(isLearnable);
-  const pax = quotation.pax.total;
+  const pax = Math.max(1, quotation.pax?.total ?? 1);
 
-  const engineTotal = quotation.totals.total;
-  const volatile = volatileSellInr(quotation);
+  const engineTotal = quotation.totals?.total ?? 0;
+  const volatile = quotation.totals ? volatileSellInr({ lineItems, totals: quotation.totals }) : 0;
   const land = engineTotal - volatile;
   const applied = quotation.learning?.landFactor ?? 1;
   // Measured against the engine before its learned land factor, for the same reason as the lines.
   const landFactor = land > 0 ? clamp(((finalPackageInr - volatile) / land) * applied, 0.5, 2) : 1;
 
   const nights: Record<string, number> = {};
-  for (const s of quotation.stays) nights[s.placeId] = (nights[s.placeId] ?? 0) + s.nights;
-  const order = quotation.stays.map((s) => s.placeId);
+  for (const s of stays) nights[s.placeId] = (nights[s.placeId] ?? 0) + s.nights;
+  const order = stays.map((s) => s.placeId);
 
   return {
     version: LEARNING_VERSION,
     createdAt,
     placeIds: [...new Set(order)],
     pax,
-    nights: quotation.stays.reduce((a, s) => a + s.nights, 0),
+    nights: stays.reduce((a, s) => a + s.nights, 0),
     hotelStar: request.hotelStar,
     lines,
     presentKeys: [...new Set([...learnable, ...excluded].map(lineLearningKey))],
@@ -159,7 +161,7 @@ export function extractLearning(
     structure: {
       order,
       nights,
-      excludedClusterIds: quotation.days.flatMap((d) => d.excludedActivities.map((a) => a.clusterId).filter((x): x is string => !!x)),
+      excludedClusterIds: (quotation.days ?? []).flatMap((d) => (d.excludedActivities ?? []).map((a) => a.clusterId).filter((x): x is string => !!x)),
       pinnedClusterIds: [...(request.pinnedClusterIds ?? [])],
       legModes: { ...(request.legModes ?? {}) },
       customOutings: [...(request.customOutings ?? [])],

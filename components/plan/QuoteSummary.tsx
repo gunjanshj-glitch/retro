@@ -115,9 +115,10 @@ export function QuoteSummary({ quote, request }: Props) {
         </div>
 
         <p className="text-xs leading-snug md:col-span-3" style={{ color: "var(--muted)" }}>
-          Price in INR {twinShare ? "per person on twin sharing" : "per person for this party"}, including GST.
-          Quoted for travel from {request.startDate}; rates are held for 7 days and confirmed on booking, subject to
-          hotel and tour availability. Peak dates, festivals and long weekends may carry a surcharge.
+          Approximate price in INR {twinShare ? "per person on twin sharing" : "per person for this party"}, including
+          GST, for travel from {request.startDate}. It is an estimate until our team reviews it: flights and hotels are
+          checked against live availability, and the final price is confirmed in the quote we send you. Peak dates,
+          festivals and long weekends may carry a surcharge.
         </p>
       </div>
     </section>

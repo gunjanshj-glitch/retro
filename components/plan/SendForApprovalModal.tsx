@@ -100,7 +100,7 @@ export function SendForApprovalModal({ user, request, quote, destinationSummary,
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Send for final approval" className="fixed inset-0 z-[90] flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-label="Send for final price review" className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 backdrop-blur-[2px]" style={{ background: "var(--scrim)" }} />
       <div
         className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border p-6 md:p-8"
@@ -212,7 +212,7 @@ export function SendForApprovalModal({ user, request, quote, destinationSummary,
             )}
 
             <button type="submit" disabled={submitting} className={`${btnPrimary} w-full text-base`}>
-              {submitting ? "Sending…" : "Send for final approval"}
+              {submitting ? "Sending…" : "Send for final price review"}
             </button>
             <p className="text-center text-xs" style={{ color: "var(--muted)" }}>
               Sending is free and commits you to nothing — you decide after you see the final quote. Bookings are subject to our{" "}

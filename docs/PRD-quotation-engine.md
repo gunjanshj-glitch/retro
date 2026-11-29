@@ -128,5 +128,12 @@ Tours, not areas; each excursion once; one daytime tour a day and no tour on dep
 | SIC tours have minimum numbers or fixed days | `operates` carried from the sheet; shown to staff; enforce in a later release |
 | Mobile app shows old prices | Needs a new EAS build (see MISSING_INFORMATION C) |
 
-## 10. Open items
+## 10. Estimates, admin redesign and learning (added 29 Nov 2026)
+
+- **The planner price is an estimate**, labelled as such everywhere the traveller sees it; the agency's sent quote is the price.
+- **The admin can redesign the whole trip**: stops, order, nights, legs, every outing on or off, its own outings the catalogue lacks, every rate and quantity, added charges, a pinned price. The engine re-optimises after each change; the admin's figures always win.
+- **Learning from the agency** (`learning.ts`, table `quote_learning`, `GET /api/learning`): each sent quote saves the rates typed over, lines removed, charges added, final price on the controllable part and the trip plan; the next quote for the same or an overlapping trip moves towards them. Flights, hotels and live rates are never learned; only explicit agency decisions are; learning never compounds; every learned line can be ignored, and lessons can be deleted. Details in [quote-workflow.md](./quote-workflow.md).
+- **Risk:** with few quotes, one unusual deal can steer the next. Mitigations: 75% weight for a single decision, recency half-life of 180 days, land factor capped at 0.7-1.5, the admin sees and can undo every learned change, and *Forget* removes a lesson.
+
+## 11. Open items
 Missing destinations from the agency's list (Goa North/South file, Meghalaya villages, Mt Abu, Pune, Nagpur/Pench/Bhopal/Indore, Sikkim villages and Gyalshing, Sumoor/Hunder, Bomdila, Kullu, Binsar) are to be supplied by the agency; the DMC layer prices them from country rates until then. Hotel rates for Europe, Japan and Korea still come from the old card plus calibration.

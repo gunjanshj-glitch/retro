@@ -273,7 +273,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           </div>
           <div className="sm:text-right">
             <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-              Total for the group
+              {mode === "admin" ? "Engine total for the group" : "Estimated total for the group"}
             </p>
             <p className="font-display text-4xl tabular-nums sm:text-5xl" style={{ color: "var(--ink)" }}>
               {pricing ? "…" : formatInr(quote.totals.total)}
@@ -281,10 +281,24 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
             <p className="text-sm tabular-nums" style={{ color: "var(--muted)" }} role={pricing ? "status" : undefined}>
               {pricing
                 ? "Checking today's live fares…"
-                : `${formatInr(quote.totals.perPerson)} per person${quote.pax.adults === quote.pax.rooms * 2 && quote.pax.children === 0 ? ", twin sharing" : ""}`}
+                : `${mode === "admin" ? "" : "approx. "}${formatInr(quote.totals.perPerson)} per person${quote.pax.adults === quote.pax.rooms * 2 && quote.pax.children === 0 ? ", twin sharing" : ""}`}
             </p>
           </div>
         </div>
+
+        {mode !== "admin" && (
+          <p
+            className="mt-5 flex items-start gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium"
+            style={{ background: "color-mix(in srgb, var(--sun) 18%, var(--card))", color: "var(--ink)" }}
+            data-testid="estimate-notice"
+          >
+            <InfoIcon />
+            <span>
+              This is an approximate price worked out from today&apos;s typical rates. Flight and hotel prices change daily.
+              Send it to us for review and our team will confirm the final price with real availability.
+            </span>
+          </p>
+        )}
 
         {travellerWarnings.length > 0 && (
           <ul className="mt-6 flex flex-col gap-2 text-sm">
@@ -928,9 +942,9 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
         >
           <h3 className="font-display text-2xl md:text-3xl">Ready to lock this in?</h3>
           <p className="max-w-2xl text-sm leading-relaxed" style={{ color: "var(--ink)" }}>
-            This is a live, adjustable estimate. Send it to us and a person on our team will check
-            every rate — including the flight approximation — adjust anything that needs it, and
-            email you a final quote. You then accept it and pay securely online.
+            Everything above is an estimate. Send it for review and a person on our team will check
+            every rate against real availability, including flights and hotels, adjust anything that
+            needs it, and email you the final price. Nothing is booked or charged until you accept it.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <button
@@ -945,7 +959,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                 </>
               ) : (
                 <>
-                  Send for final approval <span aria-hidden="true">→</span>
+                  Send for final price review <span aria-hidden="true">→</span>
                 </>
               )}
             </button>

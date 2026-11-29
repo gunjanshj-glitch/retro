@@ -11,6 +11,8 @@
  * deposit) sit on top. Drafts are saved server-side as the agency works; sending
  * creates a new numbered revision and emails the traveller.
  */
+import { LearningBanner } from "./LearningBanner";
+import { CustomOutingsEditor } from "./CustomOutingsEditor";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DecisionMatrix } from "@/components/plan/DecisionMatrix";
 import { QuotationView } from "@/components/plan/QuotationView";
@@ -305,6 +307,8 @@ export function AdminQuoteEditor({ detail, onSent, onSummary, actionsRef }: Prop
         </p>
       )}
 
+      {quote && request && <LearningBanner quote={quote} request={request} onChange={editRequest} />}
+
       <Section title="1 · Trip details" hint="Party, dates, hotel class, transport, meals — anything the traveller chose">
         <DecisionMatrix core={core} value={request} onChange={editRequest} adopt />
       </Section>
@@ -330,7 +334,14 @@ export function AdminQuoteEditor({ detail, onSent, onSummary, actionsRef }: Prop
       </Section>
 
       <Section title="5 · Sightseeing" hint="Every place at every destination, ticked or not; choose exactly which are in" open>
-        {quote ? <SightseeingPanel quote={quote} request={request} onChange={editRequest} /> : <p style={{ color: "var(--muted)" }}>Pricing the itinerary…</p>}
+        {quote ? (
+          <div className="flex flex-col gap-4">
+            <CustomOutingsEditor quote={quote} request={request} onChange={editRequest} />
+            <SightseeingPanel quote={quote} request={request} onChange={editRequest} />
+          </div>
+        ) : (
+          <p style={{ color: "var(--muted)" }}>Pricing the itinerary…</p>
+        )}
       </Section>
 
       <Section title="6 · Cost, agency cut & rates" hint="What it costs, what the agency keeps, and every charge behind each category (admin only)" open>

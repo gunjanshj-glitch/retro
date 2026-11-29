@@ -400,3 +400,20 @@ export async function loadSavedQuote(id: string): Promise<{
     return null;
   }
 }
+
+/**
+ * What the agency changed on earlier quotes through any of these stops (see learning.ts). Fails soft: with no
+ * API (static preview, offline) the quote is simply priced without it.
+ */
+export async function loadLearning(placeIds: string[]): Promise<import("@retro/core/atlas/engine/learning").StoredLearning[]> {
+  const ids = [...new Set(placeIds)].filter((id) => /^[a-z0-9-]{1,60}$/.test(id)).slice(0, 15);
+  if (!ids.length) return [];
+  try {
+    const res = await fetch(`/api/learning?places=${encodeURIComponent(ids.join(","))}`, { signal: AbortSignal.timeout(4000) });
+    if (!res.ok) return [];
+    const body = (await res.json()) as { records?: unknown };
+    return Array.isArray(body.records) ? (body.records as import("@retro/core/atlas/engine/learning").StoredLearning[]) : [];
+  } catch {
+    return [];
+  }
+}

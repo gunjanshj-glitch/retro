@@ -470,3 +470,31 @@ describe("payment", () => {
     expect((await s.call("asha", "POST", `/requests/${id}/cancel`)).status).toBe(409);
   });
 });
+
+describe("learning from sent quotes", () => {
+  it("keeps one lesson per request, serves it to the planner without names, and lets an admin delete it", async () => {
+    const s = setup();
+    const { id } = await toQuoted(s);
+    // A revision replaces the lesson rather than adding a second one.
+    await s.call("admin", "POST", `/admin/requests/${id}/send`, sendBody());
+    const rows = s.db.prepare(`SELECT COUNT(*) AS n FROM quote_learning WHERE request_id = ?`).get(id) as { n: number };
+    expect(rows.n).toBe(1);
+
+    const pub = await s.call(null, "GET", `/learning?places=paris`);
+    expect(pub.status).toBe(200);
+    expect(pub.json.records).toHaveLength(1);
+    expect(pub.json.records[0].placeIds).toEqual(["paris", "rome"]);
+    expect(JSON.stringify(pub.json)).not.toMatch(/retroholidays|asha|@/i);
+
+    expect((await s.call(null, "GET", `/learning?places=tokyo`)).json.records).toHaveLength(0);
+    expect((await s.call(null, "GET", `/learning?places=Bad Id`)).status).toBe(400);
+
+    expect((await s.call("asha", "GET", `/admin/learning`)).status).toBe(403);
+    const list = await s.call("admin", "GET", `/admin/learning`);
+    expect(list.json.lessons).toHaveLength(1);
+    expect(list.json.lessons[0].createdBy).toBe("info@retroholidays.in");
+    const lessonId = list.json.lessons[0].id as string;
+    expect((await s.call("admin", "DELETE", `/admin/learning/${lessonId}`)).status).toBe(200);
+    expect((await s.call(null, "GET", `/learning?places=paris`)).json.records).toHaveLength(0);
+  });
+});

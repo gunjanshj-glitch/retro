@@ -13,6 +13,7 @@ vi.mock("@/lib/atlas/client", () => ({
   loadVisaRules: async () => [],
   loadQuoteLiveRates: () => new Promise((resolve) => { releaseLive = () => resolve(new Map()); }),
   loadFxRates: async () => undefined,
+  loadLearning: async () => [],
   // Destination data arrives only when the test releases it.
   loadDestinations: (slugs: string[]) =>
     new Promise((resolve) => {
