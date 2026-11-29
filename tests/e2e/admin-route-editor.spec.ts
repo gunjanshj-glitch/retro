@@ -223,7 +223,9 @@ test.describe("admin route editor", () => {
   });
 
   test("an outing can be dragged to another day at the same destination, not to another destination", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 2400 });
+    // Tall enough that both stops' day lists are on screen at once: an HTML5 drag that has to scroll mid-drop
+    // never fires its drop. The page grew with the package summary above the editor.
+    await page.setViewportSize({ width: 1280, height: 3600 });
     await openEditor(page);
     // Find a stop with at least two days that each hold a movable outing.
     const stops = await stopOrder(page);
