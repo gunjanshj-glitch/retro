@@ -15,6 +15,7 @@ import { STYLE_FOR_TRAVELLER } from "@retro/core/atlas/engine";
 import { computeNightsBounds, hotelStarForStyle, isHotelStarAvailable } from "@retro/core/atlas/engine/bounds";
 import { isDomesticTrip, resolvePax } from "@retro/core/atlas/engine/pricing";
 import { chipClass, chipStyle, fieldClass, selectStyle } from "./theme";
+import { BestFor, NightsMeter, SeasonHint } from "./TripShape";
 
 /** Pace nudged by trip style — pilgrimage itineraries plan gentler days by default. */
 const PACE_FOR_STYLE: Partial<Record<TripStyle, QuoteRequest["pace"]>> = {
@@ -83,6 +84,10 @@ type Props = {
    * suggestions only react to changes made after mounting.
    */
   adopt?: boolean;
+  /** Nights the chosen stops can fill with outings at this pace; past it, days run empty. */
+  fillableNights?: number | null;
+  /** Free days in the trip as currently planned, by stop. */
+  freeDays?: { name: string; count: number }[];
 };
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
@@ -100,6 +105,32 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
       </div>
       {children}
     </div>
+  );
+}
+
+/** A numbered step within the form, so a long page reads as four short questions. */
+function Section({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-5" aria-label={title}>
+      <div className="flex items-start gap-3">
+        <span
+          className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+          style={{ background: "var(--ink)", color: "#fff" }}
+          aria-hidden="true"
+        >
+          {n}
+        </span>
+        <div>
+          <h2 className="font-display text-2xl leading-tight">{title}</h2>
+          {hint && (
+            <p className="mt-0.5 text-sm" style={{ color: "var(--muted)" }}>
+              {hint}
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="flex flex-col gap-5 sm:pl-11">{children}</div>
+    </section>
   );
 }
 
@@ -165,7 +196,7 @@ function Stepper({
   );
 }
 
-export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) {
+export function DecisionMatrix({ core, value, onChange, adopt = false, fillableNights, freeDays }: Props) {
   const set = <K extends keyof QuoteRequest>(key: K, v: QuoteRequest[K]) =>
     onChange((r) => ({ ...r, [key]: v }));
 
@@ -336,18 +367,7 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
     onChange((r) => ({ ...r, ...TIERS.find((x) => x.value === t)!.patch(r) }));
   };
 
-  return (
-    <div className="flex flex-col gap-8">
-      <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
-      <Field label="Who is travelling?">
-        <ChipGroup
-          ariaLabel="Traveller type"
-          options={TRAVELLER_TYPES}
-          value={value.travellerType}
-          onChange={(v) => set("travellerType", v)}
-        />
-      </Field>
-
+  const travellersField = (
       <Field label="Travellers" hint={isFamily ? "Adults are 12 and over; we need each child's age" : "Adults are 12 and over"}>
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-6">
@@ -401,141 +421,167 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
           )}
         </div>
       </Field>
+  );
 
-      <Field label="Departure date">
-        <input
-          type="date"
-          value={value.startDate}
-          onChange={(e) => set("startDate", e.target.value)}
-          className={fieldClass}
-          style={selectStyle}
-          aria-label="Departure date"
-        />
-      </Field>
-
-      <Field
-        label="Nights"
-        hint={`${nightsBounds.min}-${nightsBounds.max} realistic for ${selectedPlaces.length} destination(s) · ${nightsBounds.recommended} recommended`}
-      >
-        <div className="flex items-center gap-4">
-          <input
-            type="range"
-            min={nightsBounds.min || 1}
-            max={Math.max(nightsBounds.max, nightsBounds.min, 1)}
-            value={displayNights}
-            onChange={(e) => set("nights", Number(e.target.value))}
-            className="h-11 flex-1 accent-[var(--accent)]"
-            aria-label="Number of nights"
-          />
-          <span
-            className="rounded-full px-3 py-1 text-sm font-bold tabular-nums"
-            style={{ background: "var(--surface)", color: "var(--ink)" }}
-            aria-live="polite"
-          >
-            {displayNights}N / {displayNights + 1}D
-          </span>
+  return (
+    <div className="flex flex-col gap-10">
+      <Section n={1} title="Who's going" hint="Sets the trip style, hotel and pace for you. You can change any of them later.">
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <Field label="Who is travelling?">
+            <ChipGroup
+              ariaLabel="Traveller type"
+              options={TRAVELLER_TYPES}
+              value={value.travellerType}
+              onChange={(v) => set("travellerType", v)}
+            />
+          </Field>
+          {travellersField}
         </div>
-        {nightsBounds.profileNote && (
-          <p className="text-xs" style={{ color: "var(--muted)" }}>
-            {nightsBounds.profileNote}
-          </p>
+        {value.placeIds.length > 0 && (
+          <BestFor core={core} placeIds={value.placeIds} tripStyle={value.tripStyle} onStyle={(v) => set("tripStyle", v)} />
         )}
-      </Field>
+      </Section>
 
-        <div className="md:col-span-2">
-          <Field label="Package level" hint="Sets hotels, tours, transfers and meals together. Fine-tune any of them below.">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup" aria-label="Package level">
-              {TIERS.map((t) => {
-                const on = tier === t.value;
-                return (
-                  <button
-                    key={t.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={on}
-                    onClick={() => applyTier(t.value)}
-                    className="flex min-h-24 flex-col items-start gap-1 rounded-2xl border-[1.5px] p-4 text-left transition-colors hover:border-[var(--ink-2)]"
-                    style={{
-                      borderColor: on ? "var(--sun-deep)" : "var(--line-strong)",
-                      background: on ? "var(--sun)" : "var(--card)",
-                      color: on ? "var(--on-sun)" : "var(--ink)",
-                    }}
-                  >
-                    <span className="text-base font-bold">{t.label}</span>
-                    <span className="text-xs leading-snug" style={{ opacity: 0.85 }}>{t.blurb}</span>
-                  </button>
-                );
-              })}
-            </div>
-            {tier === "custom" && (
+      <Section n={2} title="When, and for how long" hint="We start from the length an agent would sell for these stops, and warn you before any day is left empty.">
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <Field label="Departure date">
+            <input
+              type="date"
+              value={value.startDate}
+              onChange={(e) => set("startDate", e.target.value)}
+              className={fieldClass}
+              style={selectStyle}
+              aria-label="Departure date"
+            />
+            <SeasonHint core={core} placeIds={value.placeIds} startDate={value.startDate} />
+          </Field>
+          <Field
+            label="Nights"
+            hint={`${selectedPlaces.length} destination${selectedPlaces.length === 1 ? "" : "s"} · ${nightsBounds.recommended} nights recommended`}
+          >
+            <NightsMeter
+              nights={displayNights}
+              min={nightsBounds.min || 1}
+              max={Math.max(nightsBounds.max, nightsBounds.min, 1)}
+              recommended={nightsBounds.recommended}
+              fillable={fillableNights ?? null}
+              freeDays={freeDays ?? []}
+              pace={value.pace}
+              onNights={(n) => set("nights", n)}
+              onPace={(p) => {
+                setAutoPace(false);
+                set("pace", p);
+              }}
+            />
+            {nightsBounds.profileNote && (
               <p className="text-xs" style={{ color: "var(--muted)" }}>
-                Customised: your own mix of the options below.
+                {nightsBounds.profileNote}
               </p>
             )}
           </Field>
         </div>
+      </Section>
 
-      <Field
-        label="Your destinations"
-        hint={selectedPlaces.length ? "Deselect a place if you've changed your mind" : undefined}
-      >
-        {selectedPlaces.length ? (
-          <div className="flex flex-wrap gap-2">
-            {selectedPlaces.map((p) => (
+      <Section n={3} title="How you like to travel" hint="One choice sets hotels, tours, transfers and meals together. Fine-tune any of them below.">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup" aria-label="Package level">
+          {TIERS.map((t) => {
+            const on = tier === t.value;
+            return (
               <button
-                key={p.id}
+                key={t.value}
                 type="button"
-                onClick={() => removePlace(p.id)}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] pl-4 pr-3 text-sm font-semibold transition-colors hover:border-[var(--ink)]"
-                style={{ borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" }}
-                aria-label={`Remove ${p.name}`}
+                role="radio"
+                aria-checked={on}
+                onClick={() => applyTier(t.value)}
+                className="relative flex min-h-28 flex-col items-start gap-1 rounded-2xl border-[1.5px] p-4 text-left transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-[var(--ink-2)]"
+                style={{
+                  borderColor: on ? "var(--sun-deep)" : "var(--line-strong)",
+                  background: on ? "var(--sun)" : "var(--card)",
+                  color: on ? "var(--on-sun)" : "var(--ink)",
+                }}
               >
-                {p.name}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ color: "var(--muted)" }}>
-                  <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                </svg>
+                <span className="text-sm tracking-widest" aria-hidden="true">{t.stars}</span>
+                <span className="text-base font-bold">{t.label}</span>
+                <span className="text-xs leading-snug" style={{ opacity: 0.85 }}>{t.blurb}</span>
+                {t.value === "comfort" && (
+                  <span className="absolute right-3 top-3 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ background: on ? "var(--card)" : "var(--coral-soft)", color: "var(--accent)" }}>
+                    Popular
+                  </span>
+                )}
               </button>
-            ))}
-          </div>
-        ) : (
-          <p className="text-sm" style={{ color: "var(--muted)" }}>
-            No destinations selected.
+            );
+          })}
+        </div>
+        {tier === "custom" && (
+          <p className="text-xs" style={{ color: "var(--muted)" }}>
+            Customised: your own mix of the options below.
           </p>
         )}
-      </Field>
+      </Section>
 
-      <Field label="Flights" hint="Our package prices are land only. Add flights to see the full trip cost.">
-        <div className="flex flex-col gap-3">
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
-            <input
-              type="checkbox"
-              className="h-5 w-5 shrink-0 accent-[var(--accent)]"
-              checked={value.includeFlight}
-              onChange={(e) => set("includeFlight", e.target.checked)}
-            />
-            Add return flights
-          </label>
-          <select
-            value={value.departureCity}
-            onChange={(e) => set("departureCity", e.target.value)}
-            className={fieldClass}
-            style={selectStyle}
-            aria-label="Departure city"
+      <Section n={4} title="Flights and destinations">
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <Field label="Flights" hint="Our package prices are land only. Add flights to see the full trip cost.">
+            <div className="flex flex-col gap-3">
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
+                <input
+                  type="checkbox"
+                  className="h-5 w-5 shrink-0 accent-[var(--accent)]"
+                  checked={value.includeFlight}
+                  onChange={(e) => set("includeFlight", e.target.checked)}
+                />
+                Add return flights
+              </label>
+              <select
+                value={value.departureCity}
+                onChange={(e) => set("departureCity", e.target.value)}
+                className={fieldClass}
+                style={selectStyle}
+                aria-label="Departure city"
+              >
+                {DEPARTURE_CITIES.map((c) => (
+                  <option key={c.value} value={c.value}>
+                    From {c.label} ({c.value})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </Field>
+          <Field
+            label="Your destinations"
+            hint={selectedPlaces.length ? "Tap a place to take it out. Go back a step to add more." : undefined}
           >
-            {DEPARTURE_CITIES.map((c) => (
-              <option key={c.value} value={c.value}>
-                From {c.label} ({c.value})
-              </option>
-            ))}
-          </select>
+            {selectedPlaces.length ? (
+              <div className="flex flex-wrap gap-2">
+                {selectedPlaces.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => removePlace(p.id)}
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] pl-4 pr-3 text-sm font-semibold transition-colors hover:border-[var(--ink)]"
+                    style={{ borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" }}
+                    aria-label={`Remove ${p.name}`}
+                  >
+                    {p.name}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ color: "var(--muted)" }}>
+                      <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
+                No destinations selected.
+              </p>
+            )}
+          </Field>
         </div>
-      </Field>
-      </div>
+      </Section>
 
       <details className="group rounded-2xl border-[1.5px] p-5" style={{ borderColor: "var(--line)" }}>
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold" style={{ color: "var(--ink)" }}>
           <span>
-            Customise your package
+            Fine-tune hotels, transfers, meals, pace and more
             <span className="mt-0.5 block text-xs font-normal" style={{ color: "var(--muted)" }}>
               {summaryLine(value)}
             </span>
@@ -784,32 +830,32 @@ export function DecisionMatrix({ core, value, onChange, adopt = false }: Props) 
   );
 }
 
-type Tier = "value" | "comfort" | "premium" | "luxury";
+export type Tier = "value" | "comfort" | "premium" | "luxury";
 
 /**
  * The four ways DMCs package the same itinerary. Each sets the handful of fields that decide the price
  * tier; everything else stays as the traveller left it.
  */
-const TIERS: { value: Tier; label: string; blurb: string; patch: (r: QuoteRequest) => Partial<QuoteRequest> }[] = [
+export const TIERS: { value: Tier; label: string; stars: string; blurb: string; patch: (r: QuoteRequest) => Partial<QuoteRequest> }[] = [
   {
-    value: "value", label: "Value", blurb: "3★ hotels, shared tours and transfers, breakfast",
+    value: "value", label: "Value", stars: "★★★", blurb: "3★ hotels, shared tours and transfers, breakfast",
     patch: (r) => ({ hotelStar: "3 Star", hotelZone: "Central", transferBasis: "SIC", mealPlan: "breakfast", tripStyle: r.tripStyle === "luxury" ? STYLE_FOR_TRAVELLER[r.travellerType] : r.tripStyle }),
   },
   {
-    value: "comfort", label: "Comfort", blurb: "4★ hotels in the centre, recommended tours, breakfast. Most popular",
+    value: "comfort", label: "Comfort", stars: "★★★★", blurb: "4★ hotels in the centre, recommended tours, breakfast",
     patch: (r) => ({ hotelStar: "4 Star", hotelZone: "Central", transferBasis: "auto", mealPlan: "breakfast", tripStyle: r.tripStyle === "luxury" ? STYLE_FOR_TRAVELLER[r.travellerType] : r.tripStyle }),
   },
   {
-    value: "premium", label: "Premium", blurb: "5★ hotels, private car and tours, breakfast",
+    value: "premium", label: "Premium", stars: "★★★★★", blurb: "5★ hotels, private car and tours, breakfast",
     patch: (r) => ({ hotelStar: "5 Star", hotelZone: "Central", transferBasis: "PVT", mealPlan: "breakfast", tripStyle: r.tripStyle === "luxury" ? STYLE_FOR_TRAVELLER[r.travellerType] : r.tripStyle }),
   },
   {
-    value: "luxury", label: "Luxury", blurb: "Luxury 5★ resorts, private throughout, half board",
+    value: "luxury", label: "Luxury", stars: "★★★★★+", blurb: "Luxury 5★ resorts, private throughout, half board",
     patch: () => ({ hotelStar: "Luxury 5 Star", hotelZone: "Central", transferBasis: "PVT", mealPlan: "half-board", tripStyle: "luxury" }),
   },
 ];
 
-function tierOf(r: QuoteRequest): Tier | "custom" {
+export function tierOf(r: QuoteRequest): Tier | "custom" {
   if (r.hotelStar === "Luxury 5 Star" && r.transferBasis === "PVT" && r.mealPlan === "half-board") return "luxury";
   if (r.hotelZone !== "Central" || r.mealPlan !== "breakfast") return "custom";
   if (r.hotelStar === "5 Star" && r.transferBasis === "PVT") return "premium";

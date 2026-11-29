@@ -7,7 +7,7 @@
  * quotation recomputes instantly as the traveller adjusts anything and the site
  * stays a pure static export.
  */
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { WorldMapPicker } from "./WorldMapPicker";
 import { DecisionMatrix } from "./DecisionMatrix";
@@ -17,7 +17,10 @@ import { PackageBrowseRail } from "./PackageBrowseRail";
 import { btnGhost, btnPrimary, cardClass } from "./theme";
 import { useQuotation } from "@/lib/atlas/use-quotation";
 import { STYLE_FOR_TRAVELLER } from "@retro/core/atlas/engine";
-import type { QuoteRequest } from "@retro/core/atlas/engine/types";
+import type { Quotation, QuoteRequest } from "@retro/core/atlas/engine/types";
+import type { CoreBundle } from "@retro/core/atlas/schema";
+import { computeNightsBounds } from "@retro/core/atlas/engine/bounds";
+import { formatInr } from "@retro/core/atlas/engine/text";
 
 type Step = "mode" | "where" | "options" | "quote";
 type Mode = "known" | "explore";
@@ -76,7 +79,32 @@ export function PlannerWizard() {
   const [mode, setMode] = useState<Mode>("known");
   const [request, setRequest] = useState<QuoteRequest>(defaultRequest);
 
-  const { core, quote, error, pending } = useQuotation(request, step === "quote");
+  // A link can open the planner on a trip: /plan?places=bangkok,phuket&step=options (or step=quote).
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const places = (params.get("places") ?? "").split(",").map((p) => p.trim()).filter(Boolean);
+    if (!places.length) return;
+    // A one-shot read of the address on mount: window only exists after it, and nothing else depends on it.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setRequest((r) => ({ ...r, placeIds: places }));
+    const to = params.get("step");
+    setStep(to === "quote" ? "quote" : to === "where" ? "where" : "options");
+  }, []);
+
+  // The options step runs the engine too, on the rate card only (no live search on every slider move), so it
+  // can show the shape of the trip, warn about empty days and give a rough figure as the traveller decides.
+  const [coreSeen, setCoreSeen] = useState<CoreBundle | null>(null);
+  const nightsMax = useMemo(
+    () => (coreSeen && request.placeIds.length ? computeNightsBounds(coreSeen, request.placeIds, { travellerType: request.travellerType, tripStyle: request.tripStyle }).max : 0),
+    [coreSeen, request.placeIds, request.travellerType, request.tripStyle],
+  );
+  const { core: loadedCore, quote, error, pending, capacity } = useQuotation(request, step === "quote" || step === "options", {
+    live: step === "quote",
+    capacityAt: step === "options" ? nightsMax : 0,
+  });
+  const core = loadedCore;
+  if (core && core !== coreSeen) setCoreSeen(core);
+  const freeDays = useMemo(() => freeDaysOf(quote), [quote]);
 
   // Human-readable place list for a final-approval request's subject/summary
   // line only — the engine and the stored snapshot both deal exclusively in
@@ -124,8 +152,8 @@ export function PlannerWizard() {
   const canContinue = request.placeIds.length > 0;
 
   return (
-    <div className="flex flex-col gap-8">
-      {step !== "mode" && <Progress step={step} />}
+    <div className={`mx-auto flex w-full flex-col gap-8 ${step === "quote" ? "" : "max-w-6xl"}`}>
+      {step !== "mode" && <Progress step={step} canQuote={canContinue} onStep={setStep} />}
 
       {step === "mode" && (
         <section className="flex flex-col gap-10">
@@ -212,6 +240,15 @@ export function PlannerWizard() {
             </div>
           )}
 
+          {request.placeIds.length > 0 && (
+            <p className="text-sm" style={{ color: "var(--muted)" }} data-testid="suggested-length">
+              {(() => {
+                const b = computeNightsBounds(core, request.placeIds, { travellerType: request.travellerType, tripStyle: request.tripStyle });
+                return `A trip like this usually runs ${b.recommended} nights (${b.min}–${Math.min(b.max, b.recommended + 4)} works well). You can set the length on the next step.`;
+              })()}
+            </p>
+          )}
+
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
@@ -236,12 +273,23 @@ export function PlannerWizard() {
       {step === "options" && (
         <section className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">
-            <p className="eyebrow">How you travel</p>
-            <h1 className="font-display text-3xl md:text-4xl">Tell us about the trip</h1>
+            <p className="eyebrow">Shape your trip</p>
+            <h1 className="font-display text-3xl md:text-4xl">Four quick questions</h1>
+            <p className="max-w-2xl text-sm" style={{ color: "var(--muted)" }}>
+              Everything starts on a sensible choice for these destinations. Change what matters to you, and watch the
+              bar below: it shows how full the trip is and a rough price as you go.
+            </p>
           </div>
           <div className={`${cardClass} p-5 sm:p-7 md:p-8`}>
-            <DecisionMatrix core={core} value={request} onChange={setRequest} />
+            <DecisionMatrix
+              core={core}
+              value={request}
+              onChange={setRequest}
+              fillableNights={capacity?.fillableNights ?? null}
+              freeDays={freeDays}
+            />
           </div>
+          <TripBar quote={quote} request={request} freeDays={freeDays} onContinue={() => setStep("quote")} />
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
@@ -250,14 +298,7 @@ export function PlannerWizard() {
             >
               Back
             </button>
-            <button
-              type="button"
-              onClick={() => setStep("quote")}
-              className={btnPrimary}
-            >
-              Build my quotation
-              <span aria-hidden="true">→</span>
-            </button>
+
           </div>
         </section>
       )}
@@ -282,7 +323,7 @@ export function PlannerWizard() {
   );
 }
 
-function Progress({ step }: { step: Step }) {
+function Progress({ step, canQuote, onStep }: { step: Step; canQuote: boolean; onStep: (s: Step) => void }) {
   const steps: [Step, string][] = [
     ["where", "Destinations"],
     ["options", "Your trip"],
@@ -295,12 +336,21 @@ function Progress({ step }: { step: Step }) {
         {steps.map(([s, label], i) => {
           const done = i < activeIndex;
           const current = i === activeIndex;
+          // Any step can be revisited, and a later one reached directly once there is a destination to plan.
+          const reachable = !current && (done || canQuote);
           return (
             <li
               key={s}
               className="flex min-w-0 items-center gap-2 sm:gap-3"
               aria-current={s === step ? "step" : undefined}
             >
+              <button
+                type="button"
+                disabled={!reachable}
+                onClick={() => onStep(s)}
+                className="flex min-w-0 items-center gap-2 rounded-full enabled:cursor-pointer enabled:hover:opacity-80 disabled:cursor-default sm:gap-3"
+                aria-label={reachable ? `Go to step ${i + 1}: ${label}` : undefined}
+              >
               <span
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] text-sm font-bold tabular-nums"
                 style={
@@ -328,6 +378,7 @@ function Progress({ step }: { step: Step }) {
                 {label}
                 {done && <span className="sr-only"> (done)</span>}
               </span>
+              </button>
               {i < steps.length - 1 && (
                 <span
                   className="h-[2px] w-6 shrink-0 rounded-full sm:w-12"
@@ -340,6 +391,57 @@ function Progress({ step }: { step: Step }) {
         })}
       </ol>
     </nav>
+  );
+}
+
+/** Free days in a planned trip, counted per stop. */
+function freeDaysOf(quote: Quotation | null): { name: string; count: number }[] {
+  if (!quote) return [];
+  const byPlace = new Map<string, number>();
+  for (const d of quote.days) if (d.isFreeDay) byPlace.set(d.placeName, (byPlace.get(d.placeName) ?? 0) + 1);
+  return [...byPlace.entries()].map(([name, count]) => ({ name, count }));
+}
+
+/**
+ * The trip as it stands, pinned to the bottom of the options step: how long, how full, a rough figure, and the
+ * way on. It turns red when the trip has days with nothing planned, so that never arrives as a surprise.
+ */
+function TripBar({ quote, request, freeDays, onContinue }: { quote: Quotation | null; request: QuoteRequest; freeDays: { name: string; count: number }[]; onContinue: () => void }) {
+  const free = freeDays.reduce((a, f) => a + f.count, 0);
+  const outings = quote ? quote.days.reduce((a, d) => a + d.activities.filter((x) => x.clusterId).length, 0) : 0;
+  const stops = quote ? new Set(quote.stays.map((s) => s.placeId)).size : request.placeIds.length;
+  return (
+    <div
+      className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[1.5px] px-4 py-3 shadow-[var(--shadow-lg)] backdrop-blur sm:px-5"
+      style={{
+        borderColor: free ? "var(--danger)" : "var(--line)",
+        background: free ? "color-mix(in srgb, var(--danger-soft) 92%, transparent)" : "var(--glass-strong)",
+      }}
+      data-testid="trip-bar"
+      aria-live="polite"
+    >
+      <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+        <span className="font-bold" style={{ color: "var(--ink)" }}>
+          {request.nights} nights · {stops} stop{stops === 1 ? "" : "s"}
+        </span>
+        <span style={{ color: "var(--muted)" }}>{quote ? `${outings} outing${outings === 1 ? "" : "s"} planned` : "Planning…"}</span>
+        <span className="font-semibold" style={{ color: free ? "var(--danger)" : "var(--success)" }}>
+          {quote ? (free ? `${free} free day${free > 1 ? "s" : ""}` : "No empty days") : ""}
+        </span>
+        {quote && (
+          <span style={{ color: "var(--muted)" }}>
+            Rough estimate{" "}
+            <strong className="tabular-nums" style={{ color: "var(--ink)" }}>
+              {formatInr(Math.round(quote.totals.perPerson / 500) * 500)}
+            </strong>{" "}
+            per person{request.includeFlight ? " with flights" : ", land only"}
+          </span>
+        )}
+      </div>
+      <button type="button" onClick={onContinue} className={btnPrimary}>
+        See my trip <span aria-hidden="true">→</span>
+      </button>
+    </div>
   );
 }
 

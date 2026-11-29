@@ -256,3 +256,33 @@ h3 {
     transform: none;
   }
 }
+
+/* Planner: photo pop-overs, price change chips and the journey map's arrival glow. */
+@keyframes peek-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.peek-in { animation: peek-in 160ms ease-out; }
+@media (min-width: 640px) {
+  .peek-in { animation-name: peek-in-side; }
+  @keyframes peek-in-side {
+    from { opacity: 0; transform: translate(-4px, -50%) scale(0.97); }
+    to { opacity: 1; transform: translate(0, -50%); }
+  }
+}
+@keyframes delta-pop {
+  0% { opacity: 0; transform: translateY(6px); }
+  12% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.delta-pop { animation: delta-pop 2.6s ease-out forwards; }
+@keyframes jm-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.jm-pulse { transform-box: fill-box; transform-origin: center; animation: jm-pulse 1.2s ease-out infinite; }
+.trip-pane { scrollbar-width: thin; }
+@media (prefers-reduced-motion: reduce) {
+  .peek-in, .delta-pop, .jm-pulse { animation: none; }
+}

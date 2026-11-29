@@ -30,10 +30,26 @@ export type QuotationEngine = {
    * which the live figures are about to replace, so it must not be shown as a price.
    */
   pending: boolean;
+  /**
+   * How many nights these stops can fill with planned outings at this pace, worked out by planning the trip at
+   * its longest. Nights beyond it become free days. Null until the catalogue is in, or when not asked for.
+   */
+  capacity: { fillableNights: number; atNights: number } | null;
+};
+
+export type QuotationOptions = {
+  /**
+   * Search live flight and hotel rates. Off on the planner's options step, which only needs the shape of the trip
+   * and a rough figure: firing a live search on every slider move would be slow and wasteful.
+   */
+  live?: boolean;
+  /** Work out `capacity` too: the nights the stops can fill. Pass the longest length on offer. */
+  capacityAt?: number;
 };
 
 /** `enabled` lets a caller (the planner) defer pricing until it is needed. */
-export function useQuotation(request: QuoteRequest, enabled = true): QuotationEngine {
+export function useQuotation(request: QuoteRequest, enabled = true, options: QuotationOptions = {}): QuotationEngine {
+  const live_ = options.live ?? true;
   const [core, setCore] = useState<CoreBundle | null>(null);
   const [routes, setRoutes] = useState<Route[] | null>(null);
   const [visaRules, setVisaRules] = useState<VisaRule[] | null>(null);
@@ -151,7 +167,7 @@ export function useQuotation(request: QuoteRequest, enabled = true): QuotationEn
     : null;
 
   useEffect(() => {
-    if (!core || !baseQuote || !hotelSearchKey) return;
+    if (!live_ || !core || !baseQuote || !hotelSearchKey) return;
     let cancelled = false;
     loadQuoteLiveRates(core, baseQuote).then((rates) => {
       if (!cancelled) setLive({ key: hotelSearchKey, rates });
@@ -162,7 +178,7 @@ export function useQuotation(request: QuoteRequest, enabled = true): QuotationEn
     // baseQuote is represented by hotelSearchKey: only a change to what is
     // searched should trigger a new search.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [core, hotelSearchKey]);
+  }, [core, hotelSearchKey, live_]);
 
   // Rates found for a different search are ignored rather than cleared.
   const liveRates = live && live.key === hotelSearchKey ? live.rates : null;
@@ -179,7 +195,28 @@ export function useQuotation(request: QuoteRequest, enabled = true): QuotationEn
 
   // The search has answered for this request (an empty answer counts), and so have
   // the exchange rates. Until then the number on screen is going to move.
-  const pending = Boolean(baseQuote) && (!fxSettled || !(live && live.key === hotelSearchKey));
+  const pending = live_ && Boolean(baseQuote) && (!fxSettled || !(live && live.key === hotelSearchKey));
 
-  return { core, quote, error, pending };
+  // The trip planned at its longest, with nothing pinned: every night it cannot fill comes back as a free day.
+  // Keyed on what decides how much there is to do, not on price levers, so moving the hotel or the meals does
+  // not re-plan it.
+  const capacityAt = options.capacityAt ?? 0;
+  const capacity = useMemo(() => {
+    if (!enabled || !capacityAt || !core || !routes || !visaRules || !request.placeIds.length || !bundlesReady) return null;
+    try {
+      const probe = generateQuotation(
+        { ...request, nights: capacityAt, nightOverrides: {}, includeFlight: false, lineOverrides: {}, customLines: [] },
+        { core, routes, visaRules, bundles, fxRates: fx, learned: null, ignorePackageFloor: true },
+      );
+      const free = probe.days.filter((d) => d.isFreeDay).length;
+      return { fillableNights: Math.max(1, capacityAt - free), atNights: capacityAt };
+    } catch {
+      return null;
+    }
+    // Only what changes how much there is to fill.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled, capacityAt, core, routes, visaRules, bundlesReady, bundles, request.placeIds, request.pace, request.travellerType,
+    request.tripStyle, request.excludedClusterIds, request.pinnedClusterIds, request.customOutings, request.placeOrder, request.childAges]);
+
+  return { core, quote, error, pending, capacity };
 }

@@ -135,5 +135,27 @@ Tours, not areas; each excursion once; one daytime tour a day and no tour on dep
 - **Learning from the agency** (`learning.ts`, table `quote_learning`, `GET /api/learning`): each sent quote saves the rates typed over, lines removed, charges added, final price on the controllable part and the trip plan; the next quote for the same or an overlapping trip moves towards them. Flights, hotels and live rates are never learned; only explicit agency decisions are; learning never compounds; every learned line can be ignored, and lessons can be deleted. Details in [quote-workflow.md](./quote-workflow.md).
 - **Risk:** with few quotes, one unusual deal can steer the next. Mitigations: 75% weight for a single decision, recency half-life of 180 days, land factor capped at 0.7-1.5, the admin sees and can undo every learned change, and *Forget* removes a lesson.
 
+## 10a. Planner experience (added 29 Nov 2026)
+
+- **Step 1, destinations.** As soon as places are picked, the usual trip length for them is shown.
+- **Step 2, four questions.** Who's going, when and how long, how you like to travel, flights. The engine runs on the rate card as the traveller decides (no live search per slider move):
+  - The nights slider is painted green (a normal length), amber (longer than most trips here) and red (days with nothing planned). The red zone starts where the stops run out of outings at the chosen pace, worked out by planning the trip at its longest.
+  - Any free day turns the slider and the bottom bar red, names the stop, and offers "Shorten to N nights" and "Plan fuller days".
+  - The date shows whether it is a good month (from the destination files' month scores) and the best months.
+  - "Best for" chips come from the stops' style scores.
+  - A sticky bar shows nights, stops, outings planned, free days and a rough per-person figure.
+- **Step 3, the quotation.**
+  - On a laptop, the controls (basics, route, nights per stop, legs, extras) are on the left. The trip is on the right, held in view: live total, journey map, day by day, breakdown on demand, send.
+  - On a phone the same parts stack, with the price fixed to the bottom of the screen.
+  - The journey map animates the route in order: the flight from home, then each leg by its own mode (plane, car, train, coach, boat). It re-draws whenever the route or a leg changes, and is a still map under reduced motion.
+  - The total counts to its new value and flashes the change (+₹ / −₹).
+  - Stops with free days are outlined in red, in the nights controls and on the day cards.
+- **Photos.** Each outing and stop has a Wikimedia photo.
+  - Matching: CirrusSearch `nearcoord:` restricts the search to articles within 45 km of our pin, and only freely licensed lead images are used.
+  - Storage: we store the URL with the photographer and licence (`content/activity-photos.json`, split per stop into `public/atlas/photos/`) rather than about 60 MB of files.
+  - Display: shown as a thumbnail with a larger hover/tap card that carries the credit. Stops get a banner on their first day.
+  - Refresh with `npm run fetch-activity-photos`.
+  - Trade-off: visitors' browsers fetch from Wikimedia. If that is unacceptable, the same manifest can drive a download-and-self-host step.
+
 ## 11. Open items
 Missing destinations from the agency's list (Goa North/South file, Meghalaya villages, Mt Abu, Pune, Nagpur/Pench/Bhopal/Indore, Sikkim villages and Gyalshing, Sumoor/Hunder, Bomdila, Kullu, Binsar) are to be supplied by the agency; the DMC layer prices them from country rates until then. Hotel rates for Europe, Japan and Korea still come from the old card plus calibration.

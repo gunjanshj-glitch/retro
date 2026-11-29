@@ -5,6 +5,7 @@
  * levers a traveller can pull. Structural land-package costs are shown as
  * locked; everything else can be dropped or added, and the price recomputes.
  */
+import type React from "react";
 import { useMemo, useState } from "react";
 import type { Quotation, QuoteRequest } from "@retro/core/atlas/engine/types";
 import type { TransportMode } from "@retro/core/atlas/schema";
@@ -16,7 +17,34 @@ import { RouteBoard } from "./RouteBoard";
 import { freezeRoute } from "./route-board";
 import { SendForApprovalModal } from "./SendForApprovalModal";
 import { QuoteSummary } from "./QuoteSummary";
-import { btnGhost, btnInk, cardClass, chipClass, chipStyle, optionCardStyle } from "./theme";
+import { btnGhost, btnInk, cardClass, chipClass, chipStyle, fieldClass, optionCardStyle, selectStyle } from "./theme";
+import { TIERS, tierOf } from "./DecisionMatrix";
+import { JourneyMap } from "./trip/JourneyMap";
+import { LivePrice } from "./trip/LivePrice";
+import { PhotoPeek } from "./trip/PhotoPeek";
+import { useTripPhotos } from "@/lib/atlas/trip-photos";
+
+const roundBtn =
+  "flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] text-lg font-semibold transition-colors enabled:hover:border-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-35";
+const roundStyle: React.CSSProperties = { borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" };
+
+/**
+ * The traveller's quotation on a laptop: what they can change on the left, the trip itself (journey, price,
+ * day-by-day, breakdown) on the right, held in view as they work. On a phone the same parts stack: the trip at a
+ * glance, then the controls, then the day-by-day, with the price riding along at the bottom of the screen.
+ */
+function TravellerLayout({ top, adjust, bottom, mobileBar }: { top: React.ReactNode; adjust: React.ReactNode; bottom: React.ReactNode; mobileBar: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-10 pb-24 lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-10 lg:pb-0">
+      <div className="contents lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-8 lg:overflow-y-auto lg:overscroll-contain lg:pb-6 lg:pr-2 trip-pane">
+        <div className="order-1 flex flex-col gap-6">{top}</div>
+        <div className="order-3 flex flex-col gap-8">{bottom}</div>
+      </div>
+      <div className="order-2 flex flex-col gap-10 lg:col-start-1 lg:row-start-1">{adjust}</div>
+      {mobileBar}
+    </div>
+  );
+}
 
 /** Traveller-facing mode names; the raw enum reads like a database column. */
 const MODE_LABEL: Partial<Record<TransportMode, string>> = {
@@ -223,8 +251,16 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
     }));
   }, [quote.stays, request.placeIds]);
 
+  /**
+   * One stop's nights, with the trip growing or shrinking to match: every stop keeps what it has, so adding a night
+   * to Phuket adds a night to the trip rather than taking one from Bangkok, and a one-stop trip can change length.
+   */
   const setNights = (placeId: string, nights: number) => {
-    onChange({ ...request, nightOverrides: { ...request.nightOverrides, [placeId]: nights } });
+    const overrides: Record<string, number> = Object.fromEntries(nightSliders.map((x) => [x.placeId, x.nights]));
+    overrides[placeId] = nights;
+    const total = Object.values(overrides).reduce((a, n) => a + n, 0);
+    if (total < 1) return;
+    onChange({ ...request, nights: total, nightOverrides: overrides });
   };
 
   /** Transfer days that are a real intercity hop, in itinerary order. */
@@ -242,9 +278,180 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
     onChange({ ...freezeRoute(request, quote), legModes: { ...request.legModes, [placeId]: mode } });
   };
 
-  return (
-    <div className="flex flex-col gap-10">
-      {/* ---- headline ---- */}
+  // Photos of the stops and outings, for the itinerary and the suggestions. Attraction-places folded into a
+  // hub keep their own photo file, so the traveller's own picks are loaded as well as the stays.
+  const photos = useTripPhotos([...quote.stays.map((s) => s.placeId), ...request.placeIds]);
+
+  /** Free days at each stop: nights with nothing planned. */
+  const freeDaysAt = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const d of quote.days) if (d.isFreeDay) m.set(d.placeId, (m.get(d.placeId) ?? 0) + 1);
+    return m;
+  }, [quote.days]);
+  const totalFreeDays = [...freeDaysAt.values()].reduce((a, n) => a + n, 0);
+  const twinShare = quote.pax.adults === quote.pax.rooms * 2 && quote.pax.children === 0;
+  const tier = tierOf(request);
+
+  /** The headline the traveller keeps in view: where, how long, the live price, and the journey on the map. */
+  const travellerTop = (
+    <section
+      className="flex flex-col gap-4 rounded-3xl border p-5 shadow-[var(--shadow)] sm:p-6"
+      style={{
+        borderColor: "var(--line)",
+        background: "radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--sun) 22%, transparent) 0%, transparent 55%), var(--card)",
+      }}
+      aria-label="Your trip at a glance"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <p className="eyebrow">{quote.referencePackage ? `Based on ${quote.referencePackage.name}` : "Your trip, built for you"}</p>
+          <h2 className="font-display mt-1 text-2xl leading-tight md:text-3xl">{quote.stays.map((s) => s.placeName).join(" · ")}</h2>
+          <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
+            {quote.days.length} days · {quote.stays.reduce((a, s) => a + s.nights, 0)} nights · {quote.pax.adults} adult{quote.pax.adults !== 1 && "s"}
+            {quote.pax.children > 0 && `, ${quote.pax.children} child${quote.pax.children > 1 ? "ren" : ""}`}
+            {totalFreeDays > 0 && (
+              <span className="ml-2 font-semibold" style={{ color: "var(--danger)" }}>
+                · {totalFreeDays} free day{totalFreeDays > 1 ? "s" : ""}
+              </span>
+            )}
+          </p>
+        </div>
+        <div className="sm:text-right">
+          <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>
+            Estimated total for the group
+          </p>
+          <LivePrice value={quote.totals.total} pending={pricing} className="font-display text-4xl tabular-nums" style={{ color: "var(--ink)" }} />
+          <p className="text-sm tabular-nums" style={{ color: "var(--muted)" }} role={pricing ? "status" : undefined}>
+            {pricing ? "Checking today's live fares…" : `approx. ${formatInr(quote.totals.perPerson)} per person${twinShare ? ", twin sharing" : ""}`}
+          </p>
+        </div>
+      </div>
+      <JourneyMap quote={quote} request={request} />
+      <p
+        className="flex items-start gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-medium"
+        style={{ background: "color-mix(in srgb, var(--sun) 18%, var(--card))", color: "var(--ink)" }}
+        data-testid="estimate-notice"
+      >
+        <InfoIcon />
+        <span>
+          This is an approximate price worked out from today&apos;s typical rates. Flight and hotel prices change daily.
+          Send it to us for review and our team will confirm the final price with real availability.
+        </span>
+      </p>
+      {travellerWarnings.length > 0 && (
+        <ul className="flex flex-col gap-2 text-sm">
+          {travellerWarnings.map((w, i) => (
+            <li
+              key={i}
+              className="flex items-start gap-2.5 rounded-xl px-3.5 py-2.5"
+              style={w.level === "warning" ? { background: "var(--warning-soft)", color: "var(--warning)" } : { background: "var(--surface)", color: "var(--ink-2)" }}
+            >
+              {w.level === "warning" ? <WarningIcon /> : <InfoIcon />}
+              <span>
+                <span className="sr-only">{w.level === "warning" ? "Warning: " : "Note: "}</span>
+                {w.message}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+
+  /** The few choices worth changing without leaving this page; everything else is one step back. */
+  const tripBasics = (
+    <section className="flex flex-col gap-4" aria-label="Trip basics">
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <p className="eyebrow">Shape your trip</p>
+          <h3 className="font-display text-2xl md:text-[28px]">The basics</h3>
+        </div>
+        {onBack && (
+          <button type="button" onClick={onBack} className="text-sm font-semibold underline underline-offset-2" style={{ color: "var(--ink)" }}>
+            All options
+          </button>
+        )}
+      </div>
+      <div className={`${cardClass} grid gap-5 p-4 sm:grid-cols-2 sm:p-5`}>
+        <label className="flex flex-col gap-1.5 text-sm font-bold">
+          Departure date
+          <input type="date" value={request.startDate} onChange={(e) => onChange({ ...request, startDate: e.target.value })} className={fieldClass} style={selectStyle} />
+        </label>
+        <div className="flex flex-col gap-1.5">
+          <span className="text-sm font-bold">Adults</span>
+          <div className="flex items-center gap-3">
+            <button type="button" aria-label="Fewer adults" disabled={request.adults <= 1} onClick={() => onChange({ ...request, adults: request.adults - 1, rooms: undefined })} className={roundBtn} style={roundStyle}>−</button>
+            <span className="min-w-6 text-center text-lg font-bold tabular-nums">{request.adults}</span>
+            <button type="button" aria-label="More adults" disabled={request.adults >= 40} onClick={() => onChange({ ...request, adults: request.adults + 1, rooms: undefined })} className={roundBtn} style={roundStyle}>+</button>
+            {request.childAges.length > 0 && (
+              <span className="text-xs" style={{ color: "var(--muted)" }}>
+                + {request.childAges.length} child{request.childAges.length > 1 ? "ren" : ""}
+              </span>
+            )}
+          </div>
+        </div>
+        <div className="flex flex-col gap-1.5 sm:col-span-2">
+          <span className="text-sm font-bold">Package level</span>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Package level">
+            {TIERS.map((t) => (
+              <button
+                key={t.value}
+                type="button"
+                role="radio"
+                aria-checked={tier === t.value}
+                onClick={() => onChange({ ...request, ...t.patch(request) })}
+                className={`${chipClass} hover:border-[var(--ink-2)]`}
+                style={chipStyle(tier === t.value)}
+                title={t.blurb}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <span className="text-sm font-bold">Pace</span>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Pace">
+            {(["relaxed", "balanced", "packed"] as const).map((p) => (
+              <button key={p} type="button" role="radio" aria-checked={request.pace === p} onClick={() => onChange({ ...request, pace: p })} className={`${chipClass} capitalize`} style={chipStyle(request.pace === p)}>
+                {p}
+              </button>
+            ))}
+          </div>
+        </div>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 self-end text-sm font-semibold">
+          <input type="checkbox" className="h-5 w-5 accent-[var(--accent)]" checked={request.includeFlight} onChange={(e) => onChange({ ...request, includeFlight: e.target.checked })} />
+          Add return flights
+        </label>
+      </div>
+    </section>
+  );
+
+  /** On a phone the price rides along at the bottom of the screen while the traveller adjusts the trip. */
+  const mobileBar = (
+    <div
+      className="fixed inset-x-3 bottom-3 z-30 flex items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 shadow-[var(--shadow-lg)] backdrop-blur lg:hidden"
+      style={{ borderColor: totalFreeDays ? "var(--danger)" : "var(--line)", background: "var(--glass-strong)" }}
+      data-testid="mobile-price-bar"
+    >
+      <div className="min-w-0">
+        <LivePrice value={quote.totals.total} pending={pricing} className="font-display text-2xl tabular-nums" style={{ color: "var(--ink)" }} />
+        <p className="truncate text-[11px]" style={{ color: totalFreeDays ? "var(--danger)" : "var(--muted)" }}>
+          {totalFreeDays ? `${totalFreeDays} free day${totalFreeDays > 1 ? "s" : ""} · ` : ""}approx. {formatInr(quote.totals.perPerson)} pp
+        </p>
+      </div>
+      <a href="#day-by-day" className="shrink-0 rounded-full border-[1.5px] px-3.5 py-2 text-xs font-bold" style={{ borderColor: "var(--line-strong)", color: "var(--ink)" }}>
+        Itinerary
+      </a>
+      <a href="#send-for-review" className="shrink-0 rounded-full px-3.5 py-2 text-xs font-bold" style={{ background: "var(--sun)", color: "var(--on-sun)" }}>
+        Send
+      </a>
+    </div>
+  );
+
+  const headlinePart = (
+    <>
+{/* ---- headline ---- */}
       <section
         className="relative overflow-hidden rounded-3xl border p-6 shadow-[var(--shadow)] sm:p-8"
         style={{
@@ -322,11 +529,19 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           </ul>
         )}
       </section>
+    </>
+  );
 
-      {/* ---- the package at a glance: hotels, inclusions, exclusions, price basis ---- */}
+  const summaryPart = (
+    <>
+{/* ---- the package at a glance: hotels, inclusions, exclusions, price basis ---- */}
       <QuoteSummary quote={quote} request={request} />
+    </>
+  );
 
-      {/* ---- port of entry (trip inside the traveller's own country) ---- */}
+  const portPart = (
+    <>
+{/* ---- port of entry (trip inside the traveller's own country) ---- */}
       {quote.portOfEntry && (
         <section className="flex flex-col gap-3" aria-label="Port of entry" data-testid="port-of-entry-card">
           <h3 className="font-display text-2xl md:text-[28px]">Your port of entry</h3>
@@ -381,11 +596,19 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           </div>
         </section>
       )}
+    </>
+  );
 
-      {/* ---- route: the order of the stops, draggable ---- */}
+  const routePart = (
+    <>
+{/* ---- route: the order of the stops, draggable ---- */}
       <RouteBoard quote={quote} request={request} onChange={onChange} />
+    </>
+  );
 
-      {/* ---- flights ---- */}
+  const flightsPart = (
+    <>
+{/* ---- flights ---- */}
       {quote.gateways && (
         <section className="flex flex-col gap-3" aria-label="Flights" data-testid="flights-card">
           <h3 className="font-display text-2xl md:text-[28px]">Your flights</h3>
@@ -414,20 +637,27 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           </div>
         </section>
       )}
+    </>
+  );
 
-      {/* ---- adjusters ---- */}
+  const adjustersPart = (
+    <>
+{/* ---- adjusters ---- */}
       <section className="flex flex-col gap-4">
         <h3 className="font-display text-2xl md:text-[28px]">Adjust the trip</h3>
         <p className="text-sm" style={{ color: "var(--muted)" }}>
-          Slide nights between destinations and the price follows.
+          Add or take away nights at any stop. The trip length and the price follow.
         </p>
         <div className="grid gap-4 md:grid-cols-2">
           {nightSliders.map((stay) => {
             const placeName = nameOf(stay.placeId);
+            const free = freeDaysAt.get(stay.placeId) ?? 0;
             return (
             <div
               key={stay.placeId}
               className={`${cardClass} p-4 sm:p-5`}
+              style={free ? { borderColor: "var(--danger)", boxShadow: "inset 0 0 0 1px var(--danger)" } : undefined}
+              data-free-days={free || undefined}
             >
               <div className="flex items-center justify-between">
                 <span className="font-semibold">{placeName}</span>
@@ -452,13 +682,22 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                   Not in this trip — slide right to add it back.
                 </p>
               )}
+              {free > 0 && (
+                <p className="mt-1 text-xs font-semibold" style={{ color: "var(--danger)" }}>
+                  {free} free day{free > 1 ? "s" : ""} here with nothing planned. Slide left, or add an outing below.
+                </p>
+              )}
             </div>
             );
           })}
         </div>
       </section>
+    </>
+  );
 
-      {/* ---- transport legs ---- */}
+  const legsPart = (
+    <>
+{/* ---- transport legs ---- */}
       {transferLegs.length > 0 && (
         <section className="flex flex-col gap-4">
           <h3 className="font-display text-2xl md:text-[28px]">Getting between destinations</h3>
@@ -646,22 +885,49 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           </div>
         </section>
       )}
+    </>
+  );
 
-      {/* ---- itinerary ---- */}
-      <section className="flex flex-col gap-4">
+  const itineraryPart = (
+    <>
+{/* ---- itinerary ---- */}
+      <section className="flex scroll-mt-28 flex-col gap-4" id="day-by-day">
         <h3 className="font-display text-2xl md:text-[28px]">Day by day</h3>
         <p className="text-sm" style={{ color: "var(--muted)" }}>
           No day is planned beyond {maxSightseeingHours} hours of sightseeing, so there is always
           time to eat, travel between sites and rest.
         </p>
         <ol className="flex flex-col gap-3">
-          {quote.days.map((day) => {
+          {quote.days.map((day, di) => {
             const full = day.budgetHours > 0 && day.activeHours >= day.budgetHours - 0.05;
+            const firstHere = di === 0 || quote.days[di - 1].placeId !== day.placeId;
+            const banner = mode === "traveller" && firstHere ? photos.forPlace(day.placeId) : null;
             return (
             <li
               key={day.dayNumber}
-              className={`${cardClass} p-4 sm:p-5`}
+              className={`${cardClass} overflow-hidden p-4 sm:p-5`}
+              style={day.isFreeDay ? { borderColor: "var(--danger)", background: "color-mix(in srgb, var(--danger-soft) 45%, var(--card))" } : undefined}
+              data-testid={day.isFreeDay ? "free-day" : undefined}
             >
+              {banner && (
+                <div className="relative -mx-4 -mt-4 mb-4 h-28 overflow-hidden sm:-mx-5 sm:-mt-5 sm:h-32">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={banner.src} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover" onError={(e) => { (e.currentTarget.parentElement as HTMLElement).style.display = "none"; }} />
+                  <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 30%, rgba(11,34,56,0.75))" }} />
+                  <p className="absolute bottom-2 left-4 text-white sm:left-5">
+                    <span className="font-display text-2xl leading-none">{day.placeName}</span>
+                    <span className="ml-2 text-xs font-semibold opacity-90">
+                      {(() => {
+                        const n = quote.stays.find((x) => x.placeId === day.placeId)?.nights ?? 0;
+                        return `${n} night${n === 1 ? "" : "s"}`;
+                      })()}
+                    </span>
+                  </p>
+                  <span className="absolute right-2 top-2 rounded px-1.5 py-0.5 text-[9px] text-white/90" style={{ background: "rgba(0,0,0,0.35)" }}>
+                    {banner.credit} · {banner.license}
+                  </span>
+                </div>
+              )}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="flex items-center gap-3 font-semibold">
                   <span
@@ -713,7 +979,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                     .map((a) => {
                     const off = a.clusterId ? excludedClusters.has(a.clusterId) : false;
                     return (
-                      <li key={`${day.dayNumber}-${a.clusterId ?? a.title}`} className="flex items-start gap-3">
+                      <li key={`${day.dayNumber}-${a.clusterId ?? a.title}`} className={`flex items-start gap-3 ${off ? "opacity-70" : ""}`}>
                         <input
                           type="checkbox"
                           className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--accent)] disabled:cursor-not-allowed"
@@ -722,7 +988,8 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                           onChange={() => a.clusterId && toggleCluster(a.clusterId)}
                           aria-label={`Include ${a.title}`}
                         />
-                        <div className="flex-1">
+                        <PhotoPeek photo={photos.forCluster(a.clusterId)} alt={a.title} size={mode === "admin" ? 40 : 56} />
+                        <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <span className={off ? "line-through opacity-50" : ""}>{a.title}</span>
                             <span className="text-xs tabular-nums" style={{ color: "var(--muted)" }}>
@@ -764,8 +1031,12 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           })}
         </ol>
       </section>
+    </>
+  );
 
-      {/* ---- suggestions ---- */}
+  const suggestionsPart = (
+    <>
+{/* ---- suggestions ---- */}
       {quote.suggestions.length > 0 && (
         <section className="flex flex-col gap-3">
           <h3 className="font-display text-2xl md:text-[28px]">You could also add</h3>
@@ -780,8 +1051,11 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                   className="rounded-2xl border-[1.5px] p-4 text-left"
                   style={optionCardStyle(pinned)}
                 >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-semibold">{s.title}</span>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex min-w-0 items-start gap-3">
+                      <PhotoPeek photo={photos.forCluster(s.clusterId)} alt={s.title} size={48} />
+                      <span className="font-semibold">{s.title}</span>
+                    </span>
                     <span className="shrink-0 text-xs font-bold tabular-nums" style={{ color: "var(--accent)" }}>
                       +{formatInr(s.pricePerPersonInr)} pp
                     </span>
@@ -825,10 +1099,23 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           </p>
         </section>
       )}
+    </>
+  );
 
-      {/* ---- price breakdown ---- */}
-      <section className="flex flex-col gap-4">
-        <h3 className="font-display text-2xl md:text-[28px]">What you are paying for</h3>
+  const breakdownPart = (
+    <>
+{/* ---- price breakdown ---- */}
+      <details className="group flex flex-col gap-4" open={mode === "admin"} data-testid="price-breakdown">
+        <summary className={`${cardClass} flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 sm:px-5`}>
+          <span>
+            <span className="font-display text-2xl md:text-[28px]">What you are paying for</span>
+            <span className="block text-xs" style={{ color: "var(--muted)" }}>
+              {mode === "admin" ? "Every line of the quote" : "The full breakdown, line by line, when you want it"}
+            </span>
+          </span>
+          <span aria-hidden="true" className="text-xl transition-transform group-open:rotate-180">⌄</span>
+        </summary>
+        <div className="mt-4 flex flex-col gap-4">
         <div className={`${cardClass} overflow-hidden`}>
           {grouped.map(([component, items]) => {
             const optional = OPTIONAL_COMPONENTS[component];
@@ -929,12 +1216,18 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
             </dd>
           </div>
         </dl>
-      </section>
+        </div>
+      </details>
+    </>
+  );
 
-      {/* ---- request a final, human-checked quotation ---- */}
+  const sendPart = (
+    <>
+{/* ---- request a final, human-checked quotation ---- */}
       {mode === "traveller" && (
         <section
-          className="flex flex-col gap-3 rounded-3xl p-6 sm:p-8"
+          id="send-for-review"
+          className="flex scroll-mt-28 flex-col gap-3 rounded-3xl p-6 sm:p-8"
           style={{
             background: "linear-gradient(120deg, #fff6d6 0%, color-mix(in srgb, var(--sun) 55%, #fff) 100%)",
             border: "1px solid color-mix(in srgb, var(--sun-deep) 35%, transparent)",
@@ -978,7 +1271,12 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           </div>
         </section>
       )}
-      {approvalOpen && user && (
+    </>
+  );
+
+  const modalPart = (
+    <>
+{approvalOpen && user && (
         <SendForApprovalModal
           user={user}
           request={request}
@@ -988,8 +1286,12 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           onSent={setSentId}
         />
       )}
+    </>
+  );
 
-      {onBack && (
+  const backPart = (
+    <>
+{onBack && (
         <button
           type="button"
           onClick={onBack}
@@ -999,7 +1301,43 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           Change my choices
         </button>
       )}
-    </div>
+    </>
+  );
+
+  if (mode === "admin") {
+    return (
+      <div className="flex flex-col gap-10">
+        {headlinePart} {summaryPart} {portPart} {routePart} {flightsPart} {adjustersPart} {legsPart} {itineraryPart} {suggestionsPart} {breakdownPart} {sendPart} {modalPart} {backPart}
+      </div>
+    );
+  }
+
+  return (
+    <TravellerLayout
+      top={travellerTop}
+      adjust={
+        <>
+          {tripBasics}
+          {routePart}
+          {adjustersPart}
+          {legsPart}
+          {suggestionsPart}
+          {portPart}
+          {flightsPart}
+          {backPart}
+        </>
+      }
+      bottom={
+        <>
+          {itineraryPart}
+          {breakdownPart}
+          {summaryPart}
+          {sendPart}
+          {modalPart}
+        </>
+      }
+      mobileBar={mobileBar}
+    />
   );
 }
 
