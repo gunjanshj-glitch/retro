@@ -291,7 +291,10 @@
       "adventure": { "nightsFactor": 0.95, "reason": "Active days cover more ground than sightseeing ones." },
       "culture": { "nightsFactor": 1.05, "reason": "Sites, museums and old towns reward time." },
       "budget": { "nightsFactor": 0.85, "reason": "Cost per night is the binding constraint, so trips run shorter." },
-      "pilgrimage": { "nightsFactor": 1.15, "reason": "Gentle days built around ritual timings." }
+      "pilgrimage": { "nightsFactor": 1.15, "reason": "Gentle days built around ritual timings." },
+      "wellness": { "nightsFactor": 1.25, "reason": "A retreat only works if you stay put — treatments, yoga and rest need days, not hours." },
+      "wildlife": { "nightsFactor": 1.0, "reason": "Two or three game drives in each park, each day starting before dawn." },
+      "beach": { "nightsFactor": 1.1, "reason": "Pool and sea days are the point, so the same coast takes a little longer." }
     },
 
     "factorRange": { "min": 0.65, "max": 1.45 },
@@ -305,7 +308,10 @@
       "adventure": "3 Star",
       "culture": "4 Star",
       "budget": "3 Star",
-      "pilgrimage": "3 Star"
+      "pilgrimage": "3 Star",
+      "wellness": "4 Star",
+      "wildlife": "4 Star",
+      "beach": "4 Star"
     },
     "luxuryHotelOnlyForStyle": "luxury"
   }

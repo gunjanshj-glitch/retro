@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { layoutPins, pinHitRadius, MIN_PIN_GAP } from "@retro/core/atlas/map-pins";
 
 describe("region map pin layout", () => {
@@ -120,6 +122,17 @@ describe("region map hit targets", () => {
     );
     for (const p of pins) {
       expect(pinHitRadius(BASE, p.nearest, 3)).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("generated region maps", () => {
+  it("never carve a hole in the land with a stand-in dot", () => {
+    // Tiny landmasses get a 3px dot. One wound against the land (sweep 0) punched a white disc out of
+    // Liechtenstein and Bruges once zoomed in; every dot must wind with the land (sweep 1).
+    for (const file of readdirSync(path.join("public", "maps")).filter((f) => f.endsWith(".svg"))) {
+      const svg = readFileSync(path.join("public", "maps", file), "utf8");
+      expect(svg, file).not.toMatch(/A3,3 0 1,0 /);
     }
   });
 });

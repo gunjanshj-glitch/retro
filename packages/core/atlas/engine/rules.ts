@@ -289,6 +289,9 @@ const STYLE_SYMBOLS: Record<TripStyle, string[]> = {
   culture: ["CULTURAL", "CULTURE", "HERITAGE", "HISTORY"],
   adventure: ["ADVENTURE"],
   pilgrimage: ["PILGRIMAGE", "SPIRITUAL", "SENIOR"],
+  wellness: ["WELLNESS", "RELAXATION"],
+  wildlife: ["WILDLIFE", "NATURE"],
+  beach: ["BEACH", "RELAXATION"],
 };
 
 /**
@@ -307,6 +310,9 @@ const STYLE_INTERESTS: Record<TripStyle, string[]> = {
   culture: ["CULTURE", "CULTURE_AND_HERITAGE", "HISTORY", "HISTORY_AND_CULTURE", "HERITAGE"],
   adventure: ["ADVENTURE", "ADVENTURE_AND_OUTDOORS", "NATURE"],
   pilgrimage: ["SPIRITUALITY"],
+  wellness: ["RELAXATION", "ROMANTIC_RELAXATION"],
+  wildlife: ["NATURE", "WILDLIFE"],
+  beach: ["RELAXATION", "ROMANTIC_RELAXATION"],
 };
 
 /** Weather symbols that a low monthly weather score is evidence for. */

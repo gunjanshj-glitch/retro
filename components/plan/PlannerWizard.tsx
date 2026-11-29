@@ -213,7 +213,19 @@ export function PlannerWizard() {
           {mode === "known" ? (
             <WorldMapPicker core={core} selected={request.placeIds} onChange={setPlaces} />
           ) : (
-            <ExplorePicker core={core} selected={request.placeIds} onChange={setPlaces} />
+            <ExplorePicker
+              core={core}
+              selected={request.placeIds}
+              onChange={setPlaces}
+              startDate={request.startDate}
+              onPreferences={(prefs) =>
+                setRequest((r) => ({
+                  ...r,
+                  tripStyle: prefs.style ?? r.tripStyle,
+                  startDate: prefs.startDate ?? r.startDate,
+                }))
+              }
+            />
           )}
 
           {request.placeIds.length > 0 && (

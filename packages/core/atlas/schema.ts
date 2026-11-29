@@ -85,6 +85,12 @@ export const TripStyle = z.enum([
   "culture",
   "adventure",
   "pilgrimage",
+  // The three below are what travellers ask an agent for by name, and each one
+  // changes how the trip is built: wellness stays put and runs slow, wildlife is
+  // built around early drives, beach around pool and sea days.
+  "wellness",
+  "wildlife",
+  "beach",
 ]);
 export type TripStyle = z.infer<typeof TripStyle>;
 

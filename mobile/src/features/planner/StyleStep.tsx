@@ -4,7 +4,7 @@ import { space } from "@/theme";
 import { Pick, Section, Toggle } from "./controls";
 import { usePlanner } from "./state";
 
-const STYLES = ["romantic", "honeymoon", "family", "luxury", "adventure", "culture", "budget", "pilgrimage"].map((v) => ({ value: v, label: v[0]!.toUpperCase() + v.slice(1) }));
+const STYLES = ["romantic", "honeymoon", "family", "luxury", "adventure", "culture", "budget", "pilgrimage", "wellness", "wildlife", "beach"].map((v) => ({ value: v, label: v[0]!.toUpperCase() + v.slice(1) }));
 const NATIONS = [["IND", "India"], ["USA", "United States"], ["GBR", "United Kingdom"], ["ARE", "UAE"], ["CAN", "Canada"], ["AUS", "Australia"], ["SGP", "Singapore"], ["NPL", "Nepal"], ["LKA", "Sri Lanka"], ["BGD", "Bangladesh"]].map(([value, label]) => ({ value: value!, label: label! }));
 
 export function StyleStep() {

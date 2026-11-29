@@ -232,6 +232,9 @@ const STYLE_TAGS: Record<TripStyle, string[]> = {
   culture: ["CULTURAL", "CULTURE", "HERITAGE", "HISTORY"],
   adventure: ["ADVENTURE", "ADRENALINE", "TREK"],
   pilgrimage: ["PILGRIM", "SPIRITUAL", "RELIGIOUS", "TEMPLE"],
+  wellness: ["WELLNESS", "SPA", "YOGA", "AYURVED", "RELAX", "RETREAT"],
+  wildlife: ["WILDLIFE", "SAFARI", "NATURE"],
+  beach: ["BEACH", "ISLAND", "RELAX", "WATER"],
 };
 
 /** Tokens that mark a place as a poor fit for travelling with small children. */

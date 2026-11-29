@@ -257,6 +257,9 @@ const STYLE_LABEL: Partial<Record<TripStyle, string>> = {
   romantic: "Couples",
   adventure: "Adventure",
   culture: "Culture",
+  wellness: "Wellness",
+  wildlife: "Wildlife",
+  beach: "Beaches",
 };
 const THEME_LABEL: Record<string, string> = {
   relaxation: "relaxing",

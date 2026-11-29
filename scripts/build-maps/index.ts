@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Feature, Geometry, MultiPolygon, Polygon } from "geojson";
-import { geoPath, geoMercator, geoConicConformal, geoConicEqualArea, type GeoProjection } from "d3-geo";
+import { geoPath, geoMercator, geoConicConformal, geoConicEqualArea, geoContains, type GeoProjection } from "d3-geo";
 import mapshaper from "mapshaper";
 import { loadDestinations } from "@/lib/destinations";
 import { loadAdmin0, loadAdmin1 } from "./natural-earth";
@@ -140,11 +140,24 @@ const MIN_VISIBLE_PROJECTED_PX = 6;
  * a small visible dot in place of any disjoint landmass that would otherwise
  * project to less than `minVisiblePx` — the real geometry is simply too small
  * at this map's scale to be worth the traveller squinting for it.
+ *
+ * Two rules keep that dot honest:
+ *
+ * - **It winds the same way as the land.** The coastline is one filled path
+ *   (non-zero rule), so a dot wound the other way carves a *hole* out of any
+ *   land it overlaps — the white disc that sat over Liechtenstein and Bruges.
+ * - **It is only drawn for land that stands alone.** A microstate wedged
+ *   between big neighbours (Liechtenstein, between Switzerland and Austria)
+ *   needs no dot: its pins already sit on drawn land, and a disc several
+ *   pixels wide would paint a country-sized circle across two other countries'
+ *   borders once the traveller zooms in. Only a dot that would overlap no other
+ *   land is kept, which is exactly the Mauritius/Seychelles case it exists for.
  */
 function renderLandmasses(
   pathGen: ReturnType<typeof geoPath>,
   feature: Feature<Geometry>,
   minVisiblePx = MIN_VISIBLE_PROJECTED_PX,
+  projection?: GeoProjection,
 ): string {
   const polygons: Polygon["coordinates"][] =
     feature.geometry.type === "Polygon"
@@ -152,10 +165,35 @@ function renderLandmasses(
       : feature.geometry.type === "MultiPolygon"
         ? (feature.geometry as MultiPolygon).coordinates
         : [];
+  const pieces: Feature<Polygon>[] = polygons.map((coordinates) => ({
+    type: "Feature",
+    properties: {},
+    geometry: { type: "Polygon", coordinates },
+  }));
+
+  // Only land that is itself drawn at full size counts: sibling specks of the
+  // same archipelago (Fiji, the Seychelles) are exactly what the dots are for.
+  const drawn = pieces.filter((piece) => {
+    const [[ax, ay], [bx, by]] = pathGen.bounds(piece);
+    return Math.hypot(bx - ax, by - ay) >= minVisiblePx;
+  });
+
+  /** Whether a disc of `r` px at (x, y) would touch drawn land belonging to another piece. */
+  const touchesOtherLand = (self: Feature<Polygon>, x: number, y: number, r: number): boolean => {
+    if (!projection?.invert) return false;
+    const probes: [number, number][] = [[x, y]];
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      probes.push([x + Math.cos(a) * r, y + Math.sin(a) * r]);
+    }
+    return probes.some(([px, py]) => {
+      const lonLat = projection.invert!([px, py]);
+      return !!lonLat && drawn.some((other) => other !== self && geoContains(other, lonLat));
+    });
+  };
 
   const parts: string[] = [];
-  for (const coordinates of polygons) {
-    const piece: Feature<Polygon> = { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates } };
+  for (const piece of pieces) {
     const bounds = pathGen.bounds(piece);
     const [[x0, y0], [x1, y1]] = bounds;
     const diagonal = Math.hypot(x1 - x0, y1 - y0);
@@ -173,10 +211,17 @@ function renderLandmasses(
     const centreY = Number.isFinite(cy) ? cy : (y0 + y1) / 2;
     if (!Number.isFinite(centreX) || !Number.isFinite(centreY)) continue;
     const r = minVisiblePx / 2;
+    if (touchesOtherLand(piece, centreX, centreY, r)) {
+      // Standing on someone else's land already: keep the true (tiny) outline, no disc.
+      const d = pathGen(piece);
+      if (d) parts.push(d);
+      continue;
+    }
+    // Sweep flag 1 = clockwise on screen, the winding every landmass here has.
     parts.push(
       `M${(centreX + r).toFixed(1)},${centreY.toFixed(1)}` +
-        `A${r},${r} 0 1,0 ${(centreX - r).toFixed(1)},${centreY.toFixed(1)}` +
-        `A${r},${r} 0 1,0 ${(centreX + r).toFixed(1)},${centreY.toFixed(1)}Z`,
+        `A${r},${r} 0 1,1 ${(centreX - r).toFixed(1)},${centreY.toFixed(1)}` +
+        `A${r},${r} 0 1,1 ${(centreX + r).toFixed(1)},${centreY.toFixed(1)}Z`,
     );
   }
   return parts.join("");
@@ -353,7 +398,7 @@ async function buildOne(destSlug: string) {
   // so a landmass that survives every earlier filter can still be caught if
   // *this* projection — this map's particular zoom and aspect ratio — happens
   // to squash it below visibility (see `renderLandmasses`).
-  const countryPath = renderLandmasses(pathGen, countryFeature);
+  const countryPath = renderLandmasses(pathGen, countryFeature, MIN_VISIBLE_PROJECTED_PX, projection);
   const contextPath = contextFeature ? (pathGen(contextFeature) ?? "") : undefined;
 
   let highlightPaths: string[] = [];

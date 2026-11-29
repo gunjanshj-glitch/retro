@@ -19,6 +19,7 @@ let corePromise: Promise<CoreBundle> | null = null;
 let routesPromise: Promise<Route[]> | null = null;
 let visaPromise: Promise<VisaRule[]> | null = null;
 let packageCardsPromise: Promise<PackageCard[]> | null = null;
+let placePhotosPromise: Promise<PlacePhotoIndex> | null = null;
 const destinationCache = new Map<string, Promise<DestinationBundle | null>>();
 
 /** One sellable package's card data, as published to `public/atlas/package-cards.json`
@@ -39,6 +40,9 @@ export type PackageCard = {
   tagline: string | null;
   coverImage: string;
 };
+
+/** place id -> photo path (`s`) and the credit line (`c`) it must carry, from `public/atlas/place-photos.json`. */
+export type PlacePhotoIndex = Record<string, { s: string; c: string }>;
 
 async function getJson<T>(path: string): Promise<T> {
   const res = await fetch(`${BASE}/${path}`);
@@ -65,6 +69,12 @@ export function loadVisaRules(): Promise<VisaRule[]> {
 export function loadPackageCards(): Promise<PackageCard[]> {
   packageCardsPromise ??= getJson<PackageCard[]>("package-cards.json");
   return packageCardsPromise;
+}
+
+/** A photo for each place that has one; empty if the index is unavailable (cards then fall back to a plain panel). */
+export function loadPlacePhotos(): Promise<PlacePhotoIndex> {
+  placePhotosPromise ??= getJson<PlacePhotoIndex>("place-photos.json").catch(() => ({}));
+  return placePhotosPromise;
 }
 
 /** Resolves to null when a place has no compiled content bundle. */

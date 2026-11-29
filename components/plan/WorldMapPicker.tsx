@@ -9,9 +9,9 @@
  * the same per-region SVG + marker files the destinations pages already use —
  * where individual places become selectable pins.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CoreBundle } from "@retro/core/atlas/schema";
-import { evaluatePlaceSelectability, type PlaceSelectability } from "@retro/core/atlas/engine/bounds";
+import { containerPlaceIds, evaluatePlaceSelectability, type PlaceSelectability } from "@retro/core/atlas/engine/bounds";
 import { useZoomPan, ZOOM_MAX, ZOOM_MIN } from "@/lib/use-zoom-pan";
 import { pinMetrics, placePinLabels, selectVisiblePins, type DeclutterPin } from "@retro/core/map-declutter";
 import { buildRoutePath, routeStops, type RoutePoint } from "@/lib/route-path";
@@ -114,6 +114,9 @@ export function WorldMapPicker({ core, selected, onChange }: Props) {
 
   const selectedSet = new Set(selected);
   const selectability = useMemo(() => evaluatePlaceSelectability(core, selected), [core, selected]);
+  // Whole-country places (Liechtenstein, Austria…): never pickable themselves, so
+  // on the map they stand as a "zoom in" cluster for the cities inside them.
+  const containerIds = useMemo(() => containerPlaceIds(core), [core]);
   const placesByRegion = useMemo(() => {
     const countryToRegion = new Map(core.countries.map((c) => [c.id, c.regionId]));
     const m = new Map<string, string[]>();
@@ -254,6 +257,7 @@ export function WorldMapPicker({ core, selected, onChange }: Props) {
                   selectedSet={selectedSet}
                   selectedOrder={selected}
                   selectability={selectability}
+                  containerIds={containerIds}
                   countryName={countryName}
                   hoveredPlace={hoveredPlace}
                   onHoverPlace={setHoveredPlace}
@@ -282,6 +286,8 @@ type RegionViewProps = {
   /** Selectability (allowed + reason) for every place in the catalogue,
    *  given the current selection. */
   selectability: Map<string, PlaceSelectability>;
+  /** Whole-country places that exist only as the parent of their cities. */
+  containerIds: Set<string>;
   /** Country id -> display name, for labelling island nations the map is too
    *  coarse to draw. */
   countryName: Map<string, string>;
@@ -292,7 +298,7 @@ type RegionViewProps = {
 };
 
 function RegionView({
-  regionId, placeByName, selectedSet, selectedOrder, selectability, countryName, hoveredPlace, onHoverPlace, onToggle, onBack,
+  regionId, placeByName, selectedSet, selectedOrder, selectability, containerIds, countryName, hoveredPlace, onHoverPlace, onToggle, onBack,
 }: RegionViewProps) {
   const asset = REGION_ASSET[regionId];
   // Held together so a stale response from the previous region can never be
@@ -361,6 +367,8 @@ function RegionView({
   }, [data]);
 
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null);
+  /** The country whose places are open in the list (see `ClusterList`). */
+  const [openCluster, setOpenCluster] = useState<string | null>(null);
 
   /** Every pin the map can show, tied to its place where it has one. */
   const allPins = useMemo(() => {
@@ -368,10 +376,19 @@ function RegionView({
     const seen = new Set<string>();
     const out: { marker: MapMarker; place: CoreBundle["places"][number] | undefined; key: string; cx: number; cy: number }[] = [];
     for (const marker of data.markers.markers) {
-      const place = placeByName.get(marker.name.toLowerCase());
+      let place = placeByName.get(marker.name.toLowerCase());
+      let wholeCountry = false;
+      // A whole-country place cannot be picked, only its cities can. Its pin is
+      // the country's cluster bubble, which opens the cities inside it — a
+      // greyed-out pin that says "zoom in" is a dead end when the cities sit
+      // closer together than any zoom can separate (Liechtenstein, Mauritius).
+      if (place && marker.level === 0 && containerIds.has(place.id) && !selectedOrder.includes(place.id)) {
+        place = undefined;
+        wholeCountry = true;
+      }
       // A pin that is neither a supported place nor a country grouping cannot
       // be selected, so it is not drawn at all.
-      if (!place && !(marker.level === 0 && marker.aggregate)) continue;
+      if (!place && !(marker.level === 0 && (marker.aggregate || wholeCountry))) continue;
       // The generated marker files can repeat a place; one pin per place.
       if (place) {
         if (seen.has(place.id)) continue;
@@ -380,7 +397,7 @@ function RegionView({
       out.push({ marker, place, key: markerKey(marker), cx: marker.cx, cy: marker.cy });
     }
     return out;
-  }, [data, placeByName]);
+  }, [data, placeByName, containerIds, selectedOrder]);
 
   /** Pins that stand for a place the traveller can pick. */
   const selectable = useMemo(
@@ -389,6 +406,36 @@ function RegionView({
   );
 
   const metrics = pinMetrics(size.width || 1024);
+
+  /**
+   * Whether a country's places could never be told apart on this map, however
+   * far the traveller zooms. Liechtenstein's four towns lie under one map unit
+   * apart — at the deepest zoom their pins are still a few pixels from each
+   * other — so "zoom in" cannot separate them and a list takes over instead.
+   * Asked of the real declutter rule at the deepest zoom, so the two can never
+   * disagree.
+   */
+  const needsList = (country: string): boolean => {
+    if (!size.width) return false;
+    const pins: DeclutterPin[] = allPins
+      .filter((p) => p.marker.country === country)
+      .map((p) => ({ id: p.key, x: p.cx, y: p.cy, country, level: p.marker.level, rank: p.marker.rank }));
+    const result = selectVisiblePins({
+      pins,
+      pxPerUnit: (pxPerUnit / zoom) * ZOOM_MAX,
+      widthPx: size.width,
+      heightPx: size.height,
+      zoom: ZOOM_MAX,
+    });
+    return !result.expanded.has(country);
+  };
+
+  /** Opens a country bubble: zoom to it, or list its places when zooming cannot separate them. */
+  const openBubble = (country: string, box: ReturnType<typeof countryBox>) => {
+    if (!box) return;
+    fitTo(box, 36);
+    if (zoom >= ZOOM_MAX - 0.001 || needsList(country)) setOpenCluster(country);
+  };
 
   // Which pins to draw: only those that fit without touching at this screen
   // size and zoom, countries first and their places as there is room.
@@ -642,22 +689,22 @@ function RegionView({
                     transform={`translate(${cx}, ${cy}) scale(${k})`}
                     role="button"
                     tabIndex={0}
-                    aria-label={`${name} — ${marker.count ?? 0} places, zoom in`}
+                    aria-label={`${name} — ${marker.count ?? 0} places, ${needsList(marker.country) ? "choose one" : "zoom in"}`}
                     className="cursor-pointer"
                     style={{ outline: "none" }}
                     onMouseEnter={() => setHoveredCountry(marker.country)}
                     onMouseLeave={() => setHoveredCountry(null)}
                     onFocus={() => setHoveredCountry(marker.country)}
                     onBlur={() => setHoveredCountry(null)}
-                    onClick={() => !panned.current && box && fitTo(box, 36)}
+                    onClick={() => !panned.current && openBubble(marker.country, box)}
                     onKeyDown={(e) => {
                       if ((e.key === "Enter" || e.key === " ") && box) {
                         e.preventDefault();
-                        fitTo(box, 36);
+                        openBubble(marker.country, box);
                       }
                     }}
                   >
-                    <title>{`${name} · ${marker.count ?? 0} places — click to zoom in`}</title>
+                    <title>{`${name} · ${marker.count ?? 0} places — click to ${needsList(marker.country) ? "choose one" : "zoom in"}`}</title>
                     <circle r={metrics.radiusPx} fill="transparent" />
                     <circle r={metrics.radiusPx * 0.8} fill="var(--sun)" fillOpacity={isHover ? 1 : 0.9} stroke="var(--sun-deep)" strokeWidth={1.5} />
                     <text y={4} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--on-sun)" pointerEvents="none">
@@ -756,6 +803,16 @@ function RegionView({
                 </g>
               );
             })}          </svg>
+          {openCluster && (
+            <ClusterList
+              title={data.markers.markers.find((m) => m.level === 0 && m.country === openCluster)?.label ?? openCluster}
+              places={clusterPlaces(data.markers.markers, openCluster, placeByName, containerIds)}
+              selectedSet={selectedSet}
+              selectability={selectability}
+              onToggle={onToggle}
+              onClose={() => setOpenCluster(null)}
+            />
+          )}
           <div
             className="map-hint pointer-events-none absolute inset-0 z-20 grid place-items-center p-4 text-center text-base font-bold text-white"
             style={{ background: "var(--scrim)" }}
@@ -766,6 +823,129 @@ function RegionView({
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Places too close together to separate on the map
+// ---------------------------------------------------------------------------
+
+type CorePlace = CoreBundle["places"][number];
+
+/** The pickable places inside a country's cluster, in the order the map ranks them. */
+function clusterPlaces(
+  markers: MapMarker[],
+  country: string,
+  placeByName: Map<string, CorePlace>,
+  containerIds: Set<string>,
+): CorePlace[] {
+  const seen = new Set<string>();
+  const out: CorePlace[] = [];
+  for (const m of markers.filter((k) => k.country === country && k.level === 1).sort((a, b) => a.rank - b.rank)) {
+    const place = placeByName.get(m.name.toLowerCase());
+    if (!place || containerIds.has(place.id) || seen.has(place.id)) continue;
+    seen.add(place.id);
+    out.push(place);
+  }
+  return out;
+}
+
+/**
+ * A short checklist laid over the map for a country whose places sit closer
+ * together than any zoom can separate. Same checkbox semantics, same
+ * "can't combine" greying as the pins, so picking here is no different from
+ * picking on the map — it just does not depend on pixel-perfect aim.
+ */
+function ClusterList({
+  title, places, selectedSet, selectability, onToggle, onClose,
+}: {
+  title: string;
+  places: CorePlace[];
+  selectedSet: Set<string>;
+  selectability: Map<string, PlaceSelectability>;
+  onToggle: (placeId: string) => void;
+  onClose: () => void;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    panel.current?.querySelector<HTMLElement>("[role=checkbox]:not([disabled])")?.focus();
+  }, []);
+
+  return (
+    <div
+      className="absolute inset-0 z-30 grid place-items-end bg-[var(--scrim)] p-3 sm:place-items-center"
+      onClick={onClose}
+      onKeyDown={(e) => e.key === "Escape" && onClose()}
+    >
+      <div
+        ref={panel}
+        role="dialog"
+        aria-label={`Choose a place in ${title}`}
+        className="w-full max-w-sm rounded-2xl border p-4"
+        style={{ borderColor: "var(--hairline)", background: "var(--card)", boxShadow: "var(--shadow-md, var(--shadow-sm))" }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-display text-xl leading-tight">{title}</p>
+            <p className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>
+              These places sit too close together to tell apart on the map — pick from the list.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border"
+            style={{ borderColor: "var(--hairline)" }}
+          >
+            ×
+          </button>
+        </div>
+        <ul className="mt-3 flex flex-col gap-2">
+          {places.map((place) => {
+            const on = selectedSet.has(place.id);
+            const entry = selectability.get(place.id);
+            const disabled = !on && entry?.allowed === false;
+            return (
+              <li key={place.id}>
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={on}
+                  disabled={disabled}
+                  title={disabled ? (entry?.reason ?? undefined) : undefined}
+                  onClick={() => onToggle(place.id)}
+                  className="flex min-h-11 w-full items-center gap-3 rounded-xl border-[1.5px] px-3 text-left text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                  style={{
+                    borderColor: on ? "var(--sun-deep)" : "var(--line)",
+                    background: on ? "color-mix(in srgb, var(--sun) 16%, var(--card))" : "var(--card)",
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-[1.5px]"
+                    style={on ? { background: "var(--ink)", borderColor: "var(--ink)", color: "#fff" } : { borderColor: "var(--line-strong)" }}
+                  >
+                    {on && (
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                        <path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                  </span>
+                  <span className="flex-1">{place.name}</span>
+                  {disabled && entry?.reason && (
+                    <span className="max-w-[45%] text-right text-[11px] font-normal" style={{ color: "var(--muted)" }}>
+                      {entry.reason}
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </div>
   );
 }

@@ -72,6 +72,9 @@ export function styleScore(summary: PlaceSummary | undefined, style: TripStyle):
     culture: ["culture", "history"],
     adventure: ["adventure", "nature"],
     pilgrimage: ["culture", "history", "first time travelers"],
+    wellness: ["relaxation", "nature"],
+    wildlife: ["nature", "adventure"],
+    beach: ["relaxation", "honeymoon"],
   };
   const values = candidates[style].map((k) => s[k]).filter((v): v is number => typeof v === "number");
   if (values.length) return values.reduce((a, b) => a + b, 0) / values.length;

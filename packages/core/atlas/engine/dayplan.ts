@@ -117,6 +117,7 @@ const STYLE_TAGS: Partial<Record<TripStyle, string[]>> = {
   adventure: ["adventure"],
   culture: ["culture"],
   pilgrimage: ["culture"],
+  beach: ["beach"],
 };
 
 /**

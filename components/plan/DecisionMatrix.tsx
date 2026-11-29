@@ -20,6 +20,8 @@ import { BestFor, NightsMeter, SeasonHint, travellerTypeForParty } from "./TripS
 /** Pace nudged by trip style — pilgrimage itineraries plan gentler days by default. */
 const PACE_FOR_STYLE: Partial<Record<TripStyle, QuoteRequest["pace"]>> = {
   pilgrimage: "relaxed",
+  wellness: "relaxed",
+  beach: "relaxed",
 };
 
 const HOTEL_STARS: { value: HotelStar; label: string }[] = [
@@ -48,6 +50,9 @@ const TRIP_STYLES: { value: TripStyle; label: string }[] = [
   { value: "culture", label: "Culture" },
   { value: "budget", label: "Budget" },
   { value: "pilgrimage", label: "Pilgrimage" },
+  { value: "wellness", label: "Wellness" },
+  { value: "wildlife", label: "Wildlife" },
+  { value: "beach", label: "Beach" },
 ];
 
 const NATIONALITIES: { value: string; label: string }[] = [
