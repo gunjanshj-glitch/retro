@@ -1,0 +1,575 @@
+{
+ "_about": "DMC-standard nights per stop: [minimum, typical, maximum]. The typical figure is what an agent quotes a first-time visitor; the trip recommendation is the sum over the chosen stops, adjusted for traveller type, and a stop is never planned below its minimum or above its maximum unless the traveller sets it. Minimums are capped at 2: the engine treats them as a floor, and a higher one could squeeze another chosen stop out of a short trip.",
+ "nights": {
+  "bangkok": [
+   2,
+   2,
+   4
+  ],
+  "pattaya": [
+   1,
+   2,
+   3
+  ],
+  "phuket": [
+   2,
+   3,
+   5
+  ],
+  "krabi": [
+   2,
+   3,
+   4
+  ],
+  "koh-samui": [
+   2,
+   3,
+   5
+  ],
+  "sentosa-island": [
+   2,
+   3,
+   5
+  ],
+  "kuala-lumpur": [
+   2,
+   3,
+   4
+  ],
+  "langkawi": [
+   2,
+   3,
+   4
+  ],
+  "penang": [
+   1,
+   2,
+   3
+  ],
+  "cameron-highlands": [
+   1,
+   1,
+   2
+  ],
+  "dubai": [
+   2,
+   4,
+   6
+  ],
+  "abu-dhabi": [
+   1,
+   2,
+   3
+  ],
+  "sharjah": [
+   1,
+   1,
+   2
+  ],
+  "ras-al-khaimah": [
+   1,
+   2,
+   3
+  ],
+  "bali": [
+   2,
+   5,
+   7
+  ],
+  "ha-noi": [
+   2,
+   2,
+   3
+  ],
+  "ha-long-bay": [
+   1,
+   1,
+   2
+  ],
+  "danang": [
+   2,
+   3,
+   4
+  ],
+  "hochiminh": [
+   2,
+   2,
+   3
+  ],
+  "phu-quoc": [
+   2,
+   3,
+   4
+  ],
+  "nathrang": [
+   2,
+   3,
+   4
+  ],
+  "sapa": [
+   1,
+   2,
+   3
+  ],
+  "colombo": [
+   1,
+   1,
+   2
+  ],
+  "kandy": [
+   1,
+   2,
+   2
+  ],
+  "dambulla": [
+   1,
+   1,
+   2
+  ],
+  "nuwaraeliya": [
+   1,
+   1,
+   2
+  ],
+  "bentota": [
+   1,
+   2,
+   3
+  ],
+  "mirissa": [
+   1,
+   2,
+   3
+  ],
+  "yale": [
+   1,
+   1,
+   2
+  ],
+  "male": [
+   2,
+   4,
+   5
+  ],
+  "maafushi": [
+   2,
+   3,
+   4
+  ],
+  "port-louis": [
+   2,
+   5,
+   7
+  ],
+  "mahe-island": [
+   2,
+   3,
+   4
+  ],
+  "praslin-island": [
+   1,
+   2,
+   3
+  ],
+  "la-digue-island": [
+   1,
+   1,
+   2
+  ],
+  "istanbul": [
+   2,
+   3,
+   4
+  ],
+  "cappadocia": [
+   2,
+   2,
+   3
+  ],
+  "antalya": [
+   2,
+   3,
+   4
+  ],
+  "pamukkale": [
+   1,
+   1,
+   1
+  ],
+  "moscow": [
+   2,
+   3,
+   4
+  ],
+  "st-petersburg": [
+   2,
+   3,
+   4
+  ],
+  "hong-kong": [
+   2,
+   3,
+   4
+  ],
+  "macau": [
+   1,
+   1,
+   2
+  ],
+  "port-blair": [
+   2,
+   2,
+   3
+  ],
+  "havelock-island": [
+   2,
+   2,
+   3
+  ],
+  "neil-island": [
+   1,
+   1,
+   2
+  ],
+  "agatti": [
+   2,
+   2,
+   3
+  ],
+  "kavaratti": [
+   1,
+   2,
+   2
+  ],
+  "bangaram": [
+   1,
+   2,
+   3
+  ],
+  "bankura": [
+   1,
+   1,
+   2
+  ],
+  "paris": [
+   2,
+   3,
+   4
+  ],
+  "rome": [
+   2,
+   3,
+   4
+  ],
+  "venice": [
+   1,
+   2,
+   2
+  ],
+  "florence": [
+   2,
+   2,
+   3
+  ],
+  "milan": [
+   1,
+   2,
+   2
+  ],
+  "london": [
+   2,
+   4,
+   5
+  ],
+  "amsterdam": [
+   2,
+   2,
+   3
+  ],
+  "lucerne": [
+   2,
+   2,
+   3
+  ],
+  "interlaken": [
+   2,
+   3,
+   3
+  ],
+  "zurich": [
+   1,
+   1,
+   2
+  ],
+  "vienna": [
+   2,
+   2,
+   3
+  ],
+  "salzburg": [
+   1,
+   2,
+   2
+  ],
+  "prague": [
+   2,
+   3,
+   3
+  ],
+  "budapest": [
+   2,
+   2,
+   3
+  ],
+  "barcelona": [
+   2,
+   3,
+   4
+  ],
+  "madrid": [
+   2,
+   2,
+   3
+  ],
+  "lisbon": [
+   2,
+   3,
+   4
+  ],
+  "athens": [
+   2,
+   2,
+   3
+  ],
+  "santorini": [
+   2,
+   3,
+   4
+  ],
+  "mykonos": [
+   2,
+   2,
+   3
+  ],
+  "tokyo": [
+   2,
+   4,
+   5
+  ],
+  "kyoto": [
+   2,
+   2,
+   3
+  ],
+  "osaka": [
+   2,
+   2,
+   3
+  ],
+  "seol": [
+   2,
+   4,
+   5
+  ],
+  "busan": [
+   1,
+   2,
+   3
+  ],
+  "beijing": [
+   2,
+   3,
+   4
+  ],
+  "shanghai": [
+   2,
+   3,
+   3
+  ],
+  "sydney": [
+   2,
+   3,
+   4
+  ],
+  "melbourne": [
+   2,
+   3,
+   3
+  ],
+  "gold-coast": [
+   2,
+   3,
+   3
+  ],
+  "cairns": [
+   2,
+   3,
+   3
+  ],
+  "queenstown": [
+   2,
+   3,
+   4
+  ],
+  "auckland": [
+   1,
+   2,
+   2
+  ],
+  "rotorua": [
+   1,
+   1,
+   2
+  ],
+  "cairo": [
+   2,
+   2,
+   3
+  ],
+  "luxor": [
+   1,
+   2,
+   2
+  ],
+  "aswan": [
+   1,
+   1,
+   2
+  ],
+  "tbilisi": [
+   2,
+   3,
+   4
+  ],
+  "batumi": [
+   1,
+   2,
+   3
+  ],
+  "gudauri": [
+   1,
+   1,
+   2
+  ],
+  "baku": [
+   2,
+   3,
+   4
+  ],
+  "gabala": [
+   1,
+   1,
+   2
+  ],
+  "almaty": [
+   2,
+   3,
+   4
+  ],
+  "tashkent": [
+   1,
+   2,
+   2
+  ],
+  "samarkand": [
+   1,
+   2,
+   2
+  ],
+  "bishkek": [
+   2,
+   2,
+   3
+  ],
+  "kathmandu": [
+   2,
+   2,
+   3
+  ],
+  "pokhara": [
+   2,
+   2,
+   3
+  ],
+  "chitwan": [
+   1,
+   2,
+   2
+  ],
+  "thimphu": [
+   2,
+   2,
+   2
+  ],
+  "paro": [
+   2,
+   2,
+   2
+  ],
+  "punakha": [
+   1,
+   1,
+   2
+  ],
+  "cape-town": [
+   2,
+   4,
+   4
+  ],
+  "johannesburg": [
+   1,
+   1,
+   2
+  ],
+  "suncity": [
+   1,
+   1,
+   2
+  ],
+  "masaimara": [
+   2,
+   2,
+   3
+  ],
+  "nairobi": [
+   1,
+   1,
+   1
+  ],
+  "amboseli-national-park": [
+   1,
+   2,
+   2
+  ],
+  "lake-naivasha": [
+   1,
+   1,
+   1
+  ],
+  "muscat": [
+   2,
+   3,
+   3
+  ],
+  "amman": [
+   1,
+   2,
+   2
+  ],
+  "petra": [
+   1,
+   1,
+   2
+  ],
+  "dead-sea": [
+   1,
+   1,
+   2
+  ],
+  "wahiba-sands": [
+   1,
+   1,
+   1
+  ]
+ }
+}

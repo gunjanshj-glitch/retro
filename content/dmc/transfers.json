@@ -1,0 +1,686 @@
+{
+ "_about": "DMC transfer and vehicle rates, agency net cost in INR (Nov 2026). Airport rates are one way, hotel to or from the main airport. Vehicle sizes scale the sedan rate by vehicleScale. Sources: the agency rate sheet where noted, otherwise published B2B transfer tariffs for the same city.",
+ "vehicleClasses": [
+  {
+   "key": "sedan",
+   "maxPax": 3,
+   "label": "Sedan",
+   "scale": 1.0
+  },
+  {
+   "key": "van",
+   "maxPax": 7,
+   "label": "Van / MPV (up to 7)",
+   "scale": 1.35
+  },
+  {
+   "key": "minibus",
+   "maxPax": 15,
+   "label": "Minibus (up to 15)",
+   "scale": 2.0
+  },
+  {
+   "key": "coach",
+   "maxPax": 35,
+   "label": "Coach (up to 35)",
+   "scale": 3.2
+  }
+ ],
+ "_disposalComment": "A private car and driver for sightseeing that no tour covers (ticket-only outings on a private-transfer quote): half day (up to 5 h) = 2x the airport sedan rate, full day (up to 10 h) = 3.5x.",
+ "disposal": {
+  "halfDay": 2.0,
+  "fullDay": 3.5,
+  "halfDayMaxHours": 5
+ },
+ "countries": {
+  "south-east-asia-thailand": {
+   "airport": {
+    "sedan": 3000,
+    "sicPp": 950
+   },
+   "sightseeingSicPp": 900,
+   "note": "THB 1,100 sedan / THB 350 SIC; INR 2.7 per THB"
+  },
+  "south-east-asia-singapore": {
+   "airport": {
+    "sedan": 4600,
+    "sicPp": 1500
+   },
+   "sightseeingSicPp": 1300,
+   "note": "SGD 60 PVT / SGD 20 SIC"
+  },
+  "south-east-asia-malaysia": {
+   "airport": {
+    "sedan": 3600,
+    "sicPp": 1440
+   },
+   "sightseeingSicPp": 1100,
+   "note": "RM 150 per vehicle (agency rate sheet), RM 60 SIC"
+  },
+  "south-east-asia-indonesia": {
+   "airport": {
+    "sedan": 1900,
+    "sicPp": 800
+   },
+   "sightseeingSicPp": 900,
+   "note": "IDR 350k PVT"
+  },
+  "south-east-asia-vietnam": {
+   "airport": {
+    "sedan": 1600,
+    "sicPp": 700
+   },
+   "sightseeingSicPp": 800,
+   "note": "VND 450k 4-seat car"
+  },
+  "south-east-asia-cambodia": {
+   "airport": {
+    "sedan": 1400,
+    "sicPp": 700
+   },
+   "sightseeingSicPp": 900,
+   "note": "USD 15 PVT"
+  },
+  "south-east-asia-laos": {
+   "airport": {
+    "sedan": 1400,
+    "sicPp": 700
+   },
+   "sightseeingSicPp": 900,
+   "note": "USD 15 PVT"
+  },
+  "south-east-asia-phillipines": {
+   "airport": {
+    "sedan": 2400,
+    "sicPp": 900
+   },
+   "sightseeingSicPp": 1000,
+   "note": "PHP 1,500 PVT"
+  },
+  "middle-east-and-gulf-uae": {
+   "airport": {
+    "sedan": 3050,
+    "sicPp": 1060
+   },
+   "sightseeingSicPp": 1200,
+   "note": "AED 130 sedan / AED 45 SIC"
+  },
+  "middle-east-and-gulf-oman": {
+   "airport": {
+    "sedan": 3700,
+    "sicPp": 1500
+   },
+   "sightseeingSicPp": 1800,
+   "note": "OMR 15 PVT"
+  },
+  "middle-east-and-gulf-jordan": {
+   "airport": {
+    "sedan": 3800,
+    "sicPp": 1500
+   },
+   "sightseeingSicPp": 1800,
+   "note": "JOD 30 PVT"
+  },
+  "middle-east-and-gulf-turkey": {
+   "airport": {
+    "sedan": 4500,
+    "sicPp": 1500
+   },
+   "sightseeingSicPp": 1500,
+   "note": "EUR 45 PVT / EUR 15 SIC"
+  },
+  "south-asia-sri-lanka": {
+   "airport": {
+    "sedan": 3800,
+    "sicPp": 1500
+   },
+   "sightseeingSicPp": 0,
+   "note": "USD 40 PVT; land trips use the daily car"
+  },
+  "south-asia-nepal": {
+   "airport": {
+    "sedan": 1400,
+    "sicPp": 700
+   },
+   "sightseeingSicPp": 0,
+   "note": "USD 15 PVT; land trips use the daily car"
+  },
+  "south-asia-bhutan": {
+   "airport": {
+    "sedan": 2800,
+    "sicPp": 1400
+   },
+   "sightseeingSicPp": 0,
+   "note": "car and guide are billed per day"
+  },
+  "south-asia-maldives": {
+   "airport": {
+    "sedan": 7000,
+    "sicPp": 7000
+   },
+   "sightseeingSicPp": 0,
+   "note": "speedboat per person one-way (USD 75); seaplane resorts are quoted on request"
+  },
+  "africa-mauritius": {
+   "airport": {
+    "sedan": 4700,
+    "sicPp": 1900
+   },
+   "sightseeingSicPp": 2000,
+   "note": "USD 50 PVT / USD 20 SIC"
+  },
+  "africa-seychelles": {
+   "airport": {
+    "sedan": 8000,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 2000,
+   "note": "EUR 40 PVT per person (EUR 80 a car of two) / EUR 20 SIC, agency rate sheet"
+  },
+  "africa-egypt": {
+   "airport": {
+    "sedan": 2400,
+    "sicPp": 1000
+   },
+   "sightseeingSicPp": 1200,
+   "note": "USD 25 PVT"
+  },
+  "africa-kenya": {
+   "airport": {
+    "sedan": 4000,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 2500,
+   "note": "USD 40 PVT"
+  },
+  "africa-south-africa": {
+   "airport": {
+    "sedan": 4500,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 2200,
+   "note": "USD 45 PVT"
+  },
+  "eurasia-cis-georgia": {
+   "airport": {
+    "sedan": 1900,
+    "sicPp": 900
+   },
+   "sightseeingSicPp": 1000,
+   "note": "GEL 60 PVT"
+  },
+  "eurasia-cis-azerbaijan": {
+   "airport": {
+    "sedan": 2200,
+    "sicPp": 900
+   },
+   "sightseeingSicPp": 1000,
+   "note": "AZN 40 PVT"
+  },
+  "eurasia-cis-kazakhstan": {
+   "airport": {
+    "sedan": 2500,
+    "sicPp": 1000
+   },
+   "sightseeingSicPp": 1100,
+   "note": "USD 25 PVT"
+  },
+  "eurasia-cis-uzbekistan": {
+   "airport": {
+    "sedan": 2400,
+    "sicPp": 1000
+   },
+   "sightseeingSicPp": 1000,
+   "note": "USD 25 PVT"
+  },
+  "eurasia-cis-kyrgisthan": {
+   "airport": {
+    "sedan": 2400,
+    "sicPp": 1000
+   },
+   "sightseeingSicPp": 1000,
+   "note": "USD 25 PVT"
+  },
+  "russia-russia": {
+   "airport": {
+    "sedan": 4800,
+    "sicPp": 1800
+   },
+   "sightseeingSicPp": 1500,
+   "note": "RUB 4,500 PVT"
+  },
+  "east-asia-japan": {
+   "airport": {
+    "sedan": 19000,
+    "sicPp": 2300
+   },
+   "sightseeingSicPp": 1800,
+   "note": "JPY 30,000 PVT / airport limousine bus JPY 3,600"
+  },
+  "east-asia-south-korea": {
+   "airport": {
+    "sedan": 7600,
+    "sicPp": 1200
+   },
+   "sightseeingSicPp": 1300,
+   "note": "KRW 120k PVT / airport limousine KRW 17k"
+  },
+  "east-asia-china": {
+   "airport": {
+    "sedan": 6000,
+    "sicPp": 1800
+   },
+   "sightseeingSicPp": 1500,
+   "note": "CNY 450 PVT"
+  },
+  "europe-france": {
+   "airport": {
+    "sedan": 8000,
+    "sicPp": 2200
+   },
+   "sightseeingSicPp": 1600,
+   "note": "EUR 80 PVT / shuttle EUR 22"
+  },
+  "europe-switzerland": {
+   "airport": {
+    "sedan": 12000,
+    "sicPp": 2800
+   },
+   "sightseeingSicPp": 2500,
+   "note": "CHF 120 PVT; Swiss Travel Pass covers most sightseeing transport"
+  },
+  "europe-luxembourg": {
+   "airport": {
+    "sedan": 6500,
+    "sicPp": 1800
+   },
+   "sightseeingSicPp": 1400,
+   "note": "EUR 65 PVT"
+  },
+  "europe-belgium": {
+   "airport": {
+    "sedan": 6500,
+    "sicPp": 1800
+   },
+   "sightseeingSicPp": 1400,
+   "note": "EUR 65 PVT"
+  },
+  "europe-germany": {
+   "airport": {
+    "sedan": 7500,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 1500,
+   "note": "EUR 75 PVT"
+  },
+  "europe-austria": {
+   "airport": {
+    "sedan": 6500,
+    "sicPp": 1800
+   },
+   "sightseeingSicPp": 1400,
+   "note": "EUR 65 PVT"
+  },
+  "europe-netherlands": {
+   "airport": {
+    "sedan": 7000,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 1500,
+   "note": "EUR 70 PVT"
+  },
+  "europe-linchestine": {
+   "airport": {
+    "sedan": 8000,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 1400,
+   "note": "reached from Zurich"
+  },
+  "europe-czech": {
+   "airport": {
+    "sedan": 3500,
+    "sicPp": 1200
+   },
+   "sightseeingSicPp": 900,
+   "note": "CZK 900 PVT"
+  },
+  "europe-hungery": {
+   "airport": {
+    "sedan": 3500,
+    "sicPp": 1200
+   },
+   "sightseeingSicPp": 900,
+   "note": "HUF 14,000 PVT"
+  },
+  "europe-poland": {
+   "airport": {
+    "sedan": 3500,
+    "sicPp": 1200
+   },
+   "sightseeingSicPp": 900,
+   "note": "PLN 160 PVT"
+  },
+  "europe-spain": {
+   "airport": {
+    "sedan": 6000,
+    "sicPp": 1800
+   },
+   "sightseeingSicPp": 1400,
+   "note": "EUR 60 PVT"
+  },
+  "europe-portugal": {
+   "airport": {
+    "sedan": 5000,
+    "sicPp": 1600
+   },
+   "sightseeingSicPp": 1300,
+   "note": "EUR 50 PVT"
+  },
+  "europe-greece": {
+   "airport": {
+    "sedan": 5000,
+    "sicPp": 1500
+   },
+   "sightseeingSicPp": 1300,
+   "note": "EUR 50 PVT"
+  },
+  "europe-italy": {
+   "airport": {
+    "sedan": 6500,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 1500,
+   "note": "EUR 65 PVT"
+  },
+  "europe-scandinivia": {
+   "airport": {
+    "sedan": 10000,
+    "sicPp": 2500
+   },
+   "sightseeingSicPp": 1800,
+   "note": "EUR 100 PVT"
+  },
+  "europe-united-kingdom": {
+   "airport": {
+    "sedan": 7800,
+    "sicPp": 2200
+   },
+   "sightseeingSicPp": 1600,
+   "note": "GBP 70 PVT / airport rail GBP 20"
+  },
+  "europe-scotland": {
+   "airport": {
+    "sedan": 7000,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 1500,
+   "note": "GBP 60 PVT"
+  },
+  "europe-ireland": {
+   "airport": {
+    "sedan": 7000,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 1500,
+   "note": "EUR 70 PVT"
+  },
+  "oceania-australia": {
+   "airport": {
+    "sedan": 6700,
+    "sicPp": 2200
+   },
+   "sightseeingSicPp": 2000,
+   "note": "AUD 110 PVT"
+  },
+  "oceania-new-zealand": {
+   "airport": {
+    "sedan": 5800,
+    "sicPp": 2000
+   },
+   "sightseeingSicPp": 1800,
+   "note": "NZD 110 PVT"
+  },
+  "oceania-fiji": {
+   "airport": {
+    "sedan": 3800,
+    "sicPp": 1500
+   },
+   "sightseeingSicPp": 1500,
+   "note": "FJD 90 PVT"
+  },
+  "india-india": {
+   "airport": {
+    "sedan": 1600,
+    "sicPp": 600
+   },
+   "sightseeingSicPp": 0,
+   "note": "India trips use the daily car (quote-policy groundTransport)"
+  }
+ },
+ "places": {
+  "hong-kong": {
+   "airport": {
+    "sedan": 7300,
+    "sicPp": 1800
+   },
+   "sightseeingSicPp": 1600,
+   "note": "HKD 600 PVT / Airport Express HKD 120"
+  },
+  "macau": {
+   "airport": {
+    "sedan": 4200,
+    "sicPp": 1400
+   },
+   "sightseeingSicPp": 1200,
+   "note": "MOP 350 PVT"
+  },
+  "kuala-lumpur": {
+   "airport": {
+    "sedan": 3600,
+    "sicPp": 1440
+   },
+   "note": "agency rate sheet: hotel pickup and drop to KUL RM 150 per vehicle"
+  },
+  "langkawi": {
+   "airport": {
+    "sedan": 3600,
+    "sicPp": 1200
+   },
+   "note": "agency rate sheet: RM 150 per vehicle"
+  },
+  "phuket": {
+   "airport": {
+    "sedan": 3200,
+    "sicPp": 1000
+   },
+   "note": "HKT to Patong THB 1,200 PVT / THB 350 SIC"
+  },
+  "koh-samui": {
+   "airport": {
+    "sedan": 2400,
+    "sicPp": 800
+   }
+  },
+  "krabi": {
+   "airport": {
+    "sedan": 2700,
+    "sicPp": 900
+   }
+  },
+  "pattaya": {
+   "airport": {
+    "sedan": 5400,
+    "sicPp": 950
+   },
+   "note": "BKK to Pattaya hotel THB 2,000 PVT"
+  },
+  "male": {
+   "airport": {
+    "sedan": 7000,
+    "sicPp": 7000
+   },
+   "perPersonOnly": true,
+   "note": "speedboat to a nearby resort, per person"
+  },
+  "maafushi": {
+   "airport": {
+    "sedan": 3800,
+    "sicPp": 3800
+   },
+   "perPersonOnly": true,
+   "note": "public/shared speedboat USD 40 per person"
+  },
+  "zurich": {
+   "airport": {
+    "sedan": 9000,
+    "sicPp": 1000
+   },
+   "note": "ZRH to city by rail CHF 7; PVT CHF 90"
+  }
+ },
+ "intercity": [
+  {
+   "from": "bangkok",
+   "to": "pattaya",
+   "sedan": 5400,
+   "sicPp": 900,
+   "minutes": 150,
+   "note": "THB 2,000 PVT / THB 350 coach"
+  },
+  {
+   "from": "phuket",
+   "to": "krabi",
+   "sedan": 5000,
+   "sicPp": 1000,
+   "minutes": 180,
+   "note": "THB 1,800 PVT / minivan THB 350"
+  },
+  {
+   "from": "kuala-lumpur",
+   "to": "cameron-highlands",
+   "sedan": 9600,
+   "sicPp": 1400,
+   "minutes": 240,
+   "note": "RM 400 PVT / coach RM 60"
+  },
+  {
+   "from": "dubai",
+   "to": "abu-dhabi",
+   "sedan": 8200,
+   "sicPp": 2400,
+   "minutes": 110,
+   "note": "AED 350 PVT / AED 100 SIC"
+  },
+  {
+   "from": "dubai",
+   "to": "sharjah",
+   "sedan": 2800,
+   "sicPp": 900,
+   "minutes": 45,
+   "note": "AED 120 PVT"
+  },
+  {
+   "from": "dubai",
+   "to": "ras-al-khaimah",
+   "sedan": 7000,
+   "sicPp": 2000,
+   "minutes": 75,
+   "note": "AED 300 PVT"
+  },
+  {
+   "from": "ha-noi",
+   "to": "ha-long-bay",
+   "sedan": 5500,
+   "sicPp": 1200,
+   "minutes": 150,
+   "note": "VND 1.6M PVT / limousine bus VND 350k"
+  },
+  {
+   "from": "hochiminh",
+   "to": "mekong-delta",
+   "sedan": 4500,
+   "sicPp": 1000,
+   "minutes": 120,
+   "note": "VND 1.3M PVT"
+  },
+  {
+   "from": "hong-kong",
+   "to": "macau",
+   "sedan": 9000,
+   "sicPp": 2300,
+   "minutes": 75,
+   "note": "Car via HZMB bridge HKD 750 / TurboJET ferry HKD 190"
+  }
+ ],
+ "excursionPlaces": {
+  "universal-studios": {
+   "hub": "sentosa-island",
+   "tourMatch": "universal studios"
+  },
+  "garden-by-bay": {
+   "hub": "sentosa-island",
+   "tourMatch": "gardens by the bay"
+  },
+  "night-safari": {
+   "hub": "sentosa-island",
+   "tourMatch": "night safari"
+  },
+  "marina-bay-sands": {
+   "hub": "sentosa-island",
+   "tourMatch": "marina bay sands"
+  },
+  "river-safari": {
+   "hub": "sentosa-island",
+   "tourMatch": "river wonders"
+  },
+  "batu-cave": {
+   "hub": "kuala-lumpur",
+   "tourMatch": "batu caves"
+  },
+  "vallee-de-mai": {
+   "hub": "praslin-island",
+   "tourMatch": "vallee de mai"
+  },
+  "anse-lazio": {
+   "hub": "praslin-island",
+   "tourMatch": "anse lazio"
+  },
+  "beau-vallon": {
+   "hub": "mahe-island",
+   "tourMatch": null
+  },
+  "ile-aux-cerfs": {
+   "hub": "port-louis",
+   "tourMatch": "ile aux cerfs"
+  },
+  "chamouny": {
+   "hub": "port-louis",
+   "tourMatch": "chamarel"
+  },
+  "south-islands": {
+   "hub": "port-louis",
+   "tourMatch": "gabriel island"
+  },
+  "byzantium": {
+   "hub": "istanbul",
+   "tourMatch": "old city"
+  },
+  "baratang-island": {
+   "hub": "port-blair",
+   "tourMatch": "baratang"
+  },
+  "kok-tobe": {
+   "hub": "almaty",
+   "tourMatch": null
+  },
+  "mekong-delta": {
+   "hub": "hochiminh",
+   "tourMatch": "mekong delta"
+  },
+  "ross-island": {
+   "hub": "port-blair",
+   "tourMatch": "ross island"
+  }
+ }
+}

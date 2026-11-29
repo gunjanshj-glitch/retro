@@ -1,0 +1,131 @@
+{
+  "_about": "DMC net hotel rates, agency cost in INR per room per night, double room with breakfast, standard season (Nov 2026). These replace the placeholder workbook rate and are not calibrated; the engine's seasonality multiplier still applies. Keys are a place id, or a country id for every stop in that country without its own row. Typical properties: 3 Star = Ibis Styles / Holiday Inn Express / Citadines class; 4 Star = Novotel / Holiday Inn / Radisson class; 5 Star = Hilton / Marriott / Pullman class; Luxury 5 Star = Shangri-La / Ritz-Carlton / Four Seasons class. Mauritius is derived from the agency rate sheet's packages (half board, transfers removed). Replace any row with a contracted rate.",
+  "rates": {
+    "south-east-asia-thailand": {
+      "3 Star": 3600,
+      "4 Star": 5600,
+      "5 Star": 9500,
+      "Luxury 5 Star": 18000
+    },
+    "phuket": {
+      "3 Star": 3800,
+      "4 Star": 6200,
+      "5 Star": 11000,
+      "Luxury 5 Star": 22000
+    },
+    "koh-samui": {
+      "3 Star": 4200,
+      "4 Star": 7000,
+      "5 Star": 13000,
+      "Luxury 5 Star": 26000
+    },
+    "south-east-asia-singapore": {
+      "3 Star": 13500,
+      "4 Star": 19000,
+      "5 Star": 30000,
+      "Luxury 5 Star": 45000
+    },
+    "south-east-asia-malaysia": {
+      "3 Star": 3800,
+      "4 Star": 5800,
+      "5 Star": 9500,
+      "Luxury 5 Star": 18000
+    },
+    "langkawi": {
+      "3 Star": 4500,
+      "4 Star": 7500,
+      "5 Star": 13000,
+      "Luxury 5 Star": 30000
+    },
+    "south-east-asia-indonesia": {
+      "3 Star": 3800,
+      "4 Star": 6200,
+      "5 Star": 11000,
+      "Luxury 5 Star": 24000
+    },
+    "south-east-asia-vietnam": {
+      "3 Star": 3300,
+      "4 Star": 5500,
+      "5 Star": 9500,
+      "Luxury 5 Star": 17000
+    },
+    "middle-east-and-gulf-uae": {
+      "3 Star": 6500,
+      "4 Star": 9500,
+      "5 Star": 15000,
+      "Luxury 5 Star": 32000
+    },
+    "middle-east-and-gulf-turkey": {
+      "3 Star": 6000,
+      "4 Star": 8500,
+      "5 Star": 14000,
+      "Luxury 5 Star": 26000
+    },
+    "cappadocia": {
+      "3 Star": 6500,
+      "4 Star": 9500,
+      "5 Star": 16000,
+      "Luxury 5 Star": 28000
+    },
+    "south-asia-sri-lanka": {
+      "3 Star": 4200,
+      "4 Star": 6800,
+      "5 Star": 11500,
+      "Luxury 5 Star": 22000
+    },
+    "south-asia-maldives": {
+      "3 Star": 9000,
+      "4 Star": 17000,
+      "5 Star": 32000,
+      "Luxury 5 Star": 65000
+    },
+    "africa-mauritius": {
+      "3 Star": 9800,
+      "4 Star": 19900,
+      "5 Star": 28000,
+      "Luxury 5 Star": 39500
+    },
+    "africa-seychelles": {
+      "3 Star": 11000,
+      "4 Star": 18000,
+      "5 Star": 32000,
+      "Luxury 5 Star": 60000
+    },
+    "hong-kong": {
+      "3 Star": 9500,
+      "4 Star": 13500,
+      "5 Star": 22000,
+      "Luxury 5 Star": 38000
+    },
+    "macau": {
+      "3 Star": 7500,
+      "4 Star": 10500,
+      "5 Star": 16000,
+      "Luxury 5 Star": 28000
+    },
+    "russia-russia": {
+      "3 Star": 8000,
+      "4 Star": 11500,
+      "5 Star": 20000,
+      "Luxury 5 Star": 38000
+    },
+    "port-blair": {
+      "3 Star": 4500,
+      "4 Star": 6500,
+      "5 Star": 10000,
+      "Luxury 5 Star": 16000
+    },
+    "havelock-island": {
+      "3 Star": 6000,
+      "4 Star": 9000,
+      "5 Star": 16000,
+      "Luxury 5 Star": 28000
+    },
+    "neil-island": {
+      "3 Star": 5000,
+      "4 Star": 7500,
+      "5 Star": 12000,
+      "Luxury 5 Star": 20000
+    }
+  }
+}

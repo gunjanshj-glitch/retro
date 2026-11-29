@@ -352,6 +352,10 @@ export const Cluster = z.object({
   /** `recommendedDuration` resolved to hours (half day = 4, full day = 8). */
   durationHours: z.number().positive(),
   walkingIntensity: WalkingIntensity.nullable(),
+  /** DMC tours only: catalogue order for a first-time visitor (1 = the must-do). */
+  rank: z.number().optional(),
+  /** DMC tours only: family, beach, culture, adventure, evening, romantic, shopping... */
+  tags: z.array(z.string()).optional(),
 });
 
 // ---------------------------------------------------------------------------

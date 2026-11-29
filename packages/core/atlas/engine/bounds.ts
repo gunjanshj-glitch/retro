@@ -11,6 +11,7 @@
  * request that reaches the engine by any path other than the two pickers
  * below is still held to the same standard.
  */
+import { dmcNights, excursionOf } from "./dmc";
 import policy from "../../../../content/quote-policy.json";
 import type { CoreBundle, HotelStar, TravellerType, TripStyle } from "../schema";
 
@@ -111,11 +112,18 @@ export function computeNightsBounds(
   let min = 0;
   let max = 0;
   let recommended = 0;
-  for (const id of placeIds) {
+  // An attraction-place (Universal Studios) is a day out from its hub, not a stay: it adds no nights of its
+  // own, and its hub counts once even if the traveller did not pick the hub itself.
+  const stops = [...new Set(placeIds.map((id) => excursionOf(id)?.hub ?? id))];
+  for (const id of stops) {
     const s = summaryById.get(id);
-    min += Math.max(1, s?.minNights ?? 1);
-    max += Math.max(1, s?.maxNights ?? 6);
-    recommended += Math.max(1, s?.idealNights ?? 2);
+    // The DMC-standard nights for a stop (content/dmc/nights.json) beat the destination file's own figures,
+    // which were written for slow travel: Bangkok + Phuket + Singapore came out at 15 nights where an
+    // agent sells 7 or 8.
+    const dmc = dmcNights(id);
+    min += Math.max(1, dmc?.[0] ?? s?.minNights ?? 1);
+    max += Math.max(1, dmc?.[2] ?? s?.maxNights ?? 6);
+    recommended += Math.max(1, dmc?.[1] ?? s?.idealNights ?? 2);
   }
 
   // Applied to the ideal before headroom is worked out below, so a stretched

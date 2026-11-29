@@ -74,7 +74,27 @@
         { "overDriveHours": 14, "dayMultiple": 3 }
       ],
       "_roadFirstComment": "With the road already paid for, a drive up to this many hours is the default way to make a leg unless the traveller asks for the fastest trip (then the quickest mode wins as before). Cheapest accepts any drive the car model offers.",
-      "roadFirstMaxHours": 12
+      "roadFirstMaxHours": 12,
+      "_stateDayFactorComment": "Island states run on short local cars that never cross on the ferry: an Andaman DMC charges about INR 2,500-3,000 a day per island for an AC sedan, and Lakshadweep's islands are a few kilometres long (local cab or e-rickshaw). Applied when every stop is in that state.",
+      "stateDayFactor": { "india-india-andaman-and-nicobar-islands": 0.62, "india-india-lakshadweep": 0.35 }
+    },
+    "_countriesComment": "The same all-in car and driver per day, for countries whose DMCs sell land the Indian way: Sri Lanka, Nepal and Bhutan. A trip that stays inside one of these countries is billed per vehicle-day, airport transfers and sightseeing included; tours there are entry tickets only. Day rates are DMC net (Nov 2026): Sri Lanka car USD 70 incl. driver allowance, KDH van USD 90; Nepal and Bhutan are priced at Indian-market rates, which is what an Indian passport holder buys: Kathmandu car about NPR 6,000 a day; Bhutan Innova from Phuentsholing about INR 5,000 a day (Indian-registered vehicles are allowed; the licensed guide and the Sustainable Development Fee of INR 1,200 per person per night are not included).",
+    "countries": {
+      "south-asia-sri-lanka": { "classes": [
+        { "maxPax": 3, "label": "Car (Toyota Axio / Prius)", "dayRateInr": 5800 },
+        { "maxPax": 7, "label": "Van (Toyota KDH)", "dayRateInr": 8500 },
+        { "maxPax": 24, "label": "Coaster mini-coach", "dayRateInr": 13000 },
+        { "maxPax": 40, "label": "Coach", "dayRateInr": 18000 } ] },
+      "south-asia-nepal": { "classes": [
+        { "maxPax": 3, "label": "Car", "dayRateInr": 4000 },
+        { "maxPax": 7, "label": "SUV / Van (Scorpio, Hiace)", "dayRateInr": 5500 },
+        { "maxPax": 24, "label": "Coaster mini-coach", "dayRateInr": 8500 },
+        { "maxPax": 40, "label": "Coach", "dayRateInr": 12000 } ] },
+      "south-asia-bhutan": { "classes": [
+        { "maxPax": 3, "label": "Sedan / SUV with driver", "dayRateInr": 4500 },
+        { "maxPax": 7, "label": "Innova / Hiace", "dayRateInr": 5500 },
+        { "maxPax": 24, "label": "Coaster mini-coach", "dayRateInr": 9000 },
+        { "maxPax": 40, "label": "Coach", "dayRateInr": 13000 } ] }
     }
   },
 
@@ -120,6 +140,14 @@
         "label": "Tibet permits, group visa and guide (Kailash Mansarovar)",
         "perPersonInr": 73500,
         "appliesWhenAnyPlace": ["lake-mansarovar", "darchen"]
+      },
+      {
+        "id": "bhutan-sdf",
+        "label": "Bhutan Sustainable Development Fee (Indian nationals)",
+        "perPersonPerNightInr": 1200,
+        "nationality": "IND",
+        "appliesWhenAnyPlace": ["thimphu", "punakha", "paro", "phunotsiling"],
+        "_note": "Government of Bhutan levy for Indian passport holders, INR 1,200 per person per night spent in Bhutan (children 6-12 half, under 6 free; the engine charges every traveller over 5 the full rate). Phuentsholing is exempt for a same-day visit but a night there is charged."
       }
     ]
   },

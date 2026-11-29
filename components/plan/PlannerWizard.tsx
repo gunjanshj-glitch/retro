@@ -50,6 +50,7 @@ function defaultRequest(): QuoteRequest {
     interests: [],
     firstTimeVisitor: true,
     transportPreference: "balanced",
+    transferBasis: "auto",
     legModes: {},
     excludedActivityCodes: [],
     excludedClusterIds: [],

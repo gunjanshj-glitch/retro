@@ -5,6 +5,7 @@ import { CoreBundle, type DestinationBundle, type Route, type VisaRule } from "@
 import { generateQuotation, STYLE_FOR_TRAVELLER } from "@retro/core/atlas/engine";
 import { QuoteRequest } from "@retro/core/atlas/engine/types";
 import { allocateNights } from "@retro/core/atlas/engine/itinerary";
+import { excursionOf } from "@retro/core/atlas/engine/dmc";
 import type { LiveRate } from "@retro/core/atlas/engine/pricing";
 import {
   airportAlternatives,
@@ -254,9 +255,10 @@ describe("a satellite on its own, or a trip with no airport city", () => {
   it("does not add a stop for a trip that already ends at an airport city", () => {
     const q = quote(["bangkok", "phuket"], 6);
     expect(q.stays).toHaveLength(2);
-    expect(q.gateways).toMatchObject({ arrival: { iata: "BKK" }, departure: { iata: "HKT" } });
+    // Either direction is a real DMC routing (beach first or shopping last); the planner picks on price.
+    expect(new Set([q.gateways?.arrival.iata, q.gateways?.departure.iata])).toEqual(new Set(["BKK", "HKT"]));
     const flight = q.lineItems.find((i) => i.component === "flight" && i.totalInr > 0)!;
-    expect(flight.detail).toMatch(/to Suvarnabhumi Airport \(BKK\), back from Phuket International Airport \(HKT\)/);
+    expect(flight.detail).toMatch(/to (Suvarnabhumi|Phuket International) Airport \((BKK|HKT)\), back from (Phuket International|Suvarnabhumi) Airport \((HKT|BKK)\)/);
   });
 
   it("leaves a trip inside India without international gateways, but names its port of entry", () => {
@@ -465,14 +467,16 @@ describe("any combination of foreign places keeps the airport city at both ends 
     const tripNights = q.days.length - 1;
     if (nightsTotal(q) !== tripNights) out.push(`${tag} stays total ${nightsTotal(q)} nights over a ${tripNights}-night trip`);
     const summaries = new Map(core.placeSummaries.map((x) => [x.placeId, x]));
-    const baseline = allocateNights(ids, tripNights, summaries, STYLE_FOR_TRAVELLER.couple, {});
+    // An attraction-place (Batu Caves, Universal Studios) is a day out from its hub, never a stay of its own.
+    const stops = [...new Set(ids.map((id) => excursionOf(id)?.hub ?? id))];
+    const baseline = allocateNights(stops, tripNights, summaries, STYLE_FOR_TRAVELLER.couple, {});
     for (const [id, expected] of baseline) {
       if (expected === 0 && !onTrip.has(id)) continue;
       const got = q.stays.filter((s) => s.placeId === id).reduce((a, s) => a + s.nights, 0);
       if (got !== expected) out.push(`${tag} ${id} has ${got} nights, the allocation gave ${expected}`);
     }
     for (const id of onTrip) {
-      if (!ids.includes(id)) out.push(`${tag} added ${id}, which was not asked for`);
+      if (!stops.includes(id)) out.push(`${tag} added ${id}, which was not asked for`);
     }
     if (q.stays.some((s, i) => i > 0 && s.placeId === q.stays[i - 1].placeId)) out.push(`${tag} repeats a stop back to back`);
     if (q.stays.some((s) => s.nights <= 0)) out.push(`${tag} has a zero-night stop`);

@@ -99,12 +99,14 @@ describe("the port city is a soft start, not a rule", () => {
 describe("orders taken from published circuits", () => {
   const before = (ids: string[], a: string, b: string) => expect(ids.indexOf(a), `${a} before ${b}: ${ids.join(" > ")}`).toBeLessThan(ids.indexOf(b));
 
-  it("Andaman: Ross Island, then Havelock, then Neil, with Baratang last", () => {
+  it("Andaman: Port Blair, then Havelock, then Neil; Ross Island and Baratang are day trips from Port Blair", () => {
+    // Nobody stays on Ross Island (uninhabited) or at Baratang (a day trip by convoy and speedboat): both are
+    // tours from Port Blair in content/dmc, so neither is a stop of its own.
     const ids = stays("Andaman Island");
     expect(ids[0]).toBe("port-blair");
-    before(ids, "ross-island", "havelock-island");
+    expect(ids).not.toContain("ross-island");
+    expect(ids).not.toContain("baratang-island");
     before(ids, "havelock-island", "neil-island");
-    before(ids, "neil-island", "baratang-island");
   });
 
   it("Kashmir Delights: Katra, then Pahalgam, Panjtarni and Amarnath, then Srinagar and Gulmarg", () => {

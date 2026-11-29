@@ -1072,9 +1072,10 @@ describe("nights bounds", () => {
 });
 
 describe("nights sized by who is travelling", () => {
-  // Two Egyptian cities: enough content that the profile factor has room to
-  // move the number, rather than the region floor swamping it.
-  const placeIds = ["cairo", "luxor"];
+  // Two cities whose DMC-standard stays (3 + 3 nights, content/dmc/nights.json) sit above the region's
+  // minimum, so the profile factor has room to move the number rather than the floor swamping it. Cairo and
+  // Luxor (2 + 2) now sit under Africa's 5-night floor.
+  const placeIds = ["paris", "rome"];
   const bounds = (travellerType: TravellerType, tripStyle: TripStyle) =>
     computeNightsBounds(core, placeIds, { travellerType, tripStyle });
 
@@ -1736,8 +1737,9 @@ describe("admin switching off individual price lines", () => {
 
 describe("margin allocation across traveller-facing categories", () => {
   it("loads margin pro rata, so Sightseeing transport is not inflated beyond the quote-wide markup", () => {
-    // Outside India, where sightseeing transport is still its own line.
-    const q = quote({ placeIds: ["ha-noi", "danang", "hochiminh", "phu-quoc"], nights: 11, hotelStar: "5 Star" });
+    // Outside India, at stops with no DMC tour catalogue (a tour's price includes its pickup, so Vietnam no
+    // longer has a sightseeing-transport line at all). 5 Star makes it a private car.
+    const q = quote({ placeIds: ["paris", "amsterdam"], nights: 6, hotelStar: "5 Star" });
     const rows = componentBreakdown(q, q.totals.total);
     const row = rows.find((r) => r.key === "local-transport")!;
     const base = q.lineItems.filter((l) => l.component === "local-transport").reduce((a, l) => a + l.totalInr, 0);
@@ -1859,6 +1861,7 @@ describe("admin overriding rates, quantities and adding charges", () => {
 });
 
 describe("switching day-by-day outings off and on", () => {
+  // 5 Star, full board keeps the quote above the published Vietnam floor, which would otherwise hold the total still.
   const placeIds = ["ha-noi"];
   const nights = 4;
   const rows = (q: ReturnType<typeof quote>) =>
@@ -1870,9 +1873,9 @@ describe("switching day-by-day outings off and on", () => {
   const billed = (q: ReturnType<typeof quote>) => q.days.flatMap((d) => d.activities.map((a) => a.clusterId));
 
   it("keeps an unticked outing on its day, unbilled, so it can be ticked again", () => {
-    const base = quote({ placeIds, nights });
+    const base = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board" });
     const victim = base.days.flatMap((d) => d.activities).find((a) => a.clusterId && a.pricePerPersonInr > 0)!;
-    const off = quote({ placeIds, nights, excludedClusterIds: [victim.clusterId!] });
+    const off = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board", excludedClusterIds: [victim.clusterId!] });
 
     const day = off.days.find((d) => d.excludedActivities.some((a) => a.clusterId === victim.clusterId));
     expect(day).toBeDefined();
@@ -1886,21 +1889,21 @@ describe("switching day-by-day outings off and on", () => {
   });
 
   it("restores the identical quote when the outing is ticked again", () => {
-    const base = quote({ placeIds, nights });
+    const base = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board" });
     const id = base.days.flatMap((d) => d.activities)[0].clusterId!;
-    const off = quote({ placeIds, nights, excludedClusterIds: [id] });
-    const back = quote({ placeIds, nights, excludedClusterIds: [] });
+    const off = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board", excludedClusterIds: [id] });
+    const back = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board", excludedClusterIds: [] });
     expect(off.totals.total).not.toBe(base.totals.total);
     expect(back.totals.total).toBe(base.totals.total);
     expect(back.days).toEqual(base.days);
   });
 
   it("lets every outing be switched off together, keeping every row, and each priced back on", () => {
-    const base = quote({ placeIds, nights });
+    const base = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board" });
     const ids = base.days.flatMap((d) => d.activities.map((a) => a.clusterId!)).filter(Boolean);
     expect(ids.length).toBeGreaterThan(1);
 
-    const none = quote({ placeIds, nights, excludedClusterIds: ids });
+    const none = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board", excludedClusterIds: ids });
     expect(billed(none)).toHaveLength(0);
     expect(rows(none)).toEqual(rows(base));
     expect(none.lineItems.some((l) => l.component === "sightseeing")).toBe(false);
@@ -1910,7 +1913,7 @@ describe("switching day-by-day outings off and on", () => {
     const remaining = [...ids];
     while (remaining.length) {
       remaining.pop();
-      const q = quote({ placeIds, nights, excludedClusterIds: remaining });
+      const q = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board", excludedClusterIds: remaining });
       expect(rows(q)).toEqual(rows(base));
       expect(q.totals.total).toBeGreaterThanOrEqual(previous);
       previous = q.totals.total;
@@ -1919,16 +1922,16 @@ describe("switching day-by-day outings off and on", () => {
   });
 
   it("does not offer an unticked outing as a suggestion", () => {
-    const base = quote({ placeIds, nights });
+    const base = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board" });
     const id = base.days.flatMap((d) => d.activities)[0].clusterId!;
-    const off = quote({ placeIds, nights, excludedClusterIds: [id] });
+    const off = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board", excludedClusterIds: [id] });
     expect(off.suggestions.map((s) => s.clusterId)).not.toContain(id);
   });
 
   it("keeps a ticked outing's row in manual mode when it is switched off", () => {
-    const auto = quote({ placeIds, nights });
+    const auto = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board" });
     const keep = auto.sightseeingOptions!.filter((o) => o.status === "planned").slice(0, 2).map((o) => o.clusterId!);
-    const manual = quote({ placeIds, nights, sightseeingMode: "manual", pinnedClusterIds: keep });
+    const manual = quote({ placeIds, nights, hotelStar: "5 Star", mealPlan: "full-board", sightseeingMode: "manual", pinnedClusterIds: keep });
     const off = quote({
       placeIds, nights, sightseeingMode: "manual", pinnedClusterIds: keep, excludedClusterIds: [keep[0]],
     });

@@ -32,7 +32,7 @@ function quote(ids: string[], nights: number, routeMode: "auto" | "classic" = "a
       travellerType: "couple", tripStyle: STYLE_FOR_TRAVELLER.couple, nationality: "IND", departureCity: "DEL",
       hotelStar: "4 Star", hotelZone: "Central", carrier: "FSC", cabin: "Economy", mealPlan: "breakfast",
       food: "no-preference", pace: "balanced", includeVisa: true, includeInsurance: false, includeFlight: true,
-      interests: [], firstTimeVisitor: true, transportPreference: "balanced", legModes: {},
+      interests: [], firstTimeVisitor: true, transportPreference: "balanced", transferBasis: "auto", legModes: {},
       excludedActivityCodes: [], excludedClusterIds: [], excludedLineKeys: [], lineOverrides: {}, marginPct: null, componentMarginPct: {}, customLines: [], sightseeingMode: "auto", addedActivityCodes: [], pinnedClusterIds: [], placeOrder: [], routeMode, nightOverrides: {}, clusterDays: {},
     },
     { core, routes, visaRules, bundles },

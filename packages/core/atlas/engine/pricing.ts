@@ -31,6 +31,10 @@ import type {
 } from "./types";
 import { formatDuration } from "./text";
 import type { GatewayInfo } from "./gateway";
+import {
+  airportTransfer, dmcHotelRate, hasCountryTransferRates, intercityTransfer, sightseeingTransport, tourForCluster, tourIncludesTransport,
+  type TransferBasis,
+} from "./dmc";
 
 const OCC = policy.occupancy;
 const VEH = policy.vehicles;
@@ -183,11 +187,43 @@ export function isDomesticTrip(core: CoreBundle, placeIds: string[], nationality
   return placeIds.every((id) => iso3Of.get(countryOf.get(id) ?? "") === nationality);
 }
 
-export function indiaGroundApplies(core: CoreBundle, placeIds: string[]): boolean {
-  if (!INDIA_GROUND?.enabled || !placeIds.length) return false;
+type DailyClasses = { maxPax: number; label: string; dayRateInr: number }[];
+const DAILY_COUNTRIES = ((policy as { groundTransport?: { countries?: Record<string, { classes: DailyClasses }> } })
+  .groundTransport?.countries ?? {}) as Record<string, { classes: DailyClasses }>;
+
+/**
+ * The car-and-driver-per-day rate table that covers the whole trip, if one does: every stop in India, or
+ * every stop inside one of the countries whose DMCs sell land the same way (Sri Lanka, Nepal, Bhutan).
+ */
+function dailyClassesFor(core: CoreBundle, placeIds: string[]): DailyClasses | null {
+  if (!INDIA_GROUND?.enabled || !placeIds.length) return null;
   const countryOf = new Map(core.places.map((p) => [p.id, p.countryId]));
   const regionOf = new Map(core.countries.map((c) => [c.id, c.regionId]));
-  return placeIds.every((id) => regionOf.get(countryOf.get(id) ?? "") === INDIA_GROUND.regionId);
+  if (placeIds.every((id) => regionOf.get(countryOf.get(id) ?? "") === INDIA_GROUND.regionId)) {
+    const stateOf = new Map(core.places.map((p) => [p.id, p.stateId]));
+    const state = stateOf.get(placeIds[0]);
+    const factor = (INDIA_GROUND as { stateDayFactor?: Record<string, number> }).stateDayFactor?.[state ?? ""];
+    if (factor && placeIds.every((id) => stateOf.get(id) === state)) {
+      return INDIA_GROUND.classes.map((c) => ({ ...c, dayRateInr: Math.round(c.dayRateInr * factor) }));
+    }
+    return INDIA_GROUND.classes;
+  }
+  const first = countryOf.get(placeIds[0]) ?? "";
+  const table = DAILY_COUNTRIES[first];
+  if (table && placeIds.every((id) => countryOf.get(id) === first)) return table.classes;
+  return null;
+}
+
+export function indiaGroundApplies(core: CoreBundle, placeIds: string[]): boolean {
+  return dailyClassesFor(core, placeIds) != null;
+}
+
+/** The daily vehicle for this trip and party, or null when the trip is priced leg by leg. */
+export function dailyVehicle(core: CoreBundle, placeIds: string[], pax: number): { count: number; label: string; dayRateInr: number } | null {
+  const classes = dailyClassesFor(core, placeIds);
+  if (!classes) return null;
+  const cls = classes.find((c) => pax <= c.maxPax) ?? classes[classes.length - 1];
+  return { count: Math.max(1, Math.ceil(pax / cls.maxPax)), label: cls.label, dayRateInr: cls.dayRateInr };
 }
 
 /** Road drive time (hours) is the only thing that decides the default for a leg. */
@@ -346,6 +382,8 @@ export type PricingInput = {
    * replaces the country-level airfare band: the ticket is priced for the real
    * journey (home to the port) in the mode the traveller picked, flight or train.
    */
+  /** Shared (SIC) or private (PVT) land services; see `resolveBasis` in dmc.ts. */
+  serviceBasis?: TransferBasis;
   entry?: { mode: "flight" | "train" | "bus"; homeLabel: string; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number; live?: boolean; airline?: string } | null;
 };
 
@@ -539,9 +577,14 @@ export function priceQuotation(input: PricingInput): {
   }
   for (const stay of hotelStays) {
     if (!stay.nights) continue;
-    const rate =
+    const card =
       hotels.get(stay.placeId)?.find((h) => h.star === request.hotelStar && h.zone === request.hotelZone) ??
       hotels.get(stay.placeId)?.find((h) => h.star === request.hotelStar);
+    // A DMC net rate replaces the placeholder card and is not calibrated. Outskirts saves about 15%.
+    const dmcRoom = dmcHotelRate(stay.placeId, countryOf.get(stay.placeId), request.hotelStar);
+    const rate = dmcRoom != null
+      ? { ...(card ?? {}), inr: Math.round(dmcRoom * (request.hotelZone === "Outskirts" ? 0.85 : 1)), source: "estimated" as RateSource }
+      : card;
     if (!rate) continue;
 
     const season = staySeason(stay.placeId);
@@ -549,7 +592,7 @@ export function priceQuotation(input: PricingInput): {
     const resolved = resolveRate(rate.inr * season, rate.source, live, "hotel");
 
     // The calibration factors were fitted to the rate card, so a live rate skips them.
-    const calibrateHotel = resolved.source !== "live";
+    const calibrateHotel = resolved.source !== "live" && dmcRoom == null;
     push("hotel", `${stay.placeName} — ${request.hotelStar}`,
       `${stay.nights} night(s)${stay.visits.length > 1 ? ` (${stay.visits.join(" + ")}, either side of the other stops)` : ""} x ${pax.rooms} room(s), ${request.hotelZone}, room with breakfast`,
       stay.nights * pax.rooms, "room-night", resolved.inr, true, resolved.source, stay.placeId, calibrateHotel);
@@ -783,8 +826,8 @@ export function priceQuotation(input: PricingInput): {
   // in between are reached overland (priced as intercity transport) or by a
   // flight whose airport links are priced on the leg, so charging an airport
   // transfer at every stay would bill the same journey twice.
-  const indiaDaily = indiaGroundApplies(core, stays.map((s) => s.placeId));
-  const dayVehicle = indiaDaily ? indiaVehicle(pax.total) : null;
+  const dayVehicle = dailyVehicle(core, stays.map((s) => s.placeId), pax.total);
+  const basis: TransferBasis = input.serviceBasis ?? "SIC";
 
   if (dayVehicle) {
     // One chauffeur-driven vehicle for the whole trip, billed per day: airport
@@ -814,40 +857,64 @@ export function priceQuotation(input: PricingInput): {
       return regionId ? transferFallback.get(`${regionId}|${service}`) : undefined;
     };
     for (const [index, stay] of stays.entries()) {
-      const arrive = pick(stay.placeId, ["Airport→Hotel", "Airport→Cruise"]);
-      const depart = pick(stay.placeId, ["Hotel→Airport", "Cruise→Airport"]);
-      const arriveInr = arrive?.inr ?? fallbackFor(stay.placeId, "Airport→Hotel");
-      const departInr = depart?.inr ?? fallbackFor(stay.placeId, "Hotel→Airport");
-      if (arriveInr && index === 0) {
-        push("airport-transfer", `Airport to hotel — ${placeName.get(stay.placeId)}`,
-          `${input.gateways ? `From ${input.gateways.arrival.name} (${input.gateways.arrival.iata}), ` : ""}${vehicle.count} x ${vehicle.label}`, vehicle.count, "vehicle",
-          arriveInr * vehicle.factor, true, arrive?.source ?? "estimated", stay.placeId);
-      }
-      if (departInr && index === stays.length - 1) {
-        push("airport-transfer", `Hotel to airport — ${placeName.get(stay.placeId)}`,
-          `${input.gateways ? `To ${input.gateways.departure.name} (${input.gateways.departure.iata}), ` : ""}${vehicle.count} x ${vehicle.label}`, vehicle.count, "vehicle",
-          departInr * vehicle.factor, true, depart?.source ?? "estimated", stay.placeId);
+      const isFirst = index === 0;
+      const isLast = index === stays.length - 1;
+      if (!isFirst && !isLast) continue;
+      const name = placeName.get(stay.placeId);
+      const countryId = countryOf.get(stay.placeId);
+      // The DMC table prices every country: shared seat per person, or a private vehicle sized to the party.
+      // Those are real net rates, so they are not run through the calibration fitted to the old card.
+      const dmcRate = airportTransfer(stay.placeId, countryId, pax.total, basis);
+      for (const dir of [isFirst ? "arrive" : null, isLast ? "depart" : null]) {
+        if (!dir) continue;
+        const g = dir === "arrive" ? input.gateways?.arrival : input.gateways?.departure;
+        const label = dir === "arrive" ? `Airport to hotel — ${name}` : `Hotel to airport — ${name}`;
+        const where = g ? `${dir === "arrive" ? "From" : "To"} ${g.name} (${g.iata}), ` : "";
+        if (dmcRate) {
+          push("airport-transfer", label, `${where}${dmcRate.detail}`, dmcRate.quantity, dmcRate.unit, dmcRate.unitInr,
+            true, dmcRate.source, stay.placeId, false);
+          continue;
+        }
+        const row = dir === "arrive" ? pick(stay.placeId, ["Airport→Hotel", "Airport→Cruise"]) : pick(stay.placeId, ["Hotel→Airport", "Cruise→Airport"]);
+        const inr = row?.inr ?? fallbackFor(stay.placeId, dir === "arrive" ? "Airport→Hotel" : "Hotel→Airport");
+        if (inr) {
+          push("airport-transfer", label, `${where}${vehicle.count} x ${vehicle.label}`, vehicle.count, "vehicle",
+            inr * vehicle.factor, true, row?.source ?? "estimated", stay.placeId);
+        }
       }
     }
   }
 
-  // --- local transport: one sightseeing vehicle per active day -------------
-  const activeDaysByPlace = new Map<string, number>();
-  for (const day of days) {
-    if (!day.activities.length) continue;
-    activeDaysByPlace.set(day.placeId, (activeDaysByPlace.get(day.placeId) ?? 0) + 1);
-  }
-  for (const [placeId, count] of dayVehicle ? [] : activeDaysByPlace) {
-    const rate =
-      transfers.get(placeId)?.find((t) => t.service === "Hotel→Sightseeing") ??
-      transfers.get(placeId)?.find((t) => t.service === "Cruise→Sightseeing");
-    const regionId = regionOf.get(countryOf.get(placeId) ?? "");
-    const fallbackInr = regionId ? transferFallback.get(`${regionId}|Hotel→Sightseeing`) : undefined;
-    const inr = rate?.inr ?? fallbackInr;
-    if (!inr) continue;
-    push("local-transport", `Sightseeing transport — ${placeName.get(placeId)}`,
-      `${count} day(s) x ${vehicle.count} x ${vehicle.label}`,
-      count * vehicle.count, "vehicle-day", inr * vehicle.factor, true, rate?.source ?? "estimated", placeId);
+  // --- local transport: only for sightseeing no tour price already covers ----
+  // A DMC tour (seat-in-coach or private) includes the hotel pickup, so a day of tours needs no car. What
+  // is left is a ticket-only entry, or an outing at a stop with no tour catalogue: a private car for a half
+  // or full day on a private quote, or the city's shared day transport per person on a shared one. The
+  // old card billed a private car every active day on top of tours that already had one, which made the
+  // sightseeing car the biggest line on a Thailand quote.
+  if (!dayVehicle) {
+    for (const day of days) {
+      const uncovered = day.activities.filter((a) => {
+        const tour = tourForCluster(a.clusterId);
+        return !tour || !tourIncludesTransport(tour);
+      });
+      const hours = uncovered.reduce((h, a) => h + a.hours, 0);
+      if (!hours) continue;
+      const countryId = countryOf.get(day.placeId);
+      const dmcRate = sightseeingTransport(day.placeId, countryId, pax.total, basis, hours);
+      if (dmcRate) {
+        push("local-transport", `Sightseeing transfers — ${placeName.get(day.placeId)}, day ${day.dayNumber}`,
+          `${dmcRate.detail}, for ${uncovered.map((a) => a.title).join(", ")}`,
+          dmcRate.quantity, dmcRate.unit, dmcRate.unitInr, true, dmcRate.source, day.placeId, false);
+        continue;
+      }
+      if (countryId && hasCountryTransferRates(day.placeId, countryId)) continue; // a shared-transport country with no per-day charge
+      const rate = transfers.get(day.placeId)?.find((t) => t.service === "Hotel→Sightseeing");
+      const regionId = regionOf.get(countryId ?? "");
+      const inr = rate?.inr ?? (regionId ? transferFallback.get(`${regionId}|Hotel→Sightseeing`) : undefined);
+      if (!inr) continue;
+      push("local-transport", `Sightseeing transport — ${placeName.get(day.placeId)}, day ${day.dayNumber}`,
+        `${vehicle.count} x ${vehicle.label}`, vehicle.count, "vehicle-day", inr * vehicle.factor, true, rate?.source ?? "estimated", day.placeId);
+    }
   }
 
   // --- intercity transport --------------------------------------------------
@@ -869,6 +936,15 @@ export function priceQuotation(input: PricingInput): {
       }
       continue;
     }
+    const roadLeg = ["bus", "private_vehicle", "shared_vehicle", "transfer"].includes(leg.mode);
+    const fromId = stays.find((st) => st.placeName === leg.from)?.placeId;
+    const dmcLeg = roadLeg && fromId ? intercityTransfer(fromId, day.placeId, pax.total, basis) : null;
+    if (dmcLeg) {
+      push("intercity-transport", `${leg.from} to ${leg.to}`,
+        `${dmcLeg.detail} · about ${formatDuration(dmcLeg.minutes)}${distance}, hotel to hotel`,
+        dmcLeg.quantity, dmcLeg.unit, dmcLeg.unitInr, true, dmcLeg.source, day.placeId, false);
+      continue;
+    }
     if (leg.car) {
       // A car is billed per vehicle, not per head.
       const car = leg.car;
@@ -884,6 +960,16 @@ export function priceQuotation(input: PricingInput): {
     // The ground link at each end of a flight (e.g. Zurich Airport -> Interlaken).
     // On a day-rate trip the vehicle that drives the sightseeing does these too.
     for (const link of dayVehicle ? [] : (leg.airportLinks ?? [])) {
+      // The hotel end of a flight is an airport transfer like any other: the DMC rate for that stop, shared
+      // or private, unless the traveller picked a mode for it themselves.
+      const linkPlace = link.direction === "to-airport" ? fromId : day.placeId;
+      const dmcLink = linkPlace && !link.userChosen ? airportTransfer(linkPlace, countryOf.get(linkPlace), pax.total, basis) : null;
+      if (dmcLink) {
+        push("intercity-transport", `${link.from} to ${link.to}`,
+          `${dmcLink.detail} · ${formatDuration(link.minutes)} · ${link.distanceKm} km`,
+          dmcLink.quantity, dmcLink.unit, dmcLink.unitInr, true, dmcLink.source, day.placeId, false);
+        continue;
+      }
       const linkMode = link.mode.replace(/_/g, " ");
       const detail = `${link.car ? `private car — ${link.car.className}` : linkMode} · ${formatDuration(link.minutes)} · ${link.distanceKm} km`;
       if (link.car) {
@@ -902,9 +988,13 @@ export function priceQuotation(input: PricingInput): {
       if (!activity.clusterId) continue;
       const priced = activityPrices.get(activity.clusterId);
       if (!priced || priced.price <= 0) continue;
+      // A DMC tour price is the real net rate; only the old card's activity prices carry calibration.
+      const tour = tourForCluster(activity.clusterId);
       push("sightseeing", `${activity.title} — ${day.placeName}`,
-        `Day ${day.dayNumber}, ${activity.hours}h`,
-        pax.activityHeads, "person", priced.price, false, priced.source, day.placeId);
+        tour
+          ? `Day ${day.dayNumber}, ${tour.hours >= 7 ? "full day" : tour.tags.includes("evening") ? "evening" : `${tour.hours}h`}, ${tour.basis === "TKT" ? "entry ticket" : tour.basis === "PVT" || basis === "PVT" ? "private tour with hotel pickup" : "shared tour (SIC) with hotel pickup"}`
+          : `Day ${day.dayNumber}, ${activity.hours}h`,
+        pax.activityHeads, "person", priced.price, false, priced.source, day.placeId, !tour);
     }
   }
 
@@ -965,11 +1055,26 @@ export function priceQuotation(input: PricingInput): {
   // --- permits and other place-specific fixed charges -----------------------
   // Charges no rate card carries (Tibet permits and guide for Kailash). They
   // are the agency's own figures, so they are not calibrated.
-  const permitPolicy = (policy as { permits?: { items: { id: string; label: string; perPersonInr: number; appliesWhenAnyPlace: string[] }[] } }).permits;
+  const permitPolicy = (policy as { permits?: { items: {
+    id: string; label: string; perPersonInr?: number; perPersonPerNightInr?: number; nationality?: string; appliesWhenAnyPlace: string[];
+  }[] } }).permits;
   for (const permit of permitPolicy?.items ?? []) {
     if (!stays.some((s) => permit.appliesWhenAnyPlace.includes(s.placeId))) continue;
-    push("visa", permit.label, `${pax.total} traveller(s), agency fixed charge`,
-      pax.total, "person", permit.perPersonInr, true, "manual", null, false);
+    if (permit.nationality && permit.nationality !== request.nationality) continue;
+    if (permit.perPersonPerNightInr) {
+      // A levy per night spent in those places (Bhutan's SDF). Children under 6 are exempt.
+      const nights = stays.filter((s) => permit.appliesWhenAnyPlace.includes(s.placeId)).reduce((n, s) => n + s.nights, 0);
+      const heads = request.adults + request.childAges.filter((a) => a >= 6).length;
+      if (nights && heads) {
+        push("visa", permit.label, `${heads} traveller(s) x ${nights} night(s), government levy`,
+          heads * nights, "person-night", permit.perPersonPerNightInr, true, "manual", null, false);
+      }
+      continue;
+    }
+    if (permit.perPersonInr) {
+      push("visa", permit.label, `${pax.total} traveller(s), agency fixed charge`,
+        pax.total, "person", permit.perPersonInr, true, "manual", null, false);
+    }
   }
 
   // --- insurance -----------------------------------------------------------

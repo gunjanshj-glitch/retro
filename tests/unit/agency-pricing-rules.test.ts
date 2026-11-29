@@ -175,8 +175,10 @@ describe("Vietnam: Ha Noi, Danang, Hochiminh, Phu Quoc", () => {
 
   it("charges for Phu Quoc's paid attractions instead of quoting the whole island at zero", () => {
     const q = quote(VIETNAM);
-    const north = q.lineItems.find((l) => l.component === "sightseeing" && l.label.startsWith("NORTH ISLAND"))!;
-    expect(north.unitPriceInr).toBeGreaterThan(5000);
+    // Phu Quoc is planned from the DMC tour catalogue: the VinWonders & Safari combo is its headline paid day.
+    const phuQuoc = q.lineItems.filter((l) => l.component === "sightseeing" && l.placeId === "phu-quoc");
+    expect(phuQuoc.length).toBeGreaterThan(0);
+    expect(Math.max(...phuQuoc.map((l) => l.unitPriceInr))).toBeGreaterThan(2000);
     expect(sum(q, "sightseeing")).toBeGreaterThan(25000);
   });
 

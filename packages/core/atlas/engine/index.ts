@@ -38,6 +38,7 @@ import { airportDistanceKm, chooseAirport, type GatewayInfo } from "./gateway";
 import { buildRoutePlanInput, describeRoutePlan } from "./routeplan-engine";
 import { OBJECTIVE_HOUR_VALUE_INR } from "./routeplan";
 import { choosePortOfEntry, clock, entryOptions, isHillPlace, pickEntry, roadLeg, type Hub } from "./entry";
+import { excursionOf, hasDmcTours, isAdultZone, readableAreaName, tourClustersForTrip, resolveBasis, tourClusterId, tourClusters, tourForCluster, tourPricePp, tourSource } from "./dmc";
 
 /** Default trip style for each traveller type; the planner lets it be changed. */
 export const STYLE_FOR_TRAVELLER: Record<TravellerType, TripStyle> = {
@@ -222,9 +223,40 @@ function routePlanOf(
   return describeRoutePlan(input, request, names, shapeOf(stays, input), manual);
 }
 
-function generateOnce(request: QuoteRequest, data: EngineData, forcedPlan: { order: string[]; returnVia: string | null } | null): Quotation {
+function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { order: string[]; returnVia: string | null } | null): Quotation {
   const warnings: QuoteWarning[] = [];
-  const { core, bundles, applied: fxApplied } = applyLiveFx(data.core, data.bundles, data.fxRates);
+  const { core, bundles: fxBundles, applied: fxApplied } = applyLiveFx(data.core, data.bundles, data.fxRates);
+
+  // --- 0. the DMC view of the selection -------------------------------------
+  // Some catalogue "places" are one attraction beside a city (Universal Studios, Gardens by the Bay, Batu
+  // Caves, Ile aux Cerfs). Nobody books a hotel at a theme park: the stop becomes its hub city and the
+  // attraction a pinned outing there.
+  const request = foldExcursions(requested, warnings, new Map(data.core.places.map((p) => [p.id, p.name])));
+  const pinnedTours = request.pinnedClusterIds;
+
+  // A stop with a tour catalogue is planned from its tours. Anywhere else keeps its destination file's
+  // areas, minus the red-light streets those files list, which no agent puts in front of a family or a
+  // couple unless they asked for nightlife.
+  const nightlife = request.interests.some((i) => /nightlife|party|bar/i.test(i));
+  const bundles = new Map<string, DestinationBundle>();
+  const tripTours = tourClustersForTrip(request.placeIds);
+  for (const [id, bundle] of fxBundles) {
+    const tours = tripTours.get(id);
+    if (tours) bundles.set(id, { ...bundle, clusters: tours });
+    else {
+      const kept = nightlife ? bundle.clusters : bundle.clusters.filter((c) => !isAdultZone(c));
+      bundles.set(id, { ...bundle, clusters: kept.map((c) => ({ ...c, name: readableAreaName(c.name) })) });
+    }
+  }
+  for (const id of request.placeIds) {
+    // A stop with tours but no destination file at all still gets a day plan.
+    if (!bundles.has(id) && hasDmcTours(id)) {
+      const place = core.places.find((p) => p.id === id);
+      if (place) bundles.set(id, emptyBundle(place, tripTours.get(id) ?? tourClusters(id)));
+    }
+  }
+  const paxTotal = request.adults + request.childAges.length;
+  const basis = resolveBasis(request.transferBasis, request.hotelStar, request.tripStyle, paxTotal);
 
   const summaries = new Map<string, PlaceSummary>(core.placeSummaries.map((s) => [s.placeId, s]));
   const names = new Map(core.places.map((p) => [p.id, p.name]));
@@ -636,13 +668,19 @@ function generateOnce(request: QuoteRequest, data: EngineData, forcedPlan: { ord
     routes: routeLookup,
     mealPlan: policy.meals.plans[request.mealPlan],
     excludedClusterIds: new Set(request.excludedClusterIds),
-    pinnedClusterIds: new Set(request.pinnedClusterIds),
+    pinnedClusterIds: new Set(pinnedTours),
     sightseeingMode: request.sightseeingMode,
     transportPreference: request.transportPreference,
     legModes: request.legModes,
     roadFirst: indiaGroundApplies(core, stays.map((s) => s.placeId)) ? indiaRoadFirst() : null,
     clusterBiasFor: (placeId) => clusterBias(firedByPlace.get(placeId) ?? []),
     priceLookup: (placeId, cluster) => {
+      const tour = tourForCluster(cluster.id);
+      if (tour) {
+        const priced = { code: tour.id, price: tourPricePp(tour, paxTotal, basis), source: tourSource(tour) };
+        activityPrices.set(cluster.id, priced);
+        return { code: priced.code, price: priced.price };
+      }
       const priced = pricer(placeId, cluster);
       activityPrices.set(cluster.id, priced);
       return { code: priced.code, price: priced.price };
@@ -788,6 +826,7 @@ function generateOnce(request: QuoteRequest, data: EngineData, forcedPlan: { ord
     referencePackageId: referencePackage?.id ?? null,
     gateways: arrivalGateway && departureGateway ? { arrival: arrivalGateway, departure: departureGateway } : null,
     entry: entryForPricing,
+    serviceBasis: basis,
   });
 
   // --- 5. reconcile against the published package --------------------------
@@ -996,6 +1035,7 @@ function generateOnce(request: QuoteRequest, data: EngineData, forcedPlan: { ord
       ? { ...request, includeVisa: false }
       : request,
     referencePackage,
+    serviceBasis: basis,
     stays,
     days: plan.days,
     lineItems,
@@ -1095,3 +1135,33 @@ export function generateQuotation(request: QuoteRequest, data: EngineData): Quot
 export { styleScore };
 export type { FxAdjustment, FxRates };
 export type { Quotation, QuoteRequest } from "./types";
+
+/**
+ * Replaces attraction-places with their hub city and pins the matching tour. Order is kept: the hub takes
+ * the attraction's position the first time it appears.
+ */
+function foldExcursions(request: QuoteRequest, warnings: QuoteWarning[], names: Map<string, string>): QuoteRequest {
+  const placeIds: string[] = [];
+  const pins = [...request.pinnedClusterIds];
+  const folded: string[] = [];
+  for (const id of request.placeIds) {
+    const ex = excursionOf(id);
+    const target = ex ? ex.hub : id;
+    if (ex) {
+      folded.push(`${names.get(id) ?? id} is planned as a day out from ${names.get(ex.hub) ?? ex.hub}`);
+      if (ex.tour && !pins.includes(tourClusterId(ex.tour))) pins.push(tourClusterId(ex.tour));
+    }
+    if (!placeIds.includes(target)) placeIds.push(target);
+  }
+  if (!folded.length) return request;
+  warnings.push({ level: "info", audience: "traveller", message: `${folded.join("; ")}, not a separate hotel stay.` });
+  const nightOverrides = Object.fromEntries(Object.entries(request.nightOverrides).filter(([k]) => placeIds.includes(k)));
+  return { ...request, placeIds, pinnedClusterIds: pins, nightOverrides, placeOrder: request.placeOrder.filter((p) => placeIds.includes(p)) };
+}
+
+function emptyBundle(place: CoreBundle["places"][number], clusters: Cluster[]): DestinationBundle {
+  return {
+    place, destination: null, suitability: [], tags: [], months: [], areas: [], attractions: [], activities: [],
+    activityRates: [], purposeActivities: [], clusters, guidance: [], decisionRules: [],
+  } as unknown as DestinationBundle;
+}

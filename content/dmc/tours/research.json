@@ -1,0 +1,1921 @@
+{
+ "_about": "Researched DMC net rates (agency cost, INR per adult, Nov 2026) for destinations the agency rate sheet does not cover yet. Basis SIC = shared tour with hotel pickup; TKT = entry or activity only, the vehicle is the trip's own (daily car in India and Sri Lanka). Estimates from published B2B rate sheets and supplier listings, set to what an Indian DMC pays, not retail. Replace any row with a supplier rate by adding it to input_files/DMC_Rate_Sheet.xlsx: rate-sheet tours and these are offered side by side, ranked by the rank field.",
+ "places": {
+  "abu-dhabi": {
+   "tours": [
+    {
+     "id": "abu-dhabi:abu-dhabi-city-tour-sheikh-zayed-grand-mosque-corniche-herit",
+     "name": "Abu Dhabi city tour — Sheikh Zayed Grand Mosque, Corniche, Heritage Village",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2100,
+     "pvtPpInr": 3200,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "abu-dhabi:qasr-al-watan-presidential-palace",
+     "name": "Qasr Al Watan presidential palace",
+     "hours": 2.5,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2300,
+     "pvtPpInr": 3000,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "abu-dhabi:louvre-abu-dhabi",
+     "name": "Louvre Abu Dhabi",
+     "hours": 3,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2600,
+     "pvtPpInr": 3400,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "abu-dhabi:ferrari-world-yas-island-1-day-ticket",
+     "name": "Ferrari World Yas Island — 1-day ticket",
+     "hours": 8,
+     "tags": [
+      "family",
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 8200,
+     "pvtPpInr": 9600,
+     "rank": 4,
+     "source": "research"
+    },
+    {
+     "id": "abu-dhabi:warner-bros-world-abu-dhabi-1-day-ticket",
+     "name": "Warner Bros. World Abu Dhabi — 1-day ticket",
+     "hours": 8,
+     "tags": [
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 8200,
+     "pvtPpInr": 9600,
+     "rank": 5,
+     "source": "research"
+    },
+    {
+     "id": "abu-dhabi:evening-desert-safari-with-bbq-dinner-from-abu-dhabi",
+     "name": "Evening desert safari with BBQ dinner (from Abu Dhabi)",
+     "hours": 3,
+     "tags": [
+      "adventure",
+      "evening"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2600,
+     "pvtPpInr": 3600,
+     "rank": 6,
+     "source": "research"
+    }
+   ]
+  },
+  "dubai": {
+   "tours": [
+    {
+     "id": "dubai:dubai-half-day-city-tour-creek-abra-ride-gold-spice-souks-al",
+     "name": "Dubai half-day city tour — Creek, abra ride, Gold & Spice Souks, Al Fahidi, Jumeirah Mosque",
+     "hours": 4,
+     "tags": [
+      "culture",
+      "shopping"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1400,
+     "pvtPpInr": 2600,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "dubai:dhow-cruise-dinner-dubai-marina",
+     "name": "Dhow cruise dinner — Dubai Marina",
+     "hours": 3,
+     "tags": [
+      "evening",
+      "romantic"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2100,
+     "pvtPpInr": 2900,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "dubai:abu-dhabi-day-trip-from-dubai-grand-mosque-ferrari-world-pho",
+     "name": "Abu Dhabi day trip from Dubai — Grand Mosque, Ferrari World photo stop, Corniche",
+     "hours": 8,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3300,
+     "pvtPpInr": 5200,
+     "rank": 7,
+     "source": "research"
+    },
+    {
+     "id": "dubai:dubai-frame",
+     "name": "Dubai Frame",
+     "hours": 2.5,
+     "tags": [
+      "culture",
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1500,
+     "pvtPpInr": 2200,
+     "rank": 8,
+     "source": "research"
+    },
+    {
+     "id": "dubai:museum-of-the-future",
+     "name": "Museum of the Future",
+     "hours": 2.5,
+     "tags": [
+      "culture",
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3300,
+     "pvtPpInr": 4100,
+     "rank": 9,
+     "source": "research"
+    }
+   ]
+  },
+  "sentosa-island": {
+   "tours": [
+    {
+     "id": "sentosa-island:singapore-half-day-city-tour-merlion-park-chinatown-little-i",
+     "name": "Singapore half-day city tour — Merlion Park, Chinatown, Little India, Orchard Road",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2300,
+     "pvtPpInr": 3300,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "sentosa-island:marina-bay-sands-skypark-observation-deck",
+     "name": "Marina Bay Sands SkyPark Observation Deck",
+     "hours": 2.5,
+     "tags": [
+      "romantic",
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3100,
+     "pvtPpInr": 3800,
+     "rank": 6,
+     "source": "research"
+    },
+    {
+     "id": "sentosa-island:river-wonders-river-safari",
+     "name": "River Wonders (river safari)",
+     "hours": 3,
+     "tags": [
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3600,
+     "pvtPpInr": 4300,
+     "rank": 7,
+     "source": "research"
+    }
+   ]
+  },
+  "penang": {
+   "tours": [
+    {
+     "id": "penang:george-town-heritage-tour-clan-jetties-khoo-kongsi-street-ar",
+     "name": "George Town heritage tour — Clan jetties, Khoo Kongsi, street art",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1700,
+     "pvtPpInr": 2600,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "penang:penang-hill-funicular-kek-lok-si-temple",
+     "name": "Penang Hill funicular & Kek Lok Si Temple",
+     "hours": 4,
+     "tags": [
+      "culture",
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2200,
+     "pvtPpInr": 3100,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "penang:escape-penang-adventure-park",
+     "name": "ESCAPE Penang adventure park",
+     "hours": 8,
+     "tags": [
+      "family",
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3300,
+     "pvtPpInr": 4100,
+     "rank": 3,
+     "source": "research"
+    }
+   ]
+  },
+  "cameron-highlands": {
+   "tours": [
+    {
+     "id": "cameron-highlands:cameron-highlands-tour-boh-tea-plantation-strawberry-farm-mo",
+     "name": "Cameron Highlands tour — BOH tea plantation, strawberry farm, Mossy Forest",
+     "hours": 8,
+     "tags": [
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2600,
+     "pvtPpInr": 3600,
+     "rank": 1,
+     "source": "research"
+    }
+   ]
+  },
+  "bali": {
+   "tours": [
+    {
+     "id": "bali:kintamani-ubud-tegallalang-rice-terraces-monkey-forest-tirta",
+     "name": "Kintamani & Ubud — Tegallalang rice terraces, Monkey Forest, Tirta Empul, Batur volcano view",
+     "hours": 8,
+     "tags": [
+      "culture",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2600,
+     "pvtPpInr": 3600,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "bali:tanah-lot-sunset-temple-tour",
+     "name": "Tanah Lot sunset temple tour",
+     "hours": 4,
+     "tags": [
+      "culture",
+      "romantic"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1500,
+     "pvtPpInr": 2100,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "bali:uluwatu-temple-kecak-fire-dance-jimbaran-seafood-dinner",
+     "name": "Uluwatu Temple, Kecak fire dance & Jimbaran seafood dinner",
+     "hours": 5,
+     "tags": [
+      "culture",
+      "evening",
+      "romantic"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3200,
+     "pvtPpInr": 4200,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "bali:nusa-penida-west-island-tour-kelingking-broken-beach-crystal",
+     "name": "Nusa Penida west island tour — Kelingking, Broken Beach, Crystal Bay, with lunch",
+     "hours": 8,
+     "tags": [
+      "beach"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4200,
+     "pvtPpInr": 5500,
+     "rank": 4,
+     "source": "research"
+    },
+    {
+     "id": "bali:bedugul-ulun-danu-beratan-temple-handara-gate-jatiluwih-rice",
+     "name": "Bedugul — Ulun Danu Beratan temple, Handara gate, Jatiluwih rice fields",
+     "hours": 8,
+     "tags": [
+      "culture",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2700,
+     "pvtPpInr": 3700,
+     "rank": 5,
+     "source": "research"
+    },
+    {
+     "id": "bali:tanjung-benoa-water-sports-banana-boat-parasailing-jet-ski",
+     "name": "Tanjung Benoa water sports — banana boat, parasailing, jet ski",
+     "hours": 3,
+     "tags": [
+      "adventure",
+      "beach"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2800,
+     "pvtPpInr": 3300,
+     "rank": 6,
+     "source": "research"
+    },
+    {
+     "id": "bali:ayung-river-white-water-rafting-with-lunch",
+     "name": "Ayung river white-water rafting with lunch",
+     "hours": 5,
+     "tags": [
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2900,
+     "pvtPpInr": 3500,
+     "rank": 7,
+     "source": "research"
+    },
+    {
+     "id": "bali:mount-batur-sunrise-trek-with-breakfast",
+     "name": "Mount Batur sunrise trek with breakfast",
+     "hours": 8,
+     "tags": [
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3300,
+     "pvtPpInr": 4300,
+     "rank": 8,
+     "autoPlan": false,
+     "source": "research"
+    }
+   ]
+  },
+  "ha-noi": {
+   "tours": [
+    {
+     "id": "ha-noi:hanoi-city-tour-ho-chi-minh-mausoleum-one-pillar-pagoda-temp",
+     "name": "Hanoi city tour — Ho Chi Minh Mausoleum, One Pillar Pagoda, Temple of Literature, Hoan Kiem Lake, Old Quarter",
+     "hours": 8,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2100,
+     "pvtPpInr": 3300,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "ha-noi:thang-long-water-puppet-show",
+     "name": "Thang Long water puppet show",
+     "hours": 2.5,
+     "tags": [
+      "culture",
+      "evening",
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 900,
+     "pvtPpInr": 1300,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "ha-noi:ninh-binh-hoa-lu-trang-an-boat-ride-mua-cave-with-lunch",
+     "name": "Ninh Binh — Hoa Lu, Trang An boat ride, Mua Cave, with lunch",
+     "hours": 8,
+     "tags": [
+      "nature",
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3300,
+     "pvtPpInr": 4800,
+     "rank": 3,
+     "source": "research"
+    }
+   ]
+  },
+  "ha-long-bay": {
+   "tours": [
+    {
+     "id": "ha-long-bay:ha-long-bay-day-cruise-with-lunch-sung-sot-cave-titop-island",
+     "name": "Ha Long Bay day cruise with lunch — Sung Sot Cave, Titop Island, kayaking",
+     "hours": 6,
+     "tags": [
+      "beach",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2800,
+     "pvtPpInr": 4200,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "ha-long-bay:lan-ha-bay-cat-ba-cruise-with-lunch",
+     "name": "Lan Ha Bay & Cat Ba cruise with lunch",
+     "hours": 8,
+     "tags": [
+      "beach",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3400,
+     "pvtPpInr": 4800,
+     "rank": 2,
+     "source": "research"
+    }
+   ]
+  },
+  "danang": {
+   "tours": [
+    {
+     "id": "danang:ba-na-hills-golden-bridge-with-buffet-lunch",
+     "name": "Ba Na Hills & Golden Bridge with buffet lunch",
+     "hours": 8,
+     "tags": [
+      "family",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4300,
+     "pvtPpInr": 5600,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "danang:hoi-an-ancient-town-evening-walk-lantern-boat",
+     "name": "Hoi An ancient town evening walk & lantern boat",
+     "hours": 4,
+     "tags": [
+      "culture",
+      "romantic",
+      "evening"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1800,
+     "pvtPpInr": 2700,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "danang:marble-mountains-son-tra-peninsula-lady-buddha",
+     "name": "Marble Mountains & Son Tra peninsula (Lady Buddha)",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1300,
+     "pvtPpInr": 2200,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "danang:my-son-sanctuary-half-day",
+     "name": "My Son Sanctuary half-day",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2300,
+     "pvtPpInr": 3200,
+     "rank": 4,
+     "source": "research"
+    }
+   ]
+  },
+  "hochiminh": {
+   "tours": [
+    {
+     "id": "hochiminh:ho-chi-minh-city-tour-reunification-palace-notre-dame-centra",
+     "name": "Ho Chi Minh City tour — Reunification Palace, Notre-Dame, Central Post Office, War Remnants Museum, Ben Thanh",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1600,
+     "pvtPpInr": 2600,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "hochiminh:cu-chi-tunnels-half-day",
+     "name": "Cu Chi Tunnels half-day",
+     "hours": 4,
+     "tags": [
+      "culture",
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1800,
+     "pvtPpInr": 2800,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "hochiminh:mekong-delta-full-day-my-tho-ben-tre-sampan-ride-with-lunch",
+     "name": "Mekong Delta full day — My Tho & Ben Tre, sampan ride, with lunch",
+     "hours": 8,
+     "tags": [
+      "nature",
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2600,
+     "pvtPpInr": 4000,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "hochiminh:saigon-river-dinner-cruise",
+     "name": "Saigon river dinner cruise",
+     "hours": 3,
+     "tags": [
+      "evening",
+      "romantic"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2300,
+     "pvtPpInr": 2900,
+     "rank": 4,
+     "source": "research"
+    }
+   ]
+  },
+  "mekong-delta": {
+   "tours": [
+    {
+     "id": "mekong-delta:mekong-floating-market-sampan-ride",
+     "name": "Mekong floating market & sampan ride",
+     "hours": 4,
+     "tags": [
+      "culture",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1600,
+     "pvtPpInr": 2500,
+     "rank": 1,
+     "source": "research"
+    }
+   ]
+  },
+  "phu-quoc": {
+   "tours": [
+    {
+     "id": "phu-quoc:south-islands-snorkelling-tour-by-canoe-with-lunch",
+     "name": "South islands snorkelling tour by canoe with lunch",
+     "hours": 8,
+     "tags": [
+      "beach"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2300,
+     "pvtPpInr": 3300,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "phu-quoc:vinwonders-vinpearl-safari-combo",
+     "name": "VinWonders & Vinpearl Safari combo",
+     "hours": 8,
+     "tags": [
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 6200,
+     "pvtPpInr": 7200,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "phu-quoc:hon-thom-cable-car-sun-world-aquatopia",
+     "name": "Hon Thom cable car & Sun World Aquatopia",
+     "hours": 6,
+     "tags": [
+      "family",
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3800,
+     "pvtPpInr": 4600,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "phu-quoc:sunset-town-kiss-bridge-evening",
+     "name": "Sunset Town & Kiss Bridge evening",
+     "hours": 3,
+     "tags": [
+      "romantic",
+      "evening"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 900,
+     "pvtPpInr": 1500,
+     "rank": 4,
+     "source": "research"
+    }
+   ]
+  },
+  "nathrang": {
+   "tours": [
+    {
+     "id": "nathrang:nha-trang-four-island-boat-tour-with-lunch",
+     "name": "Nha Trang four-island boat tour with lunch",
+     "hours": 8,
+     "tags": [
+      "beach"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1600,
+     "pvtPpInr": 2600,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "nathrang:vinwonders-nha-trang-1-day-ticket",
+     "name": "VinWonders Nha Trang 1-day ticket",
+     "hours": 8,
+     "tags": [
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 5800,
+     "pvtPpInr": 6600,
+     "rank": 2,
+     "source": "research"
+    }
+   ]
+  },
+  "sapa": {
+   "tours": [
+    {
+     "id": "sapa:cat-cat-lao-chai-village-trek",
+     "name": "Cat Cat & Lao Chai village trek",
+     "hours": 4,
+     "tags": [
+      "nature",
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1800,
+     "pvtPpInr": 2600,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "sapa:fansipan-cable-car-muong-hoa-valley",
+     "name": "Fansipan cable car & Muong Hoa valley",
+     "hours": 6,
+     "tags": [
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4200,
+     "pvtPpInr": 5000,
+     "rank": 2,
+     "source": "research"
+    }
+   ]
+  },
+  "dambulla": {
+   "tours": [
+    {
+     "id": "dambulla:sigiriya-rock-fortress",
+     "name": "Sigiriya Rock Fortress",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 3400,
+     "pvtPpInr": 3400,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "dambulla:dambulla-cave-temple",
+     "name": "Dambulla Cave Temple",
+     "hours": 2.5,
+     "tags": [
+      "culture"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1000,
+     "pvtPpInr": 1000,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "dambulla:minneriya-kaudulla-elephant-jeep-safari",
+     "name": "Minneriya / Kaudulla elephant jeep safari",
+     "hours": 4,
+     "tags": [
+      "nature",
+      "family"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 4200,
+     "pvtPpInr": 4200,
+     "rank": 3,
+     "source": "research"
+    }
+   ]
+  },
+  "kandy": {
+   "tours": [
+    {
+     "id": "kandy:temple-of-the-sacred-tooth-relic",
+     "name": "Temple of the Sacred Tooth Relic",
+     "hours": 2.5,
+     "tags": [
+      "culture"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1000,
+     "pvtPpInr": 1000,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "kandy:kandyan-cultural-dance-show",
+     "name": "Kandyan cultural dance show",
+     "hours": 2.5,
+     "tags": [
+      "culture",
+      "evening"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 650,
+     "pvtPpInr": 650,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "kandy:royal-botanical-gardens-peradeniya",
+     "name": "Royal Botanical Gardens, Peradeniya",
+     "hours": 2.5,
+     "tags": [
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 900,
+     "pvtPpInr": 900,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "kandy:pinnawala-elephant-orphanage",
+     "name": "Pinnawala Elephant Orphanage",
+     "hours": 2.5,
+     "tags": [
+      "family",
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 2600,
+     "pvtPpInr": 2600,
+     "rank": 4,
+     "source": "research"
+    }
+   ]
+  },
+  "nuwaraeliya": {
+   "tours": [
+    {
+     "id": "nuwaraeliya:tea-plantation-factory-visit-with-tasting",
+     "name": "Tea plantation & factory visit with tasting",
+     "hours": 2.5,
+     "tags": [
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 300,
+     "pvtPpInr": 300,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "nuwaraeliya:gregory-lake-victoria-park-little-england-town-walk",
+     "name": "Gregory Lake, Victoria Park & Little England town walk",
+     "hours": 2.5,
+     "tags": [
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 250,
+     "pvtPpInr": 250,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "nuwaraeliya:horton-plains-world-s-end-hike",
+     "name": "Horton Plains & World's End hike",
+     "hours": 8,
+     "tags": [
+      "nature",
+      "adventure"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 3200,
+     "pvtPpInr": 3200,
+     "rank": 3,
+     "source": "research"
+    }
+   ]
+  },
+  "bentota": {
+   "tours": [
+    {
+     "id": "bentota:madu-river-boat-safari",
+     "name": "Madu River boat safari",
+     "hours": 2.5,
+     "tags": [
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1500,
+     "pvtPpInr": 1500,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "bentota:kosgoda-turtle-hatchery",
+     "name": "Kosgoda turtle hatchery",
+     "hours": 2.5,
+     "tags": [
+      "family",
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 450,
+     "pvtPpInr": 450,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "bentota:bentota-water-sports",
+     "name": "Bentota water sports",
+     "hours": 2.5,
+     "tags": [
+      "adventure",
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 2500,
+     "pvtPpInr": 2500,
+     "rank": 3,
+     "source": "research"
+    }
+   ]
+  },
+  "colombo": {
+   "tours": [
+    {
+     "id": "colombo:colombo-city-tour-gangaramaya-temple-galle-face-independence",
+     "name": "Colombo city tour — Gangaramaya Temple, Galle Face, Independence Square, Pettah",
+     "hours": 4,
+     "tags": [
+      "culture",
+      "shopping"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 400,
+     "pvtPpInr": 400,
+     "rank": 1,
+     "source": "research"
+    }
+   ]
+  },
+  "mirissa": {
+   "tours": [
+    {
+     "id": "mirissa:whale-dolphin-watching-nov-apr",
+     "name": "Whale & dolphin watching (Nov–Apr)",
+     "hours": 4,
+     "tags": [
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 5500,
+     "pvtPpInr": 5500,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "mirissa:galle-fort-walk",
+     "name": "Galle Fort walk",
+     "hours": 2.5,
+     "tags": [
+      "culture"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 0,
+     "pvtPpInr": 0,
+     "rank": 2,
+     "source": "research"
+    }
+   ]
+  },
+  "yale": {
+   "tours": [
+    {
+     "id": "yale:yala-national-park-jeep-safari-half-day",
+     "name": "Yala National Park jeep safari (half day)",
+     "hours": 4,
+     "tags": [
+      "nature",
+      "family"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 5500,
+     "pvtPpInr": 5500,
+     "rank": 1,
+     "source": "research"
+    }
+   ]
+  },
+  "male": {
+   "tours": [
+    {
+     "id": "male:sandbank-picnic-snorkelling-trip",
+     "name": "Sandbank picnic & snorkelling trip",
+     "hours": 4,
+     "tags": [
+      "beach"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3500,
+     "pvtPpInr": 4500,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "male:sunset-dolphin-cruise",
+     "name": "Sunset dolphin cruise",
+     "hours": 3,
+     "tags": [
+      "romantic",
+      "evening"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3800,
+     "pvtPpInr": 4800,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "male:mal-city-tour-islamic-centre-fish-market-sultan-park",
+     "name": "Malé city tour — Islamic Centre, fish market, Sultan Park",
+     "hours": 2.5,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1200,
+     "pvtPpInr": 2000,
+     "rank": 3,
+     "source": "research"
+    }
+   ]
+  },
+  "maafushi": {
+   "tours": [
+    {
+     "id": "maafushi:turtle-reef-snorkelling-with-sandbank-visit",
+     "name": "Turtle & reef snorkelling with sandbank visit",
+     "hours": 4,
+     "tags": [
+      "beach"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3000,
+     "pvtPpInr": 4000,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "maafushi:sunset-dolphin-cruise",
+     "name": "Sunset dolphin cruise",
+     "hours": 3,
+     "tags": [
+      "romantic",
+      "evening"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3000,
+     "pvtPpInr": 4000,
+     "rank": 2,
+     "source": "research"
+    }
+   ]
+  },
+  "port-louis": {
+   "tours": [
+    {
+     "id": "port-louis:ile-aux-cerfs-full-day-speedboat-grse-waterfall-bbq-lunch",
+     "name": "Ile aux Cerfs full day — speedboat, GRSE waterfall, BBQ lunch",
+     "hours": 8,
+     "tags": [
+      "beach"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4600,
+     "pvtPpInr": 6800,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "port-louis:south-tour-chamarel-seven-coloured-earth-grand-bassin-trou-a",
+     "name": "South tour — Chamarel Seven Coloured Earth, Grand Bassin, Trou aux Cerfs, Black River Gorges",
+     "hours": 8,
+     "tags": [
+      "nature",
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3800,
+     "pvtPpInr": 5800,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "port-louis:north-tour-port-louis-caudan-waterfront-pamplemousses-garden",
+     "name": "North tour — Port Louis, Caudan Waterfront, Pamplemousses Garden, Fort Adelaide",
+     "hours": 8,
+     "tags": [
+      "culture",
+      "shopping"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3300,
+     "pvtPpInr": 5200,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "port-louis:catamaran-cruise-to-gabriel-island-with-bbq-lunch",
+     "name": "Catamaran cruise to Gabriel Island with BBQ lunch",
+     "hours": 8,
+     "tags": [
+      "beach",
+      "romantic"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 6500,
+     "pvtPpInr": 7800,
+     "rank": 4,
+     "source": "research"
+    },
+    {
+     "id": "port-louis:swim-with-dolphins-at-tamarin-bay",
+     "name": "Swim with dolphins at Tamarin Bay",
+     "hours": 4,
+     "tags": [
+      "nature",
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4500,
+     "pvtPpInr": 5800,
+     "rank": 5,
+     "source": "research"
+    },
+    {
+     "id": "port-louis:undersea-walk",
+     "name": "Undersea walk",
+     "hours": 2.5,
+     "tags": [
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 6000,
+     "pvtPpInr": 7000,
+     "rank": 6,
+     "source": "research"
+    }
+   ]
+  },
+  "moscow": {
+   "tours": [
+    {
+     "id": "moscow:moscow-city-tour-red-square-st-basil-s-gum-moscow-metro-stat",
+     "name": "Moscow city tour — Red Square, St Basil's, GUM, Moscow Metro stations, Sparrow Hills",
+     "hours": 8,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 6500,
+     "pvtPpInr": 9500,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "moscow:kremlin-cathedrals-armoury-chamber",
+     "name": "Kremlin cathedrals & Armoury Chamber",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 5800,
+     "pvtPpInr": 7800,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "moscow:moscow-river-cruise",
+     "name": "Moscow River cruise",
+     "hours": 3,
+     "tags": [
+      "romantic",
+      "evening"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2400,
+     "pvtPpInr": 3200,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "moscow:russian-folk-show-or-moscow-circus",
+     "name": "Russian folk show or Moscow Circus",
+     "hours": 3,
+     "tags": [
+      "culture",
+      "evening",
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4000,
+     "pvtPpInr": 5200,
+     "rank": 4,
+     "source": "research"
+    }
+   ]
+  },
+  "st-petersburg": {
+   "tours": [
+    {
+     "id": "st-petersburg:st-petersburg-city-tour-peter-and-paul-fortress",
+     "name": "St Petersburg city tour & Peter and Paul Fortress",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 5000,
+     "pvtPpInr": 7200,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "st-petersburg:hermitage-museum-guided-visit",
+     "name": "Hermitage Museum guided visit",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 5500,
+     "pvtPpInr": 7200,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "st-petersburg:peterhof-grand-palace-fountain-park",
+     "name": "Peterhof Grand Palace & fountain park",
+     "hours": 8,
+     "tags": [
+      "culture",
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 7500,
+     "pvtPpInr": 10200,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "st-petersburg:catherine-palace-amber-room-pushkin",
+     "name": "Catherine Palace & Amber Room, Pushkin",
+     "hours": 6,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 7000,
+     "pvtPpInr": 9500,
+     "rank": 4,
+     "source": "research"
+    },
+    {
+     "id": "st-petersburg:neva-river-canals-boat-trip",
+     "name": "Neva river & canals boat trip",
+     "hours": 2.5,
+     "tags": [
+      "romantic",
+      "evening"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2200,
+     "pvtPpInr": 3000,
+     "rank": 5,
+     "source": "research"
+    }
+   ]
+  },
+  "istanbul": {
+   "tours": [
+    {
+     "id": "istanbul:istanbul-old-city-full-day-hagia-sophia-blue-mosque-hippodro",
+     "name": "Istanbul old city full day — Hagia Sophia, Blue Mosque, Hippodrome, Topkapi Palace, Grand Bazaar",
+     "hours": 8,
+     "tags": [
+      "culture",
+      "shopping"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 6000,
+     "pvtPpInr": 9000,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "istanbul:bosphorus-cruise-spice-bazaar",
+     "name": "Bosphorus cruise & Spice Bazaar",
+     "hours": 4,
+     "tags": [
+      "culture",
+      "romantic"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3000,
+     "pvtPpInr": 4600,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "istanbul:turkish-night-dinner-show",
+     "name": "Turkish night dinner show",
+     "hours": 3,
+     "tags": [
+      "evening",
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4500,
+     "pvtPpInr": 5500,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "istanbul:galata-tower-istiklal-street",
+     "name": "Galata Tower & Istiklal Street",
+     "hours": 2.5,
+     "tags": [
+      "culture",
+      "shopping"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2500,
+     "pvtPpInr": 3600,
+     "rank": 4,
+     "source": "research"
+    },
+    {
+     "id": "istanbul:princes-islands-day-cruise",
+     "name": "Princes' Islands day cruise",
+     "hours": 8,
+     "tags": [
+      "beach",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4000,
+     "pvtPpInr": 5800,
+     "rank": 5,
+     "source": "research"
+    }
+   ]
+  },
+  "cappadocia": {
+   "tours": [
+    {
+     "id": "cappadocia:red-tour-goreme-open-air-museum-uchisar-castle-pasabag-avano",
+     "name": "Red tour — Goreme Open Air Museum, Uchisar Castle, Pasabag, Avanos pottery",
+     "hours": 8,
+     "tags": [
+      "culture",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4300,
+     "pvtPpInr": 6500,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "cappadocia:green-tour-derinkuyu-underground-city-ihlara-valley-walk-sel",
+     "name": "Green tour — Derinkuyu underground city, Ihlara Valley walk, Selime Monastery, with lunch",
+     "hours": 8,
+     "tags": [
+      "culture",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 4500,
+     "pvtPpInr": 6800,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "cappadocia:hot-air-balloon-flight-at-sunrise-standard-basket",
+     "name": "Hot-air balloon flight at sunrise (standard basket)",
+     "hours": 3,
+     "tags": [
+      "romantic",
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 17000,
+     "pvtPpInr": 19000,
+     "rank": 3,
+     "source": "research",
+     "autoPlan": false
+    },
+    {
+     "id": "cappadocia:sunset-atv-tour",
+     "name": "Sunset ATV tour",
+     "hours": 2.5,
+     "tags": [
+      "adventure"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3800,
+     "pvtPpInr": 4600,
+     "rank": 4,
+     "source": "research"
+    }
+   ]
+  },
+  "hong-kong": {
+   "tours": [
+    {
+     "id": "hong-kong:hong-kong-island-tour-victoria-peak-tram-aberdeen-repulse-ba",
+     "name": "Hong Kong island tour — Victoria Peak tram, Aberdeen, Repulse Bay, Stanley Market",
+     "hours": 4,
+     "tags": [
+      "culture",
+      "shopping"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3800,
+     "pvtPpInr": 5600,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "hong-kong:hong-kong-disneyland-1-day-ticket",
+     "name": "Hong Kong Disneyland 1-day ticket",
+     "hours": 8,
+     "tags": [
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 7800,
+     "pvtPpInr": 9200,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "hong-kong:lantau-ngong-ping-360-cable-car-big-buddha",
+     "name": "Lantau — Ngong Ping 360 cable car & Big Buddha",
+     "hours": 8,
+     "tags": [
+      "culture",
+      "nature"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 5200,
+     "pvtPpInr": 7000,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "hong-kong:ocean-park-1-day-ticket",
+     "name": "Ocean Park 1-day ticket",
+     "hours": 8,
+     "tags": [
+      "family"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 5600,
+     "pvtPpInr": 6800,
+     "rank": 4,
+     "source": "research"
+    },
+    {
+     "id": "hong-kong:symphony-of-lights-harbour-cruise",
+     "name": "Symphony of Lights harbour cruise",
+     "hours": 2.5,
+     "tags": [
+      "romantic",
+      "evening"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 2400,
+     "pvtPpInr": 3200,
+     "rank": 5,
+     "source": "research"
+    }
+   ]
+  },
+  "macau": {
+   "tours": [
+    {
+     "id": "macau:macau-city-tour-ruins-of-st-paul-s-senado-square-a-ma-temple",
+     "name": "Macau city tour — Ruins of St Paul's, Senado Square, A-Ma Temple, Macau Tower",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 3200,
+     "pvtPpInr": 4800,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "macau:the-venetian-cotai-strip-gondola-ride",
+     "name": "The Venetian & Cotai Strip gondola ride",
+     "hours": 2.5,
+     "tags": [
+      "romantic",
+      "shopping"
+     ],
+     "basis": "SIC",
+     "sicPpInr": 1300,
+     "pvtPpInr": 2200,
+     "rank": 2,
+     "source": "research"
+    }
+   ]
+  },
+  "port-blair": {
+   "tours": [
+    {
+     "id": "port-blair:cellular-jail-light-and-sound-show",
+     "name": "Cellular Jail & Light and Sound Show",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 330,
+     "pvtPpInr": 330,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "port-blair:ross-island-north-bay-coral-island-by-boat",
+     "name": "Ross Island & North Bay coral island by boat",
+     "hours": 8,
+     "tags": [
+      "beach",
+      "culture"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1500,
+     "pvtPpInr": 1500,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "port-blair:chidiya-tapu-munda-pahar-sunset",
+     "name": "Chidiya Tapu & Munda Pahar sunset",
+     "hours": 4,
+     "tags": [
+      "nature",
+      "romantic"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 100,
+     "pvtPpInr": 100,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "port-blair:samudrika-naval-marine-museum-anthropological-museum",
+     "name": "Samudrika Naval Marine Museum & Anthropological Museum",
+     "hours": 2.5,
+     "tags": [
+      "culture",
+      "family"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 200,
+     "pvtPpInr": 200,
+     "rank": 4,
+     "source": "research"
+    },
+    {
+     "id": "port-blair:corbyn-s-cove-beach",
+     "name": "Corbyn's Cove beach",
+     "hours": 2.5,
+     "tags": [
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 0,
+     "pvtPpInr": 0,
+     "rank": 5,
+     "source": "research"
+    }
+   ]
+  },
+  "baratang-island": {
+   "tours": [
+    {
+     "id": "baratang-island:baratang-day-trip-limestone-caves-mud-volcano-mangrove-creek",
+     "name": "Baratang day trip — limestone caves, mud volcano & mangrove creek by speedboat (jeep convoy permit)",
+     "hours": 10,
+     "tags": [
+      "nature",
+      "adventure"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1400,
+     "pvtPpInr": 1400,
+     "rank": 1,
+     "source": "research"
+    }
+   ]
+  },
+  "havelock-island": {
+   "tours": [
+    {
+     "id": "havelock-island:radhanagar-beach-sunset",
+     "name": "Radhanagar Beach sunset",
+     "hours": 4,
+     "tags": [
+      "beach",
+      "romantic"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 0,
+     "pvtPpInr": 0,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "havelock-island:elephant-beach-snorkelling-by-boat",
+     "name": "Elephant Beach snorkelling by boat",
+     "hours": 4,
+     "tags": [
+      "beach",
+      "adventure"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1500,
+     "pvtPpInr": 1500,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "havelock-island:kalapathar-beach",
+     "name": "Kalapathar Beach",
+     "hours": 2.5,
+     "tags": [
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 0,
+     "pvtPpInr": 0,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "havelock-island:try-scuba-dive-shore-dive-with-instructor",
+     "name": "Try scuba dive (shore dive with instructor)",
+     "hours": 4,
+     "tags": [
+      "adventure",
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 4500,
+     "pvtPpInr": 4500,
+     "rank": 6,
+     "autoPlan": false,
+     "source": "research"
+    }
+   ]
+  },
+  "neil-island": {
+   "tours": [
+    {
+     "id": "neil-island:natural-bridge-at-laxmanpur-sunset-point",
+     "name": "Natural Bridge at Laxmanpur & sunset point",
+     "hours": 2.5,
+     "tags": [
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 0,
+     "pvtPpInr": 0,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "neil-island:bharatpur-beach-glass-bottom-boat-ride",
+     "name": "Bharatpur Beach glass-bottom boat ride",
+     "hours": 2.5,
+     "tags": [
+      "beach",
+      "family"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 800,
+     "pvtPpInr": 800,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "neil-island:sitapur-beach-sunrise",
+     "name": "Sitapur Beach sunrise",
+     "hours": 2.5,
+     "tags": [
+      "beach",
+      "romantic"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 0,
+     "pvtPpInr": 0,
+     "rank": 3,
+     "source": "research"
+    }
+   ]
+  },
+  "agatti": {
+   "tours": [
+    {
+     "id": "agatti:agatti-lagoon-snorkelling",
+     "name": "Agatti lagoon snorkelling",
+     "hours": 2.5,
+     "tags": [
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1500,
+     "pvtPpInr": 1500,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "agatti:glass-bottom-boat-ride-over-the-reef",
+     "name": "Glass-bottom boat ride over the reef",
+     "hours": 2.5,
+     "tags": [
+      "beach",
+      "family"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 600,
+     "pvtPpInr": 600,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "agatti:day-trip-by-boat-to-bangaram-thinnakara-islands",
+     "name": "Day trip by boat to Bangaram & Thinnakara islands",
+     "hours": 8,
+     "tags": [
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 3500,
+     "pvtPpInr": 3500,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "agatti:kayaking-in-the-lagoon",
+     "name": "Kayaking in the lagoon",
+     "hours": 2.5,
+     "tags": [
+      "adventure",
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 500,
+     "pvtPpInr": 500,
+     "rank": 4,
+     "source": "research"
+    }
+   ]
+  },
+  "kavaratti": {
+   "tours": [
+    {
+     "id": "kavaratti:ujra-mosque-marine-aquarium",
+     "name": "Ujra Mosque & Marine Aquarium",
+     "hours": 2.5,
+     "tags": [
+      "culture",
+      "family"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 50,
+     "pvtPpInr": 50,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "kavaratti:glass-bottom-boat-snorkelling",
+     "name": "Glass-bottom boat & snorkelling",
+     "hours": 2.5,
+     "tags": [
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1000,
+     "pvtPpInr": 1000,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "kavaratti:kayaking-lagoon-water-sports",
+     "name": "Kayaking & lagoon water sports",
+     "hours": 2.5,
+     "tags": [
+      "adventure",
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 600,
+     "pvtPpInr": 600,
+     "rank": 3,
+     "source": "research"
+    }
+   ]
+  },
+  "bangaram": {
+   "tours": [
+    {
+     "id": "bangaram:bangaram-lagoon-snorkelling-island-walk",
+     "name": "Bangaram lagoon snorkelling & island walk",
+     "hours": 4,
+     "tags": [
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1500,
+     "pvtPpInr": 1500,
+     "rank": 1,
+     "source": "research"
+    }
+   ]
+  },
+  "kadmat": {
+   "tours": [
+    {
+     "id": "kadmat:kadmat-water-sports-centre-snorkelling-kayaking",
+     "name": "Kadmat water sports centre — snorkelling & kayaking",
+     "hours": 4,
+     "tags": [
+      "beach",
+      "adventure"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1500,
+     "pvtPpInr": 1500,
+     "rank": 1,
+     "source": "research"
+    }
+   ]
+  },
+  "minicoy": {
+   "tours": [
+    {
+     "id": "minicoy:minicoy-lighthouse-village-walk",
+     "name": "Minicoy lighthouse & village walk",
+     "hours": 2.5,
+     "tags": [
+      "culture"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 100,
+     "pvtPpInr": 100,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "minicoy:lagoon-snorkelling",
+     "name": "Lagoon snorkelling",
+     "hours": 2.5,
+     "tags": [
+      "beach"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 1000,
+     "pvtPpInr": 1000,
+     "rank": 2,
+     "source": "research"
+    }
+   ]
+  },
+  "bankura": {
+   "tours": [
+    {
+     "id": "bankura:bishnupur-terracotta-temples-rasmancha-shyam-rai-jor-bangla-",
+     "name": "Bishnupur terracotta temples — Rasmancha, Shyam Rai, Jor Bangla, Madan Mohan (with local guide)",
+     "hours": 4,
+     "tags": [
+      "culture"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 325,
+     "pvtPpInr": 325,
+     "rank": 1,
+     "source": "research"
+    },
+    {
+     "id": "bankura:mukutmanipur-dam-kangsabati-reservoir-boating",
+     "name": "Mukutmanipur dam & Kangsabati reservoir boating",
+     "hours": 4,
+     "tags": [
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 150,
+     "pvtPpInr": 150,
+     "rank": 2,
+     "source": "research"
+    },
+    {
+     "id": "bankura:panchmura-terracotta-village-baluchari-weaving",
+     "name": "Panchmura terracotta village & Baluchari weaving",
+     "hours": 2.5,
+     "tags": [
+      "culture",
+      "shopping"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 0,
+     "pvtPpInr": 0,
+     "rank": 3,
+     "source": "research"
+    },
+    {
+     "id": "bankura:susunia-hill-rock-inscription",
+     "name": "Susunia Hill & rock inscription",
+     "hours": 2.5,
+     "tags": [
+      "nature"
+     ],
+     "basis": "TKT",
+     "sicPpInr": 0,
+     "pvtPpInr": 0,
+     "rank": 4,
+     "source": "research"
+    }
+   ]
+  }
+ }
+}

@@ -138,6 +138,12 @@ export const QuoteRequest = z.object({
    */
   transportPreference: TransportPreference.default("balanced"),
   /**
+   * How land services are sold: SIC (seat-in-coach, shared tours and transfers) or PVT (private car and
+   * guide). "auto" follows DMC practice: shared for 3-4 star couples and small families, private at 5 star,
+   * on honeymoon and luxury trips, and for parties of five or more. See `resolveBasis` in dmc.ts.
+   */
+  transferBasis: z.enum(["auto", "SIC", "PVT"]).default("auto"),
+  /**
    * Per-leg mode override, keyed by the arriving place's id (each leg is
    * identified by where it lands, which is unique within one itinerary).
    */
@@ -435,6 +441,8 @@ export type Quotation = {
   request: QuoteRequest;
   /** The published package this quote was built from, when one matched. */
   referencePackage: { id: string; name: string; priceFromInr: number; matchRatio: number } | null;
+  /** The land-service basis the quote was priced on (resolved from `request.transferBasis`). */
+  serviceBasis?: "SIC" | "PVT";
   stays: PlaceStay[];
   days: PlannedDay[];
   lineItems: LineItem[];

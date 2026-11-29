@@ -16,6 +16,7 @@ import { bookendGateways } from "./gateway";
 import { isHillState } from "./entry";
 import { HILL_ROAD } from "./geo";
 import transportPatch from "../../../../content/transport-patch.json";
+import { dmcNights } from "./dmc";
 
 // ---------------------------------------------------------------------------
 // Reference package matching
@@ -115,7 +116,8 @@ export function allocateNights(
     const s = summaries.get(id);
     const suitability = styleScore(s, style) / 100; // 0..1
     const depth = Math.log2(1 + (s?.clusterCount ?? 0) + (s?.activityCount ?? 0) / 3);
-    const ideal = s?.idealNights ?? 2;
+    // An agent's standard nights for the stop, where we have them, beat the destination file's figure.
+    const ideal = dmcNights(id)?.[1] ?? s?.idealNights ?? 2;
     // Ideal nights dominates; suitability and depth modulate it.
     return Math.max(0.25, ideal * (0.6 + 0.5 * suitability) * (0.7 + 0.15 * depth));
   });
@@ -124,10 +126,17 @@ export function allocateNights(
   const raw = weights.map((w) => (w / totalWeight) * remaining);
 
   // Floor, then clamp to each place's documented range.
+  // One range per stop, used both to clamp and to balance. An agent's standard range (content/dmc/nights.json)
+  // beats the destination file's own where we have it, with two nights of slack above its maximum.
+  const rangeOf = (id: string) => {
+    const s = summaries.get(id);
+    const dmc = dmcNights(id);
+    const min = Math.max(1, dmc?.[0] ?? s?.minNights ?? 1);
+    const max = Math.max(min, dmc ? dmc[2] + 2 : (s?.maxNights ?? 99));
+    return { min, max };
+  };
   const floors = raw.map((v, i) => {
-    const s = summaries.get(auto[i]);
-    const min = Math.max(1, s?.minNights ?? 1);
-    const max = Math.max(min, s?.maxNights ?? 99);
+    const { min, max } = rangeOf(auto[i]);
     return Math.min(max, Math.max(min, Math.floor(v)));
   });
 
@@ -143,9 +152,7 @@ export function allocateNights(
   while (assigned !== remaining && guard++ < 1000) {
     let moved = false;
     for (const i of assigned < remaining ? order : [...order].reverse()) {
-      const s = summaries.get(auto[i]);
-      const min = Math.max(1, s?.minNights ?? 1);
-      const max = Math.max(min, s?.maxNights ?? 99);
+      const { min, max } = rangeOf(auto[i]);
       if (assigned < remaining && floors[i] < max) {
         floors[i]++;
         assigned++;
@@ -169,7 +176,8 @@ export function allocateNights(
         }
         if (assigned === remaining) break;
       }
-      if (assigned !== remaining) break;
+      // Keep relaxing until the total balances: one pass used to give up, so 14 nights over two stops whose
+      // ranges summed to 7 came back as a 9-night trip.
     }
   }
 
@@ -677,9 +685,27 @@ export function buildRouteLookup(
 
     const synthetic = synthesise(originId, destId, preference);
 
+    // A country-to-country row is authored once for every pair of places in the two countries, often with
+    // no journey time (which `collect` reads as 4 hours). Phuket to Singapore came out as a 4-hour bus.
+    // Re-time ground modes from the real distance between these two places, so a 1,500 km bus shows its
+    // real day and a half and the planner prefers the flight on its own.
+    const pa = approximatePoint(originId);
+    const pb = approximatePoint(destId);
+    const legKm = pa && pb ? Math.round(haversineKm(pa, pb)) : null;
+    const ground = new Set<TransportMode>(["bus", "shared_vehicle", "private_vehicle", "train"]);
+    const regionOfLeg = originCountry ? (regionOfCountry.get(originCountry) ?? "") : "";
+    const hasFlight = [...viaCountry, ...synthetic].some((h) => h.mode === "flight");
+    const saneCountry = viaCountry
+      .map((h) => {
+        if (!legKm || !ground.has(h.mode)) return h;
+        const realistic = deriveDurationMinutes(h.mode, legKm, regionOfLeg);
+        return h.minutes < realistic * 0.6 ? { ...h, minutes: realistic, distanceKm: legKm, estimated: true } : h;
+      });
+    void hasFlight; // a long ground leg stays on offer (a traveller may choose the Intercape bus); its real time ranks it last
+
     // Offer everything we found, best-first, so the traveller still gets a
     // choice of mode on a leg the source data never described.
-    const pool = [...(composed ? [composed] : []), ...viaCountry, ...synthetic];
+    const pool = [...(composed ? [composed] : []), ...saneCountry, ...synthetic];
     if (pool.length) {
       const byMode = new Map<string, RouteHit>();
       for (const hit of pool) {

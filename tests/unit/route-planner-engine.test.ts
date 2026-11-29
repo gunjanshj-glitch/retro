@@ -59,9 +59,11 @@ describe("route planner inside the quotation engine", () => {
       const current = plan.candidates.find((c) => c.id === plan.currentId)!;
       expect(q.stays.reduce((a, s) => a + s.nights, 0)).toBe(n);
       if (!current.returnVia) continue;
-      // The trip ends where it began: no open jaw, and the last stay is the stop it went back to.
+      // The last stay is the stop it went back to.
       expect(q.stays[q.stays.length - 1].placeId).toBe(current.returnVia);
-      expect(q.stays[0].placeId).toBe(q.stays[q.stays.length - 1].placeId);
+      // Going back to the first stop ends where it began: one return ticket, no open jaw. (Going back to a
+      // later stop, Phuket > Bangkok > Pattaya > Bangkok, flies home from the airport city, not the arrival one.)
+      if (current.returnVia !== q.stays[0].placeId) continue;
       expect(q.gateways?.arrival.iata).toBe(q.gateways?.departure.iata);
       expect(q.lineItems.filter((l) => l.component === "flight").every((l) => !/^Open-jaw/.test(l.label))).toBe(true);
     }
@@ -127,7 +129,9 @@ describe("route planner inside the quotation engine", () => {
 
   it("keeps the earlier sequencer when asked", () => {
     const q = quote(["paris", "amsterdam", "brussels"], 7, { routeMode: "classic" });
-    expect(shape(q)).toBe("amsterdam:2>brussels:3>paris:2");
+    // The classic order; the split follows the DMC-standard nights (content/dmc/nights.json).
+    expect(q.stays.map((s) => s.placeId)).toEqual(["amsterdam", "brussels", "paris"]);
+    expect(q.stays.reduce((a, s) => a + s.nights, 0)).toBe(7);
   });
 
   it("offers no plan for a single stop", () => {

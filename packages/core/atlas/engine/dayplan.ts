@@ -84,7 +84,17 @@ export function rankClusters(
       }
     }
 
-    return matches * 10 + c.attractions.length + ruleScore;
+    // A DMC tour carries its catalogue rank (1 = the must-do). Rank leads and the trip style nudges it, so a
+    // family sees Safari World before the dinner cruise and a honeymoon the other way round, but nobody is
+    // sold the twelfth-best show ahead of the island trip the destination is known for.
+    if (c.rank != null) {
+      const fit = (STYLE_TAGS[style] ?? []).some((t) => c.tags?.includes(t)) ? 25 : 0;
+      return 1000 - c.rank * 10 + fit + ruleScore;
+    }
+
+    // A stretch of malls or office towers is real, but never a day's headline.
+    const shoppingOnly = /\b(mall|shopping|commercial core|financial district|business district|retail)\b/i.test(c.name);
+    return matches * 10 + c.attractions.length + ruleScore - (shoppingOnly ? 15 : 0);
   };
 
   return [...clusters].sort((a, b) => score(b) - score(a));
@@ -97,6 +107,17 @@ export function rankClusters(
  * being able to drag an otherwise irrelevant cluster to the top of the list.
  */
 const RULE_BIAS_WEIGHT = 12;
+
+/** Tour tags that suit each trip style. */
+const STYLE_TAGS: Partial<Record<TripStyle, string[]>> = {
+  family: ["family"],
+  romantic: ["romantic", "beach"],
+  honeymoon: ["romantic", "beach"],
+  luxury: ["romantic"],
+  adventure: ["adventure"],
+  culture: ["culture"],
+  pilgrimage: ["culture"],
+};
 
 /**
  * Whether a rule's target names this cluster.
@@ -284,6 +305,8 @@ export function planDays(input: DayPlanInput): DayPlanResult {
   const lastVisit = new Map<string, number>();
   stays.forEach((s, i) => lastVisit.set(s.placeId, i));
   const planned = new Map<string, { available: Cluster[]; queue: Cluster[]; notChosen: Cluster[] }>();
+  /** Evening shows and cruises already planned at each stop. */
+  const eveningsAt = new Map<string, number>();
 
   for (let stayIndex = 0; stayIndex < stays.length; stayIndex++) {
     const stay = stays[stayIndex];
@@ -537,22 +560,55 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         used += cluster.durationHours;
       }
 
+      // A DMC tour day is built the way agents sell it: one daytime tour (two on a packed pace, never next
+      // to a full-day trip) plus at most one evening show or cruise, and the rest of the day at leisure. A
+      // full-day island trip is the whole of a full day whatever the pace, so on a full day it is allowed
+      // up to its own length; tours are never cut short into a "partial visit" like an area walk can be.
+      const isTour = (c: Cluster) => c.rank != null;
+      const placedTours: { evening: boolean; hours: number }[] = [];
+      const noteTour = (c: Cluster) => {
+        if (!isTour(c)) return;
+        const evening = !!c.tags?.includes("evening");
+        placedTours.push({ evening, hours: c.durationHours });
+        if (evening) eveningsAt.set(stay.placeId, (eveningsAt.get(stay.placeId) ?? 0) + 1);
+      };
+      const isEvening = (c: Cluster) => !!c.tags?.includes("evening");
+      const tourDaytimeMax = pace === "packed" ? 2 : 1;
+      const tourFits = (c: Cluster) => {
+        if (!isTour(c)) return used + c.durationHours <= allowanceFor(c);
+        if (c.rank! >= 900) return false; // add-on only, never planned on its own
+        if (kind === "departure") return false; // the last morning is check-out and the airport
+        const evenings = placedTours.filter((p) => p.evening).length;
+        const daytime = placedTours.filter((p) => !p.evening);
+        if (isEvening(c)) {
+          // One evening show or cruise a day, none on the night of departure, and about one per three nights
+          // at a stop: a Phuket stay is not three cabarets.
+          const allowed = Math.max(1, Math.ceil(stay.nights / 3)) + (pace === "packed" ? 1 : 0);
+          if (evenings > 0 || (eveningsAt.get(stay.placeId) ?? 0) >= allowed) return false;
+          return used + c.durationHours <= Math.max(allowanceFor(c), budget + 3);
+        }
+        if (daytime.length >= tourDaytimeMax || daytime.some((p) => p.hours >= 7) || (daytime.length && c.durationHours >= 7)) return false;
+        const room = kind === "full" ? Math.max(allowanceFor(c), Math.min(c.durationHours, 10)) : allowanceFor(c);
+        return used + c.durationHours <= room + 1e-9;
+      };
+
       // Best-first packing: take the highest-ranked cluster that still fits.
       let guard = 0;
       while (queue.length && guard++ < 50) {
         const index = queue.findIndex(
-          (c) => !reservedForAnotherDay(c, dayNumber) && used + c.durationHours <= allowanceFor(c),
+          (c) => !reservedForAnotherDay(c, dayNumber) && tourFits(c),
         );
         if (index < 0) break;
         const [cluster] = queue.splice(index, 1);
         placed.push({ ...toActivity(cluster, (c) => priceLookup(stay.placeId, c)), slot: placed.length });
         used += cluster.durationHours;
+        noteTour(cluster);
       }
 
       // A full-day cluster never fits a relaxed day with young children, but
       // dropping it entirely would leave the traveller with an empty itinerary.
       // Shorten the visit instead, which is what an agent actually does.
-      const partialIndex = queue.findIndex((c) => !reservedForAnotherDay(c, dayNumber));
+      const partialIndex = queue.findIndex((c) => !reservedForAnotherDay(c, dayNumber) && !isTour(c));
       if (!placed.length && partialIndex >= 0 && budget >= DAY.minPartialVisitHours) {
         const [cluster] = queue.splice(partialIndex, 1);
         const hours = Math.min(cluster.durationHours, Math.max(DAY.minPartialVisitHours, allowanceFor(cluster)));
