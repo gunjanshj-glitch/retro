@@ -1,0 +1,21 @@
+{
+  "_comment": "Hand-placed coordinates for map pins that scripts/etl/sync-pins.ts adds for places in input_files/travel_agency_dataset.json with no pin yet. Used before the geocode cache, because a geocoder puts a region or a twin-park name in the wrong spot. Add an entry here when sync-pins reports a place it cannot place.",
+  "coords": {
+    "Aswan": { "lat": 24.089, "lng": 32.9, "note": "Aswan town, Corniche" },
+    "Hurghada": { "lat": 27.258, "lng": 33.812, "note": "Hurghada town" },
+    "Suncity": { "lat": 25.335, "lng": 27.093, "note": "Sun City resort, beside Pilanesberg" },
+    "Bandhavgarh & Kanha": { "lat": 23.722, "lng": 80.961, "note": "Bandhavgarh (Tala gate); Kanha is a second base 200 km south, both reached from Jabalpur" },
+    "Chopta Valley": { "lat": 30.487, "lng": 79.212, "note": "Chopta meadow, Tungnath trailhead" },
+    "Garhwal Range": { "lat": 30.556, "lng": 79.564, "note": "Joshimath, the gateway to the Garhwal Himalaya; planned from Auli" },
+    "Kainchi Dham": { "lat": 29.425, "lng": 79.519, "note": "Neem Karoli Baba ashram on the Nainital-Almora road" },
+    "Panjtarni": { "lat": 34.187, "lng": 75.495, "note": "Amarnath trail camp below the holy cave" },
+    "Jalgaon & Dhule": { "lat": 21.008, "lng": 75.563, "note": "Jalgaon, the base for Ajanta" },
+    "Ranchi": { "lat": 23.344, "lng": 85.31 },
+    "Deoghar": { "lat": 24.483, "lng": 86.696, "note": "Baidyanath Dham" },
+    "Hazaribagh": { "lat": 23.993, "lng": 85.364 }
+  },
+  "_sameAs": "Two master spellings of one place. The second name's pin stands for both, so the map never shows two pins on one valley; the engine plans the first as the second (content/dmc/transfers.json excursionPlaces).",
+  "sameAs": {
+    "Lalab Valley": "Lolab Valley"
+  }
+}

@@ -305,6 +305,7 @@ export function buildSupplement(
       activities,
       purposeActivities: [],
       clusters,
+      clusterPrices: {},
       guidance: [],
       decisionRules: [],
     };

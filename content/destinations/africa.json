@@ -335,6 +335,26 @@
         "lng": 22.201,
         "type": "city",
         "group": 5
+      },
+      {
+        "name": "Aswan",
+        "lat": 24.089,
+        "lng": 32.9,
+        "type": "city"
+      },
+      {
+        "name": "Hurghada",
+        "lat": 27.258,
+        "lng": 33.812,
+        "type": "city",
+        "group": 1
+      },
+      {
+        "name": "Suncity",
+        "lat": 25.335,
+        "lng": 27.093,
+        "type": "city",
+        "group": 5
       }
     ]
   }

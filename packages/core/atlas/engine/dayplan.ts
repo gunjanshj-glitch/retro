@@ -135,6 +135,14 @@ function tokenMatchesCluster(token: string, haystack: string): boolean {
 }
 
 /** A cluster rendered as a plannable, priceable activity. */
+/** A beach, island or backwater stop that its file rates highly for relaxation: a day at leisure there is planned. */
+export function isLeisureStop(bundle: DestinationBundle | undefined): boolean {
+  if (!bundle?.destination) return false;
+  const types = bundle.destination.destinationTypes.join(" ");
+  const relaxation = bundle.suitability.find((s) => /^relaxation$/i.test(s.category.trim()))?.score ?? 0;
+  return /BEACH|ISLAND|BACKWATER|LAGOON|ATOLL/i.test(types) && relaxation >= 75;
+}
+
 function toActivity(cluster: Cluster, priceLookup: (cluster: Cluster) => { code: string | null; price: number }): PlannedActivity {
   const { code, price } = priceLookup(cluster);
   return {
@@ -307,6 +315,8 @@ export function planDays(input: DayPlanInput): DayPlanResult {
   const planned = new Map<string, { available: Cluster[]; queue: Cluster[]; notChosen: Cluster[] }>();
   /** Evening shows and cruises already planned at each stop. */
   const eveningsAt = new Map<string, number>();
+  /** Leisure days already given at each beach or island stop. */
+  const leisureDaysAt = new Map<string, number>();
 
   for (let stayIndex = 0; stayIndex < stays.length; stayIndex++) {
     const stay = stays[stayIndex];
@@ -669,6 +679,14 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       // (arrival/transfer/departure) — the stay is longer than there is
       // content to fill at this pace. Flagged as `isFreeDay` rather than left
       // as a silent gap, so the caller can warn the traveller about it.
+      // At a beach or island stop a spare day is the holiday itself (agents sell "day at leisure" in the Maldives
+      // or Goa on purpose), so up to half its nights are planned as leisure days rather than flagged as free.
+      // Beyond that, or anywhere else, the stay really is longer than its outings and the traveller is warned.
+      const leisure = !placed.length && !notes.length && isLeisureStop(bundle) && (leisureDaysAt.get(stay.placeId) ?? 0) < Math.max(1, Math.floor(stay.nights / 2));
+      if (leisure) {
+        leisureDaysAt.set(stay.placeId, (leisureDaysAt.get(stay.placeId) ?? 0) + 1);
+        notes.push(`Day at leisure in ${stay.placeName}: the beach, the pool and the resort at your own pace`);
+      }
       const isFreeDay = !placed.length && !notes.length;
       if (isFreeDay) notes.push("Free day at leisure");
 

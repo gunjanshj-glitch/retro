@@ -155,6 +155,32 @@ export function useQuotation(request: QuoteRequest, enabled = true, options: Quo
     }
   }, [core, routes, visaRules, bundles, bundlesReady, request, enabled, fx, learned]);
 
+  // The engine can add a stop the traveller did not pick: an overnight at the gateway before the flight home
+  // (Manali -> a night in Chandigarh), or the hub an attraction is planned from. Load those too, so their days
+  // get outings instead of showing as free days. The loaded set only grows, so this settles after one pass.
+  const extraSlugs = useMemo(
+    () =>
+      core && baseQuote
+        ? [...new Set(baseQuote.stays.map((s) => core.places.find((p) => p.id === s.placeId)?.slug))]
+            .filter((slug): slug is string => Boolean(slug) && !loaded.slugs.has(slug!))
+        : [],
+    [core, baseQuote, loaded.slugs],
+  );
+  const extraKey = extraSlugs.join(",");
+  useEffect(() => {
+    if (!extraSlugs.length) return;
+    let cancelled = false;
+    loadDestinations(extraSlugs).then((more) => {
+      if (cancelled) return;
+      setLoaded((prev) => ({ slugs: new Set([...prev.slugs, ...extraSlugs]), bundles: new Map([...prev.bundles, ...more]) }));
+    });
+    return () => {
+      cancelled = true;
+    };
+    // extraKey stands for extraSlugs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [extraKey]);
+
   // Everything the hotel and flight searches depend on. Live prices never feed
   // back into it (stays and rooms do not move with price), so the second pass
   // cannot loop.

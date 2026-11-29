@@ -1333,8 +1333,8 @@
       },
       {
         "name": "Losar",
-        "lat": 34.706,
-        "lng": 74.651,
+        "lat": 32.437,
+        "lng": 77.749,
         "type": "city",
         "group": 10,
         "country": "Himachal Pradesh Cluster 2"
@@ -1965,8 +1965,8 @@
       },
       {
         "name": "Mandu",
-        "lat": 23.798,
-        "lng": 85.526,
+        "lat": 22.366,
+        "lng": 75.39,
         "type": "city",
         "group": 23,
         "country": "Madhya Pradesh"
@@ -2514,6 +2514,75 @@
         "type": "city",
         "group": 29,
         "country": "Meghalaya"
+      },
+      {
+        "name": "Kainchi Dham",
+        "lat": 29.425,
+        "lng": 79.519,
+        "type": "city",
+        "group": 11,
+        "country": "Uttarakhand Cluster 1"
+      },
+      {
+        "name": "Chopta Valley",
+        "lat": 30.487,
+        "lng": 79.212,
+        "type": "city",
+        "group": 11,
+        "country": "Uttarakhand Cluster 1"
+      },
+      {
+        "name": "Garhwal Range",
+        "lat": 30.556,
+        "lng": 79.564,
+        "type": "city",
+        "group": 13,
+        "country": "Uttarakhand Cluster 3"
+      },
+      {
+        "name": "Panjtarni",
+        "lat": 34.187,
+        "lng": 75.495,
+        "type": "city",
+        "group": 14,
+        "country": "Kashmir"
+      },
+      {
+        "name": "Jalgaon & Dhule",
+        "lat": 21.008,
+        "lng": 75.563,
+        "type": "city",
+        "group": 19,
+        "country": "Maharashtra"
+      },
+      {
+        "name": "Bandhavgarh & Kanha",
+        "lat": 23.722,
+        "lng": 80.961,
+        "type": "city",
+        "group": 23,
+        "country": "Madhya Pradesh"
+      },
+      {
+        "name": "Ranchi",
+        "lat": 23.344,
+        "lng": 85.31,
+        "type": "city",
+        "country": "Jharkhand"
+      },
+      {
+        "name": "Deoghar",
+        "lat": 24.483,
+        "lng": 86.696,
+        "type": "city",
+        "country": "Jharkhand"
+      },
+      {
+        "name": "Hazaribagh",
+        "lat": 23.993,
+        "lng": 85.364,
+        "type": "city",
+        "country": "Jharkhand"
       }
     ]
   }

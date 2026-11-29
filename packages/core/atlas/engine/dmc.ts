@@ -71,8 +71,16 @@ const T = transfers as unknown as {
   countries: Record<string, CountryRates>;
   places: Record<string, Partial<CountryRates>>;
   intercity: Intercity[];
-  excursionPlaces: Record<string, { hub: string; tourMatch: string | null }>;
+  excursionPlaces: Record<string, ExcursionRow>;
 };
+/**
+ * hub: the stop it is planned from. tourMatch: text that finds the hub's DMC tour to pin. cluster: a destination-file
+ * outing id at the hub to pin when there is no tour. note: what the traveller is told, when "a day out from" is the
+ * wrong words (a suburb, a resort, a trail pass).
+ */
+type ExcursionRow = { hub: string; tourMatch: string | null; cluster?: string; note?: string; outing?: ExcursionOuting };
+/** An outing added at the hub when neither a tour nor a destination-file outing covers the attraction. */
+export type ExcursionOuting = { title: string; hours: number; pricePerPersonInr: number };
 const NIGHTS = (nightsTable as unknown as { nights: Record<string, [number, number, number]> }).nights;
 
 export const DMC_TOUR_PREFIX = "dmc:";
@@ -247,12 +255,17 @@ export function dmcNights(placeId: string): [number, number, number] | null {
  * A catalogue place that is really one attraction beside a hub city. Selecting
  * it means "include this outing", not "book a hotel there".
  */
-export function excursionOf(placeId: string): { hub: string; tour: DmcTour | null } | null {
+export function excursionOf(placeId: string): { hub: string; tour: DmcTour | null; cluster: string | null; note: string | null; outing: ExcursionOuting | null } | null {
   const row = T.excursionPlaces[placeId];
   if (!row) return null;
   const match = row.tourMatch?.toLowerCase();
   const tour = match ? (dmcTours(row.hub).find((t) => t.name.toLowerCase().includes(match)) ?? null) : null;
-  return { hub: row.hub, tour };
+  return { hub: row.hub, tour, cluster: row.cluster ?? null, note: row.note ?? null, outing: row.outing ?? null };
+}
+
+/** Every place that is planned from another stop, for coverage checks. */
+export function excursionPlaceIds(): string[] {
+  return Object.keys(T.excursionPlaces);
 }
 
 /**

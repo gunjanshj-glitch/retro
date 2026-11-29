@@ -1,205 +1,152 @@
 /**
- * Which places a traveller can pick but the planner has little or nothing to plan with, written to
- * docs/missing-destination-data.md so the list can be worked through and re-checked after each batch of files.
+ * Where every place's planning and pricing data comes from, and what data the agency still needs to supply,
+ * written to docs/missing-destination-data.md.
  *
  *   npm run build-atlas && npm run destination-gaps
  *
- * A place is in one of four states:
- *   - complete:          a destination file (input_files/Destination Files markdown) and priced outings.
- *   - file, no prices:   the file plans the days, but its outings are charged at an estimate (build.ts).
- *   - prices, no file:   outings are priced, but there are no season scores, style ratings or nights guidance.
- *   - empty:             neither. Every day there is a free day, and this is what this report is for.
- *
- * Empty places are then sorted by what to do about them: some are not somewhere anyone stays (a theme park,
- * a mountain pass, a camp on a pilgrimage trail) and belong inside another place as an outing, not in a file
- * of their own. The rest are ranked by how often an Indian agency would actually sell them.
+ * Every place plans and quotes (tests/unit/all-locations.test.ts proves it). What differs is how good the data
+ * behind it is:
+ *   - agency file:       the agency's own destination file (input_files/Destination Files markdown).
+ *   - researched file:   a file researched in content/destinations-research, to be replaced by an agency file
+ *                        whenever one is written (the agency's file always wins).
+ *   - Europe city set:   the authored city data in content/europe-cities.
+ *   - planned elsewhere: an attraction, pass, suburb or resort that is planned from another stop.
+ *   - supplier tours:    no file, but the DMC tour catalogue plans the days.
+ *   - generic plan:      nothing yet: a guided tour and a day excursion at estimated prices. Should be none; a place
+ *                        added to the master later lands here until it is researched.
+ * Prices are graded separately: supplier rates (the rate sheet or the agency workbook) or estimates.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import type { CoreBundle, DestinationBundle } from "@retro/core/atlas/schema";
-import { tourClusters } from "@retro/core/atlas/engine/dmc";
+import type { CoreBundle, DestinationBundle, Place } from "@retro/core/atlas/schema";
+import { dmcHotelRate, excursionOf, hasDmcTours } from "@retro/core/atlas/engine/dmc";
+import { parseDestinations } from "./parse-destinations";
 
 const OUT = "docs/missing-destination-data.md";
 const core = JSON.parse(readFileSync(path.join("public", "atlas", "core.json"), "utf8")) as CoreBundle;
+const aliases = JSON.parse(readFileSync("content/place-aliases.json", "utf8")) as Record<string, string>;
+const places = core.places as unknown as Place[];
 
-/** Not a stay: an attraction, a pass, a trail camp or a hotel. The value is the stop it belongs to. */
-const NOT_A_STAY: Record<string, string> = {
-  "universal-studios": "Singapore (outing)",
-  "garden-by-bay": "Singapore (outing)",
-  "marina-bay-sands": "Singapore (outing, or a hotel choice)",
-  "night-safari": "Singapore (outing)",
-  "river-safari": "Singapore (outing)",
-  "vallee-de-mai": "Praslin Island (outing)",
-  "anse-lazio": "Praslin Island (outing)",
-  "beau-vallon": "Mahe Island (beach area, hotel zone)",
-  chamouny: "South Islands, Mauritius (outing)",
-  suncity: "Pilanesberg (resort inside it)",
-  "garden-route": "A road trip through Knysna and Oudtshoorn, not a stop",
-  kerung: "Kailash Mansarovar yatra (route night)",
-  saga: "Kailash Mansarovar yatra (route night)",
-  darchen: "Kailash Mansarovar yatra (base camp)",
-  dirapuk: "Kailash Mansarovar yatra (kora camp)",
-  "dolma-la-pass": "Kailash Mansarovar yatra (kora pass)",
-  zuthulphuk: "Kailash Mansarovar yatra (kora camp)",
-  panjtarni: "Amarnath yatra (trail camp)",
-  "khardong-la-pass": "Leh to Nubra drive (stop on the way)",
-  "sinthan-top": "Pahalgam or Daksum (day drive)",
-  "kuari-pass": "Auli (trek)",
-  "garhwal-range": "A region, not a place",
-  "mt-nebo": "Amman or Madaba (outing)",
-  "baptism-site": "Dead Sea (outing)",
-  jerash: "Amman (day trip)",
-  ajloun: "Amman (day trip)",
-  byzantium: "Istanbul (historic name for the same city)",
-  golgulsa: "Gyeongju (temple outing)",
-  "kawasan-waterfalls": "Cebu (day trip)",
-  "banteay-srey": "Siem Reap / Angkor (outing)",
-  "qasr-al-sarab": "Abu Dhabi (desert resort: a hotel choice)",
-  "babal-shams": "Dubai (desert resort: a hotel choice)",
-  palawan: "A province: the stays are Puerto Princesa and El Nido",
-  "absheron-peninsula": "Baku (day trip)",
-  "ross-island": "Port Blair (outing)",
-  clonmacnoise: "Dublin (day trip)",
-  "philip-island": "Melbourne (day trip)",
-  "dudhsagar-falls": "South Goa (day trip)",
-  "old-goa": "Panaji (outing)",
-  mawlynnong: "Shillong or Cherrapunji (day trip)",
-  dawki: "Shillong (day trip)",
-  howrah: "Kolkata (same city)",
-  "thane-and-navi-mumbai": "Mumbai (suburb)",
-  "pimpri-chinchwad": "Pune (suburb)",
-  "lalab-valley": "Duplicate of Lolab Valley (spelling drift)",
-};
-
-/** Sells often: these are the files worth writing first. */
-const HIGH = new Set([
-  "north-goa", "south-goa", "udaipur", "gulmarg", "sonmarg", "pangong-lake", "hunder", "cherrapunji",
-  "khajuraho", "chhatrapati-sambhajinagar", "ajmer-and-pushkar", "mount-abu", "bikaner", "dhordo", "bhuj",
-  "auli", "ujjain", "bhubaneswar", "rotorua", "christchurch", "gold-coast", "cairns", "brisbane", "nadi",
-  "luang-prabang", "vang-vieng", "antalya", "pamukkale", "dead-sea", "sharjah", "ras-al-khaimah", "xian",
-  "puerto-princesa", "wahiba-sands", "nizwa-and-misfah-village", "aswan", "hurghada", "knysna", "inverness",
-  "sicily", "kazan", "irkutsk", "madaba", "panaji",
-]);
-
-/** Business, industrial or transit towns: little leisure demand. A short file, or leave them off the map. */
-const LOW = new Set([
-  "vijayawada", "guntur", "nellore", "kurnool", "warangal", "nizamabad", "karimnagar", "kanpur", "nagpur",
-  "amravati", "akola", "jalgaon-and-dhule", "surat", "vadodara", "rajkot", "gandhinagar", "bhilai", "bilaspur",
-  "korba", "raigarh", "ambikapur", "cuttack", "rourkela", "berhampur", "sambalpur", "balasore", "durgapur",
-  "bardhaman", "malda", "haldia", "kharagpur", "midnapore", "bangaon", "singtam", "rangpo", "dharchula",
-  "novosibirsk", "krasnoyarsk", "chita", "khabarovsk", "yekaterinburg", "ulan-ude", "lautoka", "nausori",
-  "barka", "aberdeen", "dundee", "kota", "siliguri", "hazaribagh",
-]);
-
-/** The marker files the map draws pins from: a place without one cannot be clicked on the map. */
-const onMap = new Set<string>();
-for (const f of ["africa", "east-asia", "eurasia-cis", "europe", "india", "middle-east", "oceania", "russia", "south-asia", "south-east-asia"]) {
-  const file = path.join("public", "maps", `${f}.markers.json`);
+const agency = parseDestinations("input_files/Destination Files markdown", places, aliases).byPlaceId;
+const researched = parseDestinations("content/destinations-research", places, aliases).byPlaceId;
+const europeIds = new Set<string>();
+for (const f of ["a-western", "b-central", "c-nordic", "d-isles-italy", "e-south"]) {
+  const file = path.join("content", "europe-cities", `${f}.json`);
   if (!existsSync(file)) continue;
-  for (const m of (JSON.parse(readFileSync(file, "utf8")) as { markers: { name: string }[] }).markers) onMap.add(m.name.toLowerCase());
+  const raw = JSON.parse(readFileSync(file, "utf8")) as { cities?: { name: string }[] } | { name: string }[];
+  for (const c of Array.isArray(raw) ? raw : (raw.cities ?? [])) {
+    const p = core.places.find((x) => x.name.toLowerCase() === c.name.toLowerCase());
+    if (p) europeIds.add(p.id);
+  }
 }
+const supplementNames = new Set(
+  existsSync("content/destinations-research/_supplements")
+    ? (require("node:fs") as typeof import("node:fs")).readdirSync("content/destinations-research/_supplements").map((f) => f.replace(/\.md$/i, "").toLowerCase())
+    : [],
+);
 
 const country = new Map(core.countries.map((c) => [c.id, c]));
-const region = new Map(core.regions.map((r) => [r.id, r.name]));
-const state = new Map(core.states.map((s) => [s.id, s.name]));
+const regionName = new Map(core.regions.map((r) => [r.id, r.name]));
+const stateName = new Map(core.states.map((s) => [s.id, s.name]));
+const workbookHotel = new Set(core.hotelRates.filter((r) => r.source === "workbook").map((r) => r.placeId));
 
-type Row = { id: string; name: string; where: string; region: string; onMap: boolean; outings: number };
-const empty: Row[] = [];
-const fileNoPrices: Row[] = [];
-const pricesNoFile: Row[] = [];
+type Source = "agency file" | "researched file" | "Europe city set" | "planned elsewhere" | "supplier tours" | "generic plan";
+type Row = { id: string; name: string; where: string; region: string; source: Source; outingPrices: "supplier" | "estimated" | "n/a"; hotels: "supplier" | "estimated" };
+const rows: Row[] = [];
 
 for (const p of core.places) {
   const file = path.join("public", "atlas", "destinations", `${p.slug}.json`);
   const bundle = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as DestinationBundle) : null;
-  const tours = tourClusters(p.id).length;
-  const outings = (bundle?.clusters.length ?? 0) + tours;
+  const generic = !!bundle?.clusters.some((c) => c.id.includes(":generic-"));
+  const source: Source = excursionOf(p.id)
+    ? "planned elsewhere"
+    : agency.has(p.id)
+      ? "agency file"
+      : researched.has(p.id)
+        ? "researched file"
+        : europeIds.has(p.id) || (bundle?.clusters.length && !generic)
+          ? "Europe city set"
+          : hasDmcTours(p.id)
+            ? "supplier tours"
+            : "generic plan";
   const c = country.get(p.countryId);
-  const row: Row = {
+  const supplierOutings = hasDmcTours(p.id) || !!bundle?.activityRates.some((r) => r.source === "workbook" && r.inr > 0);
+  rows.push({
     id: p.id,
     name: p.name,
-    where: [p.stateId ? state.get(p.stateId) : null, c?.name].filter(Boolean).join(", "),
-    region: region.get(c?.regionId ?? "") ?? "Other",
-    onMap: onMap.has(p.name.toLowerCase()),
-    outings,
-  };
-  if (!p.hasContent && outings === 0) empty.push(row);
-  else if (!p.hasContent) pricesNoFile.push(row);
-  else if (!tours && bundle && bundle.activityRates.length && bundle.activityRates.every((r) => r.source === "estimated" && r.unit === "per person")) fileNoPrices.push(row);
+    where: [p.stateId ? stateName.get(p.stateId) : null, c?.name].filter(Boolean).join(", "),
+    region: regionName.get(c?.regionId ?? "") ?? "Other",
+    source,
+    outingPrices: source === "planned elsewhere" ? "n/a" : supplierOutings ? "supplier" : "estimated",
+    hotels: workbookHotel.has(p.id) || dmcHotelRate(p.id, null, "3 Star") != null || dmcHotelRate(p.id, p.countryId, "3 Star") != null ? "supplier" : "estimated",
+  });
 }
 
-const fold = empty.filter((r) => NOT_A_STAY[r.id]);
-const stays = empty.filter((r) => !NOT_A_STAY[r.id]);
-const priority = (r: Row) => (HIGH.has(r.id) ? "High" : LOW.has(r.id) ? "Low" : "Medium");
-const byRegion = (rows: Row[]) => {
+const count = (f: (r: Row) => boolean) => rows.filter(f).length;
+const byRegion = (list: Row[]) => {
   const out = new Map<string, Row[]>();
-  for (const r of [...rows].sort((a, b) => a.region.localeCompare(b.region) || a.where.localeCompare(b.where) || a.name.localeCompare(b.name))) {
+  for (const r of [...list].sort((a, b) => a.region.localeCompare(b.region) || a.where.localeCompare(b.where) || a.name.localeCompare(b.name))) {
     out.set(r.region, [...(out.get(r.region) ?? []), r]);
   }
   return out;
 };
-
 const lines: string[] = [];
 const push = (...l: string[]) => lines.push(...l);
-const counts = { High: 0, Medium: 0, Low: 0 } as Record<string, number>;
-for (const r of stays) counts[priority(r)]++;
+const sources: Source[] = ["agency file", "researched file", "Europe city set", "supplier tours", "planned elsewhere", "generic plan"];
 
 push(
-  "# Places with missing destination data",
+  "# Destination data: coverage and what is still needed",
   "",
-  `Generated by \`npm run destination-gaps\` on ${new Date().toISOString().slice(0, 10)} from the built atlas. Do not edit by hand: add the files, rebuild, and run it again.`,
+  `Generated by \`npm run destination-gaps\` on ${new Date().toISOString().slice(0, 10)}. Do not edit by hand.`,
   "",
-  "| State | Places | What the traveller sees |",
+  `**Every one of the ${core.places.length} places plans a full itinerary and prices a quotation.** \`tests/unit/all-locations.test.ts\` quotes each one on its own and fails the build if any place has a free day, a ₹0 hotel or no priced outing, or if any place in the master list has no map pin.`,
+  "",
+  "## Where each place's itinerary comes from",
+  "",
+  "| Source | Places | Meaning |",
   "| --- | ---: | --- |",
-  `| Complete | ${core.places.length - empty.length - pricesNoFile.length - fileNoPrices.length} | A planned day for every night, priced. |`,
-  `| Empty: a real stay | ${stays.length} | Every day at the stop is a red "free day". **Needs a destination file and prices.** |`,
-  `| Empty: not a stay | ${fold.length} | Same, but a file is the wrong fix: make it an outing of the stop it belongs to. |`,
-  `| Prices, no file | ${pricesNoFile.length} | Days are planned from the price list, but there is no season hint, "Best for" or nights guidance. |`,
-  `| File, no prices | ${fileNoPrices.length} | Days are planned; outings are charged at the country's typical ticket, marked as estimated. |`,
+  `| Agency file | ${count((r) => r.source === "agency file")} | Your destination file in \`input_files/Destination Files markdown\`. |`,
+  `| Researched file | ${count((r) => r.source === "researched file")} | Researched and written in \`content/destinations-research\` in your template. Your own file replaces it the moment you add one with the same name. |`,
+  `| Europe city set | ${count((r) => r.source === "Europe city set")} | Authored city data in \`content/europe-cities\`. |`,
+  `| Supplier tours | ${count((r) => r.source === "supplier tours")} | No file; the days are planned from the DMC tour list. |`,
+  `| Planned from another stop | ${count((r) => r.source === "planned elsewhere")} | An attraction, pass, suburb or resort: selecting it plans the right stop and tells the traveller why (table below). |`,
+  `| Generic plan | ${count((r) => r.source === "generic plan")} | Nothing yet: a guided tour and a day excursion at estimated prices. A place added to the master later lands here until it is researched. |`,
   "",
-  `Of the empty stays: ${counts.High} high priority, ${counts.Medium} medium, ${counts.Low} low. "On map" means the place is a clickable pin today.`,
+  `Extra researched outings were added to ${supplementNames.size} agency files that had too few for their usual nights (\`content/destinations-research/_supplements\`, appended after your outings, never replacing them).`,
   "",
-  "## 1. Empty: real stays that need a destination file",
+  "## What I need from you",
   "",
-  "File name: the place name exactly as in the Name column (spelling matters: it is how the file is matched), saved anywhere under `input_files/Destination Files markdown/<Region>/...`. Template: `docs/templates/destination-file-template.md`.",
+  "Everything below already works with researched or estimated figures, marked \"approximate\" on the quote. Real supplier data makes those figures exact. In order of value:",
+  "",
+  `1. **Supplier sightseeing rates for ${count((r) => r.outingPrices === "estimated")} places** whose outing prices are researched estimates. Best: a sheet per place in \`input_files/DMC_Rate_Sheet.xlsx\` (net SIC/PVT per adult). Highest-selling first: see the list below, marked \"outings\".`,
+  `2. **Hotel contract rates for ${count((r) => r.hotels === "estimated")} places** whose hotel prices are estimated from comparable stops. Net per room-night by star category, in the rate sheet or \`input_files/Pricing_Rules.xlsx\`. Marked \"hotels\" below.`,
+  `3. **A read-through of the researched files you sell most** (\`content/destinations-research/<region>/...\`). They follow your template, so editing one or dropping your own file with the same name over it is all it takes.`,
+  "4. **A yes or no on the judgement calls** in \"Planned from another stop\" below (for example Palawan planned in El Nido, Lalab Valley treated as Lolab Valley).",
   "",
 );
-for (const [reg, rows] of byRegion(stays)) {
-  push(`### ${reg} (${rows.length})`, "", "| Priority | Name | Where | On map |", "| --- | --- | --- | --- |");
-  for (const r of [...rows].sort((a, b) => ["High", "Medium", "Low"].indexOf(priority(a)) - ["High", "Medium", "Low"].indexOf(priority(b)) || a.name.localeCompare(b.name))) {
-    push(`| ${priority(r)} | ${r.name} | ${r.where} | ${r.onMap ? "yes" : "no"} |`);
+for (const [reg, list] of byRegion(rows.filter((r) => r.outingPrices === "estimated" || r.hotels === "estimated"))) {
+  push(`### ${reg} (${list.length})`, "", "| Place | Where | Itinerary from | Needs |", "| --- | --- | --- | --- |");
+  for (const r of list) {
+    const needs = [r.outingPrices === "estimated" ? "outings" : null, r.hotels === "estimated" ? "hotels" : null].filter(Boolean).join(", ");
+    push(`| ${r.name} | ${r.where} | ${r.source} | ${needs} |`);
   }
   push("");
 }
-push(
-  "## 2. Empty: not somewhere people stay",
-  "",
-  "These should not get a file. The right fix is to list them as an attraction inside the stop they belong to (section 27 of that stop's file, or a tour in `content/dmc/tours/research.json`) and drop them from the master place list so they stop appearing as pins.",
-  "",
-  "| Name | Where | Belongs to |",
-  "| --- | --- | --- |",
-);
-for (const r of [...fold].sort((a, b) => a.where.localeCompare(b.where) || a.name.localeCompare(b.name))) push(`| ${r.name} | ${r.where} | ${NOT_A_STAY[r.id]} |`);
-push(
-  "",
-  "## 3. Priced outings but no destination file",
-  "",
-  "Quotes work; the planner cannot show a season hint, \"Best for\" chips or an agent's nights range. Lower priority than section 1.",
-  "",
-  "| Name | Where | Outings |",
-  "| --- | --- | ---: |",
-);
-for (const r of pricesNoFile) push(`| ${r.name} | ${r.where} | ${r.outings} |`);
-push(
-  "",
-  "## 4. Destination file but no price list",
-  "",
-  "Outings are charged at an estimate until real rates are added (a sheet in `input_files/DMC_Rate_Sheet.xlsx`, or tours in `content/dmc/tours/research.json`).",
-  "",
-  "| Name | Where | Outings |",
-  "| --- | --- | ---: |",
-);
-for (const r of fileNoPrices) push(`| ${r.name} | ${r.where} | ${r.outings} |`);
-push("");
+push("## Planned from another stop", "", "| Place | Where | Planned at | What the traveller is told |", "| --- | --- | --- | --- |");
+const nameOf = new Map(core.places.map((p) => [p.id, p.name]));
+for (const r of rows.filter((x) => x.source === "planned elsewhere").sort((a, b) => a.where.localeCompare(b.where) || a.name.localeCompare(b.name))) {
+  const ex = excursionOf(r.id)!;
+  const told = ex.note ?? `${r.name} is planned as a day out from ${nameOf.get(ex.hub)}, not a separate hotel stay`;
+  push(`| ${r.name} | ${r.where} | ${nameOf.get(ex.hub) ?? ex.hub} | ${told} |`);
+}
+const generic = rows.filter((r) => r.source === "generic plan");
+push("", "## Places on the generic plan", "");
+if (!generic.length) push("None. Every place has a real itinerary.");
+else {
+  push("These need a destination file (template: `docs/templates/destination-file-template.md`; check it with `npm run check-destination -- <file>`).", "", "| Place | Where |", "| --- | --- |");
+  for (const r of generic) push(`| ${r.name} | ${r.where} |`);
+}
+push("", "## Adding a place later", "", "1. Add it to `input_files/travel_agency_dataset.json`.", "2. The build pins it on the map by itself (`npm run sync-pins`; hand-place it in `content/pin-coords.json` if the geocoder cannot find it) and plans it on the generic plan straight away.", "3. Write its destination file from the template, check it, rebuild: it moves out of the generic list above.", "");
 
 writeFileSync(OUT, lines.join("\n"));
-console.log(`${OUT}: ${stays.length} empty stays (${counts.High} high), ${fold.length} not stays, ${pricesNoFile.length} prices-no-file, ${fileNoPrices.length} file-no-prices`);
+console.log(`${OUT}: ${sources.map((s) => `${count((r) => r.source === s)} ${s}`).join(", ")}; ${count((r) => r.outingPrices === "estimated")} need outing rates, ${count((r) => r.hotels === "estimated")} need hotel rates`);

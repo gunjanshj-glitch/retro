@@ -16,6 +16,8 @@ jobs:
       # break without CI noticing.
       - run: npm run cf:typecheck
       - run: npm run fetch-natural-earth
+      # Every master place gets a map pin before the maps are drawn.
+      - run: npm run sync-pins
       - run: npm run build-maps
       # The unit tests price real quotes against the compiled bundles, so the
       # ETL has to have run before them.
@@ -47,6 +49,7 @@ jobs:
       - name: Build data, maps and the static export
         run: |
           npm run fetch-natural-earth
+          npm run sync-pins
           npm run build-maps
           npm run build-atlas
           npm run build-package-cards

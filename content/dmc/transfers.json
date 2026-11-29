@@ -681,6 +681,133 @@
   "ross-island": {
    "hub": "port-blair",
    "tourMatch": "ross island"
+  },
+  "howrah": {
+   "hub": "kolkata",
+   "tourMatch": null,
+   "cluster": "kolkata:cluster:north-kolkata-howrah-bridge-flower-market-kumartuli-college-street-jorasanko-marble-palace-mother-house-heritage-culture",
+   "note": "Howrah is across the Hooghly from Kolkata, so it is planned from your Kolkata hotel, with Howrah Bridge on the north Kolkata outing"
+  },
+  "thane-and-navi-mumbai": {
+   "hub": "mumbai",
+   "tourMatch": null,
+   "note": "Thane and Navi Mumbai are part of greater Mumbai, so they are planned from a Mumbai hotel"
+  },
+  "pimpri-chinchwad": {
+   "hub": "pune",
+   "tourMatch": null,
+   "note": "Pimpri-Chinchwad is Pune's twin city, so it is planned from a Pune hotel"
+  },
+  "lalab-valley": {
+   "hub": "lolab-valley",
+   "tourMatch": null,
+   "note": "Lalab Valley is the same valley as Lolab Valley, so it is planned as Lolab Valley"
+  },
+  "jerash": {
+   "hub": "amman",
+   "tourMatch": null,
+   "cluster": "amman:cluster:jerash-ancient-city"
+  },
+  "ajloun": {
+   "hub": "amman",
+   "tourMatch": null,
+   "outing": {
+    "title": "Ajloun Castle (on the way to or from Jerash)",
+    "hours": 3,
+    "pricePerPersonInr": 600
+   }
+  },
+  "mt-nebo": {
+   "hub": "amman",
+   "tourMatch": null,
+   "cluster": "amman:cluster:madaba-and-mount-nebo"
+  },
+  "khardong-la-pass": {
+   "hub": "leh",
+   "tourMatch": null,
+   "cluster": "leh:cluster:nubra-valley-and-silk-route-corridor-trans-himalayan-cold-desert",
+   "note": "Khardung La is crossed on the drive from Leh to Nubra Valley, so it is planned on that day from Leh, not as a separate stay"
+  },
+  "sinthan-top": {
+   "hub": "pahalgam",
+   "tourMatch": null,
+   "outing": {
+    "title": "Sinthan Top day drive (via Daksum and Kokernag)",
+    "hours": 9,
+    "pricePerPersonInr": 800
+   }
+  },
+  "garhwal-range": {
+   "hub": "auli",
+   "tourMatch": null,
+   "note": "The Garhwal Range is the Himalayan range around Auli and Joshimath, so it is planned as a stay in Auli with its views and treks"
+  },
+  "kawasan-waterfalls": {
+   "hub": "cebu",
+   "tourMatch": null,
+   "cluster": "cebu:cluster:south-west-coast-and-eco-adventure-hub-the-sardine-run-canyons-and-waterfalls"
+  },
+  "banteay-srey": {
+   "hub": "angkor-wat",
+   "tourMatch": null,
+   "cluster": "angkor-wat:cluster:outlying-masterpieces-and-sacred-waterways-intricate-pink-sandstone-and-riverbed-carvings"
+  },
+  "qasr-al-sarab": {
+   "hub": "abu-dhabi",
+   "tourMatch": "desert safari",
+   "note": "Qasr Al Sarab is a desert resort two hours from Abu Dhabi, so the stop is planned in Abu Dhabi with an evening desert safari. Ask us to book your nights at Qasr Al Sarab itself"
+  },
+  "babal-shams": {
+   "hub": "dubai",
+   "tourMatch": "desert safari",
+   "note": "Bab Al Shams is a desert resort outside Dubai, so the stop is planned in Dubai with an evening desert safari. Ask us to book your nights at Bab Al Shams itself"
+  },
+  "palawan": {
+   "hub": "el-nido",
+   "tourMatch": null,
+   "note": "Palawan is an island province, so it is planned as a stay in El Nido, its most popular base. Ask us to add Puerto Princesa for the Underground River"
+  },
+  "absheron-peninsula": {
+   "hub": "baku",
+   "tourMatch": null,
+   "cluster": "baku:cluster:ateshgah-yanar-dag-fire-heritage-circuit"
+  },
+  "clonmacnoise": {
+   "hub": "dublin",
+   "tourMatch": null,
+   "outing": {
+    "title": "Clonmacnoise monastic site day trip",
+    "hours": 8,
+    "pricePerPersonInr": 2500
+   }
+  },
+  "philip-island": {
+   "hub": "melbourne",
+   "tourMatch": null,
+   "cluster": "melbourne:cluster:phillip-island-wildlife-core"
+  },
+  "mawlynnong": {
+   "hub": "shillong",
+   "tourMatch": null,
+   "outing": {
+    "title": "Mawlynnong village and Dawki river day trip",
+    "hours": 9,
+    "pricePerPersonInr": 900
+   }
+  },
+  "dawki": {
+   "hub": "shillong",
+   "tourMatch": null,
+   "outing": {
+    "title": "Mawlynnong village and Dawki river day trip",
+    "hours": 9,
+    "pricePerPersonInr": 900
+   }
+  },
+  "baptism-site": {
+   "hub": "dead-sea",
+   "tourMatch": null,
+   "cluster": "dead-sea:cluster:baptism-site-bethany-beyond-the-jordan"
   }
  }
 }

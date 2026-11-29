@@ -570,6 +570,27 @@
    1,
    1,
    1
+  ],
+  "lake-mansarovar": [
+   1,
+   2,
+   2
+  ],
+  "jawa": [
+   3,
+   5,
+   7
+  ],
+  "sumatra": [
+   3,
+   5,
+   7
+  ],
+  "bornea-island": [
+   3,
+   5,
+   7
   ]
- }
+ },
+ "_islands": "Jawa, Sumatra and Borneo are whole islands sold as one stop: 5 nights is the usual first visit from one or two bases, not the 10 their files give for touring the island end to end. Lake Mansarovar is the lake stop of the Kailash yatra (the parikrama and Chiu Gompa); its file describes the whole yatra, whose route nights are their own stops."
 }

@@ -1248,20 +1248,26 @@ export type { Quotation, QuoteRequest } from "./types";
 function foldExcursions(request: QuoteRequest, warnings: QuoteWarning[], names: Map<string, string>): QuoteRequest {
   const placeIds: string[] = [];
   const pins = [...request.pinnedClusterIds];
+  const outings = [...(request.customOutings ?? [])];
   const folded: string[] = [];
   for (const id of request.placeIds) {
     const ex = excursionOf(id);
     const target = ex ? ex.hub : id;
     if (ex) {
-      folded.push(`${names.get(id) ?? id} is planned as a day out from ${names.get(ex.hub) ?? ex.hub}`);
-      if (ex.tour && !pins.includes(tourClusterId(ex.tour))) pins.push(tourClusterId(ex.tour));
+      folded.push(ex.note ?? `${names.get(id) ?? id} is planned as a day out from ${names.get(ex.hub) ?? ex.hub}, not a separate hotel stay`);
+      const pin = ex.tour ? tourClusterId(ex.tour) : ex.cluster;
+      if (pin && !pins.includes(pin)) pins.push(pin);
+      // No tour and no outing in the hub's file covers it: add it at the hub as an outing of its own.
+      // Keyed by title, so Mawlynnong and Dawki (one day out from Shillong) add the outing once.
+      const outingId = `fold-${(ex.outing?.title ?? id).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`.slice(0, 40).replace(/-+$/, "");
+      if (!pin && ex.outing && !outings.some((o) => o.id === outingId)) outings.push({ id: outingId, placeId: ex.hub, ...ex.outing });
     }
     if (!placeIds.includes(target)) placeIds.push(target);
   }
   if (!folded.length) return request;
-  warnings.push({ level: "info", audience: "traveller", message: `${folded.join("; ")}, not a separate hotel stay.` });
+  warnings.push({ level: "info", audience: "traveller", message: `${[...new Set(folded)].join(". ")}.` });
   const nightOverrides = Object.fromEntries(Object.entries(request.nightOverrides).filter(([k]) => placeIds.includes(k)));
-  return { ...request, placeIds, pinnedClusterIds: pins, nightOverrides, placeOrder: request.placeOrder.filter((p) => placeIds.includes(p)) };
+  return { ...request, placeIds, pinnedClusterIds: pins, customOutings: outings, nightOverrides, placeOrder: request.placeOrder.filter((p) => placeIds.includes(p)) };
 }
 
 function emptyBundle(place: CoreBundle["places"][number], clusters: Cluster[]): DestinationBundle {

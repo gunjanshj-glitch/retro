@@ -35,7 +35,9 @@ PRICES ARE SEPARATE
 This file says WHAT to do. What it COSTS comes from either
   (a) a sheet for the place in input_files/DMC_Rate_Sheet.xlsx (your supplier's net rates; preferred), or
   (b) tours in content/dmc/tours/research.json (see the example at the end of this file).
-With neither, each outing is charged the country's typical ticket price and marked "estimated".
+With neither, each outing is charged its price_per_person_inr from section 27, or failing that the country's
+typical ticket price, and marked "estimated".
+Check a file before building:  npx tsx scripts/etl/check-destination-file.ts "<path to file>.md"
 -->
 
 # <PLACE NAME>, <COUNTRY>
@@ -324,6 +326,9 @@ Optional based on interests:
      - "attractions:" with at least one bullet is mandatory, or the cluster is skipped.
      - recommended_duration: "Half day" (4h), "Full day" (8h), "2-3 hours", or "<n> hours".
      - walking_intensity: LOW, LOW_MEDIUM, MEDIUM, MEDIUM_HIGH or HIGH (filters outings for seniors).
+     - price_per_person_inr: OPTIONAL. What the outing costs one adult in INR: entry tickets, boats, cable cars,
+       safari jeep share, local guide. NOT the car and driver (the quote adds the trip's car itself). Used only
+       until a supplier sheet for the place exists; the quote marks it as an estimate.
      - How many: roughly one full-day or two half-day clusters for every night up to the maximum in
        section 6. Fewer than that and the planner warns of free days before the maximum. -->
 
@@ -346,6 +351,10 @@ Half day
 walking_intensity:
 
 LOW_MEDIUM
+
+price_per_person_inr:
+
+<900>
 
 <One line on when to go and why.>
 

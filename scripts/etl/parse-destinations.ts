@@ -7,7 +7,7 @@
  * and a handful of files omit sections entirely. Parsing is therefore driven by
  * the leading section *number*, and every field is optional.
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { Matcher, normalise, slugify } from "./normalise";
 import { parseDecisionRules } from "@retro/core/atlas/engine/rules";
@@ -329,11 +329,16 @@ export type DestinationContent = {
   activities: Activity[];
   purposeActivities: PurposeActivity[];
   clusters: Cluster[];
+  /**
+   * Cluster id -> per-adult cost in INR, from an optional `price_per_person_inr:` field in section 27. Used only
+   * when the place has no supplier rates, in place of the country's typical ticket (see build.ts).
+   */
+  clusterPrices: Record<string, number>;
   guidance: DestinationGuidance[];
   decisionRules: DecisionRuleRow[];
 };
 
-function parseFile(raw: string, placeId: string): DestinationContent {
+export function parseFile(raw: string, placeId: string): DestinationContent {
   // A third of the corpus writes fields as `**key:** value` (the Arunachal files use `*****key:*****`) rather than
   // `key:`. Flatten that first so every downstream reader sees one form.
   const md = raw.replace(
@@ -491,6 +496,7 @@ function parseFile(raw: string, placeId: string): DestinationContent {
 
   // --- 27: geographical clusters (the day-planning unit) -------------------
   const clusters: Cluster[] = [];
+  const clusterPrices: Record<string, number> = {};
   for (const sub of splitSubsections(sec(27))) {
     const recommendedDuration = fieldAny(sub.body, [
       "recommended_duration",
@@ -502,6 +508,8 @@ function parseFile(raw: string, placeId: string): DestinationContent {
     if (!attractionNames.length) continue;
     // "CLUSTER 1 — GIZA PYRAMIDS AND SPHINX" -> "Giza Pyramids And Sphinx"
     const name = sub.title.replace(/^CLUSTER\s*\d+\s*[—–-]\s*/i, "").trim() || sub.title;
+    const price = Number((fieldAny(sub.body, ["price_per_person_inr", "cost_per_person_inr"]) ?? "").replace(/[^0-9.]/g, ""));
+    if (price > 0) clusterPrices[`${placeId}:cluster:${slugify(name)}`] = Math.round(price);
     clusters.push({
       id: `${placeId}:cluster:${slugify(name)}`,
       placeId,
@@ -525,6 +533,7 @@ function parseFile(raw: string, placeId: string): DestinationContent {
     activities,
     purposeActivities,
     clusters,
+    clusterPrices,
     guidance: parseGuidance(byNumber, placeId),
     // Section 33 is a genuine rule block, so it is parsed into an evaluable
     // form as well as kept whole in the guidance sweep.
@@ -635,7 +644,7 @@ export type DestinationParse = {
 };
 
 export function parseDestinations(
-  root: string,
+  root: string | string[],
   places: Place[],
   overrides: Record<string, string> = {},
 ): DestinationParse {
@@ -647,7 +656,15 @@ export function parseDestinations(
   const byPlaceId = new Map<string, DestinationContent>();
   const orphanFiles: string[] = [];
 
-  for (const file of walk(root)) {
+  // Roots in priority order: the agency's own files first, then researched fill-ins, so an agency file for a
+  // place always replaces the researched one ("first file wins" below).
+  const supplements: string[] = [];
+  for (const file of (Array.isArray(root) ? root : [root]).filter((r) => existsSync(r)).flatMap((r) => walk(r).sort())) {
+    if (/\.[a-z0-9]+$/i.test(path.basename(file)) && !/\.md$/i.test(file)) continue; // NUWARAELIYA has no extension
+    if (file.split(path.sep).includes("_supplements")) {
+      supplements.push(file);
+      continue;
+    }
     const base = path.basename(file).replace(/\.md$/i, "");
     const hit = matcher.match(base);
     if (!hit) {
@@ -657,6 +674,22 @@ export function parseDestinations(
     // First file wins when two files map to the same place.
     if (byPlaceId.has(hit.value.id)) continue;
     byPlaceId.set(hit.value.id, parseFile(readFileSync(file, "utf8"), hit.value.id));
+  }
+
+  // A supplement adds researched outings (section 27 only) to a place whose file has too few for the nights it
+  // allows. It never replaces anything in the file: its clusters are appended after the file's own.
+  for (const file of supplements) {
+    const base = path.basename(file).replace(/\.md$/i, "");
+    const hit = matcher.match(base);
+    const target = hit && byPlaceId.get(hit.value.id);
+    if (!hit || !target) {
+      orphanFiles.push(`${base} (supplement)`);
+      continue;
+    }
+    const extra = parseFile(readFileSync(file, "utf8"), hit.value.id);
+    const have = new Set(target.clusters.map((c) => c.id));
+    target.clusters.push(...extra.clusters.filter((c) => !have.has(c.id)));
+    Object.assign(target.clusterPrices, extra.clusterPrices);
   }
 
   return { byPlaceId, orphanFiles };

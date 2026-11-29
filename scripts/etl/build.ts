@@ -20,7 +20,7 @@ import {
 } from "@retro/core/atlas/schema";
 import { parseMaster, parseTransport } from "./parse-master";
 import { parsePricing } from "./parse-pricing";
-import { parseDestinations } from "./parse-destinations";
+import { parseDestinations, type DestinationContent } from "./parse-destinations";
 import {
   estimateInsuranceAndTax,
   estimatePlaceRates,
@@ -39,13 +39,15 @@ import { deriveTransport } from "./transport-derive";
 import transportPatch from "../../content/transport-patch.json";
 import manualActivityRates from "../../content/activity-rates.json";
 import { buildSupplement } from "./europe-cities";
-import { hasDmcTours } from "@retro/core/atlas/engine/dmc";
+import { excursionPlaceIds, hasDmcTours } from "@retro/core/atlas/engine/dmc";
 
 const IN = {
   master: "input_files/travel_agency_dataset.json",
   pricing: "input_files/Pricing_Rules.xlsx",
   transport: "input_files/transport_json_regions",
   destinations: "input_files/Destination Files markdown",
+  /** Researched files for places the agency has not written yet; the agency's own file always wins. */
+  researchedDestinations: "content/destinations-research",
   aliases: "content/place-aliases.json",
   placeCountries: "content/place-countries.json",
   europeCities: "content/europe-cities",
@@ -159,11 +161,16 @@ async function main() {
   );
 
   // --- 3. destination content --------------------------------------------
-  const content = parseDestinations(IN.destinations, geo.places, aliasOverrides);
+  const content = parseDestinations([IN.destinations, IN.researchedDestinations], geo.places, aliasOverrides);
   console.log(`  content     ${content.byPlaceId.size} destination files matched`);
   const suppContent = supplement.applyContent(content.byPlaceId);
   const suppRates = supplement.applyPricing(pricing);
   console.log(`  cities+     ${suppContent} destination(s) and ${suppRates} activity rate set(s) authored`);
+  const floored = addFloorContent(content.byPlaceId, geo.places, new Set(pricing.activityRates.map((r) => r.placeId)));
+  console.log(
+    `  floor       ${floored.length} place(s) with no file, rates or tours planned with a generic guided tour` +
+      (floored.length ? `: ${floored.join(", ")} (write a destination file: npm run destination-gaps)` : ""),
+  );
 
   // --- 4. transport network -----------------------------------------------
   const transport = parseTransport(IN.transport, geo, aliasOverrides);
@@ -548,18 +555,30 @@ for (const place of places) {
       // A destination file with no price list (London, Mumbai, Kaziranga) used to quote every outing at zero:
       // a Kaziranga jeep safari for free. Until real rates arrive, each of its outings is charged the typical
       // paid attraction in its country (or its region, or anywhere), marked as estimated so the quote says so.
+      // A researched or agency file can carry its own per-outing cost (price_per_person_inr in section 27); that
+      // beats the country median, but it is still not a supplier rate, so it stays marked as estimated.
       const typical = typicalPaidRate.get(place.countryId) ?? typicalByRegion.get(regionOfCountry.get(place.countryId) ?? "") ?? typicalAnywhere;
       const prefix = place.slug.toUpperCase().replace(/[^A-Z0-9]+/g, "_");
       rates = c.clusters.map((cl) => ({
         placeId: place.id,
         code: `${prefix}_A_${cl.name.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "")}`,
         unit: "per person",
-        inr: typical,
+        inr: c.clusterPrices?.[cl.id] ?? typical,
         baseline: null,
         baselineCurrency: null,
         source: "estimated" as const,
       }));
-      estimatedOutingPlaces.push(place.name);
+      if (!c.clusters.some((cl) => c.clusterPrices?.[cl.id])) estimatedOutingPlaces.push(place.name);
+    } else if (c && rates.length && Object.keys(c.clusterPrices ?? {}).length) {
+      // Researched outings added to a place that has a rate card (a supplement): the card prices its own
+      // outings, the researched figure prices the rest. Each gets a rate row named after its outing so it joins.
+      const prefix = place.slug.toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+      const have = new Set(rates.map((r) => r.code));
+      for (const cl of c.clusters) {
+        const inr = c.clusterPrices[cl.id];
+        const code = `${prefix}_A_${cl.name.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "")}`;
+        if (inr && !have.has(code)) rates = [...rates, { placeId: place.id, code, unit: "per person", inr, baseline: null, baselineCurrency: null, source: "estimated" as const }];
+      }
     }
 
     // Guidance is the bulkiest thing these files carry — ~48KB per place once
@@ -971,3 +990,43 @@ main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
+
+/**
+ * The floor under a place nobody has written up yet (a place newly added to the master): a guided half-day tour
+ * and a full-day excursion, priced at the country's typical outing and marked estimated. Without it every day there
+ * is an empty "free day" and nothing is quoted. It is a stopgap, not content: the cluster ids carry ":generic-" so
+ * the gap report lists the place until a real file replaces it.
+ */
+function addFloorContent(byPlaceId: Map<string, DestinationContent>, places: Place[], priced: Set<string>): string[] {
+  const folded = new Set(excursionPlaceIds());
+  const out: string[] = [];
+  for (const place of places) {
+    if (byPlaceId.has(place.id) || priced.has(place.id) || folded.has(place.id) || hasDmcTours(place.id)) continue;
+    const cluster = (slug: string, name: string, hours: number, walking: "LOW_MEDIUM" | "MEDIUM"): Cluster => ({
+      id: `${place.id}:cluster:generic-${slug}`,
+      placeId: place.id,
+      name,
+      attractions: [name],
+      recommendedDuration: hours >= 8 ? "Full day" : "Half day",
+      durationHours: hours,
+      walkingIntensity: walking,
+    });
+    byPlaceId.set(place.id, {
+      destination: {
+        placeId: place.id, destinationCode: null, shortDescription: null, agentSummary: null, destinationTypes: [],
+        currency: null, timezone: null, minNights: 1, idealNights: 2, maxNights: 3, gettingAround: [],
+        primaryAirports: [], overallCostLevel: null,
+      },
+      suitability: [], tags: [], months: [], areas: [], attractions: [], activities: [], purposeActivities: [],
+      clusters: [
+        cluster("city-tour", `Guided sightseeing tour of ${place.name}`, 4, "LOW_MEDIUM"),
+        cluster("day-excursion", `Full-day excursion around ${place.name}`, 8, "MEDIUM"),
+      ],
+      clusterPrices: {},
+      guidance: [],
+      decisionRules: [],
+    });
+    out.push(place.name);
+  }
+  return out;
+}
