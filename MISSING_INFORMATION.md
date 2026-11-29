@@ -106,3 +106,39 @@ Tell me if you want me to create `eas.json` first.
 | Kailash hotels | You wrote ₹26,000 for "Hotel/guest-house nights in Tibet (price per night)". Is that ₹26,000 **per night** or the **total** for all nights? I treated it as the total and did not use it. |
 | Kailash yak, porter, pony | Marked "not included". What does it cost per person, so a trip can add it as an option? |
 | Other airfares | Hong Kong, Nepal, Bhutan, Maldives, Australia, Dubai to Africa and others still use the rate-card fare. Give typical return economy fares from Kolkata if you want them set. |
+
+---
+
+## Question D. DMC rates: where our net cost is far below your "from" price (new, Nov 29)
+
+Land is now priced from DMC net rates (see docs/PRD-quotation-engine.md). At the cheapest setting (3 star, cheapest month, land only, a couple) these packages come out far below your published price. Either my researched rate is too low, or your price includes something the calculator does not model. For each, tell me **one** of: "your rate is low, use ₹X per room-night / ₹X per tour", or "our price includes Y", or "leave it".
+
+| Package | Advertised ₹ | Our quote ₹ | Under by | What I would check first |
+|---|---|---|---|---|
+| Jewels of Russia / Trans Siberian / Northern Lights | 1,55,000 / 5,76,000 / 2,00,000 | 78,319 / 2,87,967 / 1,13,563 | 43-50% | Hotel rate (I use ₹8,000 3 star), Sapsan / sleeper trains, guide days. Your own sheet prices Moscow-St Petersburg 7N 3 star at EUR 1,098 pp for 2 |
+| UAE | 1,45,000 | 84,053 | 42% | Dubai 3 star (I use ₹6,500), Abu Dhabi tours, visa |
+| Hong Kong & Macau | 1,22,000 | 69,151 | 43% | Question A still open |
+| Vietnam | 1,20,000 | 70,861 | 41% | Domestic flights between the 4 cities, 3 star rate (₹3,300) |
+| United Kingdom | 1,80,000 | 1,12,763 | 37% | London hotels, rail between cities |
+| Indonesia | 98,000 | 64,194 | 35% | Bali hotel (₹3,800 3 star), Java/Sumatra legs |
+| Lakshadweep | 40,000 | 21,614 | 46% | Ship or flight between islands, entry permit (Question B) |
+
+**Your answer to D:** _______
+
+## Question E. How I read your DMC rate sheet (please confirm)
+
+| Item | My reading |
+|---|---|
+| Two price columns ("2-3 PAX" and "4 PAX onwards") | The lower is the shared (SIC) price per person, the higher the private price per person for 4. Thailand's 2-3 column is usually lower; Dubai's 2-pax column is higher, so neither column means the same thing on every sheet |
+| Kuala Lumpur "Transfer (RM 350)" rows | Price per vehicle for 2-4 people, not per person |
+| Koh Samui Ang Thong listed twice (USD 65 and USD 38) | The dearer one is by speedboat, the cheaper by big boat |
+| Russia rows with `_P_` | Multi-day packages, not tours; not yet sold as products |
+| Langkawi "Full/Day Transportation RM 700" | Not used: unclear whether it is per day or for the whole stay |
+
+**Your answer to E:** _______
+
+## Question F. Hot-air balloon, helicopters, scuba
+
+These are offered as add-ons only and never put into an itinerary automatically (a Cappadocia balloon is about ₹17,000 per person). Say **auto** for any you want included by default.
+
+**Your answer to F:** _______

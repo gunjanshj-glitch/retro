@@ -22,6 +22,7 @@ output — run both once before `dev` or the planner will have nothing to load.
 
 | Doc | Covers |
 | --- | --- |
+| [docs/PRD-quotation-engine.md](docs/PRD-quotation-engine.md) | Product requirements: the DMC pricing model, data, UX and acceptance criteria |
 | [docs/quotation-engine.md](docs/quotation-engine.md) | The data model, the ETL pipeline and the quotation algorithm |
 | [docs/deployment.md](docs/deployment.md) | The two Cloudflare Workers, D1, and the GitHub Actions deploy |
 
@@ -41,6 +42,8 @@ why it runs client-side and re-prices instantly.
 | Measure transport routing coverage | `npm run route-coverage` |
 | Measure destination-rule coverage | `npm run rule-coverage` |
 | Inspect one package's quote | `npm run quote-probe -- "Kerala"` |
+| Every priced line of one package | `npm run quote-lines -- "Thailand"` |
+| Re-import the agency DMC rate sheet | `npm run import-dmc` (needs Python + openpyxl) |
 | Unit tests | `npm test` |
 | Typecheck app, ETL and Workers | `npm run cf:typecheck` |
 | Deploy | see [docs/deployment.md](docs/deployment.md) |

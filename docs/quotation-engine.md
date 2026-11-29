@@ -184,6 +184,10 @@ Outings can be put on a chosen day (`clusterDays`); a day at another destination
 
 **Driven legs.** `vehicleFerries` in [`content/transport-patch.json`](../content/transport-patch.json) lists pairs the agency drives rather than flies, with one figure per vehicle. Krabi to Koh Samui is a car to Surat Thani and the Donsak car ferry (INR 7,000 car + INR 3,000 ferry per vehicle, about 5 hours), in either direction, and it replaces the flight and ferry options whenever both places are in the trip. A trip to Koh Samui alone is flown (USM).
 
+### The DMC layer (Nov 2026)
+
+Land is priced the way a destination management company sells it; full spec in [PRD-quotation-engine.md](./PRD-quotation-engine.md). [`dmc.ts`](../packages/core/atlas/engine/dmc.ts) reads `content/dmc/`: a tour catalogue (the agency rate sheet plus researched rates) that replaces destination-file areas in the day plan, net airport transfers per seat (SIC) or per vehicle (PVT) for every country, agency intercity transfers, standard nights per stop, DMC hotel rates for key destinations, and the attraction-places that fold into their hub city. A sightseeing car is billed only for outings no tour price covers. None of these lines is calibrated. `transferBasis` (auto / SIC / PVT) on the request picks the basis; auto is shared at 3-4 star and private at 5 star, on honeymoon and luxury trips and for 5 or more.
+
 ### Commercial policy
 
 Everything commercial lives in [`content/quote-policy.json`](../content/quote-policy.json) — room occupancy and child age bands, vehicle classes, day-planning budgets, meal plans, the markup chain, seasonality sensitivity, live-rate margins and guardrails. Changing a value there re-prices every quote on the next build.
