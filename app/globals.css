@@ -163,11 +163,18 @@ h3 {
 
 /* Mode-card previews: route dots march and chips nudge when the card is hovered. */
 .route-preview-line {
+  opacity: 0.8;
   transition: opacity 0.4s ease;
 }
 .group:hover .route-preview-line {
   opacity: 1;
   animation: route-march 1.2s linear infinite;
+}
+.route-pin {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .route-pin {
+  transform: translateY(-3px);
 }
 @keyframes route-march {
   to {
@@ -199,8 +206,12 @@ h3 {
   .group:hover .route-preview-line {
     animation: none;
   }
-  .photo-fan-tile {
+  .photo-fan-tile,
+  .route-pin {
     transition: none;
+  }
+  .group:hover .route-pin {
+    transform: none;
   }
 }
 

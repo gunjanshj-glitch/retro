@@ -519,26 +519,53 @@ function ModeCard({
   );
 }
 
-/** Three pins joined by a dotted route that draws itself on card hover. */
+/** A tiny map tile: three pins joined by a route that draws itself on hover.
+    Same frame as the photo fan on the sibling card, and the same sun pins the
+    real map picker uses, so it previews the screen it leads to. */
 function RoutePreview() {
+  const pins: [number, number][] = [[26, 60], [64, 38], [106, 54]];
   return (
-    <svg width="132" height="84" viewBox="0 0 132 84" fill="none" className="route-preview">
-      <path
-        className="route-preview-line"
-        d="M16 64C34 64 36 26 62 30s30 30 54 10"
-        stroke="var(--accent)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeDasharray="1 7"
-        opacity="0.55"
-      />
-      {[[16, 64], [62, 30], [116, 40]].map(([x, y], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r="9" fill="var(--coral-soft)" />
-          <circle cx={x} cy={y} r="4" fill="var(--accent)" />
+    <div
+      className="route-preview relative h-[84px] w-[132px] overflow-hidden rounded-xl border-2 shadow-[var(--shadow-sm)]"
+      style={{ borderColor: "var(--card)", background: "var(--surface)" }}
+    >
+      <svg width="132" height="84" viewBox="0 0 132 84" fill="none" className="absolute inset-0">
+        {/* faint graticule + landmass, the way the picker's map reads */}
+        <g stroke="var(--line)" strokeWidth="1">
+          <path d="M0 28H132M0 56H132M44 0V84M88 0V84" />
         </g>
-      ))}
-    </svg>
+        <path
+          d="M-4 70C10 52 22 66 40 54s22-30 46-26 34-12 52-6v70H-4Z"
+          fill="color-mix(in srgb, var(--muted) 12%, transparent)"
+          stroke="var(--line-strong)"
+          strokeWidth="1"
+        />
+        <path
+          className="route-preview-line"
+          d="M26 60C40 60 48 40 64 38s28 20 42 16"
+          stroke="var(--sun-deep)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray="1 6"
+        />
+        {pins.map(([x, y], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <ellipse cx="0" cy="0.5" rx="4" ry="1.5" fill="var(--ink)" opacity="0.12" />
+            <g className="route-pin" style={{ transitionDelay: `${i * 70}ms` }}>
+              <path
+                transform="scale(0.85) translate(-12 -21)"
+                d="M12 21s-6.5-6.19-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.81-6.5 11-6.5 11Z"
+                fill="var(--sun)"
+                stroke="var(--sun-deep)"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <circle cx="0" cy="-9.4" r="2.6" fill="var(--on-sun)" />
+            </g>
+          </g>
+        ))}
+      </svg>
+    </div>
   );
 }
 
