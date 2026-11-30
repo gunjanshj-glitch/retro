@@ -169,6 +169,7 @@ export function PlannerWizard() {
             <div className="grid gap-5 md:grid-cols-2">
               <ModeCard
                 icon={<MapPinIcon />}
+                visual={<RoutePreview />}
                 title="I know where I want to go"
                 body="Pick your destinations on the map and we will build the itinerary and the price around them."
                 onClick={() => {
@@ -178,6 +179,7 @@ export function PlannerWizard() {
               />
               <ModeCard
                 icon={<CompassIcon />}
+                visual={<StylePreview />}
                 title="I want to explore"
                 body="Tell us the kind of trip you are after and we will suggest destinations that suit it."
                 onClick={() => {
@@ -468,9 +470,10 @@ function Spinner() {
 }
 
 function ModeCard({
-  icon, title, body, onClick,
+  icon, visual, title, body, onClick,
 }: {
   icon: React.ReactNode;
+  visual: React.ReactNode;
   title: string;
   body: string;
   onClick: () => void;
@@ -489,6 +492,11 @@ function ModeCard({
         style={{ background: "color-mix(in srgb, var(--sun) 45%, transparent)" }}
         aria-hidden="true"
       />
+      {/* A tiny preview of what this path feels like, so the two choices read
+          differently at a glance. Decorative; the text carries the meaning. */}
+      <div className="pointer-events-none absolute right-5 top-5 sm:right-8 sm:top-8" aria-hidden="true">
+        {visual}
+      </div>
       <div
         className="relative mb-5 flex h-16 w-16 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105"
         style={{ background: "var(--coral-soft)", color: "var(--accent)" }}
@@ -508,6 +516,52 @@ function ModeCard({
         <span aria-hidden="true">→</span>
       </span>
     </button>
+  );
+}
+
+/** Three pins joined by a dotted route that draws itself on card hover. */
+function RoutePreview() {
+  return (
+    <svg width="132" height="84" viewBox="0 0 132 84" fill="none" className="route-preview">
+      <path
+        className="route-preview-line"
+        d="M16 64C34 64 36 26 62 30s30 30 54 10"
+        stroke="var(--accent)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeDasharray="1 7"
+        opacity="0.55"
+      />
+      {[[16, 64], [62, 30], [116, 40]].map(([x, y], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r="9" fill="var(--coral-soft)" />
+          <circle cx={x} cy={y} r="4" fill="var(--accent)" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Style chips hinting at the themes the explore flow filters by. */
+function StylePreview() {
+  const chips = ["Beaches", "Culture", "Wildlife"];
+  return (
+    <div className="flex flex-col items-end gap-1.5">
+      {chips.map((label, i) => (
+        <span
+          key={label}
+          className="style-chip rounded-full border px-3 py-1 text-xs font-semibold"
+          style={{
+            borderColor: "var(--line-strong)",
+            background: "var(--surface)",
+            color: "var(--ink)",
+            transitionDelay: `${i * 60}ms`,
+          }}
+        >
+          {label}
+        </span>
+      ))}
+    </div>
   );
 }
 

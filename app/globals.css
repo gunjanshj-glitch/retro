@@ -161,6 +161,39 @@ h3 {
   box-shadow: var(--shadow-lg);
 }
 
+/* Mode-card previews: route dots march and chips nudge when the card is hovered. */
+.route-preview-line {
+  transition: opacity 0.4s ease;
+}
+.group:hover .route-preview-line {
+  opacity: 1;
+  animation: route-march 1.2s linear infinite;
+}
+@keyframes route-march {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.style-chip {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.group:hover .style-chip {
+  transform: translateX(-6px);
+  border-color: var(--sun-deep);
+  background: var(--card);
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .route-preview-line {
+    animation: none;
+  }
+  .group:hover .style-chip {
+    transform: none;
+  }
+}
+
 .eyebrow {
   font-size: 0.75rem;
   font-weight: 700;
