@@ -542,24 +542,24 @@ function RoutePreview() {
   );
 }
 
-/** Style chips hinting at the themes the explore flow filters by. */
+/** A fan of destination photos that spreads out on card hover. */
 function StylePreview() {
-  const chips = ["Beaches", "Culture", "Wildlife"];
+  const tiles = [
+    { src: "/media/egypt/poster-portrait.webp", cls: "photo-fan-left" },
+    { src: "/media/norway/poster-portrait.webp", cls: "photo-fan-right" },
+    { src: "/media/maldives/poster-portrait.webp", cls: "photo-fan-mid" },
+  ];
   return (
-    <div className="flex flex-col items-end gap-1.5">
-      {chips.map((label, i) => (
-        <span
-          key={label}
-          className="style-chip rounded-full border px-3 py-1 text-xs font-semibold"
-          style={{
-            borderColor: "var(--line-strong)",
-            background: "var(--surface)",
-            color: "var(--ink)",
-            transitionDelay: `${i * 60}ms`,
-          }}
+    <div className="photo-fan relative h-[84px] w-[132px]">
+      {tiles.map((t) => (
+        <div
+          key={t.src}
+          className={`photo-fan-tile ${t.cls} absolute bottom-0 left-1/2 h-[76px] w-14 overflow-hidden rounded-xl border-2 shadow-[var(--shadow-sm)]`}
+          style={{ borderColor: "var(--card)" }}
         >
-          {label}
-        </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={t.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        </div>
       ))}
     </div>
   );

@@ -174,23 +174,33 @@ h3 {
     stroke-dashoffset: -16;
   }
 }
-.style-chip {
-  transition:
-    transform 0.3s ease,
-    background-color 0.3s ease,
-    border-color 0.3s ease;
+.photo-fan-tile {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.group:hover .style-chip {
-  transform: translateX(-6px);
-  border-color: var(--sun-deep);
-  background: var(--card);
+.photo-fan-left {
+  transform: translateX(-90%) rotate(-9deg);
+}
+.photo-fan-right {
+  transform: translateX(-10%) rotate(9deg);
+}
+.photo-fan-mid {
+  transform: translateX(-50%) rotate(0deg);
+}
+.group:hover .photo-fan-left {
+  transform: translateX(-108%) translateY(-2px) rotate(-14deg);
+}
+.group:hover .photo-fan-right {
+  transform: translateX(8%) translateY(-2px) rotate(14deg);
+}
+.group:hover .photo-fan-mid {
+  transform: translateX(-50%) translateY(-6px) rotate(0deg);
 }
 @media (prefers-reduced-motion: reduce) {
   .group:hover .route-preview-line {
     animation: none;
   }
-  .group:hover .style-chip {
-    transform: none;
+  .photo-fan-tile {
+    transition: none;
   }
 }
 
