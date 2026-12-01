@@ -601,7 +601,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
 
   const routePart = (
     <>
-{/* ---- route: the order of the stops, draggable ---- */}
+      {/* ---- route: the order of the stops, draggable ---- */}
       <RouteBoard quote={quote} request={request} onChange={onChange} />
     </>
   );
@@ -1317,8 +1317,10 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
       top={travellerTop}
       adjust={
         <>
-          {tripBasics}
+          {/* The route comes first: where the trip starts and ends and the order between is the biggest lever on
+              price and travel time, and it sits beside the live journey map it redraws. */}
           {routePart}
+          {tripBasics}
           {adjustersPart}
           {legsPart}
           {suggestionsPart}
