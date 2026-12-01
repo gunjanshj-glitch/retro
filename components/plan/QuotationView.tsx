@@ -549,11 +549,15 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
             <p className="font-semibold">
               {quote.portOfEntry.name} ({quote.portOfEntry.code})
             </p>
+            {quote.portOfEntry.exit && (
+              <p className="font-semibold" data-testid="port-exit">
+                Home from {quote.portOfEntry.exit.name} ({quote.portOfEntry.exit.code}) · {formatInr(quote.portOfEntry.exit.fareInr)} pp one way
+              </p>
+            )}
             <p className="text-sm" style={{ color: "var(--muted)" }}>
-              The trip is planned around this gateway: it starts with the place nearest to it, works outward and
-              returns through it. It serves {quote.portOfEntry.serves.join(", ")}.
-              {quote.portOfEntry.firstStay.minutes != null &&
-                ` ${quote.portOfEntry.firstStay.place} is about ${formatDuration(quote.portOfEntry.firstStay.minutes)} by road.`}
+              {quote.portOfEntry.exit
+                ? `You land at one end of the trip and fly home from the other, so there is no doubling back. ${quote.portOfEntry.firstStay.place} is ${quote.portOfEntry.firstStay.minutes != null ? `about ${formatDuration(quote.portOfEntry.firstStay.minutes)} by road from ${quote.portOfEntry.name}` : "the first stop"}, and ${quote.portOfEntry.lastStay.place} is ${quote.portOfEntry.lastStay.minutes != null ? `about ${formatDuration(quote.portOfEntry.lastStay.minutes)} by road from ${quote.portOfEntry.exit.name}` : "the last"}. You can change both ends in Your route.`
+                : `The trip is planned around this gateway: it starts with the place nearest to it, works outward and returns through it. It serves ${quote.portOfEntry.serves.join(", ")}.${quote.portOfEntry.firstStay.minutes != null ? ` ${quote.portOfEntry.firstStay.place} is about ${formatDuration(quote.portOfEntry.firstStay.minutes)} by road.` : ""}`}
               {quote.portOfEntry.alternativeHub &&
                 ` ${quote.portOfEntry.alternativeHub.name} (${quote.portOfEntry.alternativeHub.code}) is the ${quote.portOfEntry.alternativeHub.kind === "rail" ? "nearest railhead" : "alternative airport"}.`}
             </p>
@@ -581,7 +585,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                         className={chipClass}
                         style={chipStyle(active)}
                       >
-                        {o.mode === "flight" ? (o.live ? "Flight (live)" : "Flight") : o.mode === "bus" ? "Bus" : "Train"} · {formatDuration(o.minutes)} · {formatInr(o.roundTripFareInr)} pp return · reach {o.arrivesAt}
+                        {o.mode === "flight" ? (o.live ? "Flight (live)" : "Flight") : o.mode === "bus" ? "Bus" : "Train"} · {formatDuration(o.minutes)} · {quote.portOfEntry!.exit ? `${formatInr(o.roundTripFareInr / 2)} pp one way` : `${formatInr(o.roundTripFareInr)} pp return`} · reach {o.arrivesAt}
                       </button>
                     );
                   })}

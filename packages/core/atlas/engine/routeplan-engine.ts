@@ -5,6 +5,8 @@
  */
 import type { CoreBundle, FlightBand } from "../schema";
 import { haversineKm } from "./geo";
+import { domesticFlightFareInr, isHillState, portOfStop, roadLeg } from "./entry";
+import { dailyVehicle, longLegMultiple } from "./pricing";
 import {
   GATEWAY_EXIT_DISCOUNT, GATEWAY_KM_WEIGHT, ORDER_PRECEDENCE, PRECEDENCE_PENALTY, THIN_GATEWAY_KM,
   type RouteLookup,
@@ -175,5 +177,90 @@ export function describeRoutePlan(
       fastest: best.fastest ? best.fastest.id : null,
     },
     stops: input.stops.map((s) => ({ id: s.id, name: names.get(s.id) ?? s.id, nights: s.nights, airport: s.airport ?? null })),
+  };
+}
+
+/**
+ * The planner's inputs for a trip inside the traveller's own country.
+ *
+ * The international input prices hops from the route table, which is right where trains and flights connect cities
+ * but returns invented trains for a mountain road (Srinagar to Kargil "by train, 3 hours"). In India the quote bills
+ * the ground as a car and driver by the day, so hops here are the private-vehicle legs, with their real road time.
+ * Each end stop also adds the road between it and the airport it is entered or left through, and the flights are two
+ * one-way tickets, so flying in at one airport and home from another carries no surcharge.
+ */
+export function buildDomesticPlanInput(
+  core: CoreBundle,
+  request: Pick<QuoteRequest, "departureCity">,
+  stops: PlanStopInput[],
+  lookup: RouteLookup,
+  names: Map<string, string>,
+  pax: number,
+): RoutePlanInput {
+  const placeById = new Map(core.places.map((p) => [p.id, p]));
+  const home = (core.departureCities ?? []).find((c) => c.code === request.departureCity);
+  const homePt: Pt | null = home?.lat != null && home.lon != null ? { lat: home.lat, lon: home.lon } : null;
+  const ids = stops.map((s) => s.id);
+  const hubOf = new Map(stops.map((s) => [s.id, portOfStop(core, s.id)?.airport ?? null]));
+  const vehicle = dailyVehicle(core, ids, Math.max(1, pax));
+
+  /** Car and driver for a drive, per traveller, on the same day rate the quote uses. */
+  const driveInr = (minutes: number) => {
+    if (!vehicle) return (minutes / 60) * 600;
+    return Math.round((vehicle.count * vehicle.dayRateInr * longLegMultiple(minutes) * Math.max(0.4, Math.min(1, minutes / 540))) / Math.max(1, pax));
+  };
+
+  const hop = (a: string, b: string) => {
+    const road = lookup.options(a, b, "balanced", Math.max(1, pax)).find((o) => o.mode === "private_vehicle");
+    if (road) return { inr: road.priceInr, minutes: road.minutes };
+    const pa = placeById.get(a);
+    const pb = placeById.get(b);
+    if (pa?.lat == null || pa.lon == null || pb?.lat == null || pb.lon == null) return UNKNOWN_HOP;
+    const km = haversineKm({ lat: pa.lat, lon: pa.lon }, { lat: pb.lat, lon: pb.lon });
+    const hill = Boolean(pa.stateId && pb.stateId) && (isHillState(pa.stateId) || isHillState(pb.stateId));
+    const minutes = Math.round(((km * (hill ? 1.6 : 1.3)) / (hill ? 30 : 50)) * 60);
+    return { inr: driveInr(minutes), minutes };
+  };
+
+  const access = (id: string) => {
+    const hub = hubOf.get(id);
+    if (!hub) return { inr: 0, minutes: 0 };
+    const leg = roadLeg(core, hub, id);
+    const minutes = leg.minutes ?? 0;
+    return { inr: minutes ? driveInr(minutes) : 0, minutes };
+  };
+
+  // A flight is only worth booking when home is not already next to the hub.
+  const roundTripInr = (id: string) => {
+    const hub = hubOf.get(id);
+    if (!hub || !homePt || haversineKm(homePt, hub) < 150) return 0;
+    return domesticFlightFareInr(homePt, hub) * 2;
+  };
+
+  // Authored order rules and thin airports, carried over from the sequencer; the distance term is dropped because
+  // the fare already reflects it.
+  const penalty = (order: string[], returnVia: string | null) => {
+    const broken = ORDER_PRECEDENCE.filter((r) => {
+      const a = order.indexOf(r.first);
+      const b = order.indexOf(r.then);
+      return a >= 0 && b >= 0 && a > b;
+    }).length;
+    const end = returnVia ?? order[order.length - 1];
+    return broken * PRECEDENCE_PENALTY + ((THIN_GATEWAY_KM.get(order[0]) ?? 0) + (THIN_GATEWAY_KM.get(end) ?? 0) * GATEWAY_EXIT_DISCOUNT) * GATEWAY_KM_WEIGHT;
+  };
+
+  return {
+    penalty,
+    stops: stops.map((s) => ({
+      id: s.id,
+      nights: s.nights,
+      airport: hubOf.get(s.id)?.code ?? null,
+      airportName: hubOf.get(s.id)?.name ?? names.get(s.id),
+    })),
+    hop,
+    roundTripInr,
+    access,
+    openJawPremium: 0,
+    allowReturnVia: false,
   };
 }

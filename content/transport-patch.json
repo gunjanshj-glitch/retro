@@ -725,6 +725,65 @@
         "https://wwwtrekhievers.vacationlabs.com/tours/chopta-tungnath-jim-corbett-rishikesh",
         "https://himalayashelter.com/?p=839"
       ]
+    },
+    {
+      "first": "srinagar",
+      "then": "kargil",
+      "note": "Published Srinagar-Leh circuits go Srinagar, Kargil, Leh and only then out to Pangong, Nubra and Tso Moriri, so the altitude is gained gradually and Leh is the base for the high lakes. The road runs on to Manali by Jispa.",
+      "sources": [
+        "https://vargiskhan.com/log/common-srinagar-to-ladakh-itinerary/",
+        "https://www.incredibleindia.gov.in/en/trips/trip-listing/srinagar-to-manali-via-ladakh",
+        "https://lazyatra.com/itineraries/standard-itineraries/itinerary/15d-14n-srinagar-to-leh-kashmir-and-jammu-itinerary/3060/"
+      ]
+    },
+    {
+      "first": "kargil",
+      "then": "leh",
+      "note": "Published Srinagar-Leh circuits go Srinagar, Kargil, Leh and only then out to Pangong, Nubra and Tso Moriri, so the altitude is gained gradually and Leh is the base for the high lakes. The road runs on to Manali by Jispa.",
+      "sources": [
+        "https://vargiskhan.com/log/common-srinagar-to-ladakh-itinerary/",
+        "https://www.incredibleindia.gov.in/en/trips/trip-listing/srinagar-to-manali-via-ladakh",
+        "https://lazyatra.com/itineraries/standard-itineraries/itinerary/15d-14n-srinagar-to-leh-kashmir-and-jammu-itinerary/3060/"
+      ]
+    },
+    {
+      "first": "leh",
+      "then": "pangong-lake",
+      "note": "Published Srinagar-Leh circuits go Srinagar, Kargil, Leh and only then out to Pangong, Nubra and Tso Moriri, so the altitude is gained gradually and Leh is the base for the high lakes. The road runs on to Manali by Jispa.",
+      "sources": [
+        "https://vargiskhan.com/log/common-srinagar-to-ladakh-itinerary/",
+        "https://www.incredibleindia.gov.in/en/trips/trip-listing/srinagar-to-manali-via-ladakh",
+        "https://lazyatra.com/itineraries/standard-itineraries/itinerary/15d-14n-srinagar-to-leh-kashmir-and-jammu-itinerary/3060/"
+      ]
+    },
+    {
+      "first": "leh",
+      "then": "tso-moriri",
+      "note": "Published Srinagar-Leh circuits go Srinagar, Kargil, Leh and only then out to Pangong, Nubra and Tso Moriri, so the altitude is gained gradually and Leh is the base for the high lakes. The road runs on to Manali by Jispa.",
+      "sources": [
+        "https://vargiskhan.com/log/common-srinagar-to-ladakh-itinerary/",
+        "https://www.incredibleindia.gov.in/en/trips/trip-listing/srinagar-to-manali-via-ladakh",
+        "https://lazyatra.com/itineraries/standard-itineraries/itinerary/15d-14n-srinagar-to-leh-kashmir-and-jammu-itinerary/3060/"
+      ]
+    },
+    {
+      "first": "leh",
+      "then": "hanle",
+      "note": "Published Srinagar-Leh circuits go Srinagar, Kargil, Leh and only then out to Pangong, Nubra and Tso Moriri, so the altitude is gained gradually and Leh is the base for the high lakes. The road runs on to Manali by Jispa.",
+      "sources": [
+        "https://vargiskhan.com/log/common-srinagar-to-ladakh-itinerary/",
+        "https://www.incredibleindia.gov.in/en/trips/trip-listing/srinagar-to-manali-via-ladakh",
+        "https://lazyatra.com/itineraries/standard-itineraries/itinerary/15d-14n-srinagar-to-leh-kashmir-and-jammu-itinerary/3060/"
+      ]
+    },
+    {
+      "first": "jispa",
+      "then": "manali",
+      "note": "The Leh-Manali highway runs Leh, Tso Moriri or Sarchu, Jispa, then Manali; circuits that finish at Manali pass Jispa on the way down rather than doubling back to it.",
+      "sources": [
+        "https://www.incredibleindia.gov.in/en/trips/trip-listing/srinagar-to-manali-via-ladakh",
+        "https://vargiskhan.com/log/common-srinagar-to-ladakh-itinerary/"
+      ]
     }
   ]
 }

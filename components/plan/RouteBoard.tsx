@@ -228,8 +228,8 @@ export function RouteBoard({ quote, request, onChange }: Props) {
         </div>
 
         {width * 0.78 > 340 && (
-          <p className="-mt-2 text-xs sm:hidden" style={{ color: "var(--muted)" }} data-testid="route-board-hint">
-            Swipe sideways to see the whole route.
+          <p className={`-mt-2 text-xs ${width * 0.78 > 700 ? "" : "sm:hidden"}`} style={{ color: "var(--muted)" }} data-testid="route-board-hint">
+            Scroll sideways to see the whole route.
           </p>
         )}
 

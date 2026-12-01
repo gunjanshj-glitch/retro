@@ -97,6 +97,15 @@ export function choosePortOfEntry(core: CoreBundle, placeIds: string[]): PortOfE
   return { airport: best.hub, rail: rail && rail.kind === "rail" ? rail : null, servesPlaceIds };
 }
 
+/**
+ * The port a single stop is entered or left through: its own catalogue airport (with the same thin-airport
+ * substitutions as `choosePortOfEntry`) and the railhead that serves it. Used when the two ends of a trip
+ * are different stops, so each end gets its own port instead of the trip sharing one.
+ */
+export function portOfStop(core: CoreBundle, placeId: string): PortOfEntry | null {
+  return choosePortOfEntry(core, [placeId]);
+}
+
 function distTo(core: CoreBundle, placeId: string, hub: GeoPoint): number {
   const p = core.places.find((x) => x.id === placeId);
   return p && p.lat != null && p.lon != null ? haversineKm({ lat: p.lat, lon: p.lon }, hub) : Infinity;
@@ -146,6 +155,11 @@ const DOMESTIC_FARE = {
   train: { fixedInr: 250, perKmInr: 2.1 },
   bus: { fixedInr: 150, perKmInr: 1.2 },
 } as const;
+
+/** One-way modelled flight fare per adult from home to a hub: what `entryOptions` charges when no live fare is known. */
+export function domesticFlightFareInr(home: GeoPoint, hub: GeoPoint): number {
+  return Math.round(DOMESTIC_FARE.flight.fixedInr + haversineKm(home, hub) * DOMESTIC_FARE.flight.perKmInr);
+}
 
 /** The first morning flight leaves about 06:30; a train out leaves about 17:00 the evening before. */
 const FLIGHT_DEPARTS_MIN = 6 * 60 + 30;

@@ -604,6 +604,8 @@ export type PortOfEntryInfo = {
     airline?: string;
     options: { mode: "flight" | "train" | "bus"; hub: string; minutes: number; roundTripFareInr: number; arrivesAt: string; live?: boolean }[];
   } | null;
+  /** Set when the trip flies home from a different airport than it landed at: that airport and its one-way fare per adult. */
+  exit?: { code: string; name: string; kind: "airport" | "rail"; mode: "flight" | "train" | "bus"; fareInr: number; minutes: number };
   /** The road from the port to the first stay, and from the last stay back to it. */
   firstStay: { place: string; km: number | null; minutes: number | null };
   lastStay: { place: string; km: number | null; minutes: number | null };

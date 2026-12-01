@@ -68,6 +68,12 @@ export type RoutePlanInput = {
   roundTripInr: (stopId: string) => number;
   /** Open-jaw surcharge as a fraction of the fare; defaults to `OPEN_JAW_PREMIUM`. */
   openJawPremium?: number;
+  /**
+   * The road between a stop and the airport that serves it, per traveller. Absent where airports are in town (most
+   * of Europe and Asia). In the hills it is the difference between a good end of the trip and a nine-hour drive on the
+   * last morning, so it is charged at both ends (the landing stop and the leaving stop) and counted as ground.
+   */
+  access?: (stopId: string) => HopCost;
   /** Let a plan return to an earlier stop for its flight home. Default true. */
   allowReturnVia?: boolean;
   /** Fix the first stop (where the traveller must land). */
@@ -261,6 +267,12 @@ function makeBuilder(input: RoutePlanInput) {
       gi += h.inr;
       gm += h.minutes;
       exitStop = byId.get(via)!;
+    }
+    if (input.access) {
+      const a = input.access(first.id);
+      const b = input.access(exitStop.id);
+      gi += a.inr + b.inr;
+      gm += a.minutes + b.minutes;
     }
     const openJaw = airportKey(first) !== airportKey(exitStop);
     const flightInr = openJaw ? ((fare(first.id) + fare(exitStop.id)) / 2) * (1 + premium) : fare(first.id);

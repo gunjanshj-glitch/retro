@@ -387,7 +387,9 @@ export type PricingInput = {
   learned?: LearnedGuidance | null;
   /** Shared (SIC) or private (PVT) land services; see `resolveBasis` in dmc.ts. */
   serviceBasis?: TransferBasis;
-  entry?: { mode: "flight" | "train" | "bus"; homeLabel: string; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number; live?: boolean; airline?: string } | null;
+  entry?: { mode: "flight" | "train" | "bus"; homeLabel: string; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number; live?: boolean; airline?: string;
+    /** Flying home from a different hub than the one landed at: two one-way tickets instead of a return. */
+    exit?: { mode: "flight" | "train" | "bus"; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number } } | null;
 };
 
 function index<T extends { placeId: string }>(rows: T[]): Map<string, T[]> {
@@ -806,11 +808,17 @@ export function priceQuotation(input: PricingInput): {
       // port of entry, not "to the first destination", and it is the traveller's
       // choice whether that is a flight or a train.
       const flying = entry.mode === "flight";
+      const out = entry.exit;
       pushFare(
-        `${flying ? "Return airfare" : entry.mode === "bus" ? "Return coach fare" : "Return train fare"} — ${entry.homeLabel} to ${entry.hubName}`,
-        `${entry.homeLabel} to ${entry.hubName} (${entry.hubCode}) and back, ${flying ? "economy" : entry.mode === "bus" ? "AC sleeper coach" : "AC train"}, ` +
+        out
+          ? `${flying ? "Airfare" : entry.mode === "bus" ? "Coach fare" : "Train fare"} — ${entry.homeLabel} to ${entry.hubName}, home from ${out.hubName}`
+          : `${flying ? "Return airfare" : entry.mode === "bus" ? "Return coach fare" : "Return train fare"} — ${entry.homeLabel} to ${entry.hubName}`,
+        out
+          ? `${entry.homeLabel} to ${entry.hubName} (${entry.hubCode}), and ${out.hubName} (${out.hubCode}) back to ${entry.homeLabel}: two one-way tickets, ${flying ? "economy" : entry.mode === "bus" ? "AC sleeper coach" : "AC train"}; ` +
+            `${entry.live ? "lowest listed fare that lands in time on the way in" : "typical fares"}, confirmed on the final quotation`
+          : `${entry.homeLabel} to ${entry.hubName} (${entry.hubCode}) and back, ${flying ? "economy" : entry.mode === "bus" ? "AC sleeper coach" : "AC train"}, ` +
           `about ${formatDuration(entry.minutes)} each way; ${entry.live ? `lowest listed fare that lands in time${entry.airline ? ` (${entry.airline})` : ""}, as on Google Flights` : "typical fare"}, confirmed on the final quotation`,
-        entry.oneWayFareInr * 2,
+        entry.oneWayFareInr + (out ? out.oneWayFareInr : entry.oneWayFareInr),
         { source: entry.live ? "live" : "estimated" },
         inboundCountry,
         flying ? "flight" : "intercity-transport",

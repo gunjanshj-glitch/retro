@@ -36,9 +36,9 @@ import { normaliseKey, formatDuration } from "./text";
 import { filterRealisticSelection } from "./bounds";
 import { haversineKm } from "./geo";
 import { airportDistanceKm, chooseAirport, type GatewayInfo } from "./gateway";
-import { buildRoutePlanInput, describeRoutePlan } from "./routeplan-engine";
+import { buildDomesticPlanInput, buildRoutePlanInput, describeRoutePlan } from "./routeplan-engine";
 import { OBJECTIVE_HOUR_VALUE_INR } from "./routeplan";
-import { choosePortOfEntry, clock, entryOptions, isHillPlace, pickEntry, roadLeg, type Hub } from "./entry";
+import { choosePortOfEntry, clock, entryOptions, isHillPlace, pickEntry, portOfStop, roadLeg, type Hub } from "./entry";
 import { scaleNights, type LearnedGuidance } from "./learning";
 import { airportTransfer, intercityTransfer, excursionOf, hasDmcTours, isAdultZone, readableAreaName, tourClustersForTrip, resolveBasis, tourClusterId, tourClusters, tourForCluster, tourPricePp, tourSource } from "./dmc";
 
@@ -230,7 +230,13 @@ function routePlanOf(
   return describeRoutePlan(input, request, names, shapeOf(stays, input), manual);
 }
 
-function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { order: string[]; returnVia: string | null } | null): Quotation {
+/**
+ * `literal` marks a plan whose order is followed exactly, as a hand-set order is: no airport-city bookends, no
+ * sequencing. The domestic planner uses it, because it has already chosen both ends.
+ */
+type ForcedPlan = { order: string[]; returnVia: string | null; literal?: boolean };
+
+function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: ForcedPlan | null): Quotation {
   const warnings: QuoteWarning[] = [];
   const { core, bundles: fxBundles, applied: fxApplied } = applyLiveFx(data.core, data.bundles, data.fxRates);
 
@@ -366,7 +372,17 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
   // A trip inside the traveller's own country is built around a port of entry
   // (Guwahati for Arunachal, Bagdogra/NJP for Sikkim): the route starts at the
   // place nearest it, works outward and comes back through it.
-  const port = international ? null : choosePortOfEntry(core, placeIds);
+  const classicPort = international ? null : choosePortOfEntry(core, placeIds);
+  // An order fixed by hand (or by the domestic planner) is entered and left through the airports of its own first
+  // and last stop, which may be different ones: in at Srinagar, home from Kullu. A planner-ordered trip that
+  // returns through one port keeps the single port below.
+  const literalOrder = (request.placeOrder.length ? request.placeOrder : forcedPlan?.literal ? forcedPlan.order : [])
+    .filter((id, i, a) => placeIds.includes(id) && a.indexOf(id) === i);
+  const endPorts = !international && literalOrder.length >= 2
+    ? { entry: portOfStop(core, literalOrder[0]), exit: portOfStop(core, literalOrder[literalOrder.length - 1]) }
+    : null;
+  const port = endPorts?.entry ?? classicPort;
+  const exitPort = endPorts?.exit ?? port;
   const portPoint = port ? { lat: port.airport.lat, lon: port.airport.lon } : null;
   // Rule: two cities within 200 km share an arrival airport (land at the
   // airport city, visit the other, come back through it). Farther places are
@@ -470,19 +486,29 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
   // An order set by hand, kept to the places actually in the trip. A place the engine added
   // (the airport-city night) is not in it, so it goes where the engine wanted it.
   const manualOrder = () => {
-    if (!request.placeOrder.length) return null;
-    const listed = request.placeOrder.filter((id) => placeIds.includes(id));
+    const wanted = request.placeOrder.length ? request.placeOrder : forcedPlan?.literal ? forcedPlan.order : [];
+    if (!wanted.length) return null;
+    const listed = wanted.filter((id) => placeIds.includes(id));
     const added = placeIds.filter((id) => !listed.includes(id));
     return portNightSide === "start" ? [...added, ...listed] : [...listed, ...added];
   };
   // The route planner picks the order, and where the trip ends, by price, time or both. It only steers an
   // international trip with a flight to cost; a hand-set order or `routeMode: "classic"` bypasses it.
   const planNights = allocateNights(placeIds, nights, summaries, request.tripStyle, request.nightOverrides);
-  const planStops = placeIds.filter((id) => (planNights.get(id) ?? 0) > 0).map((id) => ({ id, nights: planNights.get(id) ?? 0 }));
-  const planInput = international && planStops.length >= 2
-    ? buildRoutePlanInput(core, request, planStops, routeLookup, names)
+  // At home the engine may add a night in the airport city; that is not a stop the traveller chose, so it is not
+  // the planner's to move.
+  const planStops = placeIds
+    .filter((id) => (planNights.get(id) ?? 0) > 0 && (international || request.placeIds.includes(id)))
+    .map((id) => ({ id, nights: planNights.get(id) ?? 0 }));
+  // At home the same planner runs on road geography (see `buildDomesticPlanInput`), around the airports of the stops.
+  const planInput = planStops.length >= 2
+    ? international
+      ? buildRoutePlanInput(core, request, planStops, routeLookup, names)
+      : port
+        ? buildDomesticPlanInput(core, request, planStops, routeLookup, names, paxTotal)
+        : null
     : null;
-  const suggestedPlan = forcedPlan;
+  const suggestedPlan = forcedPlan?.literal ? null : forcedPlan;
   const stayArgs = () => [
     placeIds, nights, summaries, request.tripStyle, routeLookup, names, request.nightOverrides,
     portPoint ?? gateway, placePoints, bookendCore,
@@ -507,10 +533,10 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
   ] as const;
   let stays = buildStays(...stayArgs());
   // The last road home is too long for a flight or train the same day: spend the last night near the port.
-  if (port && stays.length) {
-    const lastLeg = roadLeg(core, port.airport, stays[stays.length - 1].placeId);
+  if (port && stays.length && (exitPort ?? port).airport.code === port.airport.code) {
+    const lastLeg = roadLeg(core, (exitPort ?? port).airport, stays[stays.length - 1].placeId);
     if (lastLeg.minutes != null && lastLeg.minutes > 360 && portCityId && !placeIds.includes(portCityId)) {
-      if (addPortNight(`The road from ${stays[stays.length - 1].placeName} back to ${port.airport.name} is ${formatDuration(lastLeg.minutes)}, too long to connect to a flight or train the same day.`, "end")) {
+      if (addPortNight(`The road from ${stays[stays.length - 1].placeName} back to ${(exitPort ?? port).airport.name} is ${formatDuration(lastLeg.minutes)}, too long to connect to a flight or train the same day.`, "end")) {
         stays = buildStays(...stayArgs());
       }
     }
@@ -519,7 +545,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
   // the 40 km of sea back to the airport billed as a road. Published Andaman circuits all spend the last
   // night back in Port Blair, so the port city's nights are split around the islands (or, with one night
   // there, the longest island stay gives one up).
-  if (port && portCityId && stays.length > 1 && !request.placeOrder.length) {
+  if (port && portCityId && stays.length > 1 && !request.placeOrder.length && !forcedPlan?.literal) {
     const last = stays[stays.length - 1];
     const islandOf = (id: string) => placeById.get(id)?.island ?? null;
     const portIsland = islandOf(portCityId);
@@ -634,13 +660,21 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
     const chosen = pickEntry(options, request.transportPreference, request.entryMode);
     const hub: Hub = chosen?.hub ?? port.airport;
     const inbound = roadLeg(core, hub, firstStay.placeId);
-    const outbound = roadLeg(core, hub, lastStay.placeId);
+    // Flying home from a different airport than the one landed at: the exit has its own hub, in the same mode where
+    // that port offers it, and its own road to the last stay.
+    const openJaw = Boolean(exitPort && exitPort.airport.code !== port.airport.code);
+    const exitOptions = openJaw && homePoint
+      ? entryOptions(homePoint, exitPort!, { roadMinutes: roadLeg(core, exitPort!.airport, lastStay.placeId).minutes, hill: isHillPlace(core, lastStay.placeId) })
+      : [];
+    const exitChosen = openJaw ? (exitOptions.find((o) => o.mode === chosen?.mode) ?? exitOptions.find((o) => o.mode === "flight") ?? exitOptions[0] ?? null) : null;
+    const exitHub: Hub = exitChosen?.hub ?? (openJaw ? exitPort!.airport : hub);
+    const outbound = roadLeg(core, exitHub, lastStay.placeId);
     const homeLabel = homeCity ? `${homeCity.label} (${homeCity.code})` : request.departureCity;
     domesticGateways = {
       arrival: { iata: hub.code, name: hub.name, kind: hub.kind },
       arrivalMinutes: inbound.minutes,
       arrivalVia: inbound.via,
-      departure: { iata: hub.code, name: hub.name, kind: hub.kind },
+      departure: { iata: exitHub.code, name: exitHub.name, kind: exitHub.kind },
       departureMinutes: outbound.minutes,
       departureVia: outbound.via,
       arrivalClockMin: chosen?.arrivesAtMin ?? null,
@@ -651,6 +685,9 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
         mode: chosen.mode, homeLabel: homeCity?.label ?? request.departureCity, hubName: hub.name, hubCode: hub.code,
         minutes: chosen.minutes, oneWayFareInr: chosen.fareInr,
         ...(chosen.live ? { live: true as const, airline: chosen.airline } : {}),
+        ...(openJaw && exitChosen
+          ? { exit: { mode: exitChosen.mode, hubName: exitHub.name, hubCode: exitHub.code, minutes: exitChosen.minutes, oneWayFareInr: exitChosen.fareInr } }
+          : {}),
       };
     }
     const alt = hub.code === port.airport.code ? port.rail : port.airport;
@@ -676,6 +713,9 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
             })),
           }
         : null,
+      ...(openJaw
+        ? { exit: { code: exitHub.code, name: exitHub.name, kind: exitHub.kind, mode: exitChosen?.mode ?? "flight", fareInr: exitChosen?.fareInr ?? 0, minutes: exitChosen?.minutes ?? 0 } }
+        : {}),
       firstStay: { place: firstStay.placeName, ...inbound },
       lastStay: { place: lastStay.placeName, ...outbound },
       alternativeHub: alt ? { code: alt.code, name: alt.name, kind: alt.kind } : null,
@@ -685,7 +725,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: { o
         level: "warning",
         audience: "traveller",
         message:
-          `The last day is a ${formatDuration(outbound.minutes)} drive from ${lastStay.placeName} back to ${hub.name}, ` +
+          `The last day is a ${formatDuration(outbound.minutes)} drive from ${lastStay.placeName} back to ${exitHub.name}, ` +
           "so a flight or train home the same day is not realistic. Book it for the next day, or add a night near the port.",
       });
     }
@@ -1217,7 +1257,8 @@ export function generateQuotation(requested: QuoteRequest, data: EngineData): Qu
     if (tried.size > VERIFY_PLANS) break;
     if (tried.has(cand.id)) continue;
     tried.add(cand.id);
-    const q = generateOnce(request, data, { order: cand.order, returnVia: cand.returnVia });
+    // At home the planner has already chosen both ends, so its order is followed exactly.
+    const q = generateOnce(request, data, { order: cand.order, returnVia: cand.returnVia, literal: Boolean(base.portOfEntry) });
     // The engine may have shaped the stays differently from the plan (a night it could not give); judge what it built.
     const built = q.routePlan?.currentId ?? cand.id;
     priced.set(built, q.totals.total);
