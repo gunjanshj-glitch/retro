@@ -47,7 +47,7 @@ quote = Σ hotel (net room-night × season)            not calibrated when from 
       + intercity          agency transfer (shared or private) where listed; otherwise the route table
       + daily car          India, Sri Lanka, Nepal, Bhutan: one chauffeured vehicle per day covers all road movement
       + meals, visa, permits/levies, insurance, city tax, flights (live where available)
-      + margin by category (hotel 10%, transport 20%; agency policy) + GST 5%
+      + margin by category (hotel 10%, transport 20%; agency policy) + GST 5% (not on airfare, which is billed at the fare on sale)
 floor: a quote covering a published package is never below its "from" price, scaled by nights
 ```
 

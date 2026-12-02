@@ -268,6 +268,9 @@ export function seasonMultiplier(summary: PlaceSummary | undefined, month: numbe
 /** A live hotel rate outside this band of the card is treated as a bad response, not a price. */
 const HOTEL_LIVE_FLOOR = 0.2;
 const HOTEL_LIVE_CEILING = 5;
+/** A fallback (Travelpayouts) fare outside this band of the card is treated as a bad response, not a price. */
+const FLIGHT_FALLBACK_FLOOR = 0.2;
+const FLIGHT_FALLBACK_CEILING = 5;
 
 export type LiveRate = {
   component: "flight" | "hotel" | "activity";
@@ -320,6 +323,18 @@ export function resolveRate(
     return { inr: live.inr * (1 + variance), source: "live", live };
   }
 
+  // The Travelpayouts monthly minimum stands in only when Google Flights could not answer (SerpApi out of
+  // searches, or nothing listed). It is still a fare someone can buy, so it is passed through as is, with no
+  // volatility margin and no clamp to the card: either would charge the traveller more than the fare on
+  // sale. Only a figure so far from the card that it is plainly a bad response is dropped.
+  if (component === "flight" && live.provider === "travelpayouts") {
+    if (baseline > 0 && (live.inr < baseline * FLIGHT_FALLBACK_FLOOR || live.inr > baseline * FLIGHT_FALLBACK_CEILING)) {
+      return { inr: baseline, source: baselineSource };
+    }
+    const variance = (cfg as { bookingVariance?: Partial<Record<string, number>> }).bookingVariance?.flight ?? 0;
+    return { inr: live.inr * (1 + variance), source: "live", live };
+  }
+
   // A live hotel rate is the price the supplier is quoting for these dates, so
   // like a flight it is used as is. Clamping it to the card would stop a card
   // that is too high from ever being undercut. Only a figure so far from the
@@ -340,6 +355,14 @@ export function resolveRate(
   const clamped = baseline > 0 ? Math.min(upper, Math.max(lower, live.inr)) : live.inr;
 
   return { inr: clamped * (1 + cfg.volatilityMargin[component]), source: "live", live };
+}
+
+/**
+ * What the airfare lines cost: billed at the fare on sale, so they carry no GST or fees of their own
+ * (the fare already includes the airline's taxes).
+ */
+export function airfareCost(lines: readonly { component: string; totalInr: number }[]): number {
+  return lines.reduce((a, l) => (l.component === "flight" ? a + l.totalInr : a), 0);
 }
 
 /**
@@ -388,6 +411,8 @@ export type PricingInput = {
   /** Shared (SIC) or private (PVT) land services; see `resolveBasis` in dmc.ts. */
   serviceBasis?: TransferBasis;
   entry?: { mode: "flight" | "train" | "bus"; homeLabel: string; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number; live?: boolean; airline?: string;
+    /** The fare is the Travelpayouts monthly minimum (Google Flights unavailable), on the modelled schedule. */
+    fallbackFare?: boolean;
     /** Flying home from a different hub than the one landed at: two one-way tickets instead of a return. */
     exit?: { mode: "flight" | "train" | "bus"; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number } } | null;
 };
@@ -528,7 +553,7 @@ export function priceQuotation(input: PricingInput): {
     source: RateSource,
     placeId: string | null,
     calibrate = true,
-  ) => {
+  ): LineItem | undefined => {
     // Calibration is applied here so every component is corrected the same way,
     // whatever priced it. An agency's own flat rate is already the real figure,
     // so it opts out rather than being scaled a second time.
@@ -542,7 +567,7 @@ export function priceQuotation(input: PricingInput): {
         })()
       : scope;
     const engineUnit = unitPriceInr * (calibrate ? calibrationFactor(component, lineScope) : 1);
-    if (quantity <= 0 || engineUnit <= 0) return;
+    if (quantity <= 0 || engineUnit <= 0) return undefined;
     // What the agency did on earlier quotes (learning.ts): never for flights, hotels or live rates, and never
     // over a line the admin opted out of. An admin override below still replaces whatever this sets.
     let calibrated = engineUnit;
@@ -591,6 +616,7 @@ export function priceQuotation(input: PricingInput): {
       line.source = "manual";
     }
     (switchedOff.has(key) || (learnedOff && !line.override) ? skipped : items).push(line);
+    return line;
   };
 
   // --- hotel ---------------------------------------------------------------
@@ -702,7 +728,7 @@ export function priceQuotation(input: PricingInput): {
     const carrierNote = (band: FlightBand, live?: LiveRate) => {
       // A fare read from Google Flights is the cheapest on sale whoever flies it, so name the airline type it
       // is actually on rather than the band the traveller asked for.
-      if (live?.provider === "google-flights" && typeof live.lowCost === "boolean") {
+      if (live && typeof live.lowCost === "boolean") {
         return live.lowCost ? "Low-cost carrier (cheapest fare on sale)" : "Full-service carrier (cheapest fare on sale)";
       }
       const carrierLabel = band.carrier === "LCC" ? "Low-cost carrier" : "Full-service carrier";
@@ -762,20 +788,26 @@ export function priceQuotation(input: PricingInput): {
       label: string,
       detail: string,
       perAdultInr: number,
-      resolved: { source: RateSource; live?: LiveRate },
+      resolved: { source: RateSource; live?: LiveRate; provider?: LiveRate["provider"] },
       destCountryId: string | undefined,
       component: CostComponent = "flight",
     ) => {
       const heads = faresFor(destCountryId);
-      const checked = resolved.source === "live" && resolved.live?.provider === "google-flights"
+      const provider = resolved.source === "live" ? (resolved.provider ?? resolved.live?.provider) : undefined;
+      const checked = provider === "google-flights" && resolved.live
         ? `; live Google Flights fare checked ${resolved.live.fetchedAt.slice(11, 16)} UTC, actual price is confirmed on the final quotation`
-        : "";
+        : provider === "travelpayouts"
+          ? "; lowest fare listed this month (Google Flights was unavailable), not a price for these exact dates; actual price is confirmed on the final quotation"
+          : "";
       const calibrate = resolved.source !== "live";
-      push(component, label, `${detail}${checked}`, heads.adults, "person", perAdultInr, false, resolved.source, null, calibrate);
-      push(component, `${label} — children`, `${detail}, child fare`, heads.children, "person",
-        perAdultInr * heads.childFactor, false, resolved.source, null, calibrate);
-      push(component, `${label} — infants`, `${detail}, infant on lap`, heads.infants, "person",
-        perAdultInr * heads.infantFactor, false, resolved.source, null, calibrate);
+      const lines = [
+        push(component, label, `${detail}${checked}`, heads.adults, "person", perAdultInr, false, resolved.source, null, calibrate),
+        push(component, `${label} — children`, `${detail}, child fare`, heads.children, "person",
+          perAdultInr * heads.childFactor, false, resolved.source, null, calibrate),
+        push(component, `${label} — infants`, `${detail}, infant on lap`, heads.infants, "person",
+          perAdultInr * heads.infantFactor, false, resolved.source, null, calibrate),
+      ];
+      if (provider) for (const l of lines) if (l && l.source === "live") l.fareProvider = provider;
     };
 
     // The real open-jaw ticket (in to one airport, home from another), priced as one itinerary by Google
@@ -815,11 +847,15 @@ export function priceQuotation(input: PricingInput): {
           : `${flying ? "Return airfare" : entry.mode === "bus" ? "Return coach fare" : "Return train fare"} — ${entry.homeLabel} to ${entry.hubName}`,
         out
           ? `${entry.homeLabel} to ${entry.hubName} (${entry.hubCode}), and ${out.hubName} (${out.hubCode}) back to ${entry.homeLabel}: two one-way tickets, ${flying ? "economy" : entry.mode === "bus" ? "AC sleeper coach" : "AC train"}; ` +
-            `${entry.live ? "lowest listed fare that lands in time on the way in" : "typical fares"}, confirmed on the final quotation`
+            `${entry.live ? "lowest listed fare that lands in time on the way in" : entry.fallbackFare ? "flight times are typical" : "typical fares"}, confirmed on the final quotation`
           : `${entry.homeLabel} to ${entry.hubName} (${entry.hubCode}) and back, ${flying ? "economy" : entry.mode === "bus" ? "AC sleeper coach" : "AC train"}, ` +
-          `about ${formatDuration(entry.minutes)} each way; ${entry.live ? `lowest listed fare that lands in time${entry.airline ? ` (${entry.airline})` : ""}, as on Google Flights` : "typical fare"}, confirmed on the final quotation`,
+          `about ${formatDuration(entry.minutes)} each way; ${entry.live ? `lowest listed fare that lands in time${entry.airline ? ` (${entry.airline})` : ""}, as on Google Flights` : entry.fallbackFare ? "flight times are typical" : "typical fare"}, confirmed on the final quotation`,
         entry.oneWayFareInr + (out ? out.oneWayFareInr : entry.oneWayFareInr),
-        { source: entry.live ? "live" : "estimated" },
+        entry.live
+          ? { source: "live", provider: "google-flights" }
+          : entry.fallbackFare
+            ? { source: "live", provider: "travelpayouts" }
+            : { source: "estimated" },
         inboundCountry,
         flying ? "flight" : "intercity-transport",
       );
@@ -1198,8 +1234,12 @@ export function priceQuotation(input: PricingInput): {
     agentMarkup += m;
   }
   const afterMarkup = costBeforeMarkup + agentMarkup;
-  const salesVat = afterMarkup * MARKUP.salesVat;
-  const paymentAndFx = (afterMarkup + salesVat) * (MARKUP.paymentGatewayFee + MARKUP.fxBuffer);
+  // Airfare is billed at the fare on sale, as Google Flights shows it: the fare already carries the airline's
+  // taxes, so GST and fees are charged on everything except it. A margin an admin puts on flights is the
+  // agency's service charge and is taxed like any other.
+  const taxable = Math.max(0, afterMarkup - airfareCost(items));
+  const salesVat = taxable * MARKUP.salesVat;
+  const paymentAndFx = (taxable + salesVat) * (MARKUP.paymentGatewayFee + MARKUP.fxBuffer);
   const total = Math.round(afterMarkup + salesVat + paymentAndFx);
 
   return {

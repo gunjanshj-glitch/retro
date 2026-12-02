@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, beforeEach, vi } from "vitest";
 import worker from "@/workers/api/src/index";
 import type { Env } from "@/workers/api/src/http";
-import { cheapestOffer, occupanciesFor, partyFromQuery } from "@/workers/api/src/live-rates";
+import { cheapestOffer, isSerpExhausted, occupanciesFor, partyFromQuery } from "@/workers/api/src/live-rates";
 
 /**
  * A stand-in for D1 that records what was bound, so the handlers can be tested
@@ -488,6 +488,75 @@ describe("live airfare from Google Flights", () => {
     const res = await worker.fetch(new Request(`https://example.com/api/live-rates?${query()}`), spent, ctx);
     expect(res.status).toBe(200);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  describe("SerpApi first, Travelpayouts when it is exhausted", () => {
+    const economy = (extra: Record<string, string> = {}) => query({ cabin: "Economy", ...extra });
+    const fakeKv = () => {
+      const store = new Map<string, string>();
+      const kv = {
+        async get(key: string, type?: string) {
+          const v = store.get(key);
+          return v == null ? null : type === "json" ? JSON.parse(v) : v;
+        },
+        async put(key: string, value: string) {
+          store.set(key, value);
+        },
+      };
+      return { kv: kv as unknown as KVNamespace, store };
+    };
+    const travelpayouts = { data: [{ price: 24000, airline: "TG" }, { price: 19000, airline: "6E" }] };
+
+    it("detects an out-of-searches answer from SerpApi", () => {
+      expect(isSerpExhausted(429)).toBe(true);
+      expect(isSerpExhausted(200, "Your account has run out of searches.")).toBe(true);
+      expect(isSerpExhausted(200, "Google Flights hasn't returned any results for this query.")).toBe(false);
+      expect(isSerpExhausted(500)).toBe(false);
+    });
+
+    it("answers with the Travelpayouts fare when SerpApi is out of searches, and skips SerpApi for a while", async () => {
+      const hosts: string[] = [];
+      vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+        hosts.push(new URL(url).hostname);
+        return url.includes("serpapi")
+          ? new Response(JSON.stringify({ error: "Your account has run out of searches." }), { status: 429 })
+          : new Response(JSON.stringify(travelpayouts), { status: 200 });
+      }));
+      const { kv, store } = fakeKv();
+      const keys = env({ SERP_API: "key", TRAVELPAYOUTS_TOKEN: "t", RATE_CACHE: kv });
+
+      const first = await worker.fetch(new Request(`https://example.com/api/live-rates?${economy()}`), keys, ctx);
+      const rate = ((await first.json()) as { rates: { inr: number; provider: string }[] }).rates[0];
+      expect(rate).toMatchObject({ inr: 19000, provider: "travelpayouts" });
+      expect(hosts).toEqual(["serpapi.com", "api.travelpayouts.com"]);
+      expect(store.has("serp:exhausted")).toBe(true);
+
+      // Another route: SerpApi is not asked again while it is marked exhausted.
+      hosts.length = 0;
+      await worker.fetch(new Request(`https://example.com/api/live-rates?${economy({ destinationIata: "SIN", fareKey: "south-east-asia-singapore" })}`), keys, ctx);
+      expect(hosts).toEqual(["api.travelpayouts.com"]);
+    });
+
+    it("does not mark SerpApi exhausted for an ordinary failure", async () => {
+      vi.stubGlobal("fetch", vi.fn(async (url: string) =>
+        url.includes("serpapi")
+          ? new Response(JSON.stringify({ error: "Google Flights hasn't returned any results for this query." }), { status: 200 })
+          : new Response(JSON.stringify(travelpayouts), { status: 200 })));
+      const { kv, store } = fakeKv();
+      await worker.fetch(new Request(`https://example.com/api/live-rates?${economy()}`), env({ SERP_API: "key", TRAVELPAYOUTS_TOKEN: "t", RATE_CACHE: kv }), ctx);
+      expect(store.has("serp:exhausted")).toBe(false);
+    });
+
+    it("takes the cheapest fallback fare whoever flies it, as Google Flights would", async () => {
+      vi.stubGlobal("fetch", vi.fn(async (url: string) =>
+        url.includes("serpapi")
+          ? new Response("nope", { status: 500 })
+          : new Response(JSON.stringify(travelpayouts), { status: 200 })));
+      // A full-service traveller is still quoted the cheaper low-cost fare that is on sale.
+      const res = await worker.fetch(new Request(`https://example.com/api/live-rates?${economy({ carrier: "FSC" })}`), env({ SERP_API: "key", TRAVELPAYOUTS_TOKEN: "t" }), ctx);
+      const rate = ((await res.json()) as { rates: { inr: number; lowCost?: boolean; key: string }[] }).rates[0];
+      expect(rate).toMatchObject({ inr: 19000, lowCost: true, key: "CCU:south-east-asia-thailand:FSC" });
+    });
   });
 
   it("keeps the browser copy of a live fare short", async () => {

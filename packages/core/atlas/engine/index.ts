@@ -31,7 +31,7 @@ import type {
 } from "./types";
 import { planDays, type GroupProfile } from "./dayplan";
 import { applyLiveFx, type FxAdjustment, type FxRates } from "./fx";
-import { indiaGroundApplies, indiaRoadFirst, isDomesticTrip, priceQuotation, resolvePax, type LiveRate } from "./pricing";
+import { airfareCost, indiaGroundApplies, indiaRoadFirst, isDomesticTrip, priceQuotation, resolvePax, type LiveRate } from "./pricing";
 import { normaliseKey, formatDuration } from "./text";
 import { filterRealisticSelection } from "./bounds";
 import { haversineKm } from "./geo";
@@ -421,6 +421,11 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   const liveEntryFare = port
     ? data.liveRates?.get(`flight:${request.departureCity}:port-${port.airport.code.toLowerCase()}:${request.carrier}`)
     : undefined;
+  // Google Flights could not answer (SerpApi exhausted): the Travelpayouts monthly fare to the port stands in.
+  const entryFallbackFare =
+    liveEntryFare?.provider === "travelpayouts" && Date.now() - Date.parse(liveEntryFare.fetchedAt) <= policy.liveRates.maxAgeHours * 3_600_000
+      ? liveEntryFare.inr
+      : undefined;
 
   // The airport city as a place a traveller can sleep in: the catalogue place nearest the port, within 40 km.
   const portCityId = (() => {
@@ -471,6 +476,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       roadMinutes: near?.leg.minutes ?? null,
       hill: near ? isHillPlace(core, near.id) : false,
       offers: liveEntryFare?.offers,
+      fallbackRoundTripInr: entryFallbackFare,
     });
     const pre = pickEntry(opts, request.transportPreference, request.entryMode);
     if (pre && !pre.inTime && portCityId && !placeIds.includes(portCityId)) {
@@ -655,6 +661,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
           roadMinutes: roadLeg(core, port.airport, firstStay.placeId).minutes,
           hill: isHillPlace(core, firstStay.placeId),
           offers: liveEntryFare?.offers,
+          fallbackRoundTripInr: entryFallbackFare,
         })
       : [];
     const chosen = pickEntry(options, request.transportPreference, request.entryMode);
@@ -685,6 +692,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
         mode: chosen.mode, homeLabel: homeCity?.label ?? request.departureCity, hubName: hub.name, hubCode: hub.code,
         minutes: chosen.minutes, oneWayFareInr: chosen.fareInr,
         ...(chosen.live ? { live: true as const, airline: chosen.airline } : {}),
+        ...(chosen.fallbackFare ? { fallbackFare: true as const } : {}),
         ...(openJaw && exitChosen
           ? { exit: { mode: exitChosen.mode, hubName: exitHub.name, hubCode: exitHub.code, minutes: exitChosen.minutes, oneWayFareInr: exitChosen.fareInr } }
           : {}),
@@ -1002,18 +1010,17 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     // The published "from" price covers the land package only unless the
     // package says otherwise, so the comparison has to be like-for-like:
     // measure the quote's *land* share against it, not the all-in total that
-    // also carries an ex-India airfare. Every markup in the chain is
-    // multiplicative on `directCost`, so the flight's share of the total is
-    // exactly its share of the direct cost.
-    const flightDirect = lineItems
-      .filter((i) => i.component === "flight")
-      .reduce((a, i) => a + i.totalInr, 0);
-    const landShare =
-      pkg?.priceIncludesFlight || totals.directCost <= 0
-        ? 1
-        : Math.max(0, totals.directCost - flightDirect) / totals.directCost;
-    const flightTotal = totals.total - totals.total * landShare;
-    const landPerPerson = (totals.total * landShare) / Math.max(1, pax.total);
+    // also carries an ex-India airfare. The airfare is billed at the fare on
+    // sale with no GST, so its share of the total is its own cost plus any
+    // margin an admin put on it (and the tax on that margin), not its share of
+    // the direct cost.
+    const flightDirect = airfareCost(lineItems);
+    const fees = policy.markup.paymentGatewayFee + policy.markup.fxBuffer;
+    const flightMargin = totals.marginByComponent?.flight ?? 0;
+    const flightTotal = pkg?.priceIncludesFlight
+      ? 0
+      : Math.min(totals.total, flightDirect + flightMargin * (1 + policy.markup.salesVat) * (1 + fees));
+    const landPerPerson = (totals.total - flightTotal) / Math.max(1, pax.total);
 
     // A "from" price several times the bottom-up quote is a data error, not a
     // marketing floor (Maharashtra is listed at Rs 5,00,000 against a quote
@@ -1045,6 +1052,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       // fees" row swallow it.
       const uplift = newTotal - totals.total;
       const markup = policy.markup;
+      // Every rupee of uplift is margin on taxable lines, so it carries GST and fees.
       const preTax = uplift / ((1 + markup.salesVat) * (1 + markup.paymentGatewayFee + markup.fxBuffer));
       totals.agentMarkup = Math.round(totals.agentMarkup + preTax);
       // Keep the per-category margins summing to the margin: the uplift is
@@ -1071,7 +1079,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       const afterMarkup = totals.costBeforeMarkup + totals.agentMarkup;
       totals.paymentAndFx = Math.max(
         0,
-        Math.round(afterMarkup * (1 + markup.salesVat) * (markup.paymentGatewayFee + markup.fxBuffer)),
+        Math.round(Math.max(0, afterMarkup - flightDirect) * (1 + markup.salesVat) * (markup.paymentGatewayFee + markup.fxBuffer)),
       );
       // GST takes up the rounding, so the parts add up to the total exactly.
       totals.salesVat = newTotal - afterMarkup - totals.paymentAndFx;
@@ -1093,13 +1101,16 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   if (flightLines.length) {
     // Airlines reprice minute to minute, so the quote says plainly which kind of
     // figure the airfare is and that it can move before the ticket is issued.
-    const live = flightLines.every((i) => i.source === "live");
+    const google = flightLines.every((i) => i.source === "live" && i.fareProvider === "google-flights");
+    const monthly = !google && flightLines.every((i) => i.source === "live");
     warnings.push({
       level: "info",
       audience: "traveller",
-      message: live
+      message: google
         ? "Airfare is the lowest live fare for your route, dates and cabin as seen on Google Flights when this quote was prepared. The actual price will be confirmed on the final quotation, as airlines change fares until the ticket is issued."
-        : "Airfare is a typical fare for this route, not a live price for your dates. The actual price will be confirmed on the final quotation, as airlines change fares until the ticket is issued.",
+        : monthly
+          ? "Airfare is the lowest fare listed this month for your route, not a live price for your exact dates. The actual price will be confirmed on the final quotation, as airlines change fares until the ticket is issued."
+          : "Airfare is a typical fare for this route, not a live price for your dates. The actual price will be confirmed on the final quotation, as airlines change fares until the ticket is issued.",
     });
   }
   if (!request.includeFlight) {

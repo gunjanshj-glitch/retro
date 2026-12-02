@@ -22,7 +22,7 @@ export type LiveRate = {
   fetchedAt: string;
   /** `google-flights` is exact for the traveller's dates and cabin; `travelpayouts` is a cached monthly minimum. */
   provider?: "google-flights" | "travelpayouts";
-  /** Google Flights only: whether the cheapest fare is on low-cost airlines, so the quote can name it truthfully. */
+  /** Whether the cheapest fare is on low-cost airlines, so the quote can name it truthfully. */
   lowCost?: boolean;
   /** Google Flights only: the airport the cheapest fare lands at, which matters when a metro's airports were searched together. */
   airportIata?: string;
@@ -64,6 +64,40 @@ const DEFAULT_SERP_DAILY_LIMIT = 300;
 function serpDailyLimit(env: Env): number {
   const n = Number(env.SERP_DAILY_LIMIT);
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : DEFAULT_SERP_DAILY_LIMIT;
+}
+
+/**
+ * SerpApi says the account is out of searches (HTTP 429, or an error naming the quota). Remembered for this
+ * long so every following quote goes straight to the Travelpayouts fallback instead of waiting on a search
+ * that cannot succeed; after it, SerpApi is asked again in case the plan renewed or was topped up.
+ */
+const SERP_EXHAUSTED_SECONDS = 60 * 60;
+const SERP_EXHAUSTED_KEY = "serp:exhausted";
+
+/** Thrown when SerpApi refuses a search for want of credit, so the caller can mark it exhausted. */
+export class SerpExhaustedError extends Error {}
+
+export function isSerpExhausted(status: number, error?: string): boolean {
+  if (status === 429) return true;
+  return typeof error === "string" && /run out of searches|out of searches|searches? (?:limit|quota)|plan.*(?:limit|exceeded)/i.test(error);
+}
+
+async function serpMarkedExhausted(env: Env): Promise<boolean> {
+  if (!env.RATE_CACHE) return false;
+  try {
+    return (await env.RATE_CACHE.get(SERP_EXHAUSTED_KEY)) != null;
+  } catch {
+    return false;
+  }
+}
+
+async function markSerpExhausted(env: Env): Promise<void> {
+  if (!env.RATE_CACHE) return;
+  try {
+    await env.RATE_CACHE.put(SERP_EXHAUSTED_KEY, new Date().toISOString(), { expirationTtl: SERP_EXHAUSTED_SECONDS });
+  } catch {
+    /* best effort: without the flag each search simply asks SerpApi first */
+  }
 }
 
 /** Carriers that price as low-cost, so the engine can honour the LCC/FSC choice. */
@@ -216,9 +250,21 @@ async function fetchGoogleFlight(
   url.searchParams.set("api_key", env.SERP_API);
 
   const res = await fetch(url.toString(), { signal: AbortSignal.timeout(FLIGHT_TIMEOUT_MS) });
-  if (!res.ok) return null;
+  if (!res.ok) {
+    let error: string | undefined;
+    try {
+      error = ((await res.json()) as { error?: string }).error;
+    } catch {
+      /* not JSON */
+    }
+    if (isSerpExhausted(res.status, error)) throw new SerpExhaustedError(error ?? `HTTP ${res.status}`);
+    return null;
+  }
   const body = (await res.json()) as { error?: string; best_flights?: SerpOffer[]; other_flights?: SerpOffer[] };
-  if (body.error) return null;
+  if (body.error) {
+    if (isSerpExhausted(res.status, body.error)) throw new SerpExhaustedError(body.error);
+    return null;
+  }
 
   const all = [...(body.best_flights ?? []), ...(body.other_flights ?? [])];
   const cheapest = cheapestOffer(all);
@@ -273,13 +319,11 @@ async function fetchFlight(
   const offers = (body.data ?? []).filter((o) => typeof o.price === "number" && o.price > 0);
   if (!offers.length) return null;
 
-  // Honour the traveller's carrier preference where the data supports it.
-  const matching = offers.filter((o) => {
-    const isLcc = LCC_CARRIERS.has((o.airline ?? "").toUpperCase());
-    return carrier === "LCC" ? isLcc : !isLcc;
-  });
-  const pool = matching.length ? matching : offers;
-  const cheapest = Math.min(...pool.map((o) => o.price!));
+  // The cheapest fare on sale whoever flies it, as on the Google Flights path: filtering by the traveller's
+  // low-cost or full-service preference priced them above the fare anyone can buy.
+  const best = offers.reduce((a, o) => (o.price! < a.price! ? o : a));
+  const cheapest = best.price!;
+  const lowCost = LCC_CARRIERS.has((best.airline ?? "").toUpperCase());
 
   return {
     component: "flight",
@@ -289,6 +333,7 @@ async function fetchFlight(
     inr: cheapest,
     fetchedAt: new Date().toISOString(),
     provider: "travelpayouts",
+    lowCost,
   };
 }
 
@@ -546,18 +591,28 @@ export async function handleLiveRates(
     if (await limitByIp(request, env, "live-rates", 90, 600)) return none();
   }
 
-  // The traveller's own dates and cabin first; the monthly minimum only when that finds nothing.
+  // Google Flights (SerpApi) is the primary fare: the traveller's own dates and cabin. The Travelpayouts
+  // monthly minimum answers only when SerpApi is exhausted (out of searches, or over the daily budget below)
+  // or lists nothing for the trip.
   const flightFare = async (): Promise<LiveRate | null> => {
     if (!wantsFlight) return null;
     const key = fareKey || destinationIata;
     // Every uncached Google Flights search is billed. The per-IP limit stops one visitor; this stops the
     // total, so rotating addresses cannot drain the quota. Over budget, the monthly fare answers instead.
-    if (wantsExact && env.SERP_API && !(await overLimit(env, "serp-daily", "all", serpDailyLimit(env), 86_400))) {
+    if (
+      wantsExact && env.SERP_API &&
+      !(await serpMarkedExhausted(env)) &&
+      !(await overLimit(env, "serp-daily", "all", serpDailyLimit(env), 86_400))
+    ) {
       try {
         const exact = await fetchGoogleFlight(env, origin, destinationIata, outbound, inbound, cabin, carrier, key, returnFrom || undefined);
         if (exact) return exact;
-      } catch {
-        /* fall through to the approximate fare */
+      } catch (error) {
+        if (error instanceof SerpExhaustedError) {
+          console.warn(`SerpApi is out of searches (${error.message}); using Travelpayouts for the next hour.`);
+          ctx.waitUntil(markSerpExhausted(env));
+        }
+        /* fall through to the fallback fare */
       }
     }
     // The monthly minimum is an Economy fare. Offered for a premium or business cabin it would be a

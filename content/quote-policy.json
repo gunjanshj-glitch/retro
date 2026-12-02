@@ -184,7 +184,7 @@
     },
     "defaultMargin": 0,
     "_contingencyMarginAllocationComment": "Contingency + agent margin is folded into the traveller-facing categories in proportion to each category's cost; it is never shown as its own line.",
-    "_gstComment": "GST is a flat rate on the post-margin subtotal. Payment gateway and FX fees are folded into it rather than itemised separately.",
+    "_gstComment": "GST is a flat rate on the post-margin subtotal, except the airfare lines: a flight is billed at the fare on sale (as Google Flights shows it, airline taxes included), so it carries no GST or fees. A margin an admin adds on flights is still taxed. Payment gateway and FX fees are folded into it rather than itemised separately.",
     "salesVat": 0.05,
     "paymentGatewayFee": 0,
     "fxBuffer": 0
@@ -206,10 +206,11 @@
     "_comment": "Second-level check. A live API result overrides the compiled baseline only when it is fresh and plausible; the margin protects the quote against volatility between quoting and booking.",
     "enabled": true,
     "maxAgeHours": 24,
-    "volatilityMargin": { "flight": 0.12, "hotel": 0.08, "activity": 0.05 },
+    "_volatilityFlightComment": "Flights carry no volatility margin: Google Flights (SerpApi) is the primary fare and the Travelpayouts monthly minimum the fallback when SerpApi is out of searches or lists nothing. Both are passed through as read, so the traveller pays the fare on sale with nothing added.",
+    "volatilityMargin": { "flight": 0, "hotel": 0.08, "activity": 0.05 },
     "_clampComment": "A live figure more than this far from the baseline is treated as suspect and clamped, so one bad API response cannot wreck a quotation.",
     "clampDeviation": 0.6,
-    "_bookingVarianceComment": "Margin added to a fare read live from Google Flights for the traveller's own dates, cabin and route. That figure is what anyone sees on the internet today, so it is used as is and never clamped to the rate card; airlines reprice between quoting and ticketing, so by policy no buffer is added (0): the cheapest live fare is shown as is, and the quote says the actual price is confirmed on the final quotation. Raise it only if you want a cushion. The larger volatilityMargin above still applies to the monthly cached fares, which are only an approximation of the price on the day.",
+    "_bookingVarianceComment": "Margin added to a fare read live from Google Flights for the traveller's own dates, cabin and route. That figure is what anyone sees on the internet today, so it is used as is and never clamped to the rate card; airlines reprice between quoting and ticketing, so by policy no buffer is added (0): the cheapest live fare is shown as is, and the quote says the actual price is confirmed on the final quotation. Raise it only if you want a cushion. The same variance (0) applies to the Travelpayouts fallback fare, which is no longer clamped to the rate card or given a volatility margin.",
     "bookingVariance": { "flight": 0, "hotel": 0 }
   },
 

@@ -422,6 +422,11 @@ export type LineItem = {
    * learned land factor, or a charge the agency keeps adding. `rawUnitInr` is the engine's own figure.
    */
   learned?: { kind: "rate" | "land" | "charge" | "excluded"; rawUnitInr: number; decisions: number; lastAt?: string };
+  /**
+   * Airfare lines only: which live source priced the fare. `google-flights` is the fare on sale for the
+   * traveller's own dates; `travelpayouts` is the monthly minimum used when Google Flights was unavailable.
+   */
+  fareProvider?: "google-flights" | "travelpayouts";
 };
 
 /** Where a sightseeing outing stands in the itinerary (admin view). */

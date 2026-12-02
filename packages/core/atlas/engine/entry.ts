@@ -196,6 +196,11 @@ export type EntryContext = {
   hill: boolean;
   /** Live flights to the port, when the worker had any. */
   offers?: LiveOffer[];
+  /**
+   * The Travelpayouts monthly minimum return fare to the port, when Google Flights could not answer
+   * (SerpApi out of searches). It has no flight times, so the modelled schedule stays; only the fare is real.
+   */
+  fallbackRoundTripInr?: number;
 };
 
 export type EntryOption = {
@@ -215,6 +220,8 @@ export type EntryOption = {
   inTime: boolean;
   /** The flight is a real listing for the traveller's dates, not the modelled schedule. */
   live?: boolean;
+  /** The fare is the Travelpayouts monthly minimum (Google Flights unavailable); the schedule is modelled. */
+  fallbackFare?: boolean;
   airline?: string;
 };
 
@@ -264,6 +271,15 @@ export function entryOptions(home: GeoPoint, port: PortOfEntry, ctx: EntryContex
     });
   } else {
     build("flight", port.airport);
+    const fallback = ctx.fallbackRoundTripInr;
+    if (fallback && fallback > 0) {
+      const modelled = out[out.length - 1];
+      // Only a figure in a plausible range of the modelled one-way fare: a stray total is not a price.
+      const oneWay = Math.round(fallback / 2);
+      if (oneWay >= modelled.fareInr * 0.2 && oneWay <= modelled.fareInr * 5) {
+        out[out.length - 1] = { ...modelled, fareInr: oneWay, fallbackFare: true };
+      }
+    }
   }
   // A train is only a real answer where it is not absurdly far; 2,800 km is Delhi to Kanyakumari.
   if (port.rail) {

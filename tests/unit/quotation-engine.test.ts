@@ -267,9 +267,32 @@ describe("live-rate override", () => {
   });
 
   it("applies a volatility margin to an accepted approximate live rate", () => {
-    const out = resolveRate(1000, "workbook", { component: "flight", key: "k", inr: 1100, fetchedAt: fresh() }, "flight");
+    const out = resolveRate(1000, "workbook", { component: "activity", key: "k", inr: 1100, fetchedAt: fresh() }, "activity");
     expect(out.source).toBe("live");
-    expect(out.inr).toBeCloseTo(1100 * 1.12, 5);
+    expect(out.inr).toBeCloseTo(1100 * (1 + policy.liveRates.volatilityMargin.activity), 5);
+  });
+
+  it("adds nothing to a fare on the flight path: Google Flights or the Travelpayouts fallback", () => {
+    expect(policy.liveRates.volatilityMargin.flight).toBe(0);
+    expect(policy.liveRates.bookingVariance.flight).toBe(0);
+    for (const provider of ["google-flights", "travelpayouts"] as const) {
+      const out = resolveRate(1000, "workbook", { component: "flight", key: "k", inr: 1100, fetchedAt: fresh(), provider }, "flight");
+      expect(out).toMatchObject({ inr: 1100, source: "live" });
+    }
+  });
+
+  it("passes a Travelpayouts fallback fare through unclamped, far below or above the card", () => {
+    const cheap = resolveRate(10_000, "estimated", { component: "flight", key: "k", inr: 3000, fetchedAt: fresh(), provider: "travelpayouts" }, "flight");
+    expect(cheap).toMatchObject({ inr: 3000, source: "live" });
+    const dear = resolveRate(10_000, "estimated", { component: "flight", key: "k", inr: 18_000, fetchedAt: fresh(), provider: "travelpayouts" }, "flight");
+    expect(dear).toMatchObject({ inr: 18_000, source: "live" });
+  });
+
+  it("drops a Travelpayouts fallback fare that is plainly a bad response", () => {
+    for (const inr of [500, 80_000]) {
+      const out = resolveRate(10_000, "estimated", { component: "flight", key: "k", inr, fetchedAt: fresh(), provider: "travelpayouts" }, "flight");
+      expect(out).toEqual({ inr: 10_000, source: "estimated" });
+    }
   });
 
   it("uses a live hotel rate as quoted, even when it is far below the card", () => {
@@ -307,8 +330,8 @@ describe("live-rate override", () => {
 
   it("clamps an implausible live rate instead of trusting it", () => {
     const out = resolveRate(1000, "workbook", { component: "flight", key: "k", inr: 100_000, fetchedAt: fresh() }, "flight");
-    // Clamped to baseline * 1.6, then the flight margin applied.
-    expect(out.inr).toBeCloseTo(1600 * 1.12, 5);
+    // Clamped to baseline * 1.6, then the flight margin (none) applied.
+    expect(out.inr).toBeCloseTo(1600 * (1 + policy.liveRates.volatilityMargin.flight), 5);
   });
 });
 
@@ -666,6 +689,44 @@ describe("international airfare", () => {
     expect(fare.unitPriceInr).toBe(Math.round(20000 * (1 + policy.liveRates.bookingVariance.flight)));
     expect(fare.detail).toContain("confirmed on the final quotation");
     expect(q.warnings.some((w) => w.audience === "traveller" && /confirmed on the final quotation/.test(w.message))).toBe(true);
+  });
+
+  it("bills the airfare at the fare on sale: no GST, fees or margin on top", () => {
+    const placeIds = ["ha-noi"];
+    const countryId = core.places.find((p) => p.id === "ha-noi")!.countryId;
+    const req = request({ placeIds, nights: 4, departureCity: "CCU", adults: 2, childAges: [] });
+    const liveRates = new Map([[`flight:CCU:${countryId}:FSC`, {
+      component: "flight" as const, key: `CCU:${countryId}:FSC`, inr: 20000, fetchedAt: new Date().toISOString(), provider: "google-flights" as const,
+    }]]);
+    const q = generateQuotation(req, { core, routes, visaRules, bundles: bundlesFor(placeIds), liveRates });
+    const flights = q.lineItems.filter((i) => i.component === "flight");
+    const flightCost = flights.reduce((n, l) => n + l.totalInr, 0);
+    expect(flightCost).toBe(40000);
+    expect(flights.every((l) => l.fareProvider === "google-flights")).toBe(true);
+    const t = q.totals;
+    expect(t.marginByComponent?.flight ?? 0).toBe(0);
+    // GST is charged on everything but the airfare, whether or not the land price was raised to the
+    // published package floor (this trip is: Vietnam's "from" price).
+    const taxable = t.costBeforeMarkup + t.agentMarkup - flightCost;
+    expect(Math.abs(t.salesVat - taxable * policy.markup.salesVat)).toBeLessThanOrEqual(5);
+    // The parts still add up.
+    expect(Math.abs(t.directCost + t.contingency + t.agentMarkup + t.salesVat + t.paymentAndFx - t.total)).toBeLessThanOrEqual(2);
+  });
+
+  it("uses the Travelpayouts fallback fare as read, and says it is not for the exact dates", () => {
+    const placeIds = ["ha-noi"];
+    const countryId = core.places.find((p) => p.id === "ha-noi")!.countryId;
+    const req = request({ placeIds, nights: 4, departureCity: "CCU", adults: 2, childAges: [] });
+    const liveRates = new Map([[`flight:CCU:${countryId}:FSC`, {
+      component: "flight" as const, key: `CCU:${countryId}:FSC`, inr: 21000, fetchedAt: new Date().toISOString(), provider: "travelpayouts" as const,
+    }]]);
+    const q = generateQuotation(req, { core, routes, visaRules, bundles: bundlesFor(placeIds), liveRates });
+    const fare = q.lineItems.find((i) => i.component === "flight")!;
+    expect(fare).toMatchObject({ source: "live", unitPriceInr: 21000, fareProvider: "travelpayouts" });
+    expect(fare.detail).toContain("Google Flights was unavailable");
+    const notice = q.warnings.find((w) => w.audience === "traveller" && /^Airfare is/.test(w.message))!;
+    expect(notice.message).toContain("lowest fare listed this month");
+    expect(notice.message).not.toContain("Google Flights");
   });
 
   it("names the airline type of a live fare, not the carrier the traveller asked for", () => {
