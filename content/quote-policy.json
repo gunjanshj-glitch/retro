@@ -100,12 +100,12 @@
 
   "airfare": {
     "_comment": "The agency's typical return economy ticket per person from Kolkata (CCU), full-service carrier, by destination country (agency answer, Nov 2026). The engine anchors that carrier/cabin on CCU to this figure and scales every other origin, carrier and cabin by the rate card's own ratio to it, so cheaper carriers and other cities stay cheaper. Countries not listed use the rate card's fare unchanged. Vietnam is not listed: it keeps the 1.9 flight factor fitted to the agency's retrieved multi-leg itinerary (about INR 59,000).",
-    "_childFareComment": "Airlines sell an infant (under 2, on a lap) at about a tenth of the adult fare and a child (2 to 11) at about three quarters internationally. Inside the traveller's own country a child pays the full fare. Charging every head the adult fare overpriced any family trip.",
+    "_childFareComment": "Airlines sell an infant (under 2, on a lap, no seat) at about a tenth of the adult fare. A child (2 to 11) in a seat pays the full fare, as Google Flights shows it, at home and abroad (agency decision, Dec 2026; was 0.75 internationally, which quoted families below the fare on sale).",
     "childFare": {
       "infantMaxAge": 1,
       "infantFactor": 0.1,
       "childMaxAge": 11,
-      "internationalChildFactor": 0.75,
+      "internationalChildFactor": 1,
       "domesticChildFactor": 1
     },
     "ccuEconomyFullServiceInr": {

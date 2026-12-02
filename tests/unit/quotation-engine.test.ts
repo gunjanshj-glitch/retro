@@ -661,7 +661,7 @@ describe("international airfare", () => {
     expect(total(multi)).toBeGreaterThan(total(single) * 0.5);
   });
 
-  it("charges infants and children a share of the adult fare, not all of it", () => {
+  it("charges a child in a seat the full fare and a lap infant a share of it", () => {
     const adultsOnly = quote({ placeIds: ["bangkok"], nights: 5, departureCity: "CCU" });
     const family = quote({ placeIds: ["bangkok"], nights: 5, departureCity: "CCU", childAges: [5, 1] });
     const adult = flightItems(adultsOnly)[0];
@@ -671,8 +671,10 @@ describe("international airfare", () => {
     expect(lines.find((l) => !/children|infants/.test(l.label))!.quantity).toBe(2);
     expect(child!.unitPriceInr).toBeCloseTo(adult.unitPriceInr * policy.airfare.childFare.internationalChildFactor, -1);
     expect(infant!.unitPriceInr).toBeCloseTo(adult.unitPriceInr * policy.airfare.childFare.infantFactor, -1);
-    // Four heads at the full fare would have been the old total.
-    expect(lines.reduce((n, l) => n + l.totalInr, 0)).toBeLessThan(adult.unitPriceInr * 4 * 0.8);
+    // A child takes a seat and pays what an adult pays; only the lap infant is cheaper.
+    expect(policy.airfare.childFare.internationalChildFactor).toBe(1);
+    expect(child!.unitPriceInr).toBe(adult.unitPriceInr);
+    expect(lines.reduce((n, l) => n + l.totalInr, 0)).toBeCloseTo(adult.unitPriceInr * (3 + policy.airfare.childFare.infantFactor), -2);
   });
 
   it("prices a live fare as seen, without the rate-card calibration factors", () => {
