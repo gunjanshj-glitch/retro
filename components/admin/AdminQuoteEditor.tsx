@@ -16,7 +16,7 @@ import { CustomOutingsEditor } from "./CustomOutingsEditor";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DecisionMatrix } from "@/components/plan/DecisionMatrix";
 import { QuotationView } from "@/components/plan/QuotationView";
-import { WorldMapPicker } from "@/components/plan/WorldMapPicker";
+import { AtlasPicker } from "@/components/plan/AtlasPicker";
 import { QuoteOffer } from "@/components/my-requests/QuoteOffer";
 import { btnGhost, btnPrimary, cardClass, toneStyle } from "@/components/plan/theme";
 import { useQuotation } from "@/lib/atlas/use-quotation";
@@ -322,7 +322,7 @@ export function AdminQuoteEditor({ detail, onSent, onSummary, actionsRef }: Prop
       </Section>
 
       <Section title="3 · Destinations on the map" hint="Pick places on the map (this resets the night split and transport picks)">
-        <WorldMapPicker core={core} selected={request.placeIds} onChange={setPlaces} />
+        <AtlasPicker core={core} selected={request.placeIds} onChange={setPlaces} />
       </Section>
 
       <Section title="4 · Itinerary, inclusions & optional items" hint="Switch flights/visa/insurance, adjust nights and transport" open>

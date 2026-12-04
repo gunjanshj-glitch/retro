@@ -9,7 +9,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
-import { WorldMapPicker } from "./WorldMapPicker";
+import { AtlasPicker } from "./AtlasPicker";
 import { DecisionMatrix } from "./DecisionMatrix";
 import { QuotationView } from "./QuotationView";
 import { ExplorePicker } from "./ExplorePicker";
@@ -213,7 +213,7 @@ export function PlannerWizard() {
           </div>
 
           {mode === "known" ? (
-            <WorldMapPicker core={core} selected={request.placeIds} onChange={setPlaces} />
+            <AtlasPicker core={core} selected={request.placeIds} onChange={setPlaces} />
           ) : (
             <ExplorePicker
               core={core}
@@ -230,7 +230,8 @@ export function PlannerWizard() {
             />
           )}
 
-          {request.placeIds.length > 0 && (
+          {/* The map picker carries its own trip list beside the map. */}
+          {mode !== "known" && request.placeIds.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {request.placeIds.map((id) => {
                 const place = core.places.find((p) => p.id === id);

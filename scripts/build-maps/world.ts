@@ -32,6 +32,12 @@ import { parseMaster } from "../etl/parse-master";
 import { normalise } from "../etl/normalise";
 
 const OUT_FILE = path.join(process.cwd(), "public", "maps", "world.json");
+const COUNTRIES_FILE = path.join(process.cwd(), "public", "maps", "world-countries.json");
+// The atlas picker zooms from the whole world to a single island (~40x), so its country shapes keep far more
+// of the coastline than the backdrop does. Each country is simplified as its own feature (keep-shapes), so no
+// small island state (Maldives, Seychelles, Singapore) is swallowed by a neighbour's point budget.
+const COUNTRY_SIMPLIFY_PERCENT = 30;
+const COUNTRIES_BUDGET_KB = 1400;
 const VIEW_W = 960;
 const VIEW_H = 500;
 const PADDING = 24;
@@ -104,15 +110,44 @@ export type WorldRegion = {
 
 export type WorldMap = {
   viewBox: [number, number, number, number];
+  /** Robinson as fitted here. Anything placing a lat/lon on this outline reads it, never a copied constant. */
+  projection: { scale: number; translate: [number, number] };
   /** SVG path data for every country on Earth (bar Antarctica), merged into
    *  one shape — inert backdrop, not selectable. */
   land: string;
   regions: WorldRegion[];
 };
 
+export type WorldCountry = { iso3: string; name: string; path: string; bbox: [number, number, number, number] };
+
+export type WorldCountries = {
+  viewBox: [number, number, number, number];
+  /** Robinson, as fitted here: place a lat/lon with geoRobinson().scale(scale).translate(translate). */
+  projection: { scale: number; translate: [number, number] };
+  countries: WorldCountry[];
+};
+
+/** Every country bar Antarctica as one MultiPolygon: adjoining countries share exact border coordinates, so
+ *  concatenating them still renders as one seamless coastline-only landmass. */
+async function landOf(admin0: ReturnType<typeof loadAdmin0>): Promise<Feature<Geometry>> {
+  const worldPolygons: Polygon["coordinates"][] = [];
+  for (const feature of admin0.features) {
+    if (feature.properties?.CONTINENT === "Antarctica") continue;
+    const g = feature.geometry as Geometry;
+    if (g.type === "Polygon") worldPolygons.push((g as Polygon).coordinates);
+    else if (g.type === "MultiPolygon") worldPolygons.push(...(g as MultiPolygon).coordinates);
+  }
+  // A non-empty properties object keeps mapshaper's output a Feature, not a bare GeometryCollection.
+  const land: Feature<Geometry> = { type: "Feature", properties: { layer: "land" }, geometry: { type: "MultiPolygon", coordinates: worldPolygons } };
+  return withCorrectedWinding(await simplifyFeature(land, SIMPLIFY_PERCENT));
+}
+
+const round = (n: number) => Math.round(n * 100) / 100;
+
 async function main() {
   const geo = parseMaster("input_files/travel_agency_dataset.json");
-  const admin0 = loadAdmin0();
+  // India's point of view: the map a traveller in India sees, borders as the Survey of India draws them.
+  const admin0 = loadAdmin0("IND");
   const byIso = new Map(admin0.features.map((f) => [f.properties?.ADM0_A3 as string, f]));
 
   // --- the full-world backdrop: every country bar Antarctica, merged into
@@ -121,24 +156,10 @@ async function main() {
   // seamless landmass — the shared internal edges just get drawn twice,
   // perfectly overlapping. This also matches the reference atlas's style: a
   // coastline-only map with no internal political borders drawn.
-  const worldPolygons: Polygon["coordinates"][] = [];
-  for (const feature of admin0.features) {
-    if (feature.properties?.CONTINENT === "Antarctica") continue;
-    const g = feature.geometry as Geometry;
-    if (g.type === "Polygon") worldPolygons.push((g as Polygon).coordinates);
-    else if (g.type === "MultiPolygon") worldPolygons.push(...(g as MultiPolygon).coordinates);
-  }
-  let landFeature: Feature<Geometry> = {
-    type: "Feature",
-    // mapshaper exports a feature with a fully-empty properties object as a
-    // bare GeometryCollection (no attribute table), not a FeatureCollection,
-    // which breaks the `.features[0]` unwrap below — a non-empty properties
-    // object keeps it as a proper Feature.
-    properties: { layer: "land" },
-    geometry: { type: "MultiPolygon", coordinates: worldPolygons },
-  };
-  landFeature = await simplifyFeature(landFeature, SIMPLIFY_PERCENT);
-  landFeature = withCorrectedWinding(landFeature);
+  // The projection is fitted to the standard (de facto borders) layer, as it always has been: the journey map
+  // places stops with these exact constants, and India's view moves borders, not the world's outer extent.
+  const fitLand = await landOf(loadAdmin0());
+  const landFeature = await landOf(admin0);
 
   // --- the interactive overlay: only the ten catalogue regions, same source
   // geometry so their coastlines trace exactly over the backdrop above.
@@ -189,7 +210,7 @@ async function main() {
   // gaps throughout, exactly like a normal world map.
   const projection = (geoRobinson() as GeoProjection).fitExtent(
     [[PADDING, PADDING], [VIEW_W - PADDING, VIEW_H - PADDING]],
-    landFeature,
+    fitLand,
   );
   const pathGen = geoPath(projection).digits(1);
 
@@ -209,7 +230,40 @@ async function main() {
     };
   });
 
-  const world: WorldMap = { viewBox: [0, 0, VIEW_W, VIEW_H], land, regions };
+  const world: WorldMap = {
+    viewBox: [0, 0, VIEW_W, VIEW_H],
+    projection: { scale: projection.scale(), translate: projection.translate() as [number, number] },
+    land,
+    regions,
+  };
+
+  // --- every country as its own shape, for the atlas picker: supported countries are tinted from the catalogue
+  // on the client (by ISO3), the rest drawn as plain land. Same projection as the backdrop and the journey map.
+  const countries: WorldCountry[] = [];
+  const precise = geoPath(projection).digits(2);
+  for (const f of admin0.features) {
+    if (f.properties?.CONTINENT === "Antarctica") continue;
+    const iso3 = String(f.properties?.ADM0_A3 ?? "");
+    const shape = withCorrectedWinding(
+      await simplifyFeature({ type: "Feature", properties: { iso3 }, geometry: f.geometry as Geometry }, COUNTRY_SIMPLIFY_PERCENT),
+    );
+    const d = precise(shape);
+    if (!d) continue;
+    const [[x0, y0], [x1, y1]] = precise.bounds(shape);
+    countries.push({
+      iso3,
+      name: String(f.properties?.NAME_EN ?? f.properties?.NAME ?? iso3),
+      path: d,
+      bbox: [round(x0), round(y0), round(x1 - x0), round(y1 - y0)],
+    });
+  }
+  const scale = projection.scale();
+  const [tx, ty] = projection.translate();
+  const countryFile: WorldCountries = { viewBox: [0, 0, VIEW_W, VIEW_H], projection: { scale, translate: [tx, ty] }, countries };
+  writeFileSync(COUNTRIES_FILE, JSON.stringify(countryFile));
+  const countriesKb = Buffer.byteLength(JSON.stringify(countryFile), "utf-8") / 1024;
+  console.log(`world-countries.json: ${countries.length} countries, scale ${scale}, ${countriesKb.toFixed(1)} KB`);
+  if (countriesKb > COUNTRIES_BUDGET_KB) throw new Error(`world-countries.json exceeds ${COUNTRIES_BUDGET_KB}KB: ${countriesKb.toFixed(1)}KB`);
   writeFileSync(OUT_FILE, JSON.stringify(world));
 
   const totalKb = Buffer.byteLength(JSON.stringify(world), "utf-8") / 1024;

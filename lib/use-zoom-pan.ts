@@ -40,7 +40,9 @@ type Nav = { key: string; zoom: number; cx: number; cy: number };
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-export function useZoomPan(base: ViewBox, resetKey: string) {
+export function useZoomPan(base: ViewBox, resetKey: string, opts: { maxZoom?: number } = {}) {
+  // A world atlas zooms from a continent to a single island; a region map stops far sooner.
+  const maxZoom = opts.maxZoom ?? ZOOM_MAX;
   const [bx, by, bw, bh] = base;
   // A callback ref held in state, so the hook notices when the SVG mounts later
   // than the component (a map that only renders once its data has loaded).
@@ -96,7 +98,7 @@ export function useZoomPan(base: ViewBox, resetKey: string) {
 
   const setView = useCallback(
     (zoom: number, cx: number, cy: number) => {
-      const z = clamp(zoom, ZOOM_MIN, ZOOM_MAX);
+      const z = clamp(zoom, ZOOM_MIN, maxZoom);
       const w = bw / z;
       const h = bh / z;
       const next = {
@@ -111,7 +113,7 @@ export function useZoomPan(base: ViewBox, resetKey: string) {
       viewRef.current = { x: next.cx - w / 2, y: next.cy - h / 2, w, h };
       setNav(next);
     },
-    [bx, by, bw, bh, resetKey],
+    [bx, by, bw, bh, resetKey, maxZoom],
   );
 
   /** Eases from the current view to a target; instant under reduced motion. */
@@ -123,7 +125,7 @@ export function useZoomPan(base: ViewBox, resetKey: string) {
         setView(zoom, cx, cy);
         return;
       }
-      const target = { zoom: clamp(zoom, ZOOM_MIN, ZOOM_MAX), cx, cy };
+      const target = { zoom: clamp(zoom, ZOOM_MIN, maxZoom), cx, cy };
       const t0 = performance.now();
       // Interpolate the scale logarithmically so zooming feels even.
       const lz0 = Math.log(from.zoom), lz1 = Math.log(target.zoom);
@@ -135,7 +137,7 @@ export function useZoomPan(base: ViewBox, resetKey: string) {
       };
       anim.current = requestAnimationFrame(tick);
     },
-    [setView],
+    [setView, maxZoom],
   );
   useEffect(() => stopAnim, []);
 
@@ -143,7 +145,7 @@ export function useZoomPan(base: ViewBox, resetKey: string) {
   const zoomAbout = useCallback(
     (factor: number, ax: number, ay: number, animated = false) => {
       const v = viewRef.current;
-      const z = clamp(navRef.current.zoom * factor, ZOOM_MIN, ZOOM_MAX);
+      const z = clamp(navRef.current.zoom * factor, ZOOM_MIN, maxZoom);
       const w = bw / z;
       const h = bh / z;
       const fx = (ax - v.x) / v.w;
@@ -153,7 +155,7 @@ export function useZoomPan(base: ViewBox, resetKey: string) {
       if (animated) animateTo(z, cx, cy);
       else setView(z, cx, cy);
     },
-    [bw, bh, setView, animateTo],
+    [bw, bh, setView, animateTo, maxZoom],
   );
 
   const zoomIn = useCallback(() => {
@@ -245,7 +247,7 @@ export function useZoomPan(base: ViewBox, resetKey: string) {
       if (!p || e.touches.length !== 2) return;
       e.preventDefault();
       const el2 = el.getBoundingClientRect();
-      const z = clamp((p.zoom * dist(e.touches)) / p.d, ZOOM_MIN, ZOOM_MAX);
+      const z = clamp((p.zoom * dist(e.touches)) / p.d, ZOOM_MIN, maxZoom);
       const w = bw / z, h = bh / z;
       const scale = Math.min(el2.width / w, el2.height / h);
       const [mx, my] = mid(e.touches);
@@ -268,7 +270,7 @@ export function useZoomPan(base: ViewBox, resetKey: string) {
       el.removeEventListener("touchend", onEnd);
       el.removeEventListener("touchcancel", onEnd);
     };
-  }, [svgEl, toMap, setView, bw, bh]);
+  }, [svgEl, toMap, setView, bw, bh, maxZoom]);
 
   // --- mouse drag to pan, double-click to zoom ------------------------------
   const drag = useRef<{ id: number; sx: number; sy: number; cx: number; cy: number } | null>(null);
@@ -311,6 +313,8 @@ export function useZoomPan(base: ViewBox, resetKey: string) {
     svgRef,
     view,
     zoom: current.zoom,
+    maxZoom,
+    toMap,
     size,
     pxPerUnit,
     zoomIn,

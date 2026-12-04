@@ -18,14 +18,19 @@ import type { Quotation, QuoteRequest } from "@retro/core/atlas/engine/types";
 import { formatDuration } from "@retro/core/atlas/engine/text";
 import { loadCore } from "@/lib/atlas/client";
 
-const projection = geoRobinson().scale(141.83366379640518).translate([480, 250]);
+// Replaced by the fit published in world.json as soon as it loads: a copied constant had drifted from the
+// outline (pins sat off the land), so the outline's own projection is the only one used to place a stop.
+let projection = geoRobinson().scale(172.82786420761707).translate([436.51172876887335, 290.2927522446786]);
 const project = (lon: number, lat: number): [number, number] => (projection([lon, lat]) as [number, number]) ?? [0, 0];
 
 let worldPromise: Promise<string | null> | null = null;
 function loadLand(): Promise<string | null> {
   worldPromise ??= fetch("/maps/world.json")
     .then((r) => r.json())
-    .then((w: { land: string }) => w.land)
+    .then((w: { land: string; projection?: { scale: number; translate: [number, number] } }) => {
+      if (w.projection) projection = geoRobinson().scale(w.projection.scale).translate(w.projection.translate);
+      return w.land;
+    })
     .catch(() => null);
   return worldPromise;
 }
@@ -129,7 +134,9 @@ export function JourneyMap({ quote, request }: { quote: Quotation; request: Quot
       if (l.to === home!.xy) l.to = homeShown;
     }
     return { stops, home: home && homeShown ? { ...home, shown: homeShown, offFrame } : null, legs, view };
-  }, [core, quote, request.departureCity]);
+    // land: the outline arriving swaps in its own projection, so the stops are placed again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [core, quote, request.departureCity, land]);
 
   // The traveller's position: which leg, how far along it. Moves continuously and loops, pausing at each stop.
   const [pos, setPos] = useState<{ leg: number; t: number }>({ leg: 0, t: 0 });

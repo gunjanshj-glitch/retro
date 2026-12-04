@@ -35,6 +35,9 @@ describe("searching destinations", () => {
     expect(searchPlaces(index, "cesky")[0]).toMatchObject({ kind: "place", name: "Český Krumlov" });
     // An attraction is a day out from a place, never a destination of its own.
     expect(searchPlaces(index, "universal studios").some((h) => h.kind === "place" && h.name === "Universal Studios")).toBe(false);
+    // ...but searching for one finds the place it is a day out from.
+    expect(searchPlaces(index, "universal studios")[0]).toMatchObject({ kind: "place", name: "Singapore", via: "Universal Studios" });
+    expect(searchPlaces(index, "jungfrau")[0]).toMatchObject({ kind: "place", name: "Interlaken" });
   });
 
   it("never offers a whole-country place, which cannot be picked on its own", () => {

@@ -22,6 +22,8 @@ export type SearchHit =
       regionId: string | null;
       /** Names of our packages this place is part of. */
       packages: string[];
+      /** Set when the match was one of the place's sights: "Universal Studios" finds Singapore. */
+      via?: string;
     }
   | {
       kind: "country";
@@ -95,6 +97,18 @@ export function buildSearchIndex(core: CoreBundle): SearchIndex {
     });
   }
 
+  // An attraction is never a destination, but people search for it: "Universal Studios" or "Jungfraujoch"
+  // finds the place it is a day out from, saying why.
+  const hubHit = new Map(entries.map((e) => [e.hit.kind === "place" ? e.hit.placeId : "", e.hit]));
+  for (const sight of core.sights ?? []) {
+    const hub = hubHit.get(sight.hubPlaceId);
+    if (!hub || hub.kind !== "place") continue;
+    entries.push({
+      hit: { ...hub, via: sight.name, context: `${sight.name} is a day out from here` },
+      terms: [[normalise(sight.name), 0.95]],
+    });
+  }
+
   for (const c of core.countries) {
     // Marketing clusters ("Europen Cluster 1") are not somewhere a traveller would type.
     if (c.isCluster || !placesIn.get(c.id)) continue;
@@ -110,7 +124,7 @@ export function buildSearchIndex(core: CoreBundle): SearchIndex {
   }
 
   const popular = entries
-    .filter((e) => e.hit.kind === "place" && e.hit.packages.length > 0)
+    .filter((e) => e.hit.kind === "place" && !e.hit.via && e.hit.packages.length > 0)
     .map((e) => e.hit)
     // One per country keeps the starter list varied rather than six Moroccan towns.
     .filter((h, i, all) => all.findIndex((x) => x.kind === "place" && h.kind === "place" && x.countryId === h.countryId) === i)
@@ -143,8 +157,16 @@ export function searchPlaces(index: SearchIndex, query: string, limit = 8): Sear
     else if (hit.packages.length) best += 2;
     scored.push({ hit, score: best });
   }
+  const seen = new Set<string>();
   return scored
     .sort((a, b) => b.score - a.score || a.hit.name.localeCompare(b.hit.name))
+    // A place found both by its own name and through a sight is offered once, at its best match.
+    .filter(({ hit }) => {
+      const key = hit.kind === "place" ? `p:${hit.placeId}` : `c:${hit.countryId}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
     .slice(0, limit)
     .map((s) => s.hit);
 }
@@ -210,6 +232,22 @@ export function companionsFor(
     if (out.length >= limit) break;
     taken.add(p.id);
     out.push({ placeId: p.id, name: displayName(p.name), why: d < 40 ? "Close by" : `About ${Math.round(d / 10) * 10} km away`, source: "nearby" });
+  }
+
+  // A one-place country (Singapore, Bhutan's neighbours) still deserves a next step: the closest places across
+  // the border, a short flight or drive away.
+  if (out.length < 3) {
+    const countryName = new Map(core.countries.map((c) => [c.id, displayName(c.name)]));
+    const abroad = core.places
+      .filter((p) => !countries.has(p.countryId) && ok(p.id))
+      .map((p) => ({ p, d: Math.min(...anchors.map((a) => km(a, p) ?? Infinity)) }))
+      .filter((x) => Number.isFinite(x.d) && x.d <= 1600)
+      .sort((a, b) => a.d - b.d);
+    for (const { p, d } of abroad) {
+      if (out.length >= Math.min(limit, 5)) break;
+      taken.add(p.id);
+      out.push({ placeId: p.id, name: displayName(p.name), why: `${countryName.get(p.countryId)}, about ${Math.round(d / 10) * 10} km away`, source: "nearby" });
+    }
   }
 
   return out.slice(0, limit);
