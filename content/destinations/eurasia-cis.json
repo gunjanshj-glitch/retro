@@ -23,10 +23,9 @@
         "Tbilisi",
         "Batumi",
         "Gori",
-        "Uplistsikhe",
         "Gudauri"
       ],
-      "tagline": "5 Nights, 6 Days · Tbilisi, Batumi, Gori, Uplistsikhe, Gudauri",
+      "tagline": "5 Nights, 6 Days · Tbilisi, Batumi, Gori, Gudauri",
       "offer": {
         "days": 6,
         "price_from_usd": 75000,
@@ -50,10 +49,9 @@
         "Baku",
         "Shamakhi",
         "Gabala",
-        "Sheki",
-        "Absheron Peninsula"
+        "Sheki"
       ],
-      "tagline": "7 Nights, 8 Days · Baku, Shamakhi, Gabala, Sheki, Absheron Peninsula",
+      "tagline": "7 Nights, 8 Days · Baku, Shamakhi, Gabala, Sheki",
       "offer": {
         "days": 8,
         "price_from_usd": 59000,
@@ -75,11 +73,10 @@
       "packageSlug": "kazakhstan",
       "places": [
         "Almaty",
-        "Kok Tobe",
         "Charwak Lake",
         "Samarkand"
       ],
-      "tagline": "7 Nights, 8 Days · Almaty, Kok Tobe, Charwak Lake, Samarkand",
+      "tagline": "7 Nights, 8 Days · Almaty, Charwak Lake, Samarkand",
       "offer": {
         "days": 8,
         "price_from_usd": 95000,
@@ -177,13 +174,6 @@
         "group": 1
       },
       {
-        "name": "Uplistsikhe",
-        "lat": 41.99,
-        "lng": 44.216,
-        "type": "city",
-        "group": 1
-      },
-      {
         "name": "Gudauri",
         "lat": 42.478,
         "lng": 44.477,
@@ -219,23 +209,9 @@
         "group": 2
       },
       {
-        "name": "Absheron Peninsula",
-        "lat": 40.45,
-        "lng": 50.05,
-        "type": "poi",
-        "group": 2
-      },
-      {
         "name": "Almaty",
         "lat": 43.222,
         "lng": 76.851,
-        "type": "city",
-        "group": 3
-      },
-      {
-        "name": "Kok Tobe",
-        "lat": 43.238,
-        "lng": 76.966,
         "type": "city",
         "group": 3
       },
@@ -257,20 +233,6 @@
         "name": "Tashkent",
         "lat": 41.311,
         "lng": 69.279,
-        "type": "city",
-        "group": 4
-      },
-      {
-        "name": "Charwak Lake",
-        "lat": 41.62,
-        "lng": 70.02,
-        "type": "poi",
-        "group": 4
-      },
-      {
-        "name": "Samarkand",
-        "lat": 39.627,
-        "lng": 66.975,
         "type": "city",
         "group": 4
       },

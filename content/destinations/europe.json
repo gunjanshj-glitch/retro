@@ -119,10 +119,9 @@
         "Florence",
         "Rome",
         "Sorrento",
-        "Sicily",
-        "Vatican City"
+        "Sicily"
       ],
-      "tagline": "13 Nights, 14 Days · Milan, Venice, Florence, Rome, Sorrento, Sicily, Vatican City",
+      "tagline": "13 Nights, 14 Days · Milan, Venice, Florence, Rome, Sorrento, Sicily",
       "offer": {
         "days": 14,
         "price_from_usd": 270000,
@@ -251,12 +250,11 @@
       "places": [
         "Dublin",
         "Galway",
-        "Clonmacnoise",
         "Cork",
         "Limerick",
         "Kilkenny"
       ],
-      "tagline": "8 Nights, 9 Days · Dublin, Galway, Clonmacnoise, Cork, Limerick, Kilkenny",
+      "tagline": "8 Nights, 9 Days · Dublin, Galway, Cork, Limerick, Kilkenny",
       "offer": {
         "days": 9,
         "price_from_usd": 180000,
@@ -791,14 +789,6 @@
         "country": "France"
       },
       {
-        "name": "Versailles",
-        "lat": 48.805,
-        "lng": 2.135,
-        "type": "city",
-        "group": 1,
-        "country": "France"
-      },
-      {
         "name": "Mont Saint-Michel",
         "lat": 48.636,
         "lng": -1.511,
@@ -1130,14 +1120,6 @@
         "country": "Iceland"
       },
       {
-        "name": "Blue Lagoon",
-        "lat": 63.88,
-        "lng": -22.449,
-        "type": "city",
-        "group": 7,
-        "country": "Iceland"
-      },
-      {
         "name": "Jökulsárlón",
         "lat": 64.048,
         "lng": -16.179,
@@ -1213,14 +1195,6 @@
         "name": "Cliffs of Moher",
         "lat": 52.972,
         "lng": -9.43,
-        "type": "city",
-        "group": 10,
-        "country": "Ireland"
-      },
-      {
-        "name": "Clonmacnoise",
-        "lat": 53.328,
-        "lng": -7.988,
         "type": "city",
         "group": 10,
         "country": "Ireland"
@@ -1568,14 +1542,6 @@
         "name": "Haarlem",
         "lat": 52.387,
         "lng": 4.646,
-        "type": "city",
-        "group": 2,
-        "country": "Netherlands"
-      },
-      {
-        "name": "Zaanse Schans",
-        "lat": 52.474,
-        "lng": 4.816,
         "type": "city",
         "group": 2,
         "country": "Netherlands"
@@ -2179,22 +2145,6 @@
         "country": "Switzerland"
       },
       {
-        "name": "Jungfraujoch",
-        "lat": 46.547,
-        "lng": 7.98,
-        "type": "city",
-        "group": 1,
-        "country": "Switzerland"
-      },
-      {
-        "name": "Mount Titlis",
-        "lat": 46.772,
-        "lng": 8.437,
-        "type": "city",
-        "group": 1,
-        "country": "Switzerland"
-      },
-      {
         "name": "London",
         "lat": 51.507,
         "lng": -0.128,
@@ -2337,14 +2287,6 @@
         "type": "city",
         "group": 9,
         "country": "United Kingdom"
-      },
-      {
-        "name": "Vatican City",
-        "lat": 41.902,
-        "lng": 12.453,
-        "type": "city",
-        "group": 6,
-        "country": "Vatican City"
       }
     ]
   }

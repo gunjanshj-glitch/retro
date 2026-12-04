@@ -244,7 +244,8 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   // Some catalogue "places" are one attraction beside a city (Universal Studios, Gardens by the Bay, Batu
   // Caves, Ile aux Cerfs). Nobody books a hotel at a theme park: the stop becomes its hub city and the
   // attraction a pinned outing there.
-  const request = foldExcursions(requested, warnings, new Map(data.core.places.map((p) => [p.id, p.name])));
+  // A saved trip may still hold an attraction's id from before attractions left the place list.
+  const request = foldExcursions(requested, warnings, new Map([...data.core.places, ...(data.core.sights ?? [])].map((p) => [p.id, p.name])));
   // The agency's own outings (anything not in the catalogue) are planned first on their stop.
   const customOutings = (request.customOutings ?? []).filter((o) => request.placeIds.includes(o.placeId));
   const pinnedTours = [...request.pinnedClusterIds, ...customOutings.map((o) => `custom:${o.id}`)];

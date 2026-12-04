@@ -24,13 +24,12 @@
         "Ha Long Bay",
         "Danang",
         "Ho Chi Minh City",
-        "Mekong Delta",
         "Phu Quoc",
         "Nha Trang",
         "Sapa",
         "Bau Trang"
       ],
-      "tagline": "12 Nights, 13 Days · Ha Noi, Ha Long Bay, Danang, Ho Chi Minh City, Mekong Delta, Phu Quoc, Nha Trang, Sapa, Bau Trang",
+      "tagline": "12 Nights, 13 Days · Ha Noi, Ha Long Bay, Danang, Ho Chi Minh City, Phu Quoc, Nha Trang, Sapa, Bau Trang",
       "offer": {
         "days": 13,
         "price_from_usd": 120000,
@@ -82,14 +81,9 @@
       "packageName": "Singapore",
       "packageSlug": "singapore",
       "places": [
-        "Sentosa Island",
-        "Universal Studios",
-        "Garden by Bay",
-        "Marina Bay Sands",
-        "Night Safari",
-        "River Safari"
+        "Singapore"
       ],
-      "tagline": "4 Nights, 5 Days · Sentosa Island, Universal Studios, Garden by Bay, Marina Bay Sands, Night Safari, River Safari",
+      "tagline": "4 Nights, 5 Days · Singapore",
       "offer": {
         "days": 5,
         "price_from_usd": 74000,
@@ -111,10 +105,9 @@
         "Kuala Lumpur",
         "Cameron Highlands",
         "Langkawi",
-        "Batu Cave",
         "Penang"
       ],
-      "tagline": "7 Nights, 8 Days · Kuala Lumpur, Cameron Highlands, Langkawi, Batu Cave, Penang",
+      "tagline": "7 Nights, 8 Days · Kuala Lumpur, Cameron Highlands, Langkawi, Penang",
       "offer": {
         "days": 8,
         "price_from_usd": 63000,
@@ -162,11 +155,10 @@
       "packageSlug": "cambodia",
       "places": [
         "ANGKOR WAT",
-        "BANTEAY SREY",
         "PHNOM PENH",
         "SIHANOUKVILLE"
       ],
-      "tagline": "4 Nights, 5 Days · ANGKOR WAT, BANTEAY SREY, PHNOM PENH, SIHANOUKVILLE",
+      "tagline": "4 Nights, 5 Days · ANGKOR WAT, PHNOM PENH, SIHANOUKVILLE",
       "offer": {
         "days": 5,
         "price_from_usd": 38000,
@@ -215,11 +207,9 @@
         "Cebu",
         "Bohol",
         "Manila",
-        "Puerto Princesa",
-        "Palawan",
-        "Kawasan waterfalls"
+        "Puerto Princesa"
       ],
-      "tagline": "9 Nights, 10 Days · El Nido, Boracay, Cebu, Bohol, Manila, Puerto Princesa, Palawan, Kawasan waterfalls",
+      "tagline": "9 Nights, 10 Days · El Nido, Boracay, Cebu, Bohol, Manila, Puerto Princesa",
       "offer": {
         "days": 10,
         "price_from_usd": 160000,
@@ -288,14 +278,6 @@
         "name": "Ho Chi Minh City",
         "lat": 10.823,
         "lng": 106.63,
-        "type": "city",
-        "group": 1,
-        "country": "Vietnam"
-      },
-      {
-        "name": "Mekong Delta",
-        "lat": 10.033,
-        "lng": 105.783,
         "type": "city",
         "group": 1,
         "country": "Vietnam"
@@ -373,49 +355,9 @@
         "country": "Thailand"
       },
       {
-        "name": "Sentosa Island",
+        "name": "Singapore",
         "lat": 1.249,
         "lng": 103.83,
-        "type": "city",
-        "group": 3,
-        "country": "Singapore"
-      },
-      {
-        "name": "Universal Studios",
-        "lat": 1.254,
-        "lng": 103.823,
-        "type": "city",
-        "group": 3,
-        "country": "Singapore"
-      },
-      {
-        "name": "Garden by Bay",
-        "lat": 1.281,
-        "lng": 103.864,
-        "type": "city",
-        "group": 3,
-        "country": "Singapore"
-      },
-      {
-        "name": "Marina Bay Sands",
-        "lat": 1.283,
-        "lng": 103.86,
-        "type": "city",
-        "group": 3,
-        "country": "Singapore"
-      },
-      {
-        "name": "Night Safari",
-        "lat": 1.402,
-        "lng": 103.789,
-        "type": "city",
-        "group": 3,
-        "country": "Singapore"
-      },
-      {
-        "name": "River Safari",
-        "lat": 1.404,
-        "lng": 103.789,
         "type": "city",
         "group": 3,
         "country": "Singapore"
@@ -440,14 +382,6 @@
         "name": "Langkawi",
         "lat": 6.35,
         "lng": 99.8,
-        "type": "city",
-        "group": 4,
-        "country": "Malaysia"
-      },
-      {
-        "name": "Batu Cave",
-        "lat": 3.237,
-        "lng": 101.684,
         "type": "city",
         "group": 4,
         "country": "Malaysia"
@@ -504,14 +438,6 @@
         "name": "ANGKOR WAT",
         "lat": 13.412,
         "lng": 103.867,
-        "type": "city",
-        "group": 6,
-        "country": "Cambodia"
-      },
-      {
-        "name": "BANTEAY SREY",
-        "lat": 13.599,
-        "lng": 103.963,
         "type": "city",
         "group": 6,
         "country": "Cambodia"
@@ -600,22 +526,6 @@
         "name": "Puerto Princesa",
         "lat": 9.744,
         "lng": 118.736,
-        "type": "city",
-        "group": 8,
-        "country": "Philippines"
-      },
-      {
-        "name": "Palawan",
-        "lat": 10.2,
-        "lng": 119,
-        "type": "city",
-        "group": 8,
-        "country": "Philippines"
-      },
-      {
-        "name": "Kawasan waterfalls",
-        "lat": 9.819,
-        "lng": 123.376,
         "type": "city",
         "group": 8,
         "country": "Philippines"

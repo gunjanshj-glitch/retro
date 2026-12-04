@@ -23,11 +23,9 @@
         "Dubai",
         "Abu Dhabi",
         "Ras Al-Khaimah",
-        "Sharjah",
-        "Qasr al Sarab",
-        "Babal Shams"
+        "Sharjah"
       ],
-      "tagline": "10 Nights, 11 Days · Dubai, Abu Dhabi, Ras Al-Khaimah, Sharjah, Qasr al Sarab, Babal Shams",
+      "tagline": "10 Nights, 11 Days · Dubai, Abu Dhabi, Ras Al-Khaimah, Sharjah",
       "offer": {
         "days": 11,
         "price_from_usd": 145000,
@@ -52,10 +50,9 @@
         "Istanbul",
         "Cappadocia",
         "Pamukkale",
-        "Byzantium",
         "Antalya"
       ],
-      "tagline": "7 Nights, 8 Days · Istanbul, Cappadocia, Pamukkale, Byzantium, Antalya",
+      "tagline": "7 Nights, 8 Days · Istanbul, Cappadocia, Pamukkale, Antalya",
       "offer": {
         "days": 8,
         "price_from_usd": 85000,
@@ -105,14 +102,10 @@
       "places": [
         "Amman",
         "Petra",
-        "Jerash",
-        "Ajloun",
         "Madaba",
-        "Mt Nebo",
-        "Baptism Site",
         "Dead Sea"
       ],
-      "tagline": "7 Nights, 8 Days · Amman, Petra, Jerash, Ajloun, Madaba, Mt Nebo, Baptism Site, Dead Sea",
+      "tagline": "7 Nights, 8 Days · Amman, Petra, Madaba, Dead Sea",
       "offer": {
         "days": 8,
         "price_from_usd": 75000,
@@ -177,20 +170,6 @@
         "group": 1
       },
       {
-        "name": "Qasr al Sarab",
-        "lat": 23.187,
-        "lng": 53.559,
-        "type": "city",
-        "group": 1
-      },
-      {
-        "name": "Babal Shams",
-        "lat": 24.945,
-        "lng": 55.475,
-        "type": "city",
-        "group": 1
-      },
-      {
         "name": "Istanbul",
         "lat": 41.009,
         "lng": 28.98,
@@ -208,13 +187,6 @@
         "name": "Pamukkale",
         "lat": 37.914,
         "lng": 29.119,
-        "type": "city",
-        "group": 2
-      },
-      {
-        "name": "Byzantium",
-        "lat": 41.006,
-        "lng": 28.976,
         "type": "city",
         "group": 2
       },
@@ -275,38 +247,10 @@
         "group": 4
       },
       {
-        "name": "Jerash",
-        "lat": 32.279,
-        "lng": 35.891,
-        "type": "city",
-        "group": 4
-      },
-      {
-        "name": "Ajloun",
-        "lat": 32.333,
-        "lng": 35.752,
-        "type": "city",
-        "group": 4
-      },
-      {
         "name": "Madaba",
         "lat": 31.716,
         "lng": 35.796,
         "type": "city",
-        "group": 4
-      },
-      {
-        "name": "Mt Nebo",
-        "lat": 31.768,
-        "lng": 35.726,
-        "type": "city",
-        "group": 4
-      },
-      {
-        "name": "Baptism Site",
-        "lat": 31.842,
-        "lng": 35.55,
-        "type": "poi",
         "group": 4
       },
       {

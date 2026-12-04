@@ -16,6 +16,7 @@ import path from "node:path";
 import { DestinationSchema, type Destination, type Group } from "../../content/schema";
 import { parseMaster } from "./parse-master";
 import { Matcher, normalise } from "./normalise";
+import { isSightName, stayName } from "@retro/core/atlas/sights";
 
 const CONTENT_DIR = path.join("content", "destinations");
 const ALIASES = path.join("content", "place-aliases.json");
@@ -87,7 +88,11 @@ function main() {
 
     const groups: Group[] = packages.map((pkg, i) => {
       const prior = previous.get(normalise(pkg.name));
-      const places = pkg.placeIds.map((id) => placeName.get(id) ?? id);
+      // Attractions the master lists among a package's places are days out from one of its stops, not stops:
+      // the package card names where the traveller sleeps (Universal Studios is a day from Singapore).
+      const raw = pkg.placeIds.map((id) => placeName.get(id) ?? id);
+      const stays = [...new Set(raw.filter((n) => !isSightName(n)).map(stayName))];
+      const places = stays.length ? stays : [...new Set(raw.map(stayName))];
       // Indian packages are labelled by state ("Kerala"); everything else by
       // the countries it covers, falling back to the package's own name.
       const stateName = pkg.stateIds.length
@@ -119,10 +124,10 @@ function main() {
     const validIds = new Set(groups.map((g) => g.id));
     // Marker names are hand-authored against an older catalogue, so reconcile
     // them through the alias table and report any that no longer name a place.
-    const markers = existing.map.markers.map((m) => {
+    const markers = existing.map.markers.filter((m) => !isSightName(m.name)).map((m) => {
       const hit = placeMatcher.match(m.name);
       if (!hit) unmatchedMarkers.push(`${existing.slug}: ${m.name}`);
-      const name = hit ? hit.value.name : m.name;
+      const name = stayName(hit ? hit.value.name : m.name);
       if (hit && name !== m.name) renamedMarkers.push(`${existing.slug}: ${m.name} -> ${name}`);
       return {
         ...m,

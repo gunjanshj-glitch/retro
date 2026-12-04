@@ -15,6 +15,7 @@ import { CoreBundle, type DestinationBundle, type Route, type VisaRule } from "@
 import { generateQuotation, STYLE_FOR_TRAVELLER } from "@retro/core/atlas/engine";
 import { QuoteRequest } from "@retro/core/atlas/engine/types";
 import { dmcNights, excursionOf } from "@retro/core/atlas/engine/dmc";
+import { stayName } from "@retro/core/atlas/sights";
 
 const DIR = path.join("public", "atlas");
 const core = CoreBundle.parse(JSON.parse(readFileSync(path.join(DIR, "core.json"), "utf8")));
@@ -85,12 +86,27 @@ describe("every master place has a map pin", () => {
       pins.add(m.name.toLowerCase()); // a country that is itself a place ("France") is its level-0 pin
     }
   }
-  it("pins all of them", () => {
-    const missing = [...names].filter((n) => !pins.has(n.toLowerCase()) && !pins.has((sameAs[n] ?? "").toLowerCase()));
+  // The master counts some attractions among the places (Universal Studios, Mount Titlis). Those are sights of a
+  // real place: planned as a day out from it, pinned and picked as that place, never as a place of their own.
+  const sightByName = new Map(core.sights.map((s) => [s.name.toLowerCase(), s]));
+  const placeName = new Map(core.places.map((p) => [p.id, p.name]));
+  const pinName = (n: string) => {
+    const sight = sightByName.get(n.toLowerCase());
+    return sight ? placeName.get(sight.hubPlaceId) ?? n : stayName(n);
+  };
+  it("pins all of them (an attraction through the place it is a day out from)", () => {
+    const missing = [...names].filter((n) => !pins.has(pinName(n).toLowerCase()) && !pins.has((sameAs[n] ?? "").toLowerCase()));
     expect(missing).toEqual([]);
   });
-  it("matches every master name to a plannable place", () => {
+  it("matches every master name to a plannable place, or to a sight of one", () => {
     const known = new Set(core.places.map((p) => p.name.toLowerCase()));
-    expect([...names].filter((n) => !known.has(n.toLowerCase()))).toEqual([]);
+    expect([...names].filter((n) => !known.has(stayName(n).toLowerCase()) && !sightByName.has(n.toLowerCase()))).toEqual([]);
+    for (const s of core.sights) expect(placeName.has(s.hubPlaceId), `${s.name}'s hub`).toBe(true);
+  });
+  it("never pins or lists an attraction as a place", () => {
+    const sightNames = new Set(core.sights.map((s) => s.name.toLowerCase()));
+    expect(core.places.filter((p) => sightNames.has(p.name.toLowerCase())).map((p) => p.name)).toEqual([]);
+    expect([...pins].filter((n) => sightNames.has(n))).toEqual([]);
+    for (const pkg of core.packages) for (const id of pkg.placeIds) expect(placeName.has(id), `${pkg.name}: ${id}`).toBe(true);
   });
 });

@@ -847,6 +847,66 @@
    "tourMatch": null,
    "cluster": "auli:cluster:kuari-pass-trek-day-hike-section",
    "note": "Kuari Pass is a trek from Auli, so it is planned as a day hike from your Auli hotel"
+  },
+  "vatican-city": {
+   "hub": "rome",
+   "tourMatch": null,
+   "cluster": "rome:cluster:vatican-city-prati-core"
+  },
+  "versailles": {
+   "hub": "paris",
+   "tourMatch": null,
+   "outing": {
+    "title": "Palace of Versailles and the Hall of Mirrors day trip",
+    "hours": 7,
+    "pricePerPersonInr": 3200
+   }
+  },
+  "mount-titlis": {
+   "hub": "engelberg",
+   "tourMatch": null,
+   "cluster": "engelberg-c1"
+  },
+  "jungfraujoch": {
+   "hub": "interlaken",
+   "tourMatch": null,
+   "outing": {
+    "title": "Jungfraujoch, Top of Europe, by cogwheel railway",
+    "hours": 8,
+    "pricePerPersonInr": 23000
+   }
+  },
+  "zaanse-schans": {
+   "hub": "amsterdam",
+   "tourMatch": null,
+   "outing": {
+    "title": "Zaanse Schans windmills and workshops half day",
+    "hours": 4,
+    "pricePerPersonInr": 2300
+   }
+  },
+  "blue-lagoon": {
+   "hub": "reykjavik",
+   "tourMatch": null,
+   "outing": {
+    "title": "Blue Lagoon soak on the Reykjanes peninsula",
+    "hours": 5,
+    "pricePerPersonInr": 9000
+   }
+  },
+  "uplistsikhe": {
+   "hub": "gori",
+   "tourMatch": null,
+   "cluster": "gori:cluster:uplistsikhe-cave-town-mktvari-corridor"
+  },
+  "kainchi-dham": {
+   "hub": "nainital",
+   "tourMatch": null,
+   "outing": {
+    "title": "Kainchi Dham, Neem Karoli Baba ashram darshan",
+    "hours": 4,
+    "pricePerPersonInr": 300
+   }
   }
  }
 }

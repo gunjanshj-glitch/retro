@@ -17,8 +17,12 @@ const cities: { name: string; country: string }[] = readdirSync(path.join("conte
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
 const ALIAS: Record<string, string> = { edinburgh: "edinburg", crete: "creteheraklion" };
-const placeFor = (name: string) =>
-  core.places.find((p) => norm(p.name) === (ALIAS[norm(name)] ?? norm(name)));
+// Versailles, Jungfraujoch, Mount Titlis... are days out from a city, not cities: they plan from their hub.
+const placeFor = (name: string) => {
+  const key = ALIAS[norm(name)] ?? norm(name);
+  const sight = core.sights.find((s) => norm(s.name) === key);
+  return core.places.find((p) => (sight ? p.id === sight.hubPlaceId : norm(p.name) === key));
+};
 
 function quote(ids: string[], nights: number, routeMode: "auto" | "classic" = "auto") {
   const bundles = new Map<string, DestinationBundle>();

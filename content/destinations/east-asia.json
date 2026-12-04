@@ -52,10 +52,9 @@
         "Seoul",
         "Jeonju",
         "Gyeongju",
-        "Golgulsa",
         "Busan"
       ],
-      "tagline": "8 Nights, 9 Days · Seoul, Jeonju, Gyeongju, Golgulsa, Busan",
+      "tagline": "8 Nights, 9 Days · Seoul, Jeonju, Gyeongju, Busan",
       "offer": {
         "days": 9,
         "price_from_usd": 145000,
@@ -130,10 +129,9 @@
         "Lake Mansarovar",
         "Darchen",
         "Dirapuk",
-        "Dolma La Pass",
         "Zuthulphuk"
       ],
-      "tagline": "13 Nights, 14 Days · Kathmandu, Syabrubesi, Kerung, Saga, Lake Mansarovar, Darchen, Dirapuk, Dolma La Pass, Zuthulphuk",
+      "tagline": "13 Nights, 14 Days · Kathmandu, Syabrubesi, Kerung, Saga, Lake Mansarovar, Darchen, Dirapuk, Zuthulphuk",
       "offer": {
         "days": 14,
         "price_from_usd": 160000,
@@ -272,13 +270,6 @@
         "group": 2
       },
       {
-        "name": "Golgulsa",
-        "lat": 35.796,
-        "lng": 129.354,
-        "type": "city",
-        "group": 2
-      },
-      {
         "name": "Busan",
         "lat": 35.18,
         "lng": 129.075,
@@ -367,13 +358,6 @@
         "lat": 31.1,
         "lng": 81.3,
         "type": "city",
-        "group": 5
-      },
-      {
-        "name": "Dolma La Pass",
-        "lat": 31.084,
-        "lng": 81.257,
-        "type": "poi",
         "group": 5
       },
       {

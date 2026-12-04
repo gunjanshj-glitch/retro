@@ -116,7 +116,8 @@ describe("compiled data", () => {
 
   it("assigns a cross-border route's places to the right country", () => {
     const countryOf = (placeName: string) => {
-      const place = core.places.find((p) => p.name === placeName);
+      // Dolma La Pass is a day out from Zuthulphuk (a sight, not a stay); it still sits in its own country.
+      const place = [...core.places, ...core.sights].find((p) => p.name === placeName);
       return core.countries.find((c) => c.id === place?.countryId)?.name;
     };
     // The Kailash route crosses into Tibet at Kerung; billing those nights to

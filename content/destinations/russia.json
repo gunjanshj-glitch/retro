@@ -190,13 +190,6 @@
         "group": 1
       },
       {
-        "name": "Moscow",
-        "lat": 55.756,
-        "lng": 37.617,
-        "type": "city",
-        "group": 2
-      },
-      {
         "name": "St Petersburg",
         "lat": 59.934,
         "lng": 30.335,

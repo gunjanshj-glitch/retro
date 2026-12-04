@@ -72,12 +72,9 @@
       "packageName": "Mauritius",
       "packageSlug": "mauritius",
       "places": [
-        "Port Louis",
-        "Île aux Cerfs",
-        "Chamouny",
-        "South Islands"
+        "Port Louis"
       ],
-      "tagline": "6 Nights, 7 Days · Port Louis, Île aux Cerfs, Chamouny, South Islands",
+      "tagline": "6 Nights, 7 Days · Port Louis",
       "offer": {
         "days": 7,
         "price_from_usd": 74000,
@@ -99,12 +96,9 @@
       "places": [
         "Mahe Island",
         "Praslin Island",
-        "La Digue Island",
-        "Vallee de Mai",
-        "Anse Lazio",
-        "Beau Vallon"
+        "La Digue Island"
       ],
-      "tagline": "6 Nights, 7 Days · Mahe Island, Praslin Island, La Digue Island, Vallee de Mai, Anse Lazio, Beau Vallon",
+      "tagline": "6 Nights, 7 Days · Mahe Island, Praslin Island, La Digue Island",
       "offer": {
         "days": 7,
         "price_from_usd": 130000,
@@ -128,11 +122,9 @@
         "Cape Town",
         "Pilanesberg",
         "Knysna",
-        "Garden Route",
-        "Oudtshoorn",
-        "Suncity"
+        "Oudtshoorn"
       ],
-      "tagline": "9 Nights, 10 Days · Johannesburg, Cape Town, Pilanesberg, Knysna, Garden Route, Oudtshoorn, Suncity",
+      "tagline": "9 Nights, 10 Days · Johannesburg, Cape Town, Pilanesberg, Knysna, Oudtshoorn",
       "offer": {
         "days": 10,
         "price_from_usd": 185000,
@@ -232,27 +224,6 @@
         "group": 3
       },
       {
-        "name": "Île aux Cerfs",
-        "lat": -20.238,
-        "lng": 57.796,
-        "type": "city",
-        "group": 3
-      },
-      {
-        "name": "Chamouny",
-        "lat": -20.437,
-        "lng": 57.377,
-        "type": "city",
-        "group": 3
-      },
-      {
-        "name": "South Islands",
-        "lat": -20.417,
-        "lng": 57.483,
-        "type": "poi",
-        "group": 3
-      },
-      {
         "name": "Mahe Island",
         "lat": -4.679,
         "lng": 55.492,
@@ -270,27 +241,6 @@
         "name": "La Digue Island",
         "lat": -4.354,
         "lng": 55.842,
-        "type": "city",
-        "group": 4
-      },
-      {
-        "name": "Vallee de Mai",
-        "lat": -4.328,
-        "lng": 55.741,
-        "type": "city",
-        "group": 4
-      },
-      {
-        "name": "Anse Lazio",
-        "lat": -4.298,
-        "lng": 55.7,
-        "type": "city",
-        "group": 4
-      },
-      {
-        "name": "Beau Vallon",
-        "lat": -4.615,
-        "lng": 55.443,
         "type": "city",
         "group": 4
       },
@@ -323,13 +273,6 @@
         "group": 5
       },
       {
-        "name": "Garden Route",
-        "lat": -33.96,
-        "lng": 22.46,
-        "type": "poi",
-        "group": 5
-      },
-      {
         "name": "Oudtshoorn",
         "lat": -33.585,
         "lng": 22.201,
@@ -348,13 +291,6 @@
         "lng": 33.812,
         "type": "city",
         "group": 1
-      },
-      {
-        "name": "Suncity",
-        "lat": 25.335,
-        "lng": 27.093,
-        "type": "city",
-        "group": 5
       }
     ]
   }

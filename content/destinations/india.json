@@ -51,11 +51,9 @@
       "places": [
         "North Goa",
         "Panaji",
-        "Old Goa",
-        "South Goa",
-        "Dudhsagar Falls"
+        "South Goa"
       ],
-      "tagline": "5 Nights, 6 Days · North Goa, Panaji, Old Goa, South Goa, Dudhsagar Falls",
+      "tagline": "5 Nights, 6 Days · North Goa, Panaji, South Goa",
       "offer": {
         "days": 6,
         "price_from_usd": 25000,
@@ -105,11 +103,9 @@
       "places": [
         "Port Blair",
         "Havelock Island",
-        "Neil Island",
-        "Baratang Island",
-        "Ross Island"
+        "Neil Island"
       ],
-      "tagline": "6 Nights, 7 Days · Port Blair, Havelock Island, Neil Island, Baratang Island, Ross Island",
+      "tagline": "6 Nights, 7 Days · Port Blair, Havelock Island, Neil Island",
       "offer": {
         "days": 7,
         "price_from_usd": 28000,
@@ -323,11 +319,9 @@
       "packageName": "Great Uttarakhand Outdoors",
       "packageSlug": "great-uttarakhand-outdoors",
       "places": [
-        "Auli",
-        "Kuari Pass",
-        "Garhwal Range"
+        "Auli"
       ],
-      "tagline": "6 Nights, 7 Days · Auli, Kuari Pass, Garhwal Range",
+      "tagline": "6 Nights, 7 Days · Auli",
       "offer": {
         "days": 7,
         "price_from_usd": 35000,
@@ -382,10 +376,9 @@
         "Bangus Valley",
         "Lolab Valley",
         "Aharbal",
-        "Daksum",
-        "Sinthan Top"
+        "Daksum"
       ],
-      "tagline": "6 Nights, 7 Days · Yusmarg, Gurez Valley, Bangus Valley, Lolab Valley, Aharbal, Daksum, Sinthan Top",
+      "tagline": "6 Nights, 7 Days · Yusmarg, Gurez Valley, Bangus Valley, Lolab Valley, Aharbal, Daksum",
       "offer": {
         "days": 7,
         "price_from_usd": 45000,
@@ -410,13 +403,12 @@
         "Leh",
         "Kargil",
         "Pangong Lake",
-        "Khardong La Pass",
         "Hunder",
         "Sumur",
         "Hanle",
         "Tso Moriri"
       ],
-      "tagline": "12 Nights, 13 Days · Leh, Kargil, Pangong Lake, Khardong La Pass, Hunder, Sumur, Hanle, Tso Moriri",
+      "tagline": "12 Nights, 13 Days · Leh, Kargil, Pangong Lake, Hunder, Sumur, Hanle, Tso Moriri",
       "offer": {
         "days": 13,
         "price_from_usd": 65000,
@@ -498,15 +490,13 @@
         "Pune",
         "Nagpur",
         "Nashik",
-        "Thane & Navi Mumbai",
-        "Pimpri-Chinchwad",
         "Chhatrapati Sambhajinagar",
         "Kolhapur",
         "Amravati",
         "Akola",
         "Jalgaon & Dhule"
       ],
-      "tagline": "11 Nights, 12 Days · Mumbai, Pune, Nagpur, Nashik, Thane & Navi Mumbai, Pimpri-Chinchwad, Chhatrapati Sambhajinagar, Kolhapur, Amravati, Akola, Jalgaon & Dhule",
+      "tagline": "11 Nights, 12 Days · Mumbai, Pune, Nagpur, Nashik, Chhatrapati Sambhajinagar, Kolhapur, Amravati, Akola, Jalgaon & Dhule",
       "offer": {
         "days": 12,
         "price_from_usd": 75000,
@@ -740,7 +730,6 @@
       "packageSlug": "west-bengal",
       "places": [
         "Kolkata",
-        "Howrah",
         "Durgapur",
         "Bolpur",
         "Purulia",
@@ -758,7 +747,7 @@
         "Cooch Behar",
         "Sundarbans"
       ],
-      "tagline": "19 Nights, 20 Days · Kolkata, Howrah, Durgapur, Bolpur, Purulia, Bankura, Siliguri, Bardhaman, Malda, Murshidabad, Haldia, Kharagpur, Darjeeling, Alipurduar, Midnapore, Bangaon, Cooch Behar, Sundarbans",
+      "tagline": "19 Nights, 20 Days · Kolkata, Durgapur, Bolpur, Purulia, Bankura, Siliguri, Bardhaman, Malda, Murshidabad, Haldia, Kharagpur, Darjeeling, Alipurduar, Midnapore, Bangaon, Cooch Behar, Sundarbans",
       "offer": {
         "days": 20,
         "price_from_usd": 70000,
@@ -834,12 +823,11 @@
         "Pithoragarh",
         "Dharchula",
         "Munsiyari",
-        "Kainchi Dham",
         "Nainital",
         "Valley of Flowers",
         "Chopta Valley"
       ],
-      "tagline": "11 Nights, 12 Days · Corbett, Ranikhet, Almora, Binsar, Kausani, Pithoragarh, Dharchula, Munsiyari, Kainchi Dham, Nainital, Valley of Flowers, Chopta Valley",
+      "tagline": "11 Nights, 12 Days · Corbett, Ranikhet, Almora, Binsar, Kausani, Pithoragarh, Dharchula, Munsiyari, Nainital, Valley of Flowers, Chopta Valley",
       "offer": {
         "days": 12,
         "price_from_usd": 65000,
@@ -897,13 +885,11 @@
       "packageSlug": "meghalaya",
       "places": [
         "Shillong",
-        "Mawlynnong",
         "Cherrapunji",
-        "Dawki",
         "Mawsynram",
         "Jowai"
       ],
-      "tagline": "6 Nights, 7 Days · Shillong, Mawlynnong, Cherrapunji, Dawki, Mawsynram, Jowai",
+      "tagline": "6 Nights, 7 Days · Shillong, Cherrapunji, Mawsynram, Jowai",
       "offer": {
         "days": 7,
         "price_from_usd": 45000,
@@ -996,25 +982,9 @@
         "country": "Goa"
       },
       {
-        "name": "Old Goa",
-        "lat": 15.502,
-        "lng": 73.912,
-        "type": "city",
-        "group": 2,
-        "country": "Goa"
-      },
-      {
         "name": "South Goa",
         "lat": 15.22,
         "lng": 74.115,
-        "type": "city",
-        "group": 2,
-        "country": "Goa"
-      },
-      {
-        "name": "Dudhsagar Falls",
-        "lat": 15.316,
-        "lng": 74.314,
         "type": "city",
         "group": 2,
         "country": "Goa"
@@ -1079,22 +1049,6 @@
         "name": "Neil Island",
         "lat": 11.831,
         "lng": 93.042,
-        "type": "city",
-        "group": 4,
-        "country": "Andaman & Nicobar Islands"
-      },
-      {
-        "name": "Baratang Island",
-        "lat": 12.188,
-        "lng": 92.811,
-        "type": "city",
-        "group": 4,
-        "country": "Andaman & Nicobar Islands"
-      },
-      {
-        "name": "Ross Island",
-        "lat": 11.675,
-        "lng": 92.763,
         "type": "city",
         "group": 4,
         "country": "Andaman & Nicobar Islands"
@@ -1396,14 +1350,6 @@
         "country": "Uttarakhand Cluster 3"
       },
       {
-        "name": "Kuari Pass",
-        "lat": 30.47,
-        "lng": 79.52,
-        "type": "city",
-        "group": 13,
-        "country": "Uttarakhand Cluster 3"
-      },
-      {
         "name": "Srinagar",
         "lat": 34.083,
         "lng": 74.797,
@@ -1500,14 +1446,6 @@
         "country": "Kashmir"
       },
       {
-        "name": "Sinthan Top",
-        "lat": 33.582,
-        "lng": 75.511,
-        "type": "city",
-        "group": 14,
-        "country": "Kashmir"
-      },
-      {
         "name": "Leh",
         "lat": 34.164,
         "lng": 77.584,
@@ -1527,14 +1465,6 @@
         "name": "Pangong Lake",
         "lat": 33.821,
         "lng": 78.609,
-        "type": "city",
-        "group": 16,
-        "country": "Ladakh"
-      },
-      {
-        "name": "Khardong La Pass",
-        "lat": 34.279,
-        "lng": 77.605,
         "type": "city",
         "group": 16,
         "country": "Ladakh"
@@ -1671,22 +1601,6 @@
         "name": "Nashik",
         "lat": 20.011,
         "lng": 73.79,
-        "type": "city",
-        "group": 19,
-        "country": "Maharashtra"
-      },
-      {
-        "name": "Thane & Navi Mumbai",
-        "lat": 19.176,
-        "lng": 72.989,
-        "type": "city",
-        "group": 19,
-        "country": "Maharashtra"
-      },
-      {
-        "name": "Pimpri-Chinchwad",
-        "lat": 18.628,
-        "lng": 73.801,
         "type": "city",
         "group": 19,
         "country": "Maharashtra"
@@ -2140,14 +2054,6 @@
         "country": "West Bengal"
       },
       {
-        "name": "Howrah",
-        "lat": 22.596,
-        "lng": 88.263,
-        "type": "city",
-        "group": 26,
-        "country": "West Bengal"
-      },
-      {
         "name": "Durgapur",
         "lat": 23.535,
         "lng": 87.338,
@@ -2476,25 +2382,9 @@
         "country": "Meghalaya"
       },
       {
-        "name": "Mawlynnong",
-        "lat": 25.201,
-        "lng": 91.917,
-        "type": "city",
-        "group": 29,
-        "country": "Meghalaya"
-      },
-      {
         "name": "Cherrapunji",
         "lat": 25.27,
         "lng": 91.732,
-        "type": "city",
-        "group": 29,
-        "country": "Meghalaya"
-      },
-      {
-        "name": "Dawki",
-        "lat": 25.18,
-        "lng": 92.02,
         "type": "city",
         "group": 29,
         "country": "Meghalaya"
@@ -2516,28 +2406,12 @@
         "country": "Meghalaya"
       },
       {
-        "name": "Kainchi Dham",
-        "lat": 29.425,
-        "lng": 79.519,
-        "type": "city",
-        "group": 11,
-        "country": "Uttarakhand Cluster 1"
-      },
-      {
         "name": "Chopta Valley",
         "lat": 30.487,
         "lng": 79.212,
         "type": "city",
         "group": 11,
         "country": "Uttarakhand Cluster 1"
-      },
-      {
-        "name": "Garhwal Range",
-        "lat": 30.556,
-        "lng": 79.564,
-        "type": "city",
-        "group": 13,
-        "country": "Uttarakhand Cluster 3"
       },
       {
         "name": "Panjtarni",

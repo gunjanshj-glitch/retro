@@ -46,13 +46,12 @@
       "packageSlug": "australia",
       "places": [
         "Melbourne",
-        "Philip Island",
         "Brisbane",
         "Sydney",
         "Gold Coast",
         "Cairns"
       ],
-      "tagline": "9 Nights, 10 Days · Melbourne, Philip Island, Brisbane, Sydney, Gold Coast, Cairns",
+      "tagline": "9 Nights, 10 Days · Melbourne, Brisbane, Sydney, Gold Coast, Cairns",
       "offer": {
         "days": 10,
         "price_from_usd": 235000,
@@ -143,13 +142,6 @@
         "name": "Melbourne",
         "lat": -37.814,
         "lng": 144.963,
-        "type": "city",
-        "group": 2
-      },
-      {
-        "name": "Philip Island",
-        "lat": -38.483,
-        "lng": 145.234,
         "type": "city",
         "group": 2
       },

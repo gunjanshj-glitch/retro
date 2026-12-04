@@ -18,6 +18,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { geocodePlaces } from "./vendor-geocode";
+import { isSightName, stayName } from "@retro/core/atlas/sights";
 
 const MASTER = "input_files/travel_agency_dataset.json";
 const PINS = "content/pin-coords.json";
@@ -49,13 +50,21 @@ const pins = JSON.parse(readFileSync(PINS, "utf8")) as {
   sameAs: Record<string, string>;
 };
 
-/** Every master place once, with its region and the country (or Indian state) it is listed under. */
+/**
+ * Every master place once, with its region and the country (or Indian state) it is listed under. The master
+ * counts some attractions among the places (Universal Studios, Mount Titlis); those are days out from a real
+ * place (content/dmc/transfers.json, excursionPlaces) and never get a pin of their own. A hub the master names
+ * after one of its sights is pinned under its real name ("Sentosa Island" is Singapore).
+ */
 const wanted = new Map<string, { region: string; country: string }>();
+const want = (raw: string, w: { region: string; country: string }) => {
+  if (isSightName(raw)) return;
+  const name = stayName(raw);
+  if (!wanted.has(name)) wanted.set(name, w);
+};
 for (const r of master.regions) {
-  for (const c of r.countries) for (const p of c.places) if (!wanted.has(p)) wanted.set(p, { region: r.region, country: c.country });
-  for (const pk of r.packages ?? []) {
-    for (const p of pk.places ?? []) if (!wanted.has(p)) wanted.set(p, { region: r.region, country: pk.countries?.[0] ?? r.region });
-  }
+  for (const c of r.countries) for (const p of c.places) want(p, { region: r.region, country: c.country });
+  for (const pk of r.packages ?? []) for (const p of pk.places ?? []) want(p, { region: r.region, country: pk.countries?.[0] ?? r.region });
 }
 
 const files = new Map<string, DestFile>();
@@ -95,7 +104,7 @@ async function main() {
       continue;
     }
     const dest = fileFor(slug);
-    const group = dest.groups.find((g) => g.places.some((p) => p.toLowerCase() === name.toLowerCase()))?.id;
+    const group = dest.groups.find((g) => g.places.some((p) => stayName(p).toLowerCase() === name.toLowerCase()))?.id;
     const sibling = group != null ? dest.map.markers.find((m) => m.group === group) : undefined;
     const marker: Marker = { name, lat: Math.round(point.lat * 1000) / 1000, lng: Math.round(point.lng * 1000) / 1000, type: "city" };
     if (group != null) marker.group = group;

@@ -32,7 +32,9 @@ describe("searching destinations", () => {
 
   it("finds places by their state and ignores accents", () => {
     expect(searchPlaces(index, "kashmir").some((h) => h.kind === "place" && h.name === "Gulmarg")).toBe(true);
-    expect(searchPlaces(index, "ile aux")[0]).toMatchObject({ kind: "place", name: "Île aux Cerfs" });
+    expect(searchPlaces(index, "cesky")[0]).toMatchObject({ kind: "place", name: "Český Krumlov" });
+    // An attraction is a day out from a place, never a destination of its own.
+    expect(searchPlaces(index, "universal studios").some((h) => h.kind === "place" && h.name === "Universal Studios")).toBe(false);
   });
 
   it("never offers a whole-country place, which cannot be picked on its own", () => {

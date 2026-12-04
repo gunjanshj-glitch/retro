@@ -400,6 +400,8 @@ export function parseMaster(
         description: pkg.description ?? "",
         highlights: pkg.highlights ?? [],
         placeIds,
+        // Attractions are folded into their hub by the build (see build.ts, "attractions are not places").
+        sightIds: [],
       });
     }
   }

@@ -182,6 +182,22 @@ export const Place = z.object({
   parentPlaceId: z.string().nullable().default(null),
 });
 
+/**
+ * An attraction the master catalogue lists among a country's places (Universal Studios, the Vatican, Batu
+ * Caves). Nobody books a hotel there: it is a day out from a real place, its hub, and is planned as an outing
+ * at that hub. Kept apart from `places` so no picker, search or map can ever offer it as somewhere to stay.
+ */
+export const Sight = z.object({
+  id: z.string(),
+  name: z.string(),
+  slug: z.string(),
+  countryId: z.string(),
+  /** The place it is visited from. Always a real place in `places`. */
+  hubPlaceId: z.string(),
+  lat: z.number().min(-90).max(90).nullable().default(null),
+  lon: z.number().min(-180).max(180).nullable().default(null),
+});
+
 /** Every source spelling that resolves to a place, with how it was matched. */
 export const PlaceAlias = z.object({
   alias: z.string(),
@@ -541,7 +557,10 @@ export const Package = z.object({
   flexibleDuration: z.boolean(),
   description: z.string(),
   highlights: z.array(z.string()),
+  /** The places the package stays at. An attraction it lists is folded into its hub and named in `sightIds`. */
   placeIds: z.array(z.string()),
+  /** Attractions the package visits, each a day out from one of its places. */
+  sightIds: z.array(z.string()).default([]),
 });
 
 // ---------------------------------------------------------------------------
@@ -557,6 +576,8 @@ export const CoreBundle = z.object({
   subregions: z.array(Subregion),
   states: z.array(State),
   places: z.array(Place),
+  /** Attractions the master lists as places, each attached to the place it is visited from. */
+  sights: z.array(Sight).default([]),
   packages: z.array(Package),
   hotelRates: z.array(HotelRate),
   transferRates: z.array(TransferRate),
@@ -675,6 +696,7 @@ export type Country = z.infer<typeof Country>;
 export type Subregion = z.infer<typeof Subregion>;
 export type State = z.infer<typeof State>;
 export type Place = z.infer<typeof Place>;
+export type Sight = z.infer<typeof Sight>;
 export type PlaceAlias = z.infer<typeof PlaceAlias>;
 export type Destination = z.infer<typeof Destination>;
 export type SuitabilityScore = z.infer<typeof SuitabilityScore>;

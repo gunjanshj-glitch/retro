@@ -16,6 +16,7 @@ import {
   type DestinationBundle,
   type DestinationGuidance,
   type Place,
+  type Sight,
   type Cluster,
 } from "@retro/core/atlas/schema";
 import { parseMaster, parseTransport } from "./parse-master";
@@ -39,7 +40,9 @@ import { deriveTransport } from "./transport-derive";
 import transportPatch from "../../content/transport-patch.json";
 import manualActivityRates from "../../content/activity-rates.json";
 import { buildSupplement } from "./europe-cities";
-import { excursionPlaceIds, hasDmcTours } from "@retro/core/atlas/engine/dmc";
+import { excursionOf, excursionPlaceIds, hasDmcTours } from "@retro/core/atlas/engine/dmc";
+import { HUB_NAMES } from "@retro/core/atlas/sights";
+
 
 const IN = {
   master: "input_files/travel_agency_dataset.json",
@@ -364,10 +367,12 @@ async function main() {
   const mealRates = [...pricing.mealRates, ...gaps.mealRates];
 
   const ratedPlaces = new Set(hotelRates.map((r) => r.placeId));
-  const places: Place[] = geo.places.map((p) => {
+  const located: Place[] = geo.places.map((p) => {
     const point = placeCoords.points.get(p.id);
     return {
       ...p,
+      // Ids and slugs stay as they were (saved trips and links hold them); only the name a traveller sees changes.
+      name: HUB_NAMES[p.id] ?? p.name,
       hasRates: ratedPlaces.has(p.id),
       hasContent: content.byPlaceId.has(p.id),
       // Carried into the bundle so the engine can measure any pair of places,
@@ -378,6 +383,30 @@ async function main() {
       parentPlaceId: supplement.parentOf.get(p.id) ?? null,
     };
   });
+
+  // --- 6b. attractions are not places ----------------------------------------
+  // The master lists some attractions as a country's places (Singapore's six "places" are Universal Studios,
+  // Gardens by the Bay, Night Safari...). They are kept out of `places` altogether, so nothing can offer one as
+  // somewhere to stay, and become sights of the place they are visited from. Packages stay at the hub instead.
+  const sightIds = new Set(excursionPlaceIds());
+  const places = located.filter((p) => !sightIds.has(p.id));
+  const placeIds = new Set(places.map((p) => p.id));
+  const sights: Sight[] = located
+    .filter((p) => sightIds.has(p.id))
+    .map((p) => {
+      const hub = excursionOf(p.id)!.hub;
+      if (!placeIds.has(hub)) throw new Error(`Sight ${p.name} names hub "${hub}", which is not a place`);
+      return { id: p.id, name: p.name, slug: p.slug, countryId: p.countryId, hubPlaceId: hub, lat: p.lat, lon: p.lon };
+    });
+  for (const id of sightIds)
+    if (!located.some((p) => p.id === id)) console.warn(`  sights      ${id} is listed as an excursion but is not in the catalogue`);
+  const hubOfSight = new Map(sights.map((s) => [s.id, s.hubPlaceId]));
+  const packages = geo.packages.map((pkg) => ({
+    ...pkg,
+    placeIds: [...new Set(pkg.placeIds.map((id) => hubOfSight.get(id) ?? id))],
+    sightIds: pkg.placeIds.filter((id) => hubOfSight.has(id)),
+  }));
+  console.log(`  sights      ${sights.length} attractions kept out of places, planned from ${new Set(hubOfSight.values()).size} hubs`);
 
   // --- 7. per-place summaries used by the allocator ------------------------
   const activityRatesByPlace = new Map<string, typeof pricing.activityRates>();
@@ -462,7 +491,8 @@ async function main() {
     subregions: geo.subregions,
     states: geo.states,
     places,
-    packages: geo.packages,
+    sights,
+    packages,
     hotelRates,
     transferRates,
     mealRates,
