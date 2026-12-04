@@ -198,7 +198,7 @@ export function PlannerWizard() {
         <section className="flex flex-col gap-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <p className="eyebrow">{mode === "known" ? "Pick on the map" : "Tell us your style"}</p>
+              <p className="eyebrow">{mode === "known" ? "Search or pick on the map" : "Tell us your style"}</p>
               <h1 className="font-display text-3xl md:text-4xl">
                 {mode === "known" ? "Choose your destinations" : "Find your trip"}
               </h1>

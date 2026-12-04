@@ -15,7 +15,12 @@ import { containerPlaceIds, evaluatePlaceSelectability, type PlaceSelectability 
 import { useZoomPan, ZOOM_MAX, ZOOM_MIN } from "@/lib/use-zoom-pan";
 import { pinMetrics, placePinLabels, selectVisiblePins, type DeclutterPin } from "@retro/core/map-declutter";
 import { buildRoutePath, routeStops, type RoutePoint } from "@/lib/route-path";
-import { countryBox, markerKey, type MapMarker, type RegionMarkers } from "@/lib/map-svg";
+import { countryBox, markerKey, pointsBox, type MapMarker, type RegionMarkers } from "@/lib/map-svg";
+import { bestPackageFor, buildSearchIndex, companionsFor, type Companion } from "@/lib/atlas/place-search";
+import { PlaceSearch } from "./PlaceSearch";
+
+/** A request to frame some places on the region map: set by the search and the suggestions. */
+type Focus = { placeIds: string[]; nonce: number };
 
 type WorldRegion = {
   id: string;
@@ -77,6 +82,7 @@ export function WorldMapPicker({ core, selected, onChange }: Props) {
   const [hoveredRegion, setHoveredRegion] = useState<string | null>(null);
   const [hoveredPlace, setHoveredPlace] = useState<string | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [focus, setFocus] = useState<Focus | null>(null);
 
   useEffect(() => {
     // A one-shot client capability check — window/matchMedia only exist after
@@ -135,21 +141,77 @@ export function WorldMapPicker({ core, selected, onChange }: Props) {
     );
   };
 
+  const searchIndex = useMemo(() => buildSearchIndex(core), [core]);
+  const regionOfCountry = useMemo(() => new Map(core.countries.map((c) => [c.id, c.regionId])), [core.countries]);
+  const countryOfPlace = useMemo(() => new Map(core.places.map((p) => [p.id, p.countryId])), [core.places]);
+  const isAllowed = (id: string) => selectability.get(id)?.allowed !== false;
+
+  // What sits well with the trip so far: our packages' own pairings first, then what is close by. Shown as
+  // glowing pins on the map and as one-tap chips under it.
+  const companions = useMemo(
+    () => companionsFor(core, selected, (id) => selectability.get(id)?.allowed !== false, 8),
+    [core, selected, selectability],
+  );
+  const suggested = useMemo(() => new Map(companions.map((c) => [c.placeId, c])), [companions]);
+  const packageRoute = useMemo(
+    () => bestPackageFor(core, selected, (id) => selectability.get(id)?.allowed !== false),
+    [core, selected, selectability],
+  );
+
+  /** Opens the region the places are in and frames them. */
+  const flyTo = (placeIds: string[]) => {
+    const region = placeIds.map((id) => regionOfCountry.get(countryOfPlace.get(id) ?? "")).find((r) => r && REGION_ASSET[r]);
+    if (!region) return;
+    setRegionId(region);
+    setFocus((f) => ({ placeIds, nonce: (f?.nonce ?? 0) + 1 }));
+  };
+
+  /** A place picked from the search: added to the trip, and the map flies to it and what pairs with it. */
+  const pickPlace = (placeId: string) => {
+    if (!selected.includes(placeId) && !isAllowed(placeId)) return;
+    if (!selected.includes(placeId)) onChange((current) => (current.includes(placeId) ? current : [...current, placeId]));
+    const mates = companionsFor(core, [placeId], () => true, 5).map((c) => c.placeId);
+    flyTo([placeId, ...mates]);
+  };
+
+  /** A country picked from the search: nothing is added, the map just shows everything in it. */
+  const pickCountry = (countryId: string) => {
+    flyTo(core.places.filter((p) => p.countryId === countryId && !containerIds.has(p.id)).map((p) => p.id));
+  };
+
+  /** A suggestion chip: add it, keep the whole trip in frame. */
+  const addSuggestion = (ids: string[]) => {
+    const fresh = ids.filter((id) => !selected.includes(id) && isAllowed(id));
+    if (!fresh.length) return;
+    onChange((current) => [...current, ...fresh.filter((id) => !current.includes(id))]);
+    flyTo([...selected, ...fresh]);
+  };
+
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm" style={{ color: "var(--muted)" }}>
-        {regionId
-          ? "Click a pin to add it to your trip — click again to remove it. Zoom in to separate places that sit close together, and drag to move around. Greyed-out pins aren't realistically combinable with what you've already picked."
-          : "Hover a region to preview it, then click to zoom in and pick your places. Once you've picked somewhere, regions and places that don't sensibly combine with it grey out."}
-      </p>
+      <div className="relative">
+      {/* The search floats over the top of the map on a laptop, and sits just above it on a phone, where the
+          map is too short to give up its top third. It lives outside the map's clipping frame so the
+          suggestions can drop down over the map and beyond it. */}
+      <div className="relative z-30 mb-3 sm:absolute sm:left-1/2 sm:top-5 sm:mb-0 sm:w-[min(36rem,calc(100%-2.5rem))] sm:-translate-x-1/2">
+        <PlaceSearch
+          index={searchIndex}
+          selected={selectedSet}
+          selectability={selectability}
+          onPickPlace={pickPlace}
+          onPickCountry={pickCountry}
+        />
+      </div>
 
       <div
-        className="relative overflow-hidden rounded-2xl border"
+        // Taller than the world's own shape on a phone, so a zoomed-in region still has room for its pins.
+        className="relative aspect-[4/3] overflow-hidden rounded-2xl border sm:aspect-[var(--map-ar)]"
         style={{
           borderColor: "var(--hairline)",
           background: "var(--card)",
-          aspectRatio: world ? `${world.viewBox[2]} / ${world.viewBox[3]}` : "960 / 500",
+          ["--map-ar" as string]: world ? `${world.viewBox[2]} / ${world.viewBox[3]}` : "960 / 500",
         }}
+        data-testid="map-frame"
       >
         {!world && (
           <p className="absolute inset-0 flex items-center justify-center text-sm" style={{ color: "var(--muted)" }}>
@@ -263,13 +325,108 @@ export function WorldMapPicker({ core, selected, onChange }: Props) {
                   onHoverPlace={setHoveredPlace}
                   onToggle={toggle}
                   onBack={() => setRegionId(null)}
+                  focus={focus}
+                  suggested={suggested}
                 />
               )}
             </div>
           </>
         )}
       </div>
+      </div>
+
+      <p className="text-xs" style={{ color: "var(--muted)" }}>
+        {regionId
+          ? "Click a pin to add or remove it. Glowing pins pair well with what you have picked; greyed-out ones don't combine with it. Drag to move, hold Ctrl or ⌘ and scroll to zoom."
+          : "Search above, or click a region to zoom in and pick places on the map."}
+      </p>
+
+      {companions.length > 0 && (
+        <Suggestions
+          companions={companions}
+          anchor={selected.map((id) => core.places.find((p) => p.id === id)?.name).filter(Boolean).slice(-1)[0] ?? ""}
+          packageRoute={packageRoute}
+          onAdd={addSuggestion}
+          onShow={(id) => flyTo([...selected, id])}
+        />
+      )}
     </div>
+  );
+}
+
+/**
+ * One-tap additions under the map: the places our packages pair with the trip so far, then what is close by,
+ * and — where a package already covers part of the trip — its whole route in one go.
+ */
+function Suggestions({
+  companions, anchor, packageRoute, onAdd, onShow,
+}: {
+  companions: Companion[];
+  anchor: string;
+  packageRoute: ReturnType<typeof bestPackageFor>;
+  onAdd: (placeIds: string[]) => void;
+  onShow: (placeId: string) => void;
+}) {
+  return (
+    <section
+      className="flex flex-col gap-3 rounded-2xl border p-4 sm:p-5"
+      style={{ borderColor: "var(--line)", background: "radial-gradient(120% 160% at 0% 0%, color-mix(in srgb, var(--sun) 14%, transparent), transparent 60%), var(--card)" }}
+      aria-label="Suggested places"
+      data-testid="map-suggestions"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="relative flex h-3 w-3" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" style={{ background: "var(--sun)" }} />
+            <span className="relative inline-flex h-3 w-3 rounded-full border" style={{ background: "var(--sun)", borderColor: "var(--sun-deep)" }} />
+          </span>
+          <p className="text-sm font-bold" style={{ color: "var(--ink)" }}>
+            Goes well with {anchor || "your trip"}
+          </p>
+        </div>
+        {packageRoute && (
+          <button
+            type="button"
+            onClick={() => onAdd(packageRoute.placeIds)}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-bold transition-transform hover:-translate-y-px"
+            style={{ background: "var(--ink)", color: "#fff" }}
+            title={`Adds ${packageRoute.placeIds.length} more place${packageRoute.placeIds.length === 1 ? "" : "s"} from this ${packageRoute.nights}-night package`}
+          >
+            Use the {packageRoute.name} route
+            <span className="rounded-full px-1.5 py-0.5 text-[10px]" style={{ background: "var(--sun)", color: "var(--on-sun)" }}>
+              +{packageRoute.placeIds.length}
+            </span>
+          </button>
+        )}
+      </div>
+      <ul className="flex flex-wrap gap-2">
+        {companions.map((c) => (
+          <li key={c.placeId} className="flex">
+            <button
+              type="button"
+              onClick={() => onAdd([c.placeId])}
+              onMouseEnter={() => onShow(c.placeId)}
+              onFocus={() => onShow(c.placeId)}
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] py-1.5 pl-1.5 pr-4 text-left transition-[border-color,transform] hover:-translate-y-px hover:border-[var(--sun-deep)]"
+              style={{ borderColor: c.source === "package" ? "color-mix(in srgb, var(--sun-deep) 55%, var(--line))" : "var(--line)", background: "var(--card)" }}
+              aria-label={`Add ${c.name} — ${c.why}`}
+            >
+              <span
+                className="flex h-8 w-8 items-center justify-center rounded-full text-base font-bold transition-colors group-hover:bg-[var(--sun)]"
+                style={{ background: c.source === "package" ? "color-mix(in srgb, var(--sun) 40%, var(--card))" : "var(--surface)", color: "var(--on-sun)" }}
+                aria-hidden="true"
+              >
+                +
+              </span>
+              <span className="flex flex-col leading-tight">
+                <span className="text-sm font-bold" style={{ color: "var(--ink)" }}>{c.name}</span>
+                <span className="text-[11px]" style={{ color: "var(--muted)" }}>{c.why}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -295,10 +452,14 @@ type RegionViewProps = {
   onHoverPlace: (id: string | null) => void;
   onToggle: (placeId: string) => void;
   onBack: () => void;
+  /** Places to frame, from the search or a suggestion; a new nonce means "fly there again". */
+  focus: Focus | null;
+  /** Places that pair well with the selection: always drawn, with a glow and their name. */
+  suggested: Map<string, Companion>;
 };
 
 function RegionView({
-  regionId, placeByName, selectedSet, selectedOrder, selectability, containerIds, countryName, hoveredPlace, onHoverPlace, onToggle, onBack,
+  regionId, placeByName, selectedSet, selectedOrder, selectability, containerIds, countryName, hoveredPlace, onHoverPlace, onToggle, onBack, focus, suggested,
 }: RegionViewProps) {
   const asset = REGION_ASSET[regionId];
   // Held together so a stale response from the previous region can never be
@@ -448,11 +609,33 @@ function RegionView({
       country: p.marker.country,
       level: p.marker.level,
       rank: p.marker.rank,
-      // A place already chosen must never disappear from under the traveller.
-      pinned: p.place ? selectedSet.has(p.place.id) : false,
+      // A place already chosen must never disappear from under the traveller, nor one we are suggesting.
+      pinned: p.place ? selectedSet.has(p.place.id) || suggested.has(p.place.id) : false,
     }));
     return selectVisiblePins({ pins, pxPerUnit, widthPx: size.width, heightPx: size.height, zoom });
-  }, [allPins, selectedSet, pxPerUnit, size.width, size.height, zoom]);
+  }, [allPins, selectedSet, suggested, pxPerUnit, size.width, size.height, zoom]);
+
+  // Fly to whatever the search or a suggestion asked for, once this region's map is loaded and measured.
+  const appliedFocus = useRef(0);
+  useEffect(() => {
+    if (!focus || !data || !size.width || focus.nonce === appliedFocus.current) return;
+    const pts = selectable.filter((p) => focus.placeIds.includes(p.place.id));
+    if (!pts.length) return;
+    appliedFocus.current = focus.nonce;
+    const box = pointsBox(pts);
+    if (!box) return;
+    // A single place (or a tight cluster) is framed with its surroundings, not zoomed to the limit.
+    // Sized from the map's own extent, so the framing feels the same on Europe's map as on Oceania's.
+    const [, , bw, bh] = data.markers.viewBox;
+    const span = Math.min(bw, bh);
+    const cx = (box.x0 + box.x1) / 2;
+    const cy = (box.y0 + box.y1) / 2;
+    const w = Math.max(box.x1 - box.x0, span * 0.08);
+    const h = Math.max(box.y1 - box.y0, span * 0.08);
+    // Extra room on top where the search box floats over the map (from the sm breakpoint); on a phone it sits above.
+    const lift = window.matchMedia("(min-width: 640px)").matches ? h * 0.25 : 0;
+    fitTo({ x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2 - lift, y1: cy + h / 2 + (lift ? 0 : h * 0.15) }, span * 0.04);
+  }, [focus, data, size.width, selectable, fitTo]);
 
   const shown = useMemo(() => {
     if (!selection) return [];
@@ -543,7 +726,7 @@ function RegionView({
       <button
         type="button"
         onClick={onBack}
-        className="absolute left-3 top-3 z-10 flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-sm"
+        className="absolute bottom-3 left-3 z-10 flex min-h-10 items-center gap-1 rounded-full border px-4 text-xs font-bold backdrop-blur-sm"
         style={{ borderColor: "var(--hairline)", background: "var(--card)", boxShadow: "var(--shadow-sm)" }}
       >
         ‹ All regions
@@ -557,7 +740,7 @@ function RegionView({
 
       {data && (
         <>
-          <div className="absolute right-3 top-3 z-10 flex items-center gap-1">
+          <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-full border p-1 backdrop-blur-sm" style={{ borderColor: "var(--hairline)", background: "color-mix(in srgb, var(--card) 85%, transparent)" }}>
             <button
               type="button"
               onClick={zoomOut}
@@ -735,7 +918,8 @@ function RegionView({
               const isDisabled = !isSelected && entry?.allowed === false;
               const disabledReason = entry?.reason ?? "Not realistically combinable with your current selection";
               const isHovered = !isDisabled && hoveredPlace === place.id;
-              const showLabel = isSelected || isHovered || side != null;
+              const isSuggested = !isSelected && !isDisabled && suggested.has(place.id);
+              const showLabel = isSelected || isHovered || isSuggested || side != null;
               const labelSide = side ?? "right";
               const label = marker.level === 0 ? (marker.label ?? marker.name) : place.name;
               const reach = metrics.radiusPx + 2;
@@ -763,9 +947,15 @@ function RegionView({
                   }}
                   transform={`translate(${cx}, ${cy}) scale(${k})`}
                 >
-                  <title>{isDisabled ? disabledReason : place.name}</title>
+                  <title>{isDisabled ? disabledReason : isSuggested ? `${place.name} — ${suggested.get(place.id)!.why}` : place.name}</title>
                   {/* Hit target: the enforced spacing guarantees it never overlaps a neighbour's. */}
                   <circle cy={-8} r={metrics.radiusPx} fill="transparent" />
+                  {isSuggested && (
+                    <g pointerEvents="none" aria-hidden="true">
+                      <circle cy={-15} r={14} fill="var(--sun)" className="pin-halo" />
+                      <circle cy={-15} r={12} fill="none" stroke="var(--sun-deep)" strokeWidth={1.2} strokeDasharray="2.5 2.5" opacity={0.8} />
+                    </g>
+                  )}
                   {showLabel && (
                     <text
                       x={labelSide === "right" ? reach + 4 : -(reach + 4)}

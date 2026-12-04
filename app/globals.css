@@ -340,3 +340,30 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .peek-in, .delta-pop, .jm-pulse { animation: none; }
 }
+
+/* Map picker: a soft breathing glow behind the pins we suggest adding next. */
+@keyframes pin-halo {
+  0%, 100% { opacity: 0.22; transform: scale(0.85); }
+  50% { opacity: 0.5; transform: scale(1.12); }
+}
+.pin-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-halo 2.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-halo { animation: none; opacity: 0.35; }
+}
+
+/* Quotation overlays: the scrim fades, the panel rises from the bottom on a phone and slides in from the right on a laptop. */
+@keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes sheet-left { from { transform: translateX(40px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.sheet-scrim { animation: sheet-fade 0.2s ease-out; }
+.sheet-panel { animation: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (min-width: 640px) {
+  .sheet-panel { animation-name: sheet-left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-scrim, .sheet-panel, .pin-halo { animation: none; }
+}

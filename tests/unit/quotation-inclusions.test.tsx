@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { CoreBundle, type DestinationBundle, type Route, type VisaRule } from "@retro/core/atlas/schema";
@@ -87,6 +87,8 @@ function renderQuote(overrides: Partial<QuoteRequest> = {}) {
       />
     </AuthProvider>,
   );
+  // The breakdown lives in the "What you're paying for" overlay.
+  fireEvent.click(screen.getByRole("button", { name: "What you're paying for" }));
   return { quote, container };
 }
 

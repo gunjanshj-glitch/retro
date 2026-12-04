@@ -69,12 +69,15 @@ function Harness() {
   );
 }
 
+/** The day-by-day plan opens as an overlay on the quotation, the way a traveller reaches it. */
+const openPlan = () => fireEvent.click(screen.getByRole("button", { name: "Open plan" }));
 const outings = () => screen.getAllByRole("checkbox", { name: /^Include / }) as HTMLInputElement[];
 const snapshot = () => outings().map((c) => [c.getAttribute("aria-label"), c.checked] as const);
 
 describe("customising the day-by-day plan", () => {
   it("keeps an unticked outing on the page, struck through, and restores it when ticked again", () => {
     render(<Harness />);
+    openPlan();
     const before = snapshot();
     expect(before.length).toBeGreaterThan(2);
     expect(before.every(([, on]) => on)).toBe(true);
@@ -94,6 +97,7 @@ describe("customising the day-by-day plan", () => {
 
   it("lets every outing be unticked and ticked again in any order without losing a row", () => {
     render(<Harness />);
+    openPlan();
     const before = snapshot();
     const n = before.length;
 
@@ -112,23 +116,22 @@ describe("customising the day-by-day plan", () => {
 });
 
 describe("customising the nights", () => {
-  const slider = (name: RegExp) => screen.getByRole("slider", { name }) as HTMLInputElement;
+  const nights = (name: string) => Number(screen.getByLabelText(new RegExp(`^\\d+ nights in ${name}$`, "i")).textContent);
+  const step = (name: string, dir: "More" | "Fewer") => fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${dir} nights in ${name}$`, "i") }));
 
-  it("keeps a destination's slider when it is slid down to no nights, so it can be added back", () => {
+  it("keeps a destination's stepper when it is taken down to no nights, so it can be added back", () => {
     render(<Harness />);
-    const luxor = slider(/nights in luxor/i);
-    const original = Number(luxor.value);
+    const original = nights("luxor");
     expect(original).toBeGreaterThan(0);
 
-    fireEvent.change(luxor, { target: { value: "0" } });
-    const dropped = slider(/nights in luxor/i);
-    expect(dropped.value).toBe("0");
+    for (let i = 0; i < original; i++) step("luxor", "Fewer");
+    expect(nights("luxor")).toBe(0);
     expect(screen.getByText(/not in this trip/i)).toBeInTheDocument();
     // The other destination is still there and still adjustable.
-    expect(slider(/nights in cairo/i)).toBeInTheDocument();
+    expect(nights("cairo")).toBeGreaterThan(0);
 
-    fireEvent.change(dropped, { target: { value: String(original) } });
-    expect(slider(/nights in luxor/i).value).toBe(String(original));
+    for (let i = 0; i < original; i++) step("luxor", "More");
+    expect(nights("luxor")).toBe(original);
     expect(screen.queryByText(/not in this trip/i)).toBeNull();
   });
 });

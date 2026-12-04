@@ -52,11 +52,19 @@ function Harness() {
   );
 }
 
-const slider = (name: string) => screen.getByRole("slider", { name: `Nights in ${name}` }) as HTMLInputElement;
+const nights = (name: string) => Number(screen.getByLabelText(new RegExp(`^\\d+ nights in ${name}$`)).textContent);
+/** Steps a stop's nights to a target with its − and + buttons, as the traveller would. */
+const setNights = (name: string, target: number) => {
+  for (let guard = 0; nights(name) !== target && guard < 30; guard++)
+    fireEvent.click(screen.getByRole("button", { name: `${nights(name) < target ? "More" : "Fewer"} nights in ${name}` }));
+};
+/** Opens one of the quotation's overlays from the button that leads to it. */
+const open = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
 
 describe("the quotation page for a trip that returns to the airport city", () => {
   it("shows where the flight goes from and to, in both directions", () => {
     render(<Harness />);
+    open(/^Your flights/);
     const card = screen.getByTestId("flights-card");
     expect(within(card).getByText(/Kolkata \(CCU\) → Suvarnabhumi Airport \(BKK\)/)).toBeTruthy();
     expect(within(card).getByText(/Suvarnabhumi Airport \(BKK\) → Kolkata \(CCU\)/)).toBeTruthy();
@@ -67,6 +75,7 @@ describe("the quotation page for a trip that returns to the airport city", () =>
 
   it("marks the day the couple lands and the day they fly home", () => {
     render(<Harness />);
+    open("Open plan");
     expect(screen.getByTestId("airport-arrival").textContent).toMatch(/Land · BKK/);
     expect(screen.getByTestId("airport-departure").textContent).toMatch(/Fly home · BKK/);
     expect(screen.getByText(/Land at Suvarnabhumi Airport \(BKK\), transfer to Bangkok and check in/)).toBeTruthy();
@@ -78,41 +87,43 @@ describe("the quotation page for a trip that returns to the airport city", () =>
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Bangkok · Pattaya · Bangkok");
   });
 
-  it("has one night slider per destination, carrying all of its nights", () => {
+  it("has one night stepper per destination, carrying all of its nights", () => {
     render(<Harness />);
-    expect(screen.getAllByRole("slider").filter((s) => /^Nights in /.test(s.getAttribute("aria-label") ?? ""))).toHaveLength(2);
-    expect(slider("Bangkok").value).toBe("4");
-    expect(slider("Pattaya").value).toBe("3");
+    expect(screen.getAllByRole("button", { name: /^More nights in / })).toHaveLength(2);
+    expect(nights("Bangkok")).toBe(4);
+    expect(nights("Pattaya")).toBe(3);
   });
 
-  it("moves both Bangkok visits when the Bangkok slider moves, and keeps the airport at both ends", () => {
+  it("moves both Bangkok visits when Bangkok's nights change, and keeps the airport at both ends", () => {
     render(<Harness />);
-    fireEvent.change(slider("Bangkok"), { target: { value: "6" } });
-    expect(slider("Bangkok").value).toBe("6");
+    setNights("Bangkok", 6);
+    expect(nights("Bangkok")).toBe(6);
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Bangkok · Pattaya · Bangkok");
+    open("Open plan");
     expect(screen.getByTestId("airport-arrival")).toBeTruthy();
     expect(screen.getByTestId("airport-departure")).toBeTruthy();
   });
 
   it("drops back to Bangkok then Pattaya only when Bangkok has a single night to give, and brings it back", () => {
     render(<Harness />);
-    fireEvent.change(slider("Bangkok"), { target: { value: "1" } });
+    setNights("Bangkok", 1);
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Pattaya · Bangkok");
-    fireEvent.change(slider("Bangkok"), { target: { value: "4" } });
+    setNights("Bangkok", 4);
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Bangkok · Pattaya · Bangkok");
   });
 
-  it("keeps a destination's slider when its nights go to zero, so it can be brought back", () => {
+  it("keeps a destination's stepper when its nights go to zero, so it can be brought back", () => {
     render(<Harness />);
-    fireEvent.change(slider("Pattaya"), { target: { value: "0" } });
-    expect(slider("Pattaya").value).toBe("0");
+    setNights("Pattaya", 0);
+    expect(nights("Pattaya")).toBe(0);
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Bangkok");
-    fireEvent.change(slider("Pattaya"), { target: { value: "3" } });
+    setNights("Pattaya", 3);
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Bangkok · Pattaya · Bangkok");
   });
 
   it("offers a separate transport choice for the way out and the way back", () => {
     render(<Harness />);
+    open(/^Getting between stops/);
     expect(screen.getByRole("radiogroup", { name: "Transport from Bangkok to Pattaya" })).toBeTruthy();
     expect(screen.getByRole("radiogroup", { name: "Transport from Pattaya to Bangkok" })).toBeTruthy();
   });
