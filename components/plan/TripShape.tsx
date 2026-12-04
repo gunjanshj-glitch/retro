@@ -207,7 +207,8 @@ export function SeasonHint({ core, placeIds, startDate }: { core: CoreBundle; pl
   if (!(m >= 0 && m < 12)) return null;
   const score = overall[m];
   const wet = weather[m] < 62;
-  const cheap = price ? price[m] >= 78 : false;
+  // Price is a level (higher is dearer, see scripts/etl/month-price.ts): a month well under the year's average.
+  const cheap = price ? price[m] <= price.reduce((a, b) => a + b, 0) / price.length - 10 : false;
   const [tone, label, detail] =
     score >= 80
       ? ["success", "Great time to go", wet ? "Some showers are likely." : "Usually good weather."]

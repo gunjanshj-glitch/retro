@@ -22,6 +22,7 @@ import {
 import { parseMaster, parseTransport } from "./parse-master";
 import { parsePricing } from "./parse-pricing";
 import { applySupplements, parseDestinations, type DestinationContent } from "./parse-destinations";
+import { asPriceLevel, priceOrientation } from "./month-price";
 import {
   estimateInsuranceAndTax,
   estimatePlaceRates,
@@ -189,6 +190,20 @@ async function main() {
     `  supplements ${content.supplements.length - unmatchedSupplements.length} researched outing set(s) applied` +
       (unmatchedSupplements.length ? `; no content to add to for ${unmatchedSupplements.join(", ")}` : ""),
   );
+  // One meaning for the monthly price score before anything reads it: a level, higher is dearer.
+  {
+    const rows = ["placeId,orientation,basis"];
+    const tally: Record<string, number> = {};
+    for (const [placeId, c] of content.byPlaceId) {
+      if (!c.months.length) continue;
+      const { orientation, basis } = priceOrientation(placeId, c.months);
+      c.months = asPriceLevel(c.months, orientation);
+      rows.push(`${placeId},${orientation},${basis}`);
+      tally[`${orientation} (${basis})`] = (tally[`${orientation} (${basis})`] ?? 0) + 1;
+    }
+    writeFileSync(path.join("data", "atlas", "month-price-orientation.csv"), rows.sort().join("\n") + "\n");
+    console.log(`  months      price score read as: ${Object.entries(tally).map(([k, v]) => `${v} ${k}`).join(", ")}`);
+  }
   const floored = addFloorContent(content.byPlaceId, geo.places, new Set(pricing.activityRates.map((r) => r.placeId)));
   console.log(
     `  floor       ${floored.length} place(s) with no file, rates or tours planned with a generic guided tour` +

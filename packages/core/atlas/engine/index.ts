@@ -6,6 +6,7 @@
  * rates, when present, are supplied by the caller as plain data.
  */
 import policy from "../../../../content/quote-policy.json";
+import cruiseStays from "../../../../content/cruise-stays.json";
 import type {
   Cluster,
   CoreBundle,
@@ -28,6 +29,7 @@ import type {
   QuoteRequest,
   QuoteWarning,
   LineItem,
+  StayIdea,
 } from "./types";
 import { planDays, type GroupProfile } from "./dayplan";
 import { applyLiveFx, type FxAdjustment, type FxRates } from "./fx";
@@ -982,9 +984,11 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   // The floor protects against under-quoting an *engine* price. Once an admin has
   // switched lines off, replaced a rate or added a charge, the figure is theirs:
   // raising it back to the published "from" price would silently undo their edit.
+  // An override that changes nothing (an empty one, or one for a line this trip no longer has) is not an edit.
+  const pricedKeys = new Set([...lineItems, ...excludedLineItems].map((i) => i.key));
   const handEdited =
     request.excludedLineKeys.length > 0 ||
-    Object.keys(request.lineOverrides).length > 0 ||
+    Object.entries(request.lineOverrides).some(([key, o]) => pricedKeys.has(key) && (o.unitPriceInr != null || o.quantity != null)) ||
     request.customLines.length > 0 ||
     request.marginPct != null ||
     Object.keys(request.componentMarginPct).length > 0;
@@ -1015,29 +1019,43 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     // sale with no GST, so its share of the total is its own cost plus any
     // margin an admin put on it (and the tax on that margin), not its share of
     // the direct cost.
-    const flightDirect = airfareCost(lineItems);
     const fees = policy.markup.paymentGatewayFee + policy.markup.fxBuffer;
-    const flightMargin = totals.marginByComponent?.flight ?? 0;
-    const flightTotal = pkg?.priceIncludesFlight
-      ? 0
-      : Math.min(totals.total, flightDirect + flightMargin * (1 + policy.markup.salesVat) * (1 + fees));
+    const airShare = (items: LineItem[], t: Quotation["totals"]) =>
+      pkg?.priceIncludesFlight
+        ? 0
+        : Math.min(t.total, airfareCost(items) + (t.marginByComponent?.flight ?? 0) * (1 + policy.markup.salesVat) * (1 + fees));
+    const flightDirect = airfareCost(lineItems);
+    const flightTotal = airShare(lineItems, totals);
     const landPerPerson = (totals.total - flightTotal) / Math.max(1, pax.total);
+
+    // The published "from" price is the package at its standard hotel class (3 Star). At any other class the
+    // floor is that price plus what the class really changes: the gap between the published price and our own
+    // standard-class quote is the package's (transport, guiding, the agency's mark-up) and is the same whatever the
+    // hotels, so it is carried over unchanged. Comparing a 3 Star "from" price with a 4 Star quote raised the
+    // cheaper class to almost the dearer one (Meghalaya: 3 Star floored to within 2% of 4 Star).
+    const standardStar = policy.guardrails.packageFloorStar ?? "3 Star";
+    let standardLand = landPerPerson;
+    if (request.hotelStar !== standardStar) {
+      const standard = generateOnce({ ...requested, hotelStar: standardStar as QuoteRequest["hotelStar"] }, { ...data, ignorePackageFloor: true }, forcedPlan);
+      standardLand = (standard.totals.total - airShare(standard.lineItems, standard.totals)) / Math.max(1, standard.pax.total);
+    }
+    const classFloor = (floor: number) => (request.hotelStar === standardStar ? floor : landPerPerson + Math.max(0, floor - standardLand));
 
     // A "from" price several times the bottom-up quote is a data error, not a
     // marketing floor (Maharashtra is listed at Rs 5,00,000 against a quote
     // near Rs 46,000). Flooring to it would charge every Maharashtra traveller
     // ten times the trip; say so internally instead.
     const maxOver = policy.guardrails.maxFloorOverQuote ?? Infinity;
-    if (landPerPerson > 0 && floorPerPerson > landPerPerson * maxOver) {
+    if (standardLand > 0 && floorPerPerson > standardLand * maxOver) {
       warnings.push({
         level: "warning",
         audience: "internal",
         message:
           `Published "from" price for ${referencePackage.name} (₹${referencePackage.priceFromInr.toLocaleString("en-IN")}) is more than ` +
-          `${maxOver}x the quoted land price (₹${Math.round(landPerPerson).toLocaleString("en-IN")} per person); treated as a data error and not applied as a floor.`,
+          `${maxOver}x the quoted land price (₹${Math.round(standardLand).toLocaleString("en-IN")} per person at ${standardStar}); treated as a data error and not applied as a floor.`,
       });
-    } else if (landPerPerson < floorPerPerson) {
-      const flooredLandTotal = floorPerPerson * pax.total;
+    } else if (landPerPerson < classFloor(floorPerPerson) - 0.5) {
+      const flooredLandTotal = classFloor(floorPerPerson) * pax.total;
       const newTotal = Math.round(flooredLandTotal + flightTotal);
       warnings.push({
         level: "info",
@@ -1045,7 +1063,10 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
         message:
           `Raised to the published "from" price for ${referencePackage.name}. ` +
           `Land component rates came to ₹${Math.round(landPerPerson).toLocaleString("en-IN")} per person ` +
-          `against a published land-only "from" of ₹${referencePackage.priceFromInr.toLocaleString("en-IN")}.`,
+          `against a published land-only "from" of ₹${referencePackage.priceFromInr.toLocaleString("en-IN")} at ${standardStar}` +
+          (request.hotelStar === standardStar
+            ? "."
+            : ` (₹${Math.round(standardLand).toLocaleString("en-IN")} by our rates at ${standardStar}; the same gap is added at ${request.hotelStar}).`),
       });
       // The uplift is the agency's, not a tax: book it as margin and re-derive
       // GST so direct cost + contingency + margin + GST + fees still adds up to
@@ -1200,6 +1221,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     },
     warnings,
     suggestions,
+    ...stayIdeasFor(core, placeIds),
     sightseeingOptions: plan.options,
     fx: fxApplied.length ? fxApplied : undefined,
     planningNotes: planningNotes(
@@ -1233,6 +1255,20 @@ const VERIFY_PLANS = 4;
  * best for the traveller's objective: price, journey time, or a balance (`transportPreference`). The sequencer's
  * own order is always among them and wins ties, so the planner only changes a route for a real saving.
  */
+/**
+ * Journeys that sleep on board (content/cruise-stays.json) worth offering: the trip has one of its ends, not the
+ * journey itself. A Cairo, Aswan and Luxor trip without the Nile cruise is the classic Egypt itinerary with its
+ * centrepiece missing, and nothing in the outing list could add it: the cruise is a stay, not a day out.
+ */
+function stayIdeasFor(core: CoreBundle, placeIds: string[]): { stayIdeas?: StayIdea[] } {
+  const inTrip = new Set(placeIds);
+  const name = (id: string) => core.places.find((p) => p.id === id)?.name ?? id;
+  const ideas = cruiseStays.cruises
+    .filter((c) => !inTrip.has(c.placeId) && c.between.some((id) => inTrip.has(id)) && core.places.some((p) => p.id === c.placeId))
+    .map((c) => ({ placeId: c.placeId, title: c.title, detail: c.detail, nights: c.nights, between: c.between.map(name) }));
+  return ideas.length ? { stayIdeas: ideas } : {};
+}
+
 export function generateQuotation(requested: QuoteRequest, data: EngineData): Quotation {
   // The way the agency planned this exact trip before, where the traveller has not decided otherwise.
   const request = applyLearnedStructure(requested, data.learned);

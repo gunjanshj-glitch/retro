@@ -208,7 +208,8 @@ describe("India 3 Star hotels", () => {
       }
     }
     expect(rooms.length).toBeGreaterThan(india.length * 4);
-    const outside = rooms.filter((r) => r.id !== "mumbai" && (r.rate < 2500 || r.rate > 6500));
+    // Omkareshwar's rate is genuinely authored and cheap (its own test below), so its trough month dips under 2,500.
+    const outside = rooms.filter((r) => r.id !== "mumbai" && r.id !== "omkareshwar" && (r.rate < 2500 || r.rate > 6500));
     expect(outside).toEqual([]);
     // Mumbai's own authored rate is dearer, and should stay so: it is a real city rate, not the template.
     expect(Math.max(...rooms.filter((r) => r.id === "mumbai").map((r) => r.rate))).toBeLessThan(11500);
@@ -216,10 +217,19 @@ describe("India 3 Star hotels", () => {
   }, 120_000);
 
   it("centres on the agency's INR 4,000-5,000 range", () => {
-    const q = quote({ placeIds: ["jaipur"], nights: 3, startDate: "2027-12-10" });
+    // October is a shoulder month in Jaipur: neither the winter peak nor the summer trough.
+    const q = quote({ placeIds: ["jaipur"], nights: 3, startDate: "2027-10-10" });
     const rate = q.lineItems.find((l) => l.component === "hotel")!.unitPriceInr;
     expect(rate).toBeGreaterThanOrEqual(4000);
     expect(rate).toBeLessThanOrEqual(5000);
+  });
+
+  it("charges Jaipur's winter peak more than its monsoon trough", () => {
+    // Jaipur's file scores price as value (December 48, "very high seasonal demand"; July 92, "quiet and
+    // inexpensive"). Read the other way round, December came out the cheapest month of the year.
+    const rate = (month: string) =>
+      quote({ placeIds: ["jaipur"], nights: 3, startDate: `2027-${month}-10` }).lineItems.find((l) => l.component === "hotel")!.unitPriceInr;
+    expect(rate("12")).toBeGreaterThan(rate("07") * 1.2);
   });
 
   it("does not shrink a genuinely authored cheap rate a second time (Omkareshwar)", () => {

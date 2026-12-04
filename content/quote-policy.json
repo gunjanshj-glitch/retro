@@ -191,7 +191,7 @@
   },
 
   "seasonality": {
-    "_comment": "The destination files score each month 0-100 for price. That index is mapped onto a multiplier so a peak month costs more than a trough month. index 50 is neutral.",
+    "_comment": "The destination files score each month 0-100 for price; the build turns every file into a price level (higher is dearer, scripts/etl/month-price.ts). The engine measures each month against that place's own average month (the rate card is a year-round rate) and maps the difference onto a multiplier, so a peak month costs more and a trough month less. neutralIndex is used only for a place with fewer than six scored months.",
     "neutralIndex": 50,
     "minMultiplier": 0.85,
     "maxMultiplier": 1.35,
@@ -217,6 +217,8 @@
   "guardrails": {
     "_comment": "The published package price is a marketed 'from' price. A generated quote for the same or a smaller scope must never undercut it.",
     "enforcePackageFloor": true,
+    "packageFloorStar": "3 Star",
+    "_packageFloorStar": "The hotel class the published from-prices are for. At another class the floor is the published price plus the difference that class makes to our own quote, so 3 Star never floors to 4 Star money.",
     "packageFloorTolerance": 0.0,
     "maxFloorOverQuote": 3,
     "_maxFloorOverQuote": "A published from-price more than 3x the bottom-up land quote is treated as a data error and is not used as a floor (Maharashtra was once keyed as Rs 5,00,000 against a quote near Rs 46,000; it is now Rs 50,000).",

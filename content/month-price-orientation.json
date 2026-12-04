@@ -1,0 +1,4 @@
+{
+  "_about": "Which way a destination file's monthly price score runs. Most files score price like weather, higher is better for the traveller (\"price 90\" in a cheap month); some score the price level itself (\"price 92\" in the dearest month). The build (scripts/etl/month-price.ts) works this out from each file's own words, or failing that from its weather scores, and turns every file into a price level before the engine uses it. Set a place here as \"value\" (higher score = cheaper month) or \"level\" (higher score = dearer month) only where the build gets it wrong; npm run build-atlas lists every place and the evidence it used in data/atlas/month-price-orientation.csv.",
+  "places": {}
+}

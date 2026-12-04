@@ -1,5 +1,6 @@
 {
   "_about": "DMC net hotel rates, agency cost in INR per room per night, double room with breakfast, standard season (Nov 2026). These replace the placeholder workbook rate and are not calibrated; the engine's seasonality multiplier still applies. Keys are a place id, or a country id for every stop in that country without its own row. Typical properties: 3 Star = Ibis Styles / Holiday Inn Express / Citadines class; 4 Star = Novotel / Holiday Inn / Radisson class; 5 Star = Hilton / Marriott / Pullman class; Luxury 5 Star = Shangri-La / Ritz-Carlton / Four Seasons class. Mauritius is derived from the agency rate sheet's packages (half board, transfers removed). Replace any row with a contracted rate.",
+  "_switzerland": "Switzerland (Dec 2026): the estimated workbook card (INR 39,596 a 4 Star room-night) carried Europe's fitted 1.245 uplift on top, about INR 51,000 a night, roughly twice a Novotel, Radisson or Mövenpick in Zurich, Lucerne or Interlaken (CHF 230-300). These are market net rates at about INR 104 to the franc (3 Star CHF 170, 4 Star CHF 260, 5 Star CHF 450, Luxury CHF 900), not contracted ones; Zermatt, St. Moritz and Interlaken in high season run above them. Replace with the agency's contracted rates.",
   "rates": {
     "south-east-asia-thailand": {
       "3 Star": 3600,
@@ -126,6 +127,12 @@
       "4 Star": 7500,
       "5 Star": 12000,
       "Luxury 5 Star": 20000
+    },
+    "europe-switzerland": {
+      "3 Star": 17500,
+      "4 Star": 27000,
+      "5 Star": 47000,
+      "Luxury 5 Star": 95000
     }
   }
 }

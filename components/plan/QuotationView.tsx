@@ -965,9 +965,36 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
   const suggestionsPart = (
     <>
 {/* ---- suggestions ---- */}
-      {quote.suggestions.length > 0 && (
+      {(quote.suggestions.length > 0 || (quote.stayIdeas?.length ?? 0) > 0) && (
         <section className="flex flex-col gap-3">
           <h3 className={mode === "admin" ? "font-display text-2xl md:text-[28px]" : "font-display text-xl"}>You could also add</h3>
+          {quote.stayIdeas?.map((idea) => (
+            // A journey that sleeps on board is a stop of its own, so it joins the trip with its nights rather than a day.
+            <div key={idea.placeId} className="rounded-2xl border-[1.5px] p-4" style={optionCardStyle(false)} data-testid={`stay-idea-${idea.placeId}`}>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <span className="flex min-w-0 items-start gap-3">
+                  <PhotoPeek photo={photos.forPlace(idea.placeId)} alt={idea.title} size={48} />
+                  <span>
+                    <span className="block font-semibold">{idea.title}</span>
+                    <span className="block text-xs" style={{ color: "var(--muted)" }}>
+                      {idea.nights} nights on board · between {idea.between.join(" and ")}
+                    </span>
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  className="shrink-0 rounded-full px-4 py-2 text-sm font-semibold"
+                  style={{ background: "var(--accent)", color: "var(--on-accent, #fff)" }}
+                  onClick={() =>
+                    onChange({ ...request, placeIds: [...request.placeIds, idea.placeId], nights: Math.min(policy.guardrails.maxNights, request.nights + idea.nights), placeOrder: [] })
+                  }
+                >
+                  Add the cruise (+{idea.nights} nights)
+                </button>
+              </div>
+              <p className="mt-2 text-xs" style={{ color: "var(--ink-2)" }}>{idea.detail}</p>
+            </div>
+          ))}
           <div className="grid gap-3 md:grid-cols-2">
             {quote.suggestions.map((s) => {
               const pinned = s.clusterId ? request.pinnedClusterIds.includes(s.clusterId) : false;

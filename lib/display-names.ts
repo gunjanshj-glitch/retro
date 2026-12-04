@@ -15,6 +15,8 @@ const FIXES: Record<string, string> = {
   Masaimara: "Maasai Mara",
   Scandinivia: "Scandinavia",
   Czech: "Czechia",
+  // The catalogue's "Nile" is the Aswan-Luxor river cruise, a stay on board, not the river.
+  Nile: "Nile Cruise",
 };
 
 export function displayName(name: string): string {
@@ -23,7 +25,7 @@ export function displayName(name: string): string {
 
 // "Czech" stays as written inside sentences ("Czech Republic", "Czech cuisine");
 // only the bare country name is renamed.
-const IN_TEXT = Object.keys(FIXES).filter((k) => k !== "Czech");
+const IN_TEXT = Object.keys(FIXES).filter((k) => k !== "Czech" && k !== "Nile");
 const WORDS = new RegExp(`\\b(${IN_TEXT.join("|")})\\b`, "g");
 
 /** The same fixes applied to whole words inside running text (taglines, place lists). */

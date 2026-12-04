@@ -33,6 +33,16 @@ export type Pace = z.infer<typeof Pace>;
 export const TransportPreference = z.enum(["fastest", "balanced", "cheapest"]);
 export type TransportPreference = z.infer<typeof TransportPreference>;
 
+export type StayIdea = {
+  placeId: string;
+  title: string;
+  detail: string;
+  /** The shortest sailing the agency sells; added to the trip's nights. */
+  nights: number;
+  /** The trip stops it runs between, in the trip's own names. */
+  between: string[];
+};
+
 /** Mirrors the Quotation_Calculation sheet's cost components. */
 export const CostComponent = z.enum([
   "hotel",
@@ -498,6 +508,11 @@ export type Quotation = {
   warnings: QuoteWarning[];
   /** Items the traveller could add, with their price impact. */
   suggestions: PlannedActivity[];
+  /**
+   * A multi-night journey the trip could add between two of its stops (the Nile cruise between Aswan and
+   * Luxor), from content/cruise-stays.json. Offered beside the outings; adding it puts `placeId` in the trip.
+   */
+  stayIdeas?: StayIdea[];
   /** Every outing at every stay with its status, for the admin's sightseeing picker. */
   sightseeingOptions?: SightseeingOption[];
   /** Exchange-rate moves applied to rates quoted in a foreign currency, so the admin can see the quote is not on the card's own conversion. */

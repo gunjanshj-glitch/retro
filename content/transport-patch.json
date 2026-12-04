@@ -275,6 +275,46 @@
       "placeId": "koh-samui",
       "penaltyKm": 800,
       "note": "USM is a small Bangkok Airways airport with little direct international service; when it is one end of a multi-stop trip, enter and leave at the bigger neighbouring airport."
+    },
+    {
+      "placeId": "innsbruck",
+      "penaltyKm": 2500,
+      "note": "Regional Austrian airport (Innsbruck INN, Salzburg SZG, Graz GRZ, Linz LNZ) with no long-haul service: a flight from India connects through Vienna, Munich, Frankfurt or Zurich. When it is one end of a multi-stop trip, enter and leave at the trip's international gateway (Zurich, Vienna, Munich) and reach it by train."
+    },
+    {
+      "placeId": "kitzbuhel",
+      "penaltyKm": 2500,
+      "note": "Regional Austrian airport (Innsbruck INN, Salzburg SZG, Graz GRZ, Linz LNZ) with no long-haul service: a flight from India connects through Vienna, Munich, Frankfurt or Zurich. When it is one end of a multi-stop trip, enter and leave at the trip's international gateway (Zurich, Vienna, Munich) and reach it by train."
+    },
+    {
+      "placeId": "salzburg",
+      "penaltyKm": 2500,
+      "note": "Regional Austrian airport (Innsbruck INN, Salzburg SZG, Graz GRZ, Linz LNZ) with no long-haul service: a flight from India connects through Vienna, Munich, Frankfurt or Zurich. When it is one end of a multi-stop trip, enter and leave at the trip's international gateway (Zurich, Vienna, Munich) and reach it by train."
+    },
+    {
+      "placeId": "hallstatt",
+      "penaltyKm": 2500,
+      "note": "Regional Austrian airport (Innsbruck INN, Salzburg SZG, Graz GRZ, Linz LNZ) with no long-haul service: a flight from India connects through Vienna, Munich, Frankfurt or Zurich. When it is one end of a multi-stop trip, enter and leave at the trip's international gateway (Zurich, Vienna, Munich) and reach it by train."
+    },
+    {
+      "placeId": "zell-am-see",
+      "penaltyKm": 2500,
+      "note": "Regional Austrian airport (Innsbruck INN, Salzburg SZG, Graz GRZ, Linz LNZ) with no long-haul service: a flight from India connects through Vienna, Munich, Frankfurt or Zurich. When it is one end of a multi-stop trip, enter and leave at the trip's international gateway (Zurich, Vienna, Munich) and reach it by train."
+    },
+    {
+      "placeId": "grossglockner",
+      "penaltyKm": 2500,
+      "note": "Regional Austrian airport (Innsbruck INN, Salzburg SZG, Graz GRZ, Linz LNZ) with no long-haul service: a flight from India connects through Vienna, Munich, Frankfurt or Zurich. When it is one end of a multi-stop trip, enter and leave at the trip's international gateway (Zurich, Vienna, Munich) and reach it by train."
+    },
+    {
+      "placeId": "graz",
+      "penaltyKm": 2500,
+      "note": "Regional Austrian airport (Innsbruck INN, Salzburg SZG, Graz GRZ, Linz LNZ) with no long-haul service: a flight from India connects through Vienna, Munich, Frankfurt or Zurich. When it is one end of a multi-stop trip, enter and leave at the trip's international gateway (Zurich, Vienna, Munich) and reach it by train."
+    },
+    {
+      "placeId": "linz",
+      "penaltyKm": 2500,
+      "note": "Regional Austrian airport (Innsbruck INN, Salzburg SZG, Graz GRZ, Linz LNZ) with no long-haul service: a flight from India connects through Vienna, Munich, Frankfurt or Zurich. When it is one end of a multi-stop trip, enter and leave at the trip's international gateway (Zurich, Vienna, Munich) and reach it by train."
     }
   ],
   "orderPrecedence": [

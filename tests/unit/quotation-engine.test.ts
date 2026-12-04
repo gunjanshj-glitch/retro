@@ -1038,7 +1038,8 @@ describe("published package price is land-only", () => {
   const lak = core.packages.find((p) => p.name === pkgName)!;
   const placeIds = lak.placeIds;
   const nights = lak.nights;
-  const cheapest = {} as const;
+  // The published "from" price is for the standard hotel class.
+  const cheapest = { hotelStar: "3 Star" } as const;
 
   it("floors the land component, then adds airfare on top rather than absorbing it", () => {
     const land = quote({ placeIds, nights, includeFlight: false, ...cheapest });
@@ -1890,14 +1891,15 @@ describe("admin overriding rates, quantities and adding charges", () => {
     const line = added.lineItems.find((l) => l.key === "custom|c1")!;
     expect(line).toMatchObject({ component: "local-transport", label: "Boat to Cat Ba", totalInr: 6000, custom: true, source: "manual" });
     expect(added.totals.directCost - full.totals.directCost).toBe(6000);
-    // Loaded like any other cost, so the traveller pays more than the raw 6,000.
-    expect(added.totals.total - full.totals.total).toBeGreaterThan(6000);
 
     const off = quote({
       placeIds: places, nights: 11, hotelStar: "5 Star",
       customLines: [{ id: "c1", component: "local-transport", label: "Boat to Cat Ba", quantity: 2, unitPriceInr: 3000 }],
       excludedLineKeys: ["custom|c1"],
     });
+    // Loaded like any other cost, so the traveller pays more than the raw 6,000. Measured against the same trip
+    // with the charge switched off: both are hand-edited, so neither is raised to the published package price.
+    expect(added.totals.total - off.totals.total).toBeGreaterThan(6000);
     expect(off.totals.directCost).toBe(full.totals.directCost);
     expect(off.excludedLineItems?.map((l) => l.key)).toContain("custom|c1");
   });

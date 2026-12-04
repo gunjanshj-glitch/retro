@@ -251,13 +251,19 @@ export function longLegMultiple(driveMinutes: number | null | undefined): number
 // ---------------------------------------------------------------------------
 
 /**
- * Maps a destination's monthly price index (0-100) onto a rate multiplier.
- * An index of 50 is neutral; peak months cost more, troughs less.
+ * Maps a destination's monthly price level (0-100, higher is dearer; the build turns every file into that
+ * meaning, see scripts/etl/month-price.ts) onto a rate multiplier.
+ *
+ * The rate card is a year-round rate, so the place's own average month is neutral: peak months cost more and
+ * troughs less. Measuring against a fixed 50 instead priced every place whose scores sit high on the scale (most
+ * of them) above its card in every month of the year.
  */
 export function seasonMultiplier(summary: PlaceSummary | undefined, month: number): number {
   const index = summary?.monthPrice?.[String(month)];
   if (index == null) return 1;
-  const raw = 1 + (index - SEASON.neutralIndex) * SEASON.sensitivity;
+  const all = Object.values(summary!.monthPrice);
+  const neutral = all.length >= 6 ? all.reduce((a, b) => a + b, 0) / all.length : SEASON.neutralIndex;
+  const raw = 1 + (index - neutral) * SEASON.sensitivity;
   return Math.min(SEASON.maxMultiplier, Math.max(SEASON.minMultiplier, raw));
 }
 

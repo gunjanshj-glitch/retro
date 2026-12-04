@@ -1,0 +1,12 @@
+{
+  "_about": "Multi-night journeys that are a stay of their own: the traveller sleeps on board, so they are planned as a stop with its own nights and cabin rate, not as a day out. When a trip includes either end of one and not the journey itself, the quotation offers it under \"You could also add\" with one button that puts it in the trip between its two ends. nights is what the agency sells as the shortest sailing.",
+  "cruises": [
+    {
+      "placeId": "nile",
+      "between": ["aswan", "luxor"],
+      "nights": 3,
+      "title": "Nile cruise between Aswan and Luxor",
+      "detail": "Sleep on board and sail the temple trail: Kom Ombo, Edfu and Esna on the way, Philae, Karnak and the Valley of the Kings at either end. Full board, guided programme on board."
+    }
+  ]
+}
