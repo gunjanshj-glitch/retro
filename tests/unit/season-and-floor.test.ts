@@ -120,4 +120,19 @@ describe("Egypt", () => {
     const at = order.indexOf("nile");
     expect([order[at - 1], order[at + 1]].sort()).toEqual(["aswan", "luxor"]);
   });
+
+  it("sails the cruise once, and charges no excursions, boat transfers or meals on top of its fare", () => {
+    for (const placeIds of [["aswan", "nile", "luxor"], ["cairo", "aswan", "nile", "luxor"]]) {
+      const q = quote({ placeIds, nights: 11 });
+      const order = q.stays.map((s) => s.placeId);
+      expect(order.filter((id) => id === "nile")).toHaveLength(1);
+      const at = order.indexOf("nile");
+      expect([order[at - 1], order[at + 1]].sort()).toEqual(["aswan", "luxor"]);
+      const extra = q.lineItems.filter((l) => l.component !== "hotel" && l.component !== "city-tax"
+        && (l.placeId === "nile" || / to Nile|Nile to /.test(l.label)));
+      expect(extra.map((l) => l.label)).toEqual([]);
+      // The temples the cruise visits are not sold again at Aswan or Luxor.
+      expect(q.lineItems.filter((l) => l.component === "sightseeing" && /philae|felucca|east bank|west bank|karnak/i.test(l.label))).toEqual([]);
+    }
+  });
 });

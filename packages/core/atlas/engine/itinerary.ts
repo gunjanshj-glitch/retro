@@ -15,6 +15,7 @@ import { driveMinutesFor, estimateCarTrip, type CarEstimate } from "./roadcar";
 import { bookendGateways } from "./gateway";
 import { isHillState } from "./entry";
 import { HILL_ROAD } from "./geo";
+import cruiseStays from "../../../../content/cruise-stays.json";
 import transportPatch from "../../../../content/transport-patch.json";
 import { dmcNights } from "./dmc";
 
@@ -1095,6 +1096,26 @@ export const ORDER_PRECEDENCE = (
 /** Worth about 1,700 km of detour: decisive between close orders, never enough to cross a country. */
 export const PRECEDENCE_PENALTY = 20_000;
 
+/**
+ * A cruise (content/cruise-stays.json) sails from one of its ends to the other: in the visiting order it sits
+ * directly beside each end the trip includes, and it is never the stop the trip goes back to for the flight home.
+ * One break is as decisive as leaving the anchor: a plan that does either is not a cruise.
+ */
+export const CRUISE_PENALTY = 1_000_000;
+export function cruiseBreaks(order: string[], returnVia: string | null): number {
+  let breaks = 0;
+  for (const c of cruiseStays.cruises) {
+    const i = order.indexOf(c.placeId);
+    if (i < 0) continue;
+    if (returnVia === c.placeId) breaks++;
+    for (const end of c.between) {
+      const j = order.indexOf(end);
+      if (j >= 0 && Math.abs(i - j) !== 1) breaks++;
+    }
+  }
+  return breaks;
+}
+
 /** Cost of leaving the port's own city in the middle of the route when the night was added for it: not negotiable. */
 const ANCHOR_PENALTY = 1_000_000;
 
@@ -1178,7 +1199,7 @@ export function sequencePlaces(
   const tourLength = (tour: string[]) => {
     let total = entry(tour[0]) + entry(tour[tour.length - 1]) * exitWeight;
     // Large enough to beat any saving from ordering around the anchor, small enough to stay finite.
-    total += precedenceBreaks(tour) * PRECEDENCE_PENALTY;
+    total += precedenceBreaks(tour) * PRECEDENCE_PENALTY + cruiseBreaks(tour, null) * CRUISE_PENALTY;
     if (anchored) {
       const first = tour[0] === anchorId;
       const last = tour[tour.length - 1] === anchorId;

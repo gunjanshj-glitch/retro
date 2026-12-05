@@ -8,6 +8,7 @@
  */
 import policy from "../../../../content/quote-policy.json";
 import calibration from "../../../../content/pricing-calibration.json";
+import cruiseStays from "../../../../content/cruise-stays.json";
 import { OPEN_JAW_PREMIUM } from "./routeplan";
 import type {
   CityTax,
@@ -548,6 +549,15 @@ export function priceQuotation(input: PricingInput): {
     regionId: core.countries.find((c) => c.id === firstCountryId)?.regionId ?? null,
   };
 
+  // A cruise in the trip: its fare covers meals, excursions and boarding (content/cruise-stays.json).
+  const tripPlaces = new Set(stays.map((st) => st.placeId));
+  const cruises = cruiseStays.cruises.filter((c) => tripPlaces.has(c.placeId));
+  const onCruise = (placeId: string | null | undefined) => !!placeId && cruises.some((c) => c.placeId === placeId);
+  const coveredByCruise = (placeId: string, title: string) => {
+    const t = title.toLowerCase();
+    return cruises.some((c) => c.between.includes(placeId) && c.covers.some((w) => t.includes(w)));
+  };
+
   const push = (
     component: CostComponent,
     label: string,
@@ -972,6 +982,7 @@ export function priceQuotation(input: PricingInput): {
   // sightseeing car the biggest line on a Thailand quote.
   if (!dayVehicle) {
     for (const day of days) {
+      if (onCruise(day.placeId)) continue; // the boat is the transport
       const uncovered = day.activities.filter((a) => {
         if (a.clusterId?.startsWith("custom:")) return false; // the agency's typed price is all-in
         const tour = tourForCluster(a.clusterId);
@@ -1018,6 +1029,7 @@ export function priceQuotation(input: PricingInput): {
     }
     const roadLeg = ["bus", "private_vehicle", "shared_vehicle", "transfer"].includes(leg.mode);
     const fromId = stays.find((st) => st.placeName === leg.from)?.placeId;
+    if (onCruise(day.placeId) || onCruise(fromId)) continue; // boarding and leaving are in the cruise fare
     // The agency transfer, shared or private as the leg's mode says (the traveller may have pinned one).
     const legBasis: TransferBasis = leg.mode === "private_vehicle" ? "PVT" : leg.mode === "shared_vehicle" || leg.mode === "bus" ? "SIC" : basis;
     const dmcLeg = roadLeg && fromId ? intercityTransfer(fromId, day.placeId, pax.total, legBasis) : null;
@@ -1070,6 +1082,7 @@ export function priceQuotation(input: PricingInput): {
   for (const day of days) {
     for (const activity of day.activities) {
       if (!activity.clusterId) continue;
+      if (onCruise(day.placeId) || coveredByCruise(day.placeId, activity.title)) continue; // in the cruise programme
       const priced = activityPrices.get(activity.clusterId);
       if (!priced || priced.price <= 0) continue;
       // A DMC tour price is the real net rate; only the old card's activity prices carry calibration.
@@ -1088,6 +1101,7 @@ export function priceQuotation(input: PricingInput): {
   const lunchDays = new Map<string, number>();
   const dinnerDays = new Map<string, number>();
   for (const day of days) {
+    if (onCruise(day.placeId)) continue; // full board on the boat
     if (day.meals.lunch) lunchDays.set(day.placeId, (lunchDays.get(day.placeId) ?? 0) + 1);
     if (day.meals.dinner) dinnerDays.set(day.placeId, (dinnerDays.get(day.placeId) ?? 0) + 1);
   }

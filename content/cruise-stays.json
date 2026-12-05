@@ -3,10 +3,22 @@
   "cruises": [
     {
       "placeId": "nile",
-      "between": ["aswan", "luxor"],
+      "between": [
+        "aswan",
+        "luxor"
+      ],
       "nights": 3,
       "title": "Nile cruise between Aswan and Luxor",
-      "detail": "Sleep on board and sail the temple trail: Kom Ombo, Edfu and Esna on the way, Philae, Karnak and the Valley of the Kings at either end. Full board, guided programme on board."
+      "detail": "Sleep on board and sail the temple trail: Kom Ombo, Edfu and Esna on the way, Philae, Karnak and the Valley of the Kings at either end. Full board, guided programme on board.",
+      "covers": [
+        "philae",
+        "felucca",
+        "east bank",
+        "west bank",
+        "karnak",
+        "valley of the kings"
+      ]
     }
-  ]
+  ],
+  "_includes": "A cruise fare includes its full-board meals, the guided excursions on board and the transfers on and off the boat: the quote charges none of those again. covers lists words in the names of excursions at either end that the cruise programme already visits; with the cruise in the trip, those outings are not charged at the end place a second time."
 }

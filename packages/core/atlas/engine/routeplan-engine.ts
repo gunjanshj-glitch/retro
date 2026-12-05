@@ -8,7 +8,7 @@ import { haversineKm } from "./geo";
 import { domesticFlightFareInr, isHillState, portOfStop, roadLeg } from "./entry";
 import { dailyVehicle, longLegMultiple } from "./pricing";
 import {
-  GATEWAY_EXIT_DISCOUNT, GATEWAY_KM_WEIGHT, ORDER_PRECEDENCE, PRECEDENCE_PENALTY, THIN_GATEWAY_KM,
+  GATEWAY_EXIT_DISCOUNT, GATEWAY_KM_WEIGHT, ORDER_PRECEDENCE, PRECEDENCE_PENALTY, CRUISE_PENALTY, cruiseBreaks, THIN_GATEWAY_KM,
   type RouteLookup,
 } from "./itinerary";
 import {
@@ -112,7 +112,7 @@ export function buildRoutePlanInput(
       return a >= 0 && b >= 0 && a > b;
     }).length;
     const end = returnVia ?? order[order.length - 1];
-    return broken * PRECEDENCE_PENALTY + (entryKm(order[0]) + entryKm(end) * GATEWAY_EXIT_DISCOUNT) * GATEWAY_KM_WEIGHT;
+    return broken * PRECEDENCE_PENALTY + cruiseBreaks(order, returnVia) * CRUISE_PENALTY + (entryKm(order[0]) + entryKm(end) * GATEWAY_EXIT_DISCOUNT) * GATEWAY_KM_WEIGHT;
   };
 
   return {
@@ -246,7 +246,7 @@ export function buildDomesticPlanInput(
       return a >= 0 && b >= 0 && a > b;
     }).length;
     const end = returnVia ?? order[order.length - 1];
-    return broken * PRECEDENCE_PENALTY + ((THIN_GATEWAY_KM.get(order[0]) ?? 0) + (THIN_GATEWAY_KM.get(end) ?? 0) * GATEWAY_EXIT_DISCOUNT) * GATEWAY_KM_WEIGHT;
+    return broken * PRECEDENCE_PENALTY + cruiseBreaks(order, returnVia) * CRUISE_PENALTY + ((THIN_GATEWAY_KM.get(order[0]) ?? 0) + (THIN_GATEWAY_KM.get(end) ?? 0) * GATEWAY_EXIT_DISCOUNT) * GATEWAY_KM_WEIGHT;
   };
 
   return {
