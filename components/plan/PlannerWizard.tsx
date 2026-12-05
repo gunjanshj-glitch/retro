@@ -7,7 +7,7 @@
  * quotation recomputes instantly as the traveller adjusts anything and the site
  * stays a pure static export.
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { AtlasPicker } from "./AtlasPicker";
 import { DecisionMatrix } from "./DecisionMatrix";
@@ -129,6 +129,16 @@ export function PlannerWizard() {
       legModes: {},
     }));
   }, []);
+
+  // Steps are state, not routes, so the browser keeps the old scroll offset when one replaces another and the
+  // next step (the long quotation especially) would open part-way down. Return to the top when the step changes.
+  // The first render is skipped so a reload or a ?step= link keeps the browser's own scroll handling.
+  const shownStep = useRef(step);
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [step]);
 
   if (error) {
     return (
