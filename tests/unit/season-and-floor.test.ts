@@ -157,3 +157,15 @@ describe("Kailash, Laos: priced from the agency's own breakdown and market rooms
     expect(q.lineItems.some((l) => /balloon/i.test(l.label))).toBe(false);
   });
 });
+
+describe("Sri Lanka", () => {
+  it("plans the 7-night circuit as 7 overnight stops, with the Yala safari and a Kataragama evening from Yala", () => {
+    const q = quote({ placeIds: ["dambulla", "kandy", "nuwaraeliya", "kataragama", "mirissa", "waskaduwa", "yale", "bentota", "colombo"], nights: 7, hotelStar: "3 Star" });
+    expect(q.stays.map((s) => s.placeId)).not.toContain("kataragama");
+    expect(q.stays.map((s) => s.placeId)).not.toContain("waskaduwa");
+    expect(q.stays.reduce((n, s) => n + s.nights, 0)).toBe(7);
+    const yala = q.lineItems.filter((l) => l.component === "sightseeing" && l.label.endsWith("— Yala")).map((l) => l.label);
+    expect(yala.some((l) => /safari/i.test(l))).toBe(true);
+    expect(yala.some((l) => /Kataragama/.test(l))).toBe(true);
+  });
+});

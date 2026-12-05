@@ -82,7 +82,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "rome",
     ],
     good: [
-      "kathmandu", "kandy", "kataragama", "dambulla", "trivandrum", "thekkady", "guwahati", "kolkata", "kolhapur",
+      "kathmandu", "kandy", "dambulla", "trivandrum", "thekkady", "guwahati", "kolkata", "kolhapur",
       "bhubaneswar", "sanchi", "mcleod-ganj", "dharamshala", "tawang", "leh", "dharchula", "pithoragarh",
       "valley-of-flowers", "chopta-valley", "mount-abu", "thimphu", "paro", "punakha", "madaba", "meteora",
       "kuala-lumpur", "angkor-wat", "yogyakarta", "gangtok", "pelling", "namchi", "udaipur",
@@ -103,7 +103,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "munnar", "thekkady", "kasol", "chopta-valley", "nainital", "auli", "kodaikanal", "ooty", "cameron-highlands",
       "langkawi", "phuket", "krabi", "maafushi", "hithadoo", "naifaru", "addu-city", "mahe-island", "praslin-island",
       "la-digue-island", "port-louis", "budapest", "bath", "pamukkale", "thimphu", "paro", "punakha", "gyalshing",
-      "namchi", "lachen-and-lachung", "majuli", "kandy", "waskaduwa", "mirissa", "nuwaraeliya", "tso-moriri", "hanle",
+      "namchi", "lachen-and-lachung", "majuli", "kandy", "bentota", "mirissa", "nuwaraeliya", "tso-moriri", "hanle",
       "sumur", "pangong-lake", "lolab-valley", "daksum", "aharbal", "yusmarg", "kinnaur-and-kalpa", "sangla",
       "sarahan", "narkanda", "jispa", "chandratal", "valley-of-flowers", "havelock-island", "neil-island",
       "kavaratti", "agatti", "bangaram", "kadmat", "minicoy", "pachmarhi",
@@ -121,7 +121,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "thekkady",
     ],
     good: [
-      "bharatpur", "bhitarkanika", "similipal", "satkosia", "lake-naivasha", "kataragama", "sumatra", "cairns",
+      "bharatpur", "bhitarkanika", "similipal", "satkosia", "lake-naivasha", "sumatra", "cairns",
       "knysna", "oudtshoorn", "siliguri", "jabalpur", "nagpur", "pachmarhi", "bhalukpong", "tezpur", "majuli", "kaza",
       "hanle", "tso-moriri", "lofoten", "troms", "akureyri",
     ],
@@ -136,7 +136,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
     top: [
       "north-goa", "south-goa", "havelock-island", "neil-island", "kavaratti", "agatti", "bangaram", "kadmat", "male",
       "maafushi", "hithadoo", "naifaru", "addu-city", "bali", "phuket", "krabi", "koh-samui", "langkawi", "boracay",
-      "el-nido", "phu-quoc", "mahe-island", "praslin-island", "la-digue-island", "mirissa", "bentota", "waskaduwa",
+      "el-nido", "phu-quoc", "mahe-island", "praslin-island", "la-digue-island", "mirissa", "bentota",
       "mykonos", "santorini", "corfu", "zakynthos", "ibiza", "mallorca", "capri", "positano", "amalfi", "taormina",
       "lagos", "albufeira", "antalya", "hurghada", "gold-coast", "cairns", "sentosa-island", "sihanoukville", "nice",
       "cannes",

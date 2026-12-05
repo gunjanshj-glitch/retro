@@ -31,6 +31,7 @@ const PLACE: Record<string, string> = {
   "Nuwara Eliya": "Nuwaraeliya",
   "Borneo Island": "Bornea Island",
   Phuentsholing: "Phunotsiling",
+  Yala: "Yale",
 };
 
 const PACKAGE: Record<string, string> = {

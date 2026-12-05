@@ -26,11 +26,11 @@
         "Kataragama",
         "Mirissa",
         "Waskaduwa",
-        "Yale",
+        "Yala",
         "Bentota",
         "Colombo"
       ],
-      "tagline": "7 Nights, 8 Days · Dambulla, Kandy, Nuwara Eliya, Kataragama, Mirissa, Waskaduwa, Yale, Bentota, Colombo",
+      "tagline": "7 Nights, 8 Days · Dambulla, Kandy, Nuwara Eliya, Kataragama, Mirissa, Waskaduwa, Yala, Bentota, Colombo",
       "offer": {
         "days": 8,
         "price_from_usd": 53000,
@@ -167,14 +167,6 @@
         "country": "Sri Lanka"
       },
       {
-        "name": "Kataragama",
-        "lat": 6.416,
-        "lng": 81.335,
-        "type": "city",
-        "group": 1,
-        "country": "Sri Lanka"
-      },
-      {
         "name": "Mirissa",
         "lat": 5.949,
         "lng": 80.459,
@@ -183,15 +175,7 @@
         "country": "Sri Lanka"
       },
       {
-        "name": "Waskaduwa",
-        "lat": 6.598,
-        "lng": 79.996,
-        "type": "city",
-        "group": 1,
-        "country": "Sri Lanka"
-      },
-      {
-        "name": "Yale",
+        "name": "Yala",
         "lat": 6.368,
         "lng": 81.52,
         "type": "city",
