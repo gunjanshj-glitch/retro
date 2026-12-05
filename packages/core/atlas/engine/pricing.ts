@@ -558,6 +558,20 @@ export function priceQuotation(input: PricingInput): {
     return cruises.some((c) => c.between.includes(placeId) && c.covers.some((w) => t.includes(w)));
   };
 
+  // Place-specific agency charges (policy.permits) that replace rate-card lines: Kailash's group visa, overland
+  // jeep and Tibet meals.
+  type PermitItem = {
+    id: string; label: string; perPersonInr?: number; perPersonPerNightInr?: number; nationality?: string; appliesWhenAnyPlace: string[];
+    replacesVisaCountry?: string;
+    overland?: { label: string; perPersonInr: number; places: string[] };
+    meals?: { label: string; perPersonInr: number; places: string[] };
+  };
+  const activePermits = ((policy as { permits?: { items: PermitItem[] } }).permits?.items ?? []).filter((p) =>
+    stays.some((s) => p.appliesWhenAnyPlace.includes(s.placeId)) && (!p.nationality || p.nationality === request.nationality));
+  const overlandCovers = (placeId: string | null | undefined) => !!placeId && activePermits.some((p) => p.overland?.places.includes(placeId));
+  const mealsCovered = (placeId: string) => activePermits.some((p) => p.meals?.places.includes(placeId));
+  const visaReplaced = (countryId: string) => activePermits.some((p) => p.replacesVisaCountry === countryId);
+
   const push = (
     component: CostComponent,
     label: string,
@@ -982,7 +996,7 @@ export function priceQuotation(input: PricingInput): {
   // sightseeing car the biggest line on a Thailand quote.
   if (!dayVehicle) {
     for (const day of days) {
-      if (onCruise(day.placeId)) continue; // the boat is the transport
+      if (onCruise(day.placeId) || overlandCovers(day.placeId)) continue; // the boat or the agency jeep is the transport
       const uncovered = day.activities.filter((a) => {
         if (a.clusterId?.startsWith("custom:")) return false; // the agency's typed price is all-in
         const tour = tourForCluster(a.clusterId);
@@ -1030,6 +1044,7 @@ export function priceQuotation(input: PricingInput): {
     const roadLeg = ["bus", "private_vehicle", "shared_vehicle", "transfer"].includes(leg.mode);
     const fromId = stays.find((st) => st.placeName === leg.from)?.placeId;
     if (onCruise(day.placeId) || onCruise(fromId)) continue; // boarding and leaving are in the cruise fare
+    if (overlandCovers(day.placeId) && overlandCovers(fromId)) continue; // the agency's overland charge
     // The agency transfer, shared or private as the leg's mode says (the traveller may have pinned one).
     const legBasis: TransferBasis = leg.mode === "private_vehicle" ? "PVT" : leg.mode === "shared_vehicle" || leg.mode === "bus" ? "SIC" : basis;
     const dmcLeg = roadLeg && fromId ? intercityTransfer(fromId, day.placeId, pax.total, legBasis) : null;
@@ -1101,7 +1116,7 @@ export function priceQuotation(input: PricingInput): {
   const lunchDays = new Map<string, number>();
   const dinnerDays = new Map<string, number>();
   for (const day of days) {
-    if (onCruise(day.placeId)) continue; // full board on the boat
+    if (onCruise(day.placeId) || mealsCovered(day.placeId)) continue; // full board on the boat, or the agency's meals figure
     if (day.meals.lunch) lunchDays.set(day.placeId, (lunchDays.get(day.placeId) ?? 0) + 1);
     if (day.meals.dinner) dinnerDays.set(day.placeId, (dinnerDays.get(day.placeId) ?? 0) + 1);
   }
@@ -1138,7 +1153,7 @@ export function priceQuotation(input: PricingInput): {
     const seen = new Set<string>();
     for (const stay of stays) {
       const countryId = countryOf.get(stay.placeId);
-      if (!countryId || seen.has(countryId)) continue;
+      if (!countryId || seen.has(countryId) || visaReplaced(countryId)) continue;
       seen.add(countryId);
       // Home country: a citizen needs no visa to travel inside it.
       if (core.countries.find((c) => c.id === countryId)?.iso3 === request.nationality) continue;
@@ -1155,12 +1170,15 @@ export function priceQuotation(input: PricingInput): {
   // --- permits and other place-specific fixed charges -----------------------
   // Charges no rate card carries (Tibet permits and guide for Kailash). They
   // are the agency's own figures, so they are not calibrated.
-  const permitPolicy = (policy as { permits?: { items: {
-    id: string; label: string; perPersonInr?: number; perPersonPerNightInr?: number; nationality?: string; appliesWhenAnyPlace: string[];
-  }[] } }).permits;
-  for (const permit of permitPolicy?.items ?? []) {
-    if (!stays.some((s) => permit.appliesWhenAnyPlace.includes(s.placeId))) continue;
-    if (permit.nationality && permit.nationality !== request.nationality) continue;
+  for (const permit of activePermits) {
+    if (permit.overland) {
+      push("intercity-transport", permit.overland.label, `${pax.total} traveller(s), agency fixed charge, every road leg and outing on the circuit`,
+        pax.total, "person", permit.overland.perPersonInr, true, "manual", null, false);
+    }
+    if (permit.meals && stays.some((s) => permit.meals!.places.includes(s.placeId))) {
+      push("meals", permit.meals.label, `${pax.total} traveller(s), agency fixed charge`,
+        pax.total, "person", permit.meals.perPersonInr, true, "manual", null, false);
+    }
     if (permit.perPersonPerNightInr) {
       // A levy per night spent in those places (Bhutan's SDF). Children under 6 are exempt.
       const nights = stays.filter((s) => permit.appliesWhenAnyPlace.includes(s.placeId)).reduce((n, s) => n + s.nights, 0);

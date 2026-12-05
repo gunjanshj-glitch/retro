@@ -2,6 +2,8 @@
   "_about": "DMC net hotel rates, agency cost in INR per room per night, double room with breakfast, standard season (Nov 2026). These replace the placeholder workbook rate and are not calibrated; the engine's seasonality multiplier still applies. Keys are a place id, or a country id for every stop in that country without its own row. Typical properties: 3 Star = Ibis Styles / Holiday Inn Express / Citadines class; 4 Star = Novotel / Holiday Inn / Radisson class; 5 Star = Hilton / Marriott / Pullman class; Luxury 5 Star = Shangri-La / Ritz-Carlton / Four Seasons class. Mauritius is derived from the agency rate sheet's packages (half board, transfers removed). Replace any row with a contracted rate.",
   "_switzerland": "Switzerland (Dec 2026): the estimated workbook card (INR 39,596 a 4 Star room-night) carried Europe's fitted 1.245 uplift on top, about INR 51,000 a night, roughly twice a Novotel, Radisson or Mövenpick in Zurich, Lucerne or Interlaken (CHF 230-300). These are market net rates at about INR 104 to the franc (3 Star CHF 170, 4 Star CHF 260, 5 Star CHF 450, Luxury CHF 900), not contracted ones; Zermatt, St. Moritz and Interlaken in high season run above them. Replace with the agency's contracted rates.",
   "_egypt": "Egypt (Dec 2026): every Egyptian place carried the workbook's shared USD 96 / 144 / 240 template, and the fitted 1.5 country factor on top put a 4 Star room in Cairo, Luxor or Aswan at about INR 21,000-25,000 a night, roughly two and a half times the market. Market net rates at about INR 94.5 to the dollar: 3 Star USD 55, 4 Star USD 90 (Steigenberger, Novotel, Pyramisa class), 5 Star USD 160 (Marriott, Hilton, Mövenpick), Luxury USD 380 (Four Seasons, Old Cataract, Mena House). The nile row is the Aswan-Luxor cruise, per cabin per night: a 4 Star ship USD 130, 5 Star USD 190 (Steigenberger Minerva, Mövenpick Royal Lily), Luxury USD 500 (Oberoi Zahra, Sanctuary Sun Boat); a cruise fare normally includes full board and the guided programme. Not contracted rates: replace with the agency's.",
+  "_tibet": "Kailash circuit lodging in Tibet (Kerung, Saga, Mansarovar, Darchen, Dirapuk, Zuthulphuk): agency figure of 26,000 per person for the Tibet hotels of the group tour, about 10 nights twin share, so about 5,200 a room-night. Above Saga the lodges are basic guesthouses whatever class is asked; higher classes only buy the best room available.",
+  "_laos": "Laos had no row and took the South East Asia workbook template (about 9,000 a 3 Star room-night, near Singapore's level). Market net rates sit with Vietnam's: Luang Prabang boutique 3 Star about 3,500, 4 Star (Avani-class) about 5,800; Vientiane and Vang Vieng a little lower. Market estimate, not a contracted rate.",
   "rates": {
     "south-east-asia-thailand": {
       "3 Star": 3600,
@@ -146,6 +148,48 @@
       "4 Star": 12500,
       "5 Star": 18000,
       "Luxury 5 Star": 47000
+    },
+    "kerung": {
+      "3 Star": 5200,
+      "4 Star": 6500,
+      "5 Star": 8000,
+      "Luxury 5 Star": 8000
+    },
+    "saga": {
+      "3 Star": 5200,
+      "4 Star": 6500,
+      "5 Star": 8000,
+      "Luxury 5 Star": 8000
+    },
+    "lake-mansarovar": {
+      "3 Star": 5200,
+      "4 Star": 6500,
+      "5 Star": 8000,
+      "Luxury 5 Star": 8000
+    },
+    "darchen": {
+      "3 Star": 5200,
+      "4 Star": 6500,
+      "5 Star": 8000,
+      "Luxury 5 Star": 8000
+    },
+    "dirapuk": {
+      "3 Star": 5200,
+      "4 Star": 6500,
+      "5 Star": 8000,
+      "Luxury 5 Star": 8000
+    },
+    "zuthulphuk": {
+      "3 Star": 5200,
+      "4 Star": 6500,
+      "5 Star": 8000,
+      "Luxury 5 Star": 8000
+    },
+    "south-east-asia-laos": {
+      "3 Star": 3400,
+      "4 Star": 5800,
+      "5 Star": 10500,
+      "Luxury 5 Star": 22000
     }
   }
 }

@@ -15,6 +15,7 @@ import { formatDuration } from "./text";
 import { arrivalDay, clock } from "./entry";
 
 const DAY = policy.dayPlanning;
+const SPLURGE = new RegExp(DAY.splurgePattern, "i");
 
 export type GroupProfile = {
   hasYoungChildren: boolean;
@@ -342,9 +343,11 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       const candidates = available;
       // In manual mode the admin's ticked list is the itinerary: only pinned
       // clusters are planned and the rest wait as add-ons instead of backfilling.
-      const notChosen = manual ? candidates.filter((c) => !pinnedClusterIds.has(c.id)) : [];
+      // A splurge (balloon, helicopter, seaplane) waits as an add-on unless it was ticked.
+      const splurge = (c: Cluster) => SPLURGE.test(c.name) && !pinnedClusterIds.has(c.id);
+      const notChosen = manual ? candidates.filter((c) => !pinnedClusterIds.has(c.id)) : candidates.filter(splurge);
       const queue = rankClusters(
-        manual ? candidates.filter((c) => pinnedClusterIds.has(c.id)) : candidates,
+        manual ? candidates.filter((c) => pinnedClusterIds.has(c.id)) : candidates.filter((c) => !splurge(c)),
         bundle?.purposeActivities ?? [],
         style,
         clusterBiasFor?.(stay.placeId) ?? [],

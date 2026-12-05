@@ -1,28 +1,66 @@
 {
   "_comment": "Commercial policy for the quotation engine. Hand-editable: nothing here is derived from the source data, and changing a value re-prices every quote on the next build. Money is INR.",
-
   "occupancy": {
     "adultsPerRoom": 2,
     "maxPerRoom": 4,
     "_comment": "adultsPerRoom sizes the default allocation; maxPerRoom is the largest room on offer (a 3/4-bed room or suite) and bounds a traveller's own room count. Children are priced by age band. 'sharing' means no extra bed and no room charge; 'extraBed' bills a fraction of the room rate.",
     "childBands": [
-      { "maxAge": 4, "label": "Infant", "roomPolicy": "sharing", "extraBedFactor": 0, "activityFactor": 0, "mealFactor": 0.3 },
-      { "maxAge": 11, "label": "Child with bed", "roomPolicy": "extraBed", "extraBedFactor": 0.35, "activityFactor": 0.6, "mealFactor": 0.6 },
-      { "maxAge": 200, "label": "Counts as adult", "roomPolicy": "adult", "extraBedFactor": 1, "activityFactor": 1, "mealFactor": 1 }
+      {
+        "maxAge": 4,
+        "label": "Infant",
+        "roomPolicy": "sharing",
+        "extraBedFactor": 0,
+        "activityFactor": 0,
+        "mealFactor": 0.3
+      },
+      {
+        "maxAge": 11,
+        "label": "Child with bed",
+        "roomPolicy": "extraBed",
+        "extraBedFactor": 0.35,
+        "activityFactor": 0.6,
+        "mealFactor": 0.6
+      },
+      {
+        "maxAge": 200,
+        "label": "Counts as adult",
+        "roomPolicy": "adult",
+        "extraBedFactor": 1,
+        "activityFactor": 1,
+        "mealFactor": 1
+      }
     ]
   },
-
   "vehicles": {
     "_comment": "Transfer and sightseeing rates in the workbook are per vehicle, so they are amortised across the group. Capacity is chosen by head count, and the rate is scaled by the class factor.",
     "classes": [
-      { "maxPax": 3, "label": "Sedan", "rateFactor": 1.0 },
-      { "maxPax": 6, "label": "MPV", "rateFactor": 1.35 },
-      { "maxPax": 12, "label": "Minivan", "rateFactor": 1.9 },
-      { "maxPax": 24, "label": "Mini coach", "rateFactor": 3.1 },
-      { "maxPax": 50, "label": "Coach", "rateFactor": 5.2 }
+      {
+        "maxPax": 3,
+        "label": "Sedan",
+        "rateFactor": 1.0
+      },
+      {
+        "maxPax": 6,
+        "label": "MPV",
+        "rateFactor": 1.35
+      },
+      {
+        "maxPax": 12,
+        "label": "Minivan",
+        "rateFactor": 1.9
+      },
+      {
+        "maxPax": 24,
+        "label": "Mini coach",
+        "rateFactor": 3.1
+      },
+      {
+        "maxPax": 50,
+        "label": "Coach",
+        "rateFactor": 5.2
+      }
     ]
   },
-
   "dayPlanning": {
     "_comment": "A traveller needs at least restHours of rest each day, so activity plus transfer time may not exceed 24 - restHours. Pace slides the usable budget between relaxed and packed.",
     "restHours": 10,
@@ -32,72 +70,187 @@
     "maxSightseeingHoursPerDay": 10,
     "_partialComment": "A cluster longer than the day's budget is shortened to a partial visit rather than dropped, so a relaxed pace never yields an empty itinerary.",
     "minPartialVisitHours": 2,
-    "pace": { "relaxed": 6, "balanced": 9, "packed": 12 },
+    "pace": {
+      "relaxed": 6,
+      "balanced": 9,
+      "packed": 12
+    },
     "mealBreakHours": 1.5,
     "_walkingComment": "Reduces the usable budget when a group cannot sustain a heavy walking day.",
-    "walkingBudgetFactor": { "LOW": 1.0, "LOW_MEDIUM": 0.95, "MEDIUM": 0.9, "MEDIUM_HIGH": 0.8, "HIGH": 0.7 },
+    "walkingBudgetFactor": {
+      "LOW": 1.0,
+      "LOW_MEDIUM": 0.95,
+      "MEDIUM": 0.9,
+      "MEDIUM_HIGH": 0.8,
+      "HIGH": 0.7
+    },
     "youngChildPenalty": 0.75,
     "seniorPenalty": 0.85,
     "arrivalDayFactor": 0.5,
-    "departureDayFactor": 0.4
+    "departureDayFactor": 0.4,
+    "splurgePattern": "hot[- ]air balloon|^\\w+ balloon$|helicopter (ride|tour|flight)|heli[- ]?(ride|tour)|seaplane (ride|flight|tour)|scenic flight|skydiv",
+    "_splurgePattern": "Outings priced like a hotel night (a sunrise balloon is 12,000-25,000 a head) are sold as extras, not built into the base quote. A cluster whose name matches is offered as an add-on and planned only when the traveller ticks it."
   },
-
   "meals": {
     "_comment": "Hotel rates are room-with-breakfast, so breakfast is never billed separately.",
     "plans": {
-      "breakfast": { "lunch": false, "dinner": false },
-      "half-board": { "lunch": false, "dinner": true },
-      "full-board": { "lunch": true, "dinner": true }
+      "breakfast": {
+        "lunch": false,
+        "dinner": false
+      },
+      "half-board": {
+        "lunch": false,
+        "dinner": true
+      },
+      "full-board": {
+        "lunch": true,
+        "dinner": true
+      }
     },
     "_regionPerMealComment": "Agency guidance for India: a meal is INR 500-800 per head at a 3 Star hotel, whatever the town, so it is priced at the INR 650 midpoint instead of the workbook's template figure (about INR 2,100 lunch and 2,950 dinner for every Indian place, 3-4x what a hotel or restaurant charges). Only the 3 Star figure came from the agency; the other classes are that figure scaled by the rate card's own 3 : 4 : 5 : Luxury hotel ratio (1 : 1.5 : 2.44 : 3.78) and should be confirmed.",
     "regionPerMeal": {
-      "india": { "regionId": "india", "byStar": { "3 Star": 650, "4 Star": 975, "5 Star": 1590, "Luxury 5 Star": 2455 } }
+      "india": {
+        "regionId": "india",
+        "byStar": {
+          "3 Star": 650,
+          "4 Star": 975,
+          "5 Star": 1590,
+          "Luxury 5 Star": 2455
+        }
+      }
     },
     "_dietComment": "Multiplier on meal rates. Special diets carry a real supplement in most destinations.",
-    "dietFactor": { "no-preference": 1.0, "non-veg": 1.0, "veg": 0.95, "vegan": 1.08, "jain": 1.12, "halal": 1.05 }
+    "dietFactor": {
+      "no-preference": 1.0,
+      "non-veg": 1.0,
+      "veg": 0.95,
+      "vegan": 1.08,
+      "jain": 1.12,
+      "halal": 1.05
+    }
   },
-
   "groundTransport": {
     "_comment": "India only. Agency practice: on an all-India trip every road cost, whatever it is called (airport transfer, intercity drive, sightseeing), is one chauffeur-driven vehicle billed per day. The day rate is the middle of the agency's range for the class: Sedan 4,000-5,000, SUV 5,000-6,000, Tempo Traveller (12-seater) 7,000-8,000, Bus (24-40 seater) 8,000-10,000. Trips that include anywhere outside India are priced the old way, leg by leg. A leg the traveller takes by train, bus or flight is still billed as that fare on top of the vehicle.",
     "india": {
       "enabled": true,
       "regionId": "india",
       "classes": [
-        { "maxPax": 3, "label": "Sedan", "dayRateInr": 4500 },
-        { "maxPax": 7, "label": "SUV (Innova / Ertiga)", "dayRateInr": 5500 },
-        { "maxPax": 24, "label": "Tempo Traveller / 12-seater van", "dayRateInr": 7500 },
-        { "maxPax": 40, "label": "Bus (24-40 seater)", "dayRateInr": 9000 }
+        {
+          "maxPax": 3,
+          "label": "Sedan",
+          "dayRateInr": 4500
+        },
+        {
+          "maxPax": 7,
+          "label": "SUV (Innova / Ertiga)",
+          "dayRateInr": 5500
+        },
+        {
+          "maxPax": 24,
+          "label": "Tempo Traveller / 12-seater van",
+          "dayRateInr": 7500
+        },
+        {
+          "maxPax": 40,
+          "label": "Bus (24-40 seater)",
+          "dayRateInr": 9000
+        }
       ],
       "_longLegComment": "A drive that takes most of a day is not an ordinary day: Delhi to Shimla, Leh to Manali, Kathgodam to Haridwar. The agency doubles or triples the day rate for those. Measured on the leg's drive time.",
       "longLegs": [
-        { "overDriveHours": 8, "dayMultiple": 2 },
-        { "overDriveHours": 14, "dayMultiple": 3 }
+        {
+          "overDriveHours": 8,
+          "dayMultiple": 2
+        },
+        {
+          "overDriveHours": 14,
+          "dayMultiple": 3
+        }
       ],
       "_roadFirstComment": "With the road already paid for, a drive up to this many hours is the default way to make a leg unless the traveller asks for the fastest trip (then the quickest mode wins as before). Cheapest accepts any drive the car model offers.",
       "roadFirstMaxHours": 12,
       "_stateDayFactorComment": "Island states run on short local cars that never cross on the ferry: an Andaman DMC charges about INR 2,500-3,000 a day per island for an AC sedan, and Lakshadweep's islands are a few kilometres long (local cab or e-rickshaw). Applied when every stop is in that state.",
-      "stateDayFactor": { "india-india-andaman-and-nicobar-islands": 0.62, "india-india-lakshadweep": 0.35 }
+      "stateDayFactor": {
+        "india-india-andaman-and-nicobar-islands": 0.62,
+        "india-india-lakshadweep": 0.35
+      }
     },
     "_countriesComment": "The same all-in car and driver per day, for countries whose DMCs sell land the Indian way: Sri Lanka, Nepal and Bhutan. A trip that stays inside one of these countries is billed per vehicle-day, airport transfers and sightseeing included; tours there are entry tickets only. Day rates are DMC net (Nov 2026): Sri Lanka car USD 70 incl. driver allowance, KDH van USD 90; Nepal and Bhutan are priced at Indian-market rates, which is what an Indian passport holder buys: Kathmandu car about NPR 6,000 a day; Bhutan Innova from Phuentsholing about INR 5,000 a day (Indian-registered vehicles are allowed; the licensed guide and the Sustainable Development Fee of INR 1,200 per person per night are not included).",
     "countries": {
-      "south-asia-sri-lanka": { "classes": [
-        { "maxPax": 3, "label": "Car (Toyota Axio / Prius)", "dayRateInr": 5800 },
-        { "maxPax": 7, "label": "Van (Toyota KDH)", "dayRateInr": 8500 },
-        { "maxPax": 24, "label": "Coaster mini-coach", "dayRateInr": 13000 },
-        { "maxPax": 40, "label": "Coach", "dayRateInr": 18000 } ] },
-      "south-asia-nepal": { "classes": [
-        { "maxPax": 3, "label": "Car", "dayRateInr": 4000 },
-        { "maxPax": 7, "label": "SUV / Van (Scorpio, Hiace)", "dayRateInr": 5500 },
-        { "maxPax": 24, "label": "Coaster mini-coach", "dayRateInr": 8500 },
-        { "maxPax": 40, "label": "Coach", "dayRateInr": 12000 } ] },
-      "south-asia-bhutan": { "classes": [
-        { "maxPax": 3, "label": "Sedan / SUV with driver", "dayRateInr": 4500 },
-        { "maxPax": 7, "label": "Innova / Hiace", "dayRateInr": 5500 },
-        { "maxPax": 24, "label": "Coaster mini-coach", "dayRateInr": 9000 },
-        { "maxPax": 40, "label": "Coach", "dayRateInr": 13000 } ] }
+      "south-asia-sri-lanka": {
+        "classes": [
+          {
+            "maxPax": 3,
+            "label": "Car (Toyota Axio / Prius)",
+            "dayRateInr": 5800
+          },
+          {
+            "maxPax": 7,
+            "label": "Van (Toyota KDH)",
+            "dayRateInr": 8500
+          },
+          {
+            "maxPax": 24,
+            "label": "Coaster mini-coach",
+            "dayRateInr": 13000
+          },
+          {
+            "maxPax": 40,
+            "label": "Coach",
+            "dayRateInr": 18000
+          }
+        ]
+      },
+      "south-asia-nepal": {
+        "classes": [
+          {
+            "maxPax": 3,
+            "label": "Car",
+            "dayRateInr": 4000
+          },
+          {
+            "maxPax": 7,
+            "label": "SUV / Van (Scorpio, Hiace)",
+            "dayRateInr": 5500
+          },
+          {
+            "maxPax": 24,
+            "label": "Coaster mini-coach",
+            "dayRateInr": 8500
+          },
+          {
+            "maxPax": 40,
+            "label": "Coach",
+            "dayRateInr": 12000
+          }
+        ]
+      },
+      "south-asia-bhutan": {
+        "classes": [
+          {
+            "maxPax": 3,
+            "label": "Sedan / SUV with driver",
+            "dayRateInr": 4500
+          },
+          {
+            "maxPax": 7,
+            "label": "Innova / Hiace",
+            "dayRateInr": 5500
+          },
+          {
+            "maxPax": 24,
+            "label": "Coaster mini-coach",
+            "dayRateInr": 9000
+          },
+          {
+            "maxPax": 40,
+            "label": "Coach",
+            "dayRateInr": 13000
+          }
+        ]
+      }
     }
   },
-
   "airfare": {
     "_comment": "The agency's typical return economy ticket per person from Kolkata (CCU), full-service carrier, by destination country (agency answer, Nov 2026). The engine anchors that carrier/cabin on CCU to this figure and scales every other origin, carrier and cabin by the rate card's own ratio to it, so cheaper carriers and other cities stay cheaper. Countries not listed use the rate card's fare unchanged. Vietnam is not listed: it keeps the 1.9 flight factor fitted to the agency's retrieved multi-leg itinerary (about INR 59,000).",
     "_childFareComment": "Airlines sell an infant (under 2, on a lap, no seat) at about a tenth of the adult fare. A child (2 to 11) in a seat pays the full fare, as Google Flights shows it, at home and abroad (agency decision, Dec 2026; was 0.75 internationally, which quoted families below the fare on sale).",
@@ -139,37 +292,165 @@
         "id": "kailash-tibet-permit-guide",
         "label": "Tibet permits, group visa and guide (Kailash Mansarovar)",
         "perPersonInr": 73500,
-        "appliesWhenAnyPlace": ["lake-mansarovar", "darchen"]
+        "appliesWhenAnyPlace": [
+          "lake-mansarovar",
+          "darchen"
+        ],
+        "replacesVisaCountry": "east-asia-china",
+        "overland": {
+          "label": "Jeep / bus Kathmandu to Mansarovar and back",
+          "perPersonInr": 10000,
+          "places": [
+            "kathmandu",
+            "syabrubesi",
+            "kerung",
+            "saga",
+            "lake-mansarovar",
+            "darchen",
+            "dirapuk",
+            "zuthulphuk"
+          ]
+        },
+        "meals": {
+          "label": "All meals in Tibet",
+          "perPersonInr": 13000,
+          "places": [
+            "kerung",
+            "saga",
+            "lake-mansarovar",
+            "darchen",
+            "dirapuk",
+            "zuthulphuk"
+          ]
+        },
+        "_includes": "With this charge the China visa is not charged again (the group visa is in it); the agency's overland jeep or bus replaces every road leg and sightseeing transfer between these places; Tibet meals are the agency's all-meals figure instead of per-meal rates."
       },
       {
         "id": "bhutan-sdf",
         "label": "Bhutan Sustainable Development Fee (Indian nationals)",
         "perPersonPerNightInr": 1200,
         "nationality": "IND",
-        "appliesWhenAnyPlace": ["thimphu", "punakha", "paro", "phunotsiling"],
+        "appliesWhenAnyPlace": [
+          "thimphu",
+          "punakha",
+          "paro",
+          "phunotsiling"
+        ],
         "_note": "Government of Bhutan levy for Indian passport holders, INR 1,200 per person per night spent in Bhutan (children 6-12 half, under 6 free; the engine charges every traveller over 5 the full rate). Phuentsholing is exempt for a same-day visit but a night there is charged."
       }
     ]
   },
   "packageBasis": {
     "_comment": "How many people each advertised package price is based on, and the meal plan it includes. Used by `npm run calibrate` to compare like with like; it never changes a traveller's own quote. Group sizes come from the dataset text ('Rate valid for minimum N PAX') or the agency's answers (Nov 2026); a range means the price holds anywhere inside it. Where the group size is not known the package is compared as a couple (the dearest per head, so a gap there is real). A meal plan is recorded only where the agency said all meals are included (Q3 and the Uttarakhand trek); packages not listed are compared as a couple on breakfast.",
-    "india-lakshadweep": { "pax": [10, 10], "mealPlan": "full-board" },
-    "india-uttarakhand-pilgrimage": { "pax": [4, 4], "mealPlan": "full-board" },
-    "india-great-uttarakhand-outdoors": { "pax": [8, 8], "mealPlan": "full-board" },
-    "india-meghalaya": { "pax": [2, 2], "mealPlan": "full-board" },
-    "india-arunachal-pradesh": { "pax": [2, 2], "mealPlan": "full-board" },
-    "india-assam": { "pax": [2, 2], "mealPlan": "full-board" },
-    "india-kashmir-off-beat": { "pax": [2, 2], "mealPlan": "full-board" },
-    "india-himachal-delights": { "pax": [4, 4] },
-    "india-sikkim": { "pax": [4, 4] },
-    "india-chhattisgarh": { "pax": [10, 10] },
-    "india-madhya-pradesh": { "pax": [15, 15] },
-    "india-odisha": { "pax": [15, 15] },
-    "india-gujarat": { "pax": [10, 13] },
-    "india-kerala": { "pax": [10, 13] },
-    "india-kashmir-delights": { "pax": [10, 13] },
-    "india-west-bengal": { "pax": [10, 13] },
-    "india-punjab": { "pax": [10, 13] }
+    "india-lakshadweep": {
+      "pax": [
+        10,
+        10
+      ],
+      "mealPlan": "full-board"
+    },
+    "india-uttarakhand-pilgrimage": {
+      "pax": [
+        4,
+        4
+      ],
+      "mealPlan": "full-board"
+    },
+    "india-great-uttarakhand-outdoors": {
+      "pax": [
+        8,
+        8
+      ],
+      "mealPlan": "full-board"
+    },
+    "india-meghalaya": {
+      "pax": [
+        2,
+        2
+      ],
+      "mealPlan": "full-board"
+    },
+    "india-arunachal-pradesh": {
+      "pax": [
+        2,
+        2
+      ],
+      "mealPlan": "full-board"
+    },
+    "india-assam": {
+      "pax": [
+        2,
+        2
+      ],
+      "mealPlan": "full-board"
+    },
+    "india-kashmir-off-beat": {
+      "pax": [
+        2,
+        2
+      ],
+      "mealPlan": "full-board"
+    },
+    "india-himachal-delights": {
+      "pax": [
+        4,
+        4
+      ]
+    },
+    "india-sikkim": {
+      "pax": [
+        4,
+        4
+      ]
+    },
+    "india-chhattisgarh": {
+      "pax": [
+        10,
+        10
+      ]
+    },
+    "india-madhya-pradesh": {
+      "pax": [
+        15,
+        15
+      ]
+    },
+    "india-odisha": {
+      "pax": [
+        15,
+        15
+      ]
+    },
+    "india-gujarat": {
+      "pax": [
+        10,
+        13
+      ]
+    },
+    "india-kerala": {
+      "pax": [
+        10,
+        13
+      ]
+    },
+    "india-kashmir-delights": {
+      "pax": [
+        10,
+        13
+      ]
+    },
+    "india-west-bengal": {
+      "pax": [
+        10,
+        13
+      ]
+    },
+    "india-punjab": {
+      "pax": [
+        10,
+        13
+      ]
+    }
   },
   "markup": {
     "_comment": "Mirrors Markup_Tax_Rules and the Quotation_Calculation sheet. Applied in this order.",
@@ -189,7 +470,6 @@
     "paymentGatewayFee": 0,
     "fxBuffer": 0
   },
-
   "seasonality": {
     "_comment": "The destination files score each month 0-100 for price; the build turns every file into a price level (higher is dearer, scripts/etl/month-price.ts). The engine measures each month against that place's own average month (the rate card is a year-round rate) and maps the difference onto a multiplier, so a peak month costs more and a trough month less. neutralIndex is used only for a place with fewer than six scored months.",
     "neutralIndex": 50,
@@ -201,19 +481,24 @@
     "belowBestMargin": 20,
     "betterMonthMargin": 15
   },
-
   "liveRates": {
     "_comment": "Second-level check. A live API result overrides the compiled baseline only when it is fresh and plausible; the margin protects the quote against volatility between quoting and booking.",
     "enabled": true,
     "maxAgeHours": 24,
     "_volatilityFlightComment": "Flights carry no volatility margin: Google Flights (SerpApi) is the primary fare and the Travelpayouts monthly minimum the fallback when SerpApi is out of searches or lists nothing. Both are passed through as read, so the traveller pays the fare on sale with nothing added.",
-    "volatilityMargin": { "flight": 0, "hotel": 0.08, "activity": 0.05 },
+    "volatilityMargin": {
+      "flight": 0,
+      "hotel": 0.08,
+      "activity": 0.05
+    },
     "_clampComment": "A live figure more than this far from the baseline is treated as suspect and clamped, so one bad API response cannot wreck a quotation.",
     "clampDeviation": 0.6,
     "_bookingVarianceComment": "Margin added to a fare read live from Google Flights for the traveller's own dates, cabin and route. That figure is what anyone sees on the internet today, so it is used as is and never clamped to the rate card; airlines reprice between quoting and ticketing, so by policy no buffer is added (0): the cheapest live fare is shown as is, and the quote says the actual price is confirmed on the final quotation. Raise it only if you want a cushion. The same variance (0) applies to the Travelpayouts fallback fare, which is no longer clamped to the rate card or given a volatility margin.",
-    "bookingVariance": { "flight": 0, "hotel": 0 }
+    "bookingVariance": {
+      "flight": 0,
+      "hotel": 0
+    }
   },
-
   "guardrails": {
     "_comment": "The published package price is a marketed 'from' price. A generated quote for the same or a smaller scope must never undercut it.",
     "enforcePackageFloor": true,
@@ -242,11 +527,9 @@
       "oceania": 6
     }
   },
-
   "travellerProfiles": {
     "_comment": "Who is travelling, and what kind of trip it is, change how long the same set of destinations realistically takes. The destinations set the floor (you cannot see Cairo in no nights) and the region sets the minimum worth flying for; these factors then stretch or compress the *recommended* length around that, and cap how long a given kind of trip credibly runs. Judgement calls an agent makes instinctively, written down so the engine makes them consistently — tune freely.",
-
-  "_byTravellerComment": "nightsFactor scales the recommended length. maxTripNights is a realism ceiling on that kind of trip: it never pushes the trip below what the chosen destinations actually need, it only stops us proposing something nobody sells.",
+    "_byTravellerComment": "nightsFactor scales the recommended length. maxTripNights is a realism ceiling on that kind of trip: it never pushes the trip below what the chosen destinations actually need, it only stops us proposing something nobody sells.",
     "byTraveller": {
       "family": {
         "nightsFactor": 1.15,
@@ -284,25 +567,58 @@
         "reason": "Nobody else's plans to coordinate, so a solo traveller moves efficiently, but keeps the full ceiling to linger where they like."
       }
     },
-
-  "_byStyleComment": "Applied on top of the traveller factor. The two multiply, then clamp — see factorRange — so a pair that pulls the same way (a honeymooning couple, a pilgrim on a pilgrimage) still lands somewhere an agent would recognise.",
+    "_byStyleComment": "Applied on top of the traveller factor. The two multiply, then clamp — see factorRange — so a pair that pulls the same way (a honeymooning couple, a pilgrim on a pilgrimage) still lands somewhere an agent would recognise.",
     "byStyle": {
-      "family": { "nightsFactor": 1.1, "reason": "Shorter active days, so the same ground takes longer." },
-      "romantic": { "nightsFactor": 1.05, "reason": "Unhurried by definition." },
-      "honeymoon": { "nightsFactor": 1.2, "reason": "Lingering is the entire point." },
-      "luxury": { "nightsFactor": 1.1, "reason": "Fewer places, longer in each — the opposite of a coach tour." },
-      "adventure": { "nightsFactor": 0.95, "reason": "Active days cover more ground than sightseeing ones." },
-      "culture": { "nightsFactor": 1.05, "reason": "Sites, museums and old towns reward time." },
-      "budget": { "nightsFactor": 0.85, "reason": "Cost per night is the binding constraint, so trips run shorter." },
-      "pilgrimage": { "nightsFactor": 1.15, "reason": "Gentle days built around ritual timings." },
-      "wellness": { "nightsFactor": 1.25, "reason": "A retreat only works if you stay put — treatments, yoga and rest need days, not hours." },
-      "wildlife": { "nightsFactor": 1.0, "reason": "Two or three game drives in each park, each day starting before dawn." },
-      "beach": { "nightsFactor": 1.1, "reason": "Pool and sea days are the point, so the same coast takes a little longer." }
+      "family": {
+        "nightsFactor": 1.1,
+        "reason": "Shorter active days, so the same ground takes longer."
+      },
+      "romantic": {
+        "nightsFactor": 1.05,
+        "reason": "Unhurried by definition."
+      },
+      "honeymoon": {
+        "nightsFactor": 1.2,
+        "reason": "Lingering is the entire point."
+      },
+      "luxury": {
+        "nightsFactor": 1.1,
+        "reason": "Fewer places, longer in each — the opposite of a coach tour."
+      },
+      "adventure": {
+        "nightsFactor": 0.95,
+        "reason": "Active days cover more ground than sightseeing ones."
+      },
+      "culture": {
+        "nightsFactor": 1.05,
+        "reason": "Sites, museums and old towns reward time."
+      },
+      "budget": {
+        "nightsFactor": 0.85,
+        "reason": "Cost per night is the binding constraint, so trips run shorter."
+      },
+      "pilgrimage": {
+        "nightsFactor": 1.15,
+        "reason": "Gentle days built around ritual timings."
+      },
+      "wellness": {
+        "nightsFactor": 1.25,
+        "reason": "A retreat only works if you stay put — treatments, yoga and rest need days, not hours."
+      },
+      "wildlife": {
+        "nightsFactor": 1.0,
+        "reason": "Two or three game drives in each park, each day starting before dawn."
+      },
+      "beach": {
+        "nightsFactor": 1.1,
+        "reason": "Pool and sea days are the point, so the same coast takes a little longer."
+      }
     },
-
-    "factorRange": { "min": 0.65, "max": 1.45 },
-
-  "_hotelComment": "Hotel category follows the trip style. Luxury 5 Star is deliberately gated: it is offered only on a luxury trip, because it also carries the higher agent markup (see markup.luxuryMarkup) and should never be reachable by accident from a budget or pilgrimage itinerary.",
+    "factorRange": {
+      "min": 0.65,
+      "max": 1.45
+    },
+    "_hotelComment": "Hotel category follows the trip style. Luxury 5 Star is deliberately gated: it is offered only on a luxury trip, because it also carries the higher agent markup (see markup.luxuryMarkup) and should never be reachable by accident from a budget or pilgrimage itinerary.",
     "hotelStarByStyle": {
       "family": "4 Star",
       "romantic": "4 Star",

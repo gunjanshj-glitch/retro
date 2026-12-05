@@ -136,3 +136,24 @@ describe("Egypt", () => {
     }
   });
 });
+
+describe("Kailash, Laos: priced from the agency's own breakdown and market rooms", () => {
+  const kailash = ["kathmandu", "syabrubesi", "kerung", "saga", "lake-mansarovar", "darchen", "dirapuk", "zuthulphuk"];
+
+  it("charges the Tibet group visa once, one overland jeep, and Tibet meals as the agency's figure", () => {
+    const q = quote({ placeIds: kailash, nights: 13, hotelStar: "3 Star" });
+    const labels = q.lineItems.map((l) => l.label);
+    expect(labels.some((l) => /Visa support — China/.test(l))).toBe(false);
+    expect(labels.filter((l) => /Tibet permits/.test(l))).toHaveLength(1);
+    expect(q.lineItems.filter((l) => l.component === "intercity-transport").map((l) => l.label))
+      .toEqual(["Jeep / bus Kathmandu to Mansarovar and back"]);
+    expect(q.lineItems.some((l) => l.component === "local-transport")).toBe(false);
+    for (const place of ["Darchen", "Dirapuk", "Saga"]) expect(hotelNight(q, place)).toBeLessThan(7_000);
+  });
+
+  it("prices Laos rooms near Vietnam's, and leaves the sunrise balloon as an add-on", () => {
+    const q = quote({ placeIds: ["luang-prabang", "vang-vieng", "vientiane"], nights: 5, hotelStar: "3 Star" });
+    for (const place of ["Luang Prabang", "Vang Vieng", "Vientiane"]) expect(hotelNight(q, place)).toBeLessThan(5_000);
+    expect(q.lineItems.some((l) => /balloon/i.test(l.label))).toBe(false);
+  });
+});
