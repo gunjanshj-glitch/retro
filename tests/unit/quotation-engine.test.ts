@@ -1068,8 +1068,11 @@ describe("published package price is land-only", () => {
 
     // Land-only per person lands on the published floor, not above it: proof
     // the comparison used the land share rather than an all-in total.
+    // Visa and insurance are billed on top of the package price, as the flight is.
+    const extras = land.lineItems.filter((i) => i.component === "visa" || i.component === "insurance").reduce((a, i) => a + i.totalInr, 0);
+    const landOnly = land.totals.perPerson - extras / land.pax.total;
     expect(land.totals.perPerson).toBeGreaterThanOrEqual(Math.floor(floor) - 1);
-    expect(land.totals.perPerson).toBeLessThan(pkg.priceFromInr * 1.05);
+    expect(landOnly).toBeLessThan(pkg.priceFromInr * 1.05);
   });
 
   it("never loads the package-floor uplift onto the airfare line", () => {
@@ -1564,11 +1567,12 @@ describe("end-to-end quotation", () => {
   });
 
   it("drops visa when the traveller deselects it", () => {
+    // Cairo and Luxor are raised to Mystic Egypt's published price; the visa sits on top of it, so it still shows.
+    const withVisa = quote({ placeIds: ["cairo", "luxor"], nights: 6 });
     const without = quote({ placeIds: ["cairo", "luxor"], nights: 6, includeVisa: false });
+    expect(withVisa.totals.flooredToPackage).toBe("Mystic Egypt");
     expect(without.lineItems.some((i) => i.component === "visa")).toBe(false);
-    expect(without.totals.total).toBeLessThan(
-      quote({ placeIds: ["cairo", "luxor"], nights: 6 }).totals.total,
-    );
+    expect(without.totals.total).toBeLessThan(withVisa.totals.total);
   });
 
   it("charges no visa inside the traveller's own country", () => {

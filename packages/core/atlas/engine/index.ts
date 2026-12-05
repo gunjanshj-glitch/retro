@@ -1024,8 +1024,18 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       pkg?.priceIncludesFlight
         ? 0
         : Math.min(t.total, airfareCost(items) + (t.marginByComponent?.flight ?? 0) * (1 + policy.markup.salesVat) * (1 + fees));
+    // Visa and insurance are the traveller's own choice (a traveller who already holds the visa unticks it), so they
+    // sit on top of the package price like the flight. Inside it, a floored quote swallowed them: unticking the visa
+    // left the total where it was.
+    const OUTSIDE_PACKAGE = new Set(["visa", "insurance"]);
+    const extrasShare = (items: LineItem[], t: Quotation["totals"]) =>
+      [...OUTSIDE_PACKAGE].reduce(
+        (a, c) => a + (items.filter((i) => i.component === c).reduce((x, i) => x + i.totalInr, 0) + (t.marginByComponent?.[c] ?? 0)) * (1 + policy.markup.salesVat) * (1 + fees),
+        0,
+      );
+    const outsideShare = (items: LineItem[], t: Quotation["totals"]) => Math.min(t.total, airShare(items, t) + extrasShare(items, t));
     const flightDirect = airfareCost(lineItems);
-    const flightTotal = airShare(lineItems, totals);
+    const flightTotal = outsideShare(lineItems, totals);
     const landPerPerson = (totals.total - flightTotal) / Math.max(1, pax.total);
 
     // The published "from" price is the package at its standard hotel class (3 Star). At any other class the
@@ -1037,7 +1047,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     let standardLand = landPerPerson;
     if (request.hotelStar !== standardStar) {
       const standard = generateOnce({ ...requested, hotelStar: standardStar as QuoteRequest["hotelStar"] }, { ...data, ignorePackageFloor: true }, forcedPlan);
-      standardLand = (standard.totals.total - airShare(standard.lineItems, standard.totals)) / Math.max(1, standard.pax.total);
+      standardLand = (standard.totals.total - outsideShare(standard.lineItems, standard.totals)) / Math.max(1, standard.pax.total);
     }
     const classFloor = (floor: number) => (request.hotelStar === standardStar ? floor : landPerPerson + Math.max(0, floor - standardLand));
 
@@ -1086,6 +1096,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
         const byCost = new Map<string, number>();
         for (const i of lineItems) {
           if (i.component === "flight" && !pkg?.priceIncludesFlight) continue;
+          if (OUTSIDE_PACKAGE.has(i.component)) continue;
           byCost.set(i.component, (byCost.get(i.component) ?? 0) + i.totalInr);
         }
         const spread = [...byCost.values()].reduce((a, b) => a + b, 0);

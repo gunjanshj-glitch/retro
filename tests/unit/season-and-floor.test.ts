@@ -103,6 +103,11 @@ describe("Switzerland", () => {
 });
 
 describe("Egypt", () => {
+  it("prices a 4 Star room near the market, not at the template times 1.5", () => {
+    const q = quote({ placeIds: ["cairo", "luxor", "aswan"], nights: 6 });
+    for (const place of ["Cairo", "Luxor", "Aswan"]) expect(hotelNight(q, place)).toBeLessThan(12_000);
+  });
+
   it("offers the Nile cruise to a trip with Aswan and Luxor, and stops offering it once added", () => {
     const without = quote({ placeIds: ["cairo", "alexandria", "aswan", "luxor"], nights: 8 });
     expect(without.stayIdeas?.map((s) => s.placeId)).toEqual(["nile"]);
