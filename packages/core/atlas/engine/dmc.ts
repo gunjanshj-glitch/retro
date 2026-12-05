@@ -44,6 +44,8 @@ export type DmcTour = {
   rank: number;
   autoPlan?: boolean;
   operates?: string;
+  /** Months (1-12) the tour runs; absent means all year. Out of season it is never planned or sold. */
+  months?: number[];
   source: "ratesheet" | "research";
 };
 

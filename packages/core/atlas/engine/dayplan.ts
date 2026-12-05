@@ -13,6 +13,7 @@ import type { RouteLookup } from "./itinerary";
 import type { AirportRef } from "./gateway";
 import { formatDuration } from "./text";
 import { arrivalDay, clock } from "./entry";
+import { tourForCluster } from "./dmc";
 
 const DAY = policy.dayPlanning;
 const SPLURGE = new RegExp(DAY.splurgePattern, "i");
@@ -299,6 +300,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
     pinnedClusterIds, transportPreference, legModes, priceLookup, clusterBiasFor, roadFirst, gateways,
   } = input;
   const manual = input.sightseeingMode === "manual";
+  const tripMonth = new Date(`${startDate}T00:00:00Z`).getUTCMonth() + 1;
 
   const days: PlannedDay[] = [];
   const suggestions: PlannedActivity[] = [];
@@ -345,9 +347,12 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       // clusters are planned and the rest wait as add-ons instead of backfilling.
       // A splurge (balloon, helicopter, seaplane) waits as an add-on unless it was ticked.
       const splurge = (c: Cluster) => SPLURGE.test(c.name) && !pinnedClusterIds.has(c.id);
-      const notChosen = manual ? candidates.filter((c) => !pinnedClusterIds.has(c.id)) : candidates.filter(splurge);
+      // A seasonal tour (whale watching) is dropped outright outside its months: it does not run.
+      const inSeason = (c: Cluster) => { const m = tourForCluster(c.id)?.months; return !m || m.includes(tripMonth); };
+      const seasonal = candidates.filter(inSeason);
+      const notChosen = manual ? seasonal.filter((c) => !pinnedClusterIds.has(c.id)) : seasonal.filter(splurge);
       const queue = rankClusters(
-        manual ? candidates.filter((c) => pinnedClusterIds.has(c.id)) : candidates.filter((c) => !splurge(c)),
+        manual ? seasonal.filter((c) => pinnedClusterIds.has(c.id)) : seasonal.filter((c) => !splurge(c)),
         bundle?.purposeActivities ?? [],
         style,
         clusterBiasFor?.(stay.placeId) ?? [],

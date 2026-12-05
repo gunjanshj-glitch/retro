@@ -927,6 +927,7 @@
     {
      "id": "mirissa:whale-dolphin-watching-nov-apr",
      "name": "Whale & dolphin watching (Nov–Apr)",
+     "months": [11, 12, 1, 2, 3, 4],
      "hours": 4,
      "tags": [
       "nature"

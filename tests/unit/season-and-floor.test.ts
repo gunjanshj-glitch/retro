@@ -168,4 +168,11 @@ describe("Sri Lanka", () => {
     expect(yala.some((l) => /safari/i.test(l))).toBe(true);
     expect(yala.some((l) => /Kataragama/.test(l))).toBe(true);
   });
+
+  it("sells Mirissa whale watching only in its November to April season", () => {
+    const whales = (startDate: string) => quote({ placeIds: ["mirissa", "bentota"], nights: 4, startDate })
+      .lineItems.some((l) => /whale/i.test(l.label));
+    expect(whales("2027-01-10")).toBe(true);
+    expect(whales("2027-06-10")).toBe(false);
+  });
 });
