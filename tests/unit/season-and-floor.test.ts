@@ -175,4 +175,16 @@ describe("Sri Lanka", () => {
     expect(whales("2027-01-10")).toBe(true);
     expect(whales("2027-06-10")).toBe(false);
   });
+
+  it("plans and offers aurora hunts only September to March, and Mara river crossings only July to October", () => {
+    const offered = (placeId: string, startDate: string, pattern: RegExp) => {
+      const q = quote({ placeIds: [placeId], nights: 3, startDate });
+      return [...q.lineItems.map((l) => l.label), ...(q.sightseeingOptions ?? []).map((o) => o.title)].some((t) => pattern.test(t));
+    };
+    expect(offered("troms", "2027-01-10", /aurora/i)).toBe(true);
+    expect(offered("troms", "2027-07-10", /aurora/i)).toBe(false);
+    expect(offered("masaimara", "2027-08-10", /mara river/i)).toBe(true);
+    expect(offered("masaimara", "2027-01-10", /mara river/i)).toBe(false);
+  });
 });
+

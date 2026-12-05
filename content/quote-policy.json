@@ -89,7 +89,70 @@
     "arrivalDayFactor": 0.5,
     "departureDayFactor": 0.4,
     "splurgePattern": "hot[- ]air balloon|^\\w+ balloon$|helicopter (ride|tour|flight)|heli[- ]?(ride|tour)|seaplane (ride|flight|tour)|scenic flight|skydiv",
-    "_splurgePattern": "Outings priced like a hotel night (a sunrise balloon is 12,000-25,000 a head) are sold as extras, not built into the base quote. A cluster whose name matches is offered as an add-on and planned only when the traveller ticks it."
+    "_splurgePattern": "Outings priced like a hotel night (a sunrise balloon is 12,000-25,000 a head) are sold as extras, not built into the base quote. A cluster whose name matches is offered as an add-on and planned only when the traveller ticks it.",
+    "_seasonalClusters": "Destination-file outings that only happen in some months (1-12); outside them they are not planned, priced or offered. DMC tours carry their own months in content/dmc/tours. Northern lights: dark enough to see them from mid September to March, so the aurora hunts and camps run then. Maasai Mara river crossings: the Great Migration is in the Mara from July to October.",
+    "seasonalClusters": {
+      "masaimara:cluster:mara-river": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "abisko-c2": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "ivalo-c3": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "saariselka-c3": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "troms-c3": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "kirovsk:cluster:northern-lights-hunt": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "lovozero:cluster:northern-lights-on-lake-lovozero": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ]
+    }
   },
   "meals": {
     "_comment": "Hotel rates are room-with-breakfast, so breakfast is never billed separately.",

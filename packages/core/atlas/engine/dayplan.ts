@@ -17,6 +17,7 @@ import { tourForCluster } from "./dmc";
 
 const DAY = policy.dayPlanning;
 const SPLURGE = new RegExp(DAY.splurgePattern, "i");
+const SEASONAL = DAY.seasonalClusters as Record<string, number[]>;
 
 export type GroupProfile = {
   hasYoungChildren: boolean;
@@ -348,7 +349,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       // A splurge (balloon, helicopter, seaplane) waits as an add-on unless it was ticked.
       const splurge = (c: Cluster) => SPLURGE.test(c.name) && !pinnedClusterIds.has(c.id);
       // A seasonal tour (whale watching) is dropped outright outside its months: it does not run.
-      const inSeason = (c: Cluster) => { const m = tourForCluster(c.id)?.months; return !m || m.includes(tripMonth); };
+      const inSeason = (c: Cluster) => { const m = tourForCluster(c.id)?.months ?? SEASONAL[c.id]; return !m || m.includes(tripMonth); };
       const seasonal = candidates.filter(inSeason);
       const notChosen = manual ? seasonal.filter((c) => !pinnedClusterIds.has(c.id)) : seasonal.filter(splurge);
       const queue = rankClusters(
@@ -368,7 +369,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
           (a, b) => Number(pinnedClusterIds.has(b.id)) - Number(pinnedClusterIds.has(a.id)),
         );
       }
-      state = { available, queue, notChosen };
+      state = { available: seasonal, queue, notChosen }; // out of season is not on offer at all
       planned.set(stay.placeId, state);
     }
     const { available, queue, notChosen } = state;
