@@ -121,6 +121,8 @@ describe("customising the nights", () => {
 
   it("keeps a destination's stepper when it is taken down to no nights, so it can be added back", () => {
     render(<Harness />);
+    // The nights are set from the Day-by-day overlay.
+    openPlan();
     const original = nights("luxor");
     expect(original).toBeGreaterThan(0);
 

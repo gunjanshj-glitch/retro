@@ -6,7 +6,7 @@
  * locked; everything else can be dropped or added, and the price recomputes.
  */
 import type React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Quotation, QuoteRequest } from "@retro/core/atlas/engine/types";
 import type { TransportMode } from "@retro/core/atlas/schema";
 import { formatDuration, formatInr } from "@retro/core/atlas/engine/text";
@@ -19,6 +19,7 @@ import { SendForApprovalModal } from "./SendForApprovalModal";
 import { QuoteSummary } from "./QuoteSummary";
 import { btnGhost, btnInk, btnPrimary, cardClass, chipClass, chipStyle, fieldClass, optionCardStyle, selectStyle, toneStyle } from "./theme";
 import { TIERS, tierOf } from "./DecisionMatrix";
+import { NAV_HEIGHT } from "@/components/ui/NavBar";
 import { JourneyMap } from "./trip/JourneyMap";
 import { LivePrice } from "./trip/LivePrice";
 import { PhotoPeek } from "./trip/PhotoPeek";
@@ -158,6 +159,20 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
 
   /** Which overlay is open on the traveller's quotation, if any. */
   const [sheet, setSheet] = useState<SheetKey | null>(null);
+
+  // The slim summary bar shows only once the overview card has scrolled up out of view, and goes again when the
+  // traveller scrolls back to it, so the price and the send button are never on screen twice.
+  const overviewRef = useRef<HTMLElement>(null);
+  const [pastOverview, setPastOverview] = useState(false);
+  useEffect(() => {
+    const el = overviewRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setPastOverview(!entry.isIntersecting && entry.boundingClientRect.top < 0), {
+      rootMargin: `-${NAV_HEIGHT}px 0px 0px 0px`,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   /** The day to scroll to when the day-by-day plan opens from a day tile. */
   const [dayFocus, setDayFocus] = useState<number | null>(null);
   useEffect(() => {
@@ -348,28 +363,6 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
         </button>
       )}
     </section>
-  );
-
-  /** On a phone the price rides along at the bottom of the screen while the traveller adjusts the trip. */
-  const mobileBar = (
-    <div
-      className="fixed inset-x-3 bottom-3 z-30 flex items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 shadow-[var(--shadow-lg)] backdrop-blur lg:hidden"
-      style={{ borderColor: totalFreeDays ? "var(--danger)" : "var(--line)", background: "var(--glass-strong)" }}
-      data-testid="mobile-price-bar"
-    >
-      <div className="min-w-0">
-        <LivePrice value={quote.totals.total} pending={pricing} className="font-display text-2xl tabular-nums" style={{ color: "var(--ink)" }} />
-        <p className="truncate text-[11px]" style={{ color: totalFreeDays ? "var(--danger)" : "var(--muted)" }}>
-          {totalFreeDays ? `${totalFreeDays} free day${totalFreeDays > 1 ? "s" : ""} · ` : ""}approx. {formatInr(quote.totals.perPerson)} pp
-        </p>
-      </div>
-      <button type="button" onClick={() => setSheet("days")} className="shrink-0 rounded-full border-[1.5px] px-3.5 py-2 text-xs font-bold" style={{ borderColor: "var(--line-strong)", color: "var(--ink)" }}>
-        Itinerary
-      </button>
-      <a href="#send-for-review" className="shrink-0 rounded-full px-3.5 py-2 text-xs font-bold" style={{ background: "var(--sun)", color: "var(--on-sun)" }}>
-        Send
-      </a>
-    </div>
   );
 
   const headlinePart = (
@@ -1182,7 +1175,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
       {mode === "traveller" && (
         <section
           id="send-for-review"
-          className="flex scroll-mt-28 flex-col gap-3 rounded-3xl p-6 sm:p-8"
+          className="flex scroll-mt-40 flex-col gap-3 rounded-3xl p-6 sm:p-8"
           style={{
             background: "linear-gradient(120deg, #fff6d6 0%, color-mix(in srgb, var(--sun) 55%, #fff) 100%)",
             border: "1px solid color-mix(in srgb, var(--sun-deep) 35%, transparent)",
@@ -1291,6 +1284,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
   /** One row across the top: where, when, who, what is in it, and the price, with the two actions that matter. */
   const overview = (
     <section
+      ref={overviewRef}
       className="relative rounded-3xl border p-5 shadow-[var(--shadow)] sm:p-6 lg:p-7"
       style={{
         borderColor: "var(--line)",
@@ -1414,6 +1408,52 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
   );
 
   /**
+   * The overview in one slim row, docked under the site bar once the real overview has scrolled away: where, when
+   * and who, the live price, and the way to send it. It replaces the old bottom price bar on a phone.
+   */
+  const summaryBar = (
+    <div
+      className={`pointer-events-none fixed inset-x-0 z-40 px-4 transition-[opacity,transform,visibility] duration-200 sm:px-6 md:px-10 ${
+        pastOverview ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+      }`}
+      style={{ top: NAV_HEIGHT + 8 }}
+      aria-hidden={!pastOverview}
+      data-testid="trip-summary-bar"
+    >
+      <div
+        className="pointer-events-auto mx-auto flex w-full max-w-[1320px] items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 shadow-[var(--shadow-lg)] backdrop-blur sm:gap-5 sm:px-5"
+        style={{ borderColor: totalFreeDays ? "var(--danger)" : "var(--line)", background: "var(--glass-strong)" }}
+      >
+        <div className="min-w-0">
+          <p className="font-display truncate text-lg leading-tight sm:text-xl">{quote.stays.map((s) => s.placeName).join(" · ")}</p>
+          <p className="truncate text-[11px] sm:text-xs" style={{ color: totalFreeDays ? "var(--danger)" : "var(--muted)" }}>
+            {totalFreeDays ? `${totalFreeDays} free day${totalFreeDays > 1 ? "s" : ""} · ` : ""}
+            {firstDate ? `${shortDate(firstDate)} – ${shortDate(lastDate ?? firstDate, true)} · ` : ""}
+            {quote.days.length} days · {quote.pax.adults} adult{quote.pax.adults !== 1 && "s"}
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <div className="text-right">
+            <LivePrice value={quote.totals.total} pending={pricing} className="font-display text-xl tabular-nums sm:text-2xl" style={{ color: "var(--ink)" }} />
+            <p className="text-[11px] tabular-nums" style={{ color: "var(--muted)" }}>
+              {pricing ? "Checking live fares…" : `${formatInr(quote.totals.perPerson)} pp`}
+            </p>
+          </div>
+          <button type="button" onClick={() => setSheet("price")} className={`${btnGhost} max-md:hidden`} tabIndex={pastOverview ? 0 : -1}>
+            What you&apos;re paying for
+          </button>
+          <a href="#send-for-review" className={btnInk} aria-label="Send for review" tabIndex={pastOverview ? 0 : -1}>
+            <span>
+              Send<span className="hidden sm:inline"> for review</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+
+  /**
    * Nights at each stop as steppers in a row: the trip length is changed where the stops are, without a slider
    * per destination taking up half the page. A stop at zero stays, so it can be brought back.
    */
@@ -1472,7 +1512,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
   const fineTune = (
     <section className="flex flex-col gap-3" aria-label="Fine-tune your trip">
       <h3 className="font-display text-2xl md:text-[28px]">Fine-tune</h3>
-      <div className="grid gap-2.5 sm:grid-cols-2">
+      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
         <TuneTile icon={<SlidersIcon />} title="Dates, travellers & level" sub={`${firstDate ? shortDate(firstDate) : request.startDate} · ${request.adults} adult${request.adults !== 1 ? "s" : ""} · ${request.pace} pace`} onClick={() => setSheet("basics")} />
         {transferLegs.length > 0 && (
           <TuneTile icon={<CarIcon />} title="Getting between stops" sub={`${transferLegs.length} leg${transferLegs.length !== 1 ? "s" : ""} · ${legModesUsed.slice(0, 2).join(", ")}`} onClick={() => setSheet("transport")} />
@@ -1494,7 +1534,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
 
   /** The days as a compact grid beside the map; any tile opens the full plan at that day. */
   const daysPreview = (
-    <section className={`${cardClass} flex flex-col gap-4 p-4 sm:p-5`} aria-label="Day by day" data-testid="days-preview">
+    <section className={`${cardClass} flex min-w-0 flex-col gap-4 p-4 sm:p-5`} aria-label="Day by day" data-testid="days-preview">
       <div className="flex items-center justify-between gap-3">
         <div>
           <h3 className="font-display text-2xl">Day by day</h3>
@@ -1506,7 +1546,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           Open plan <span aria-hidden="true">→</span>
         </button>
       </div>
-      <ol className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-5">
+      <ol className="flex snap-x snap-proximity gap-2 overflow-x-auto pb-2">
         {quote.days.map((day) => {
           const outings = day.activities.filter((a) => a.clusterId).length;
           const status = day.isFreeDay
@@ -1521,7 +1561,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                     ? `${outings} outing${outings > 1 ? "s" : ""}`
                     : "At leisure";
           return (
-            <li key={day.dayNumber}>
+            <li key={day.dayNumber} className="w-36 shrink-0 snap-start">
               <button
                 type="button"
                 onClick={() => { setDayFocus(day.dayNumber); setSheet("days"); }}
@@ -1579,31 +1619,29 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
   const open = sheet ? sheetBody[sheet] : null;
 
   return (
-    <div className="flex flex-col gap-8 pb-24 lg:pb-0">
+    <div className="flex flex-col gap-10">
       {overview}
-      <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-10">
-        {/* The trip as it looks: the journey on the map and the days, held in view while the left side changes it. */}
-        <div className="flex flex-col gap-5 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1">
+      {summaryBar}
+      {/* The route and the journey on the map, side by side and scrolling with the page. One column on a phone. */}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-stretch">
+        {routePart}
+        <div className="flex min-w-0 flex-col lg:[&>figure]:min-h-[360px] lg:[&>figure]:flex-1">
           <JourneyMap quote={quote} request={request} />
-          {daysPreview}
-        </div>
-        {/* What the traveller changes: the route first, the biggest lever on price and travel time, then the
-            nights, then everything else behind a tile. */}
-        <div className="flex flex-col gap-10 lg:col-start-1 lg:row-start-1">
-          {routePart}
-          {nightsStrip}
-          {fineTune}
-          {sendPart}
-          {backPart}
         </div>
       </div>
+      {/* The days beside everything else that shapes the trip, which stays one tap away until wanted. */}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:items-start">
+        {daysPreview}
+        {fineTune}
+      </div>
+      {sendPart}
+      {backPart}
       {open && sheet && (
         <Sheet title={open.title} subtitle={open.subtitle} size={open.size} aside={sheetPrice} onClose={() => setSheet(null)} testId={`sheet-${sheet}`}>
           {open.body}
         </Sheet>
       )}
       {modalPart}
-      {mobileBar}
     </div>
   );
 }
