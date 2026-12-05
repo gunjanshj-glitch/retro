@@ -907,6 +907,21 @@
     "hours": 4,
     "pricePerPersonInr": 300
    }
+  },
+  "kataragama": {
+   "hub": "yale",
+   "tourMatch": null,
+   "outing": {
+    "title": "Kataragama Temple Complex (evening puja)",
+    "hours": 3,
+    "pricePerPersonInr": 325
+   },
+   "note": "Kataragama is about 20 km from the Yala safari lodges, so it is an evening visit from your Yala hotel, not a night of its own"
+  },
+  "waskaduwa": {
+   "hub": "bentota",
+   "tourMatch": null,
+   "note": "Waskaduwa is a beach strip on the coast road between Bentota and Colombo (about 35 km from each), so it is a stop on that drive, not a night of its own"
   }
  }
 }

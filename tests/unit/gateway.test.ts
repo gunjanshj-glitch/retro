@@ -5,7 +5,7 @@ import { CoreBundle, type DestinationBundle, type Route, type VisaRule } from "@
 import { generateQuotation, STYLE_FOR_TRAVELLER } from "@retro/core/atlas/engine";
 import { QuoteRequest } from "@retro/core/atlas/engine/types";
 import { allocateNights } from "@retro/core/atlas/engine/itinerary";
-import { excursionOf } from "@retro/core/atlas/engine/dmc";
+import { excursionOf, excursionPlaceIds } from "@retro/core/atlas/engine/dmc";
 import type { LiveRate } from "@retro/core/atlas/engine/pricing";
 import {
   airportAlternatives,
@@ -357,7 +357,8 @@ describe("every airport in the catalogue that has both an airport city and a sat
   };
   const pairs: [string, string, string][] = [];
   for (const [iata, ids] of byAirport) {
-    const city = ids.find((id) => !isSatellite(core, id) && !wholeCountry(id));
+    // A day-visit place (dmc excursionPlaces) is never a stay, so it cannot be the airport city of a plan.
+    const city = ids.find((id) => !isSatellite(core, id) && !wholeCountry(id) && !excursionPlaceIds().includes(id));
     // A place and the region that contains it are the same trip, which the selection filter already merges.
     const nested = (a: string, b: string) =>
       core.places.find((p) => p.id === a)?.parentPlaceId === b || core.places.find((p) => p.id === b)?.parentPlaceId === a;
