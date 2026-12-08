@@ -51,20 +51,32 @@ FLI_TOKEN=dev uvicorn app:app --port 8099
 curl -H "Authorization: Bearer dev" "localhost:8099/search?origin=MAA&destination=KUL&outbound=2027-02-25"
 ```
 
-## Deploy
+## Deploy (free options)
 
-Any container host works; keep **one instance and one worker process** (pacing and the breaker are
-in-memory, and Google throttles per IP, so scaling out makes it louder, not faster).
+Any host that runs a Dockerfile works (`PORT` is honoured). Keep **one instance and one worker process**:
+pacing and the breaker are in-memory, and Google throttles per IP, so scaling out makes it louder, not faster.
+Set `FLI_TOKEN` (`openssl rand -hex 32`) on the host, then in `workers/api`:
 
 ```bash
-# Fly.io example
-fly launch --no-deploy --name atlas-flights-fli
-fly secrets set FLI_TOKEN=$(openssl rand -hex 32)
-fly deploy
-# then, in workers/api:
-npx wrangler secret put FLI_URL     # https://atlas-flights-fli.fly.dev
+npx wrangler secret put FLI_URL     # https://<your-service-host>
 npx wrangler secret put FLI_TOKEN   # the same token
 ```
+
+Free tiers change often; the notes below are from each provider's docs or reports as of December 2026, so
+check the signup page before relying on one. The question that matters is **what happens when the service is
+idle**, because the Worker waits 12 seconds for an answer.
+
+| Host | Idle behaviour | Fits the 12 s wait? | Watch out for |
+| --- | --- | --- | --- |
+| [Koyeb](https://www.koyeb.com/docs/run-and-scale/scale-to-zero) free instance | sleeps after 1 h idle; wakes in 1 to 5 s | **Yes** | One free service, 512 MB. Secondary sources say a card hold is now required; verify. |
+| [Render](https://render.com/docs/free) free web service | sleeps after 15 min idle; wakes in about 1 min | No: the first search after idle falls back to SerpApi | 750 free hours a month; may restart at any time. |
+| [Google Cloud Run](https://cloud.google.com/run/pricing) | scales to zero; cold start of a few seconds | Yes | Free allowance (2 M requests a month) is tied to a billing account, so it needs a card. Stay inside the allowance and it costs nothing. |
+| [Oracle Always Free](https://docs.oracle.com/iaas/Content/FreeTier/resourceref.htm) VM | always on | Yes | Idle instances may be reclaimed; reports of capacity errors and reduced limits. Most setup work. |
+| A machine you already run, behind a free Cloudflare Tunnel | always on | Yes | You keep it running. A home or office IP may be throttled less than a data-centre one (untested). |
+
+On a host that sleeps, the Worker handles the cold start: a timeout or error marks the service down for two
+minutes and sends a wake-up ping to `/health`, so one search per wake-up goes to SerpApi and the next
+window finds the service awake.
 
 ## Known limits
 

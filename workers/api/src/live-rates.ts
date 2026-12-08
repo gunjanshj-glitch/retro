@@ -215,9 +215,11 @@ function fliDailyLimit(env: Env): number {
 
 /**
  * After the fli service errors or times out it is not asked again for this long, so a service that is down
- * or a Google block costs one slow request rather than one per visitor. The service has its own breaker too.
+ * costs one slow request per window rather than one per visitor. Kept short on purpose: free hosts put an idle
+ * service to sleep and wake it on the first request (seconds on some, about a minute on others), which looks
+ * exactly like an outage once. The same failure sends a wake-up ping (below), so the next window finds it awake.
  */
-const FLI_DOWN_SECONDS = 10 * 60;
+const FLI_DOWN_SECONDS = 2 * 60;
 const FLI_DOWN_KEY = "fli:down";
 const FLI_TIMEOUT_MS = 12_000;
 
@@ -227,6 +229,16 @@ async function fliMarkedDown(env: Env): Promise<boolean> {
     return (await env.RATE_CACHE.get(FLI_DOWN_KEY)) != null;
   } catch {
     return false;
+  }
+}
+
+/** Wakes a sleeping service without waiting on it: a request that outlives the search it was sent for still wakes the host. */
+async function wakeFli(env: Env): Promise<void> {
+  if (!env.FLI_URL) return;
+  try {
+    await fetch(new URL("/health", env.FLI_URL).toString(), { signal: AbortSignal.timeout(90_000) });
+  } catch {
+    /* best effort */
   }
 }
 
@@ -705,6 +717,7 @@ export async function handleLiveRates(
         if (error instanceof FliDownError) {
           console.warn(`fli service unavailable (${error.message}); using SerpApi for the next ${FLI_DOWN_SECONDS / 60} minutes.`);
           ctx.waitUntil(markFliDown(env));
+          ctx.waitUntil(wakeFli(env));
         }
         /* fall through to SerpApi */
       }

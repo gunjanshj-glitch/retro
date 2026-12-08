@@ -602,18 +602,22 @@ describe("live airfare from Google Flights", () => {
       expect(Object.fromEntries(seen[0].params)).toMatchObject({ origin: "CCU", destination: "BKK", cabin: "economy", adults: "1" });
     });
 
-    it("falls back to SerpApi when fli errors, and leaves fli alone for a while", async () => {
+    it("falls back to SerpApi when fli errors, wakes it, and leaves it alone for a while", async () => {
       const hosts: string[] = [];
+      const paths: string[] = [];
       vi.stubGlobal("fetch", vi.fn(async (url: string) => {
         const host = new URL(url).hostname;
         hosts.push(host);
+        paths.push(new URL(url).pathname);
         return host === "fli.example.com" ? new Response("boom", { status: 502 }) : new Response(JSON.stringify(offers), { status: 200 });
       }));
       const { kv, store } = fakeKv();
       const e = cfg({ RATE_CACHE: kv });
       const rate = await rateOf(await call(economy(), e));
       expect(rate).toMatchObject({ inr: 26000, provider: "google-flights", via: "serpapi" });
-      expect(hosts).toEqual(["fli.example.com", "serpapi.com"]);
+      // The failed search, a wake-up ping for a host that may have been asleep, then SerpApi.
+      expect(hosts).toEqual(["fli.example.com", "fli.example.com", "serpapi.com"]);
+      expect(paths.slice(0, 2)).toEqual(["/search", "/health"]);
       expect(store.has("fli:down")).toBe(true);
       // Another route: fli is marked down, so it is not asked again.
       hosts.length = 0;
