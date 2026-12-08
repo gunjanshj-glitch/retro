@@ -1,0 +1,5 @@
+# Pinned: app.py uses SearchFlights._fetch_flights (one Google request per search), which is private API.
+# Bump deliberately and run `pytest` first; tests/test_app.py has a contract test for it.
+flights==0.11.1
+fastapi==0.115.6
+uvicorn==0.34.0

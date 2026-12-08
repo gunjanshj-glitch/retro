@@ -22,6 +22,8 @@ export type LiveRate = {
   fetchedAt: string;
   /** `google-flights` is exact for the traveller's dates and cabin; `travelpayouts` is a cached monthly minimum. */
   provider?: "google-flights" | "travelpayouts";
+  /** Google Flights fares only: which source read it. `fli` is the free Python service, `serpapi` the billed API. */
+  via?: "fli" | "serpapi";
   /** Whether the cheapest fare is on low-cost airlines, so the quote can name it truthfully. */
   lowCost?: boolean;
   /** Google Flights only: the airport the cheapest fare lands at, which matters when a metro's airports were searched together. */
@@ -204,6 +206,84 @@ export function cheapestOffer(offers: SerpOffer[]): { price: number; lowCost: bo
   return { price: best.price!, lowCost, ...(airport && /^[A-Z]{3}$/.test(airport) ? { airport } : {}) };
 }
 
+/** Google Flights searches the `fli` service may be asked per day, across all visitors. `FLI_DAILY_LIMIT` overrides it. */
+const DEFAULT_FLI_DAILY_LIMIT = 3000;
+function fliDailyLimit(env: Env): number {
+  const n = Number(env.FLI_DAILY_LIMIT);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : DEFAULT_FLI_DAILY_LIMIT;
+}
+
+/**
+ * After the fli service errors or times out it is not asked again for this long, so a service that is down
+ * or a Google block costs one slow request rather than one per visitor. The service has its own breaker too.
+ */
+const FLI_DOWN_SECONDS = 10 * 60;
+const FLI_DOWN_KEY = "fli:down";
+const FLI_TIMEOUT_MS = 12_000;
+
+async function fliMarkedDown(env: Env): Promise<boolean> {
+  if (!env.RATE_CACHE) return false;
+  try {
+    return (await env.RATE_CACHE.get(FLI_DOWN_KEY)) != null;
+  } catch {
+    return false;
+  }
+}
+
+async function markFliDown(env: Env): Promise<void> {
+  if (!env.RATE_CACHE) return;
+  try {
+    await env.RATE_CACHE.put(FLI_DOWN_KEY, new Date().toISOString(), { expirationTtl: FLI_DOWN_SECONDS });
+  } catch {
+    /* best effort */
+  }
+}
+
+/** Thrown when the fli service is unreachable or erroring (not when it merely has no flights), so the caller can mark it down. */
+export class FliDownError extends Error {}
+
+/**
+ * The same fare, for one adult in Economy, from the free `fli` service (services/flights-fli). It answers in
+ * SerpApi's shape, so the offers go through the same code. Economy, round trip or one way, only: for business
+ * and premium cabins this source returned wrong or missing prices in testing, so those never come here.
+ * Returns null when the service has nothing to say; throws FliDownError when it could not be reached.
+ */
+async function fetchFliFlight(
+  env: Env,
+  origin: string,
+  destination: string,
+  outbound: string,
+  inbound: string,
+  carrier: "LCC" | "FSC",
+  fareKey: string,
+): Promise<LiveRate | null> {
+  if (!env.FLI_URL || !env.FLI_TOKEN) return null;
+  const url = new URL("/search", env.FLI_URL);
+  url.searchParams.set("origin", origin);
+  url.searchParams.set("destination", destination);
+  url.searchParams.set("outbound", outbound);
+  url.searchParams.set("inbound", inbound);
+  url.searchParams.set("cabin", "economy");
+  url.searchParams.set("adults", "1");
+
+  let res: Response;
+  try {
+    res = await fetch(url.toString(), {
+      headers: { Authorization: `Bearer ${env.FLI_TOKEN}` },
+      signal: AbortSignal.timeout(FLI_TIMEOUT_MS),
+    });
+  } catch (error) {
+    throw new FliDownError(error instanceof Error ? error.message : "request failed");
+  }
+  // 400, 404 and 422 are answers about this search (not priceable here, no flights, unknown airport).
+  if (res.status === 400 || res.status === 404 || res.status === 422) return null;
+  if (!res.ok) throw new FliDownError(`HTTP ${res.status}`);
+
+  const body = (await res.json().catch(() => null)) as { offers?: SerpOffer[] } | null;
+  if (!body?.offers?.length) return null;
+  return googleFlightRate(body.offers, origin, destination, carrier, fareKey, "fli");
+}
+
 /**
  * The fare Google Flights shows for this route on these dates, via SerpApi.
  * One adult is searched: `price` is the total for everyone searched, and the
@@ -267,6 +347,18 @@ async function fetchGoogleFlight(
   }
 
   const all = [...(body.best_flights ?? []), ...(body.other_flights ?? [])];
+  return googleFlightRate(all, origin, destination, carrier, fareKey, "serpapi");
+}
+
+/** A Google Flights fare from a list of SerpApi-shaped offers, whichever source listed them. */
+function googleFlightRate(
+  all: SerpOffer[],
+  origin: string,
+  destination: string,
+  carrier: "LCC" | "FSC",
+  fareKey: string,
+  via: "fli" | "serpapi",
+): LiveRate | null {
   const cheapest = cheapestOffer(all);
   if (cheapest == null) return null;
   const offers = fareKey.startsWith("port-") ? flightOffers(all) : [];
@@ -277,6 +369,7 @@ async function fetchGoogleFlight(
     inr: cheapest.price,
     fetchedAt: new Date().toISOString(),
     provider: "google-flights",
+    via,
     lowCost: cheapest.lowCost,
     // Only an airport that was asked for: a stray code from upstream is not shown as the landing airport.
     ...(cheapest.airport && destination.split(",").includes(cheapest.airport) ? { airportIata: cheapest.airport } : {}),
@@ -591,12 +684,31 @@ export async function handleLiveRates(
     if (await limitByIp(request, env, "live-rates", 90, 600)) return none();
   }
 
-  // Google Flights (SerpApi) is the primary fare: the traveller's own dates and cabin. The Travelpayouts
+  // Google Flights is the primary fare: the traveller's own dates and cabin, from the free fli service for Economy
+  // and from SerpApi for everything else and whenever fli cannot answer. The Travelpayouts
   // monthly minimum answers only when SerpApi is exhausted (out of searches, or over the daily budget below)
   // or lists nothing for the trip.
   const flightFare = async (): Promise<LiveRate | null> => {
     if (!wantsFlight) return null;
     const key = fareKey || destinationIata;
+    // Economy round trips try the free fli service first. Business, premium and open-jaw tickets skip it:
+    // it is not reliable for them (wrong or missing prices in testing), and SerpApi is.
+    if (
+      wantsExact && cabin === "Economy" && !returnFrom && env.FLI_URL && env.FLI_TOKEN &&
+      !(await fliMarkedDown(env)) &&
+      !(await overLimit(env, "fli-daily", "all", fliDailyLimit(env), 86_400))
+    ) {
+      try {
+        const free = await fetchFliFlight(env, origin, destinationIata, outbound, inbound, carrier, key);
+        if (free) return free;
+      } catch (error) {
+        if (error instanceof FliDownError) {
+          console.warn(`fli service unavailable (${error.message}); using SerpApi for the next ${FLI_DOWN_SECONDS / 60} minutes.`);
+          ctx.waitUntil(markFliDown(env));
+        }
+        /* fall through to SerpApi */
+      }
+    }
     // Every uncached Google Flights search is billed. The per-IP limit stops one visitor; this stops the
     // total, so rotating addresses cannot drain the quota. Over budget, the monthly fare answers instead.
     if (
@@ -636,7 +748,7 @@ export async function handleLiveRates(
     .filter((r): r is LiveRate => r != null);
 
   // Remember "nothing" only when an upstream was actually asked; with no keys configured it would just burn KV writes.
-  if (rates.length || env.SERP_API || env.TRAVELPAYOUTS_TOKEN || env.LITEAPI_KEY) ctx.waitUntil(toCache(env, cacheKey, rates));
+  if (rates.length || env.SERP_API || env.FLI_URL || env.TRAVELPAYOUTS_TOKEN || env.LITEAPI_KEY) ctx.waitUntil(toCache(env, cacheKey, rates));
 
   return respond(rates, false);
 }

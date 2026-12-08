@@ -73,6 +73,11 @@ cd workers/api
 npx wrangler secret put SERP_API            # Google Flights fares via SerpApi
 # Optional: cap billed Google Flights searches per day across all visitors (default 300).
 # Over the cap the Worker serves the monthly fare instead. Set it in [vars] as SERP_DAILY_LIMIT.
+# Optional, free Economy fares: the fli service (services/flights-fli, deploy it first; see its README).
+# Economy round trips ask it first; business, premium economy and open-jaw tickets always go to SerpApi.
+npx wrangler secret put FLI_URL             # e.g. https://atlas-flights-fli.fly.dev
+npx wrangler secret put FLI_TOKEN           # must equal the service's FLI_TOKEN
+# Optional cap on fli searches per day (default 3000), in [vars] as FLI_DAILY_LIMIT.
 npx wrangler secret put TRAVELPAYOUTS_TOKEN
 npx wrangler secret put LITEAPI_KEY
 ```

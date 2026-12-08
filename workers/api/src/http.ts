@@ -15,6 +15,12 @@ export type Env = {
   SERP_API?: string;
   /** Cap on billed Google Flights searches per day, across all visitors. Defaults to 300. */
   SERP_DAILY_LIMIT?: string;
+  /** Base URL of the fli service (services/flights-fli): free Google Flights fares for Economy. Optional; with FLI_TOKEN. */
+  FLI_URL?: string;
+  /** Bearer token the fli service expects. */
+  FLI_TOKEN?: string;
+  /** Cap on fli searches per day, across all visitors. Defaults to 3000. */
+  FLI_DAILY_LIMIT?: string;
   /** Travelpayouts Aviasales Data API token. Optional. */
   TRAVELPAYOUTS_TOKEN?: string;
   /** LiteAPI sandbox or production key. Optional. */

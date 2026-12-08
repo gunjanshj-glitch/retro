@@ -565,4 +565,111 @@ describe("live airfare from Google Flights", () => {
     const maxAge = Number(/max-age=(\d+)/.exec(res.headers.get("Cache-Control") ?? "")?.[1]);
     expect(maxAge).toBeLessThanOrEqual(600);
   });
+  describe("fli first for Economy, SerpApi for everything else", () => {
+    const economy = (extra: Record<string, string> = {}) => query({ cabin: "Economy", ...extra });
+    const fliOffers = { offers: [{ price: 21000, flights: [{ flight_number: "6E 1089", airline: "IndiGo", arrival_airport: { id: "BKK", time: "2027-01-20 19:00" } }] }] };
+    const cfg = (over: Partial<Env> = {}) => env({ FLI_URL: "https://fli.example.com", FLI_TOKEN: "tok", SERP_API: "key", ...over });
+    const fakeKv = () => {
+      const store = new Map<string, string>();
+      const kv = {
+        async get(key: string, type?: string) {
+          const v = store.get(key);
+          return v == null ? null : type === "json" ? JSON.parse(v) : v;
+        },
+        async put(key: string, value: string) {
+          store.set(key, value);
+        },
+      };
+      return { kv: kv as unknown as KVNamespace, store };
+    };
+    const call = (q: URLSearchParams, e: Env) => worker.fetch(new Request(`https://example.com/api/live-rates?${q}`), e, ctx);
+    const rateOf = async (res: Response) =>
+      ((await res.json()) as { rates: { inr: number; provider: string; via?: string; lowCost?: boolean }[] }).rates[0];
+
+    afterEach(() => vi.unstubAllGlobals());
+
+    it("answers an Economy round trip from fli, with the token, and never bills SerpApi", async () => {
+      const seen: { host: string; auth: string | null; params: URLSearchParams }[] = [];
+      vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+        const u = new URL(url);
+        seen.push({ host: u.hostname, auth: new Headers(init?.headers).get("Authorization"), params: u.searchParams });
+        return new Response(JSON.stringify(fliOffers), { status: 200 });
+      }));
+      const rate = await rateOf(await call(economy(), cfg()));
+      expect(rate).toMatchObject({ inr: 21000, provider: "google-flights", via: "fli", lowCost: true });
+      expect(seen.map((s) => s.host)).toEqual(["fli.example.com"]);
+      expect(seen[0].auth).toBe("Bearer tok");
+      expect(Object.fromEntries(seen[0].params)).toMatchObject({ origin: "CCU", destination: "BKK", cabin: "economy", adults: "1" });
+    });
+
+    it("falls back to SerpApi when fli errors, and leaves fli alone for a while", async () => {
+      const hosts: string[] = [];
+      vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+        const host = new URL(url).hostname;
+        hosts.push(host);
+        return host === "fli.example.com" ? new Response("boom", { status: 502 }) : new Response(JSON.stringify(offers), { status: 200 });
+      }));
+      const { kv, store } = fakeKv();
+      const e = cfg({ RATE_CACHE: kv });
+      const rate = await rateOf(await call(economy(), e));
+      expect(rate).toMatchObject({ inr: 26000, provider: "google-flights", via: "serpapi" });
+      expect(hosts).toEqual(["fli.example.com", "serpapi.com"]);
+      expect(store.has("fli:down")).toBe(true);
+      // Another route: fli is marked down, so it is not asked again.
+      hosts.length = 0;
+      await call(economy({ destinationIata: "SIN", fareKey: "south-east-asia-singapore" }), e);
+      expect(hosts).toEqual(["serpapi.com"]);
+    });
+
+    it("falls back to SerpApi when fli cannot be reached at all", async () => {
+      vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+        if (new URL(url).hostname === "fli.example.com") throw new TypeError("fetch failed");
+        return new Response(JSON.stringify(offers), { status: 200 });
+      }));
+      expect(await rateOf(await call(economy(), cfg()))).toMatchObject({ via: "serpapi" });
+    });
+
+    it("asks SerpApi when fli has no flights, without marking fli down", async () => {
+      const hosts: string[] = [];
+      vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+        const host = new URL(url).hostname;
+        hosts.push(host);
+        return host === "fli.example.com" ? new Response("no priced flights", { status: 404 }) : new Response(JSON.stringify(offers), { status: 200 });
+      }));
+      const { kv, store } = fakeKv();
+      expect(await rateOf(await call(economy(), cfg({ RATE_CACHE: kv })))).toMatchObject({ via: "serpapi" });
+      expect(hosts).toEqual(["fli.example.com", "serpapi.com"]);
+      expect(store.has("fli:down")).toBe(false);
+    });
+
+    it.each(["Business", "Premium Economy"])("never sends a %s search to fli", async (cabin) => {
+      const hosts: string[] = [];
+      vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+        hosts.push(new URL(url).hostname);
+        return new Response(JSON.stringify(offers), { status: 200 });
+      }));
+      expect(await rateOf(await call(query({ cabin }), cfg()))).toMatchObject({ inr: 26000, via: "serpapi" });
+      expect(hosts).toEqual(["serpapi.com"]);
+    });
+
+    it("sends an open-jaw (multi-city) search to SerpApi only", async () => {
+      const hosts: string[] = [];
+      vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+        hosts.push(new URL(url).hostname);
+        return new Response(JSON.stringify(offers), { status: 200 });
+      }));
+      await call(economy({ returnFrom: "SIN" }), cfg());
+      expect(hosts).toEqual(["serpapi.com"]);
+    });
+
+    it("behaves exactly as before when fli is not configured", async () => {
+      const hosts: string[] = [];
+      vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+        hosts.push(new URL(url).hostname);
+        return new Response(JSON.stringify(offers), { status: 200 });
+      }));
+      await call(economy(), env({ SERP_API: "key" }));
+      expect(hosts).toEqual(["serpapi.com"]);
+    });
+  });
 });
