@@ -104,6 +104,12 @@ describe("Cairo and Alexandria quote", () => {
     expect(q.days).toHaveLength(5);
   });
 
+  it("uses the fastest road or rail time, about 5 hours there and back, and leaves at least 4 hours on site", () => {
+    const day = q.days.find((d) => d.dayTrip?.tripPlaceId === "alexandria")!;
+    expect(day.dayTrip!.roundTripMinutes).toBeLessThanOrEqual(300);
+    expect(day.budgetHours).toBeGreaterThanOrEqual(4);
+  });
+
   it("bills no Alexandria hotel but does bill the road to it", () => {
     const hotels = q.lineItems.filter((l) => l.component === "hotel");
     expect(hotels.every((l) => !/alexandria/i.test(l.label))).toBe(true);

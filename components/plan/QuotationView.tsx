@@ -1405,6 +1405,29 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
         />
       </ul>
 
+      {/* Hotel or day trip: shown on the page itself, only for stops near enough to another stop's hotel to choose. */}
+      {(quote.stayChoices ?? []).some((c) => c.canToggle || c.mode === "daytrip") && (
+        <ul className="mt-4 flex flex-col gap-2" aria-label="Hotel or day trip" data-testid="stay-choices">
+          {(quote.stayChoices ?? []).filter((c) => c.canToggle || c.mode === "daytrip").map((c) => {
+            const name = nameOf(c.placeId);
+            const trip = c.mode === "daytrip";
+            return (
+              <li key={c.placeId} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border-[1.5px] px-4 py-2.5 text-sm" style={{ borderColor: "var(--line)", background: "var(--card)" }} data-testid={`stay-choice-${c.placeId}`}>
+                <span className="min-w-0 flex-1">
+                  <span className="font-bold">{name}</span>{" "}
+                  <span style={{ color: "var(--muted)" }}>
+                    {trip ? `is a day trip from ${c.baseName}: you sleep in ${c.baseName}, no hotel in ${name}.` : `has its own hotel. It is close enough to ${c.baseName} to visit for the day instead.`}
+                  </span>
+                </span>
+                <button type="button" onClick={() => setStayMode(c.placeId, trip ? "overnight" : "daytrip")} className="rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold" style={{ borderColor: "var(--line-strong)" }}>
+                  {trip ? `Stay overnight in ${name}` : `Make it a day trip from ${c.baseName}`}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
       {notes.length > 0 && (
         <details className="group mt-4" data-testid="trip-notes">
           <summary

@@ -14,7 +14,7 @@ export const DAY_TRIP_MAX_ROUND_TRIP_MINUTES = 300;
 /** The most a traveller or admin may ask for by marking a stop "day trip". */
 export const DAY_TRIP_MAX_ROUND_TRIP_ASKED_MINUTES = 360;
 /** Hours on site below which a day trip is not worth the journey. */
-export const DAY_TRIP_MIN_ON_SITE_HOURS = 3;
+export const DAY_TRIP_MIN_ON_SITE_HOURS = 4;
 
 export type StayMode = "auto" | "overnight" | "daytrip";
 

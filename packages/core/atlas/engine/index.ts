@@ -820,7 +820,8 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   const dayTripPlans: DayTripPlan[] = [...dayTrips]
     .filter(([id, base]) => stayIds.has(base) && !stayIds.has(id))
     .map(([id, base]) => {
-      const hits = routeLookup.options(base, id, request.transportPreference, paxTotal).filter((h) => h.mode !== "flight");
+      // The fastest way by land: on a day trip the hours on the road are hours not spent there.
+      const hits = routeLookup.options(base, id, "fastest", paxTotal).filter((h) => h.mode !== "flight");
       const pinned = request.legModes[`daytrip:${id}`];
       const hop = (pinned && hits.find((h) => h.mode === pinned)) ?? hits[0] ?? null;
       const km = routeLookup.distanceKm(base, id);
