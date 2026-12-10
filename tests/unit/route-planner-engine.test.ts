@@ -26,8 +26,6 @@ function quote(ids: string[], nights: number, over: Partial<QuoteRequest> = {}) 
     excludedActivityCodes: [], excludedClusterIds: [], excludedLineKeys: [], lineOverrides: {}, marginPct: null,
     componentMarginPct: {}, customLines: [], sightseeingMode: "auto", addedActivityCodes: [], pinnedClusterIds: [],
     placeOrder: [], routeMode: "auto", nightOverrides: {}, clusterDays: {},
-    // Route planning is tested with a hotel at every stop; day trips are covered in day-trips.test.ts.
-    stayModes: Object.fromEntries(ids.map((id) => [id, "overnight"])),
     ...over,
   } as QuoteRequest;
   return generateQuotation(request, { core, routes, visaRules, bundles });

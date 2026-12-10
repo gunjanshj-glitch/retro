@@ -165,7 +165,7 @@ export function AdminQuoteEditor({ detail, onSent, onSummary, actionsRef }: Prop
     (placeIds: string[] | ((current: string[]) => string[])) => {
       // Same reset the planner does: a new destination list invalidates any
       // per-place night override and any pinned transport mode.
-      editRequest((r) => ({ ...r, placeIds: typeof placeIds === "function" ? placeIds(r.placeIds) : placeIds, nightOverrides: {}, stayModes: {}, legModes: {} }));
+      editRequest((r) => ({ ...r, placeIds: typeof placeIds === "function" ? placeIds(r.placeIds) : placeIds, nightOverrides: {}, legModes: {} }));
     },
     [editRequest],
   );

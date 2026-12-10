@@ -29,11 +29,9 @@ import type {
   QuoteRequest,
   QuoteWarning,
   LineItem,
-  StayChoice,
   StayIdea,
 } from "./types";
-import { isLeisureStop, planDays, type DayTripPlan, type GroupProfile } from "./dayplan";
-import { classifyDayTrips, fitDayTripNights, roundTripMinutes } from "./daytrips";
+import { planDays, type GroupProfile } from "./dayplan";
 import { applyLiveFx, type FxAdjustment, type FxRates } from "./fx";
 import { airfareCost, indiaGroundApplies, indiaRoadFirst, isDomesticTrip, priceQuotation, resolvePax, type LiveRate } from "./pricing";
 import { normaliseKey, formatDuration } from "./text";
@@ -505,74 +503,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   };
   // The route planner picks the order, and where the trip ends, by price, time or both. It only steers an
   // international trip with a flight to cost; a hand-set order or `routeMode: "classic"` bypasses it.
-  // --- day trips -------------------------------------------------------------
-  // A stop within reach of an overnight base is a day out from that base's hotel unless the traveller or the
-  // admin asked for a hotel there. The base (the arrival hub, the most important stop) always has a hotel.
-  const groundLeg = (a: string, b: string) => {
-    const km = routeLookup.distanceKm(a, b);
-    if (km == null) return null;
-    const hits = routeLookup.options(a, b, "fastest", paxTotal).filter((h) => h.mode !== "flight");
-    return { km: Math.round(km), oneWayMinutes: hits.length ? Math.min(...hits.map((h) => h.minutes)) : null };
-  };
-  const importance = (id: string) => {
-    const sm = summaries.get(id);
-    const hub = (airportDistanceKm(core, id) ?? Infinity) <= 60 ? 1000 : 0;
-    return hub + (sm?.clusterCount ?? 0) + (sm?.activityCount ?? 0) / 3 + (id === placeIds[0] ? 5 : 0);
-  };
-  const placeRow = (id: string) => core.places.find((p) => p.id === id);
-  // A selection that is (nearly) a published package keeps the hotels that package sells.
-  const selectionIsPublishedPackage = core.packages.some(
-    (pkg) => placeIds.length > 1 && placeIds.every((id) => pkg.placeIds.includes(id)) && placeIds.length >= pkg.placeIds.length * 0.8,
-  );
-  const decision = classifyDayTrips({
-    // A hand-set route is the admin's own plan: every stop in it keeps the hotel it was given.
-    placeIds: request.placeOrder.length || forcedPlan?.literal || selectionIsPublishedPackage ? [] : placeIds,
-    canBeDayTrip: (id) =>
-      !placeRow(id)?.island && !isHillPlace(core, id) && !isLeisureStop(bundles.get(id)) && !cruiseStays.cruises.some((c) => c.placeId === id),
-    stayModes: request.stayModes ?? {},
-    nightOverrides: request.nightOverrides,
-    points: placePoints,
-    priority: importance,
-    leg: groundLeg,
-    // Across a border, or where the agency sells the two as a hotel-to-hotel pair, both keep their hotel.
-    soldAsStayPair: (a, b) =>
-      placeRow(a)?.countryId !== placeRow(b)?.countryId ||
-      Boolean(intercityTransfer(a, b, paxTotal, "SIC") ?? intercityTransfer(b, a, paxTotal, "SIC")),
-  });
-  let dayTrips = decision.dayTrips;
-  const demotedDayTrips = new Map<string, string>();
-  let stayNightOverrides = request.nightOverrides;
-  if (dayTrips.size) {
-    for (let round = 0; round < 3 && dayTrips.size; round++) {
-      const bases = placeIds.filter((id) => !dayTrips.has(id));
-      const alloc = allocateNights(bases, nights, summaries, request.tripStyle, request.nightOverrides);
-      const fit = fitDayTripNights(bases, alloc, dayTrips, (b, p) => routeLookup.distanceKm(b, p) ?? 0);
-      dayTrips = fit.dayTrips;
-      for (const id of fit.demoted) demotedDayTrips.set(id, "there are not enough days at the hotel stop to spare one for it");
-      if (!fit.demoted.length) {
-        stayNightOverrides = {
-          ...request.nightOverrides,
-          ...Object.fromEntries(placeIds.map((id) => [id, dayTrips.has(id) ? 0 : (fit.nights.get(id) ?? 0)])),
-        };
-        break;
-      }
-    }
-  }
-  if (!dayTrips.size) stayNightOverrides = request.nightOverrides;
-  for (const [id, base] of dayTrips) {
-    warnings.push({
-      level: "info",
-      audience: "traveller",
-      message:
-        `${names.get(id) ?? id} is a day trip from ${names.get(base) ?? base}: you sleep in ${names.get(base) ?? base} and come back the same day, so there is no hotel in ${names.get(id) ?? id}. ` +
-        `Switch ${names.get(id) ?? id} to "stay overnight" if you want a hotel there.`,
-    });
-  }
-  for (const [id, why] of [...decision.blocked, ...demotedDayTrips]) {
-    warnings.push({ level: "warning", audience: "traveller", message: `${names.get(id) ?? id} stays overnight: ${why}.` });
-  }
-
-  const planNights = allocateNights(placeIds, nights, summaries, request.tripStyle, stayNightOverrides);
+  const planNights = allocateNights(placeIds, nights, summaries, request.tripStyle, request.nightOverrides);
   // At home the engine may add a night in the airport city; that is not a stop the traveller chose, so it is not
   // the planner's to move.
   const planStops = placeIds
@@ -588,7 +519,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     : null;
   const suggestedPlan = forcedPlan?.literal ? null : forcedPlan;
   const stayArgs = () => [
-    placeIds, nights, summaries, request.tripStyle, routeLookup, names, stayNightOverrides,
+    placeIds, nights, summaries, request.tripStyle, routeLookup, names, request.nightOverrides,
     portPoint ?? gateway, placePoints, bookendCore,
     port
       ? {
@@ -815,31 +746,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   const roadMinutes = (g: GatewayInfo | null) =>
     g?.distanceKm != null ? Math.max(45, Math.round(((g.distanceKm * 1.3) / 50) * 60)) : null;
 
-  const roadFirstForTrip = indiaGroundApplies(core, stays.map((s) => s.placeId)) ? indiaRoadFirst() : null;
-  const stayIds = new Set(stays.map((s) => s.placeId));
-  const dayTripPlans: DayTripPlan[] = [...dayTrips]
-    .filter(([id, base]) => stayIds.has(base) && !stayIds.has(id))
-    .map(([id, base]) => {
-      const hits = routeLookup.options(base, id, request.transportPreference, paxTotal).filter((h) => h.mode !== "flight");
-      const pinned = request.legModes[`daytrip:${id}`];
-      const hop = (pinned && hits.find((h) => h.mode === pinned)) ?? hits[0] ?? null;
-      const km = routeLookup.distanceKm(base, id);
-      const rt = hop ? hop.minutes * 2 : km != null ? roundTripMinutes({ km, oneWayMinutes: null }) : null;
-      const mode = hop?.mode ?? "private_vehicle";
-      return {
-        tripPlaceId: id,
-        tripPlaceName: names.get(id) ?? id,
-        baseId: base,
-        roundTripMinutes: rt,
-        distanceKm: km != null ? Math.round(km) : null,
-        mode,
-        priceInr: hop ? Math.round(hop.priceInr * 2) : 0,
-        ...(roadFirstForTrip && mode === "private_vehicle" ? { includedInVehicle: true } : {}),
-      };
-    });
-
   const plan = planDays({
-    dayTrips: dayTripPlans,
     clusterDays: clusterDaysAll,
     gateways:
       domesticGateways ??
@@ -864,7 +771,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     sightseeingMode: request.sightseeingMode,
     transportPreference: request.transportPreference,
     legModes: request.legModes,
-    roadFirst: roadFirstForTrip,
+    roadFirst: indiaGroundApplies(core, stays.map((s) => s.placeId)) ? indiaRoadFirst() : null,
     clusterBiasFor: (placeId) => clusterBias(firedByPlace.get(placeId) ?? []),
     priceLookup: (placeId, cluster) => {
       const outing = outingById.get(cluster.id);
@@ -883,26 +790,6 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       activityPrices.set(cluster.id, priced);
       return { code: priced.code, price: priced.price };
     },
-  });
-
-  for (const id of plan.unscheduledDayTrips) {
-    warnings.push({
-      level: "warning",
-      audience: "traveller",
-      message: `${names.get(id) ?? id} could not be fitted in as a day trip (no free day at the hotel stop). Add a night there or choose "stay overnight" for ${names.get(id) ?? id}.`,
-    });
-  }
-  const stayChoices: StayChoice[] = placeIds.map((id) => {
-    const el = decision.eligible.get(id);
-    const trip = dayTripPlans.some((t) => t.tripPlaceId === id);
-    const reason = decision.blocked.get(id) ?? demotedDayTrips.get(id);
-    return {
-      placeId: id,
-      mode: trip ? "daytrip" : "overnight",
-      canToggle: Boolean(el),
-      ...(el ? { baseId: el.baseId, baseName: names.get(el.baseId) ?? el.baseId, distanceKm: el.km } : {}),
-      ...(reason ? { reason } : {}),
-    };
   });
 
   // The leg cards show what the bill charges. Where the agency has its own transfer between two stops, or
@@ -1335,7 +1222,6 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     serviceBasis: basis,
     ...learningSummary(data.learned, request, lineItems, excludedLineItems),
     stays,
-    stayChoices,
     days: plan.days,
     lineItems,
     excludedLineItems,

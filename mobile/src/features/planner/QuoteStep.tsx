@@ -40,34 +40,6 @@ export function QuoteView({ quote, pending }: { quote: Quotation; pending: boole
         <Card key={i}><Text variant="small" color={w.level === "warning" ? c.danger : c.textDim}>{w.message}</Text></Card>
       ))}
 
-      {(quote.stayChoices ?? []).some((choice) => choice.canToggle || choice.mode === "daytrip") ? (
-        <View style={{ gap: space.sm }}>
-          <Text variant="heading">Hotel or day trip</Text>
-          {(quote.stayChoices ?? []).filter((choice) => choice.canToggle || choice.mode === "daytrip").map((choice) => {
-            const name = quote.days.find((d) => d.dayTrip?.tripPlaceId === choice.placeId)?.dayTrip?.tripPlaceName
-              ?? quote.stays.find((st) => st.placeId === choice.placeId)?.placeName ?? choice.placeId;
-            const isTrip = choice.mode === "daytrip";
-            return (
-              <Card key={choice.placeId}>
-                <Text style={{ fontWeight: "700" }}>{name}</Text>
-                <Text variant="small" dim>
-                  {isTrip
-                    ? `A day trip from ${choice.baseName}: you sleep in ${choice.baseName} and come back the same day.`
-                    : `Hotel in ${name}. It is close enough to ${choice.baseName} to visit for the day instead.`}
-                </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => patch({ stayModes: { ...(request.stayModes ?? {}), [choice.placeId]: isTrip ? "overnight" : "daytrip" }, nightOverrides: {} })}
-                  style={{ minHeight: 44, justifyContent: "center" }}
-                >
-                  <Text color={c.accent} style={{ fontWeight: "700" }}>{isTrip ? `Stay overnight in ${name}` : `Make it a day trip from ${choice.baseName}`}</Text>
-                </Pressable>
-              </Card>
-            );
-          })}
-        </View>
-      ) : null}
-
       <View style={{ gap: space.sm }}>
         <Text variant="heading">Where the money goes</Text>
         <Card>
@@ -93,7 +65,7 @@ export function QuoteView({ quote, pending }: { quote: Quotation; pending: boole
           return (
             <View key={day.dayNumber} style={{ borderWidth: 1, borderColor: c.border, borderRadius: radius.md, backgroundColor: c.surface }}>
               <Pressable accessibilityRole="button" accessibilityState={{ expanded: isOpen }} onPress={() => setOpen(isOpen ? null : day.dayNumber)} style={{ padding: space.md, minHeight: 56, justifyContent: "center" }}>
-                <Text style={{ fontWeight: "700" }}>Day {day.dayNumber} · {day.dayTrip ? `${day.dayTrip.tripPlaceName} (day trip from ${day.placeName})` : day.placeName}</Text>
+                <Text style={{ fontWeight: "700" }}>Day {day.dayNumber} · {day.placeName}</Text>
                 <Text variant="small" dim>{shortDate(day.date)}{day.isTransferDay ? " · travel day" : ""}{day.isFreeDay ? " · free day" : ""}</Text>
               </Pressable>
               {isOpen ? (
