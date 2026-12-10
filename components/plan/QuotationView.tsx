@@ -246,7 +246,10 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
     setSeenNames({ ...seenNames, ...Object.fromEntries(staleNames.map((s) => [s.placeId, s.placeName])) });
   }
   const nameOf = (placeId: string) =>
-    quote.stays.find((s) => s.placeId === placeId)?.placeName ?? seenNames[placeId] ?? placeId;
+    quote.stays.find((s) => s.placeId === placeId)?.placeName ??
+    quote.days.find((d) => d.dayTrip?.tripPlaceId === placeId)?.dayTrip?.tripPlaceName ??
+    seenNames[placeId] ??
+    placeId;
   const nightSliders = useMemo(() => {
     // A place visited twice (Bangkok, Pattaya, Bangkok) is still one slider, for all its nights.
     const byPlace = new Map<string, number>();
