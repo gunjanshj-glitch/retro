@@ -42,6 +42,7 @@
     "cf:deploy:web": "wrangler deploy --env=\"\"",
     "cf:deploy": "npm run cf:deploy:api && npm run cf:deploy:web",
     "fetch-place-photos": "tsx scripts/fetch-place-photos.ts",
+    "fill-missing-photos": "tsx scripts/fill-missing-photos.ts && npm run build-trip-photos && npm run build-place-photo-index",
     "fetch-activity-photos": "tsx scripts/fetch-activity-photos.ts && npm run build-trip-photos",
     "quote-lines": "tsx scripts/etl/quote-lines.ts",
     "import-dmc": "python3 -I scripts/dmc/import_rate_sheet.py"

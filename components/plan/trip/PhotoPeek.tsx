@@ -56,10 +56,10 @@ export function PhotoPeek({ photo, alt, size = 56 }: { photo: TripPhoto | null; 
           <img src={photo.src} alt={alt} referrerPolicy="no-referrer" className="block aspect-[4/3] w-full object-cover" />
           <span className="block px-3 py-2">
             <span className="block text-sm font-semibold" style={{ color: "var(--ink)" }}>
-              {photo.title}
+              {photo.fallback ? alt : photo.title}
             </span>
             <span className="block text-[10px] leading-snug" style={{ color: "var(--muted)" }}>
-              Photo: {photo.credit} · {photo.license} · Wikimedia Commons
+              Photo: {photo.credit} · {photo.license} · {photo.source ?? "Wikimedia Commons"}
             </span>
           </span>
         </span>

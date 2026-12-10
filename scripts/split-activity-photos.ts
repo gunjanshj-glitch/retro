@@ -20,7 +20,12 @@ for (const f of readdirSync(path.join(ATLAS, "destinations"))) {
   if (!id) continue;
   const out: Record<string, unknown> = {};
   if (photos[`place:${id}`]) out.place = photos[`place:${id}`];
-  for (const c of [...(bundle.clusters ?? []), ...tourClusters(id)]) if (photos[c.id]) out[c.id] = photos[c.id];
+  // An outing with no photo of its own shows its stop's, so no tile is ever empty once the stop has one.
+  const stop = photos[`place:${id}`] as Record<string, unknown> | undefined;
+  for (const c of [...(bundle.clusters ?? []), ...tourClusters(id)]) {
+    if (photos[c.id]) out[c.id] = photos[c.id];
+    else if (stop) out[c.id] = { ...stop, fallback: true };
+  }
   if (!Object.keys(out).length) continue;
   writeFileSync(path.join(OUT, `${id}.json`), JSON.stringify(out));
   files++;

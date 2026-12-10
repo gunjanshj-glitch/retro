@@ -9,6 +9,7 @@
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import photos from "../content/place-photos.json";
+import activity from "../content/activity-photos.json";
 
 type Entry = { src: string; credit?: string; license?: string };
 
@@ -22,6 +23,16 @@ for (const [key, entry] of Object.entries(photos as Record<string, Entry>)) {
   if (!existsSync(path.join(ROOT, "public", entry.src))) continue;
   out[id] = { s: entry.src, c: [entry.credit, entry.license].filter(Boolean).join(" · ") };
 }
+
+// Stops with no self-hosted photo use their hot-linked one (Wikipedia, Commons or Openverse), with its credit.
+let linked = 0;
+for (const [key, p] of Object.entries(activity.photos as Record<string, { src: string; credit: string; license: string } | null>)) {
+  const id = key.startsWith("place:") ? key.slice(6) : null;
+  if (!id || !p || out[id]) continue;
+  out[id] = { s: p.src, c: [p.credit, p.license].filter(Boolean).join(" · ") };
+  linked++;
+}
+console.log(`place-photos: ${linked} stops use a hot-linked photo`);
 
 mkdirSync(path.join(ROOT, "public", "atlas"), { recursive: true });
 writeFileSync(path.join(ROOT, "public", "atlas", "place-photos.json"), JSON.stringify(out));

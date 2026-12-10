@@ -7,7 +7,16 @@
  */
 import { useEffect, useState } from "react";
 
-export type TripPhoto = { src: string; title: string; credit: string; license: string };
+export type TripPhoto = {
+  src: string;
+  title: string;
+  credit: string;
+  license: string;
+  /** Where the photo came from; photos from the first Wikipedia-only run have none and are Wikimedia Commons. */
+  source?: string;
+  /** True when this is the stop's photo standing in for an outing that has none of its own. */
+  fallback?: boolean;
+};
 type PlacePhotos = Record<string, TripPhoto>;
 
 const cache = new Map<string, Promise<PlacePhotos>>();
