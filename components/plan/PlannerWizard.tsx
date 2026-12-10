@@ -67,6 +67,7 @@ function defaultRequest(): QuoteRequest {
     pinnedClusterIds: [],
     placeOrder: [], routeMode: "auto",
     nightOverrides: {},
+    stayModes: {},
     clusterDays: {},
     customOutings: [],
     useLearning: true,
@@ -126,6 +127,7 @@ export function PlannerWizard() {
       ...r,
       placeIds: typeof placeIds === "function" ? placeIds(r.placeIds) : placeIds,
       nightOverrides: {},
+      stayModes: {},
       legModes: {},
     }));
   }, []);

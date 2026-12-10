@@ -32,6 +32,8 @@ function quote(overrides: Partial<QuoteRequest> & Pick<QuoteRequest, "placeIds" 
     startDate: "2027-01-15", adults: 2, childAges: [], travellerType: "couple", tripStyle: STYLE_FOR_TRAVELLER.couple,
     nationality: "IND", departureCity: "DEL", hotelStar: "4 Star", hotelZone: "Central", carrier: "FSC", cabin: "Economy",
     mealPlan: "breakfast", food: "no-preference", pace: "balanced", includeVisa: true, includeInsurance: true, includeFlight: true,
+    // These tests price a hotel at each stop; day trips are covered in day-trips.test.ts.
+    stayModes: Object.fromEntries(overrides.placeIds.map((id) => [id, "overnight"])),
     ...overrides,
   });
   return generateQuotation(req, { core, routes, visaRules, bundles: bundlesFor(req.placeIds) });

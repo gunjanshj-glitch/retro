@@ -6,6 +6,7 @@
  * Geographical clusters are then packed into that budget best-first, so a day
  * is filled as fully as it can be without breaching the rest requirement.
  */
+import { DAY_TRIP_MIN_ON_SITE_HOURS } from "./daytrips";
 import type { Cluster, DestinationBundle, PurposeActivity, TransportMode, TripStyle } from "../schema";
 import policy from "../../../../content/quote-policy.json";
 import type { AirportLink, PlaceStay, PlannedActivity, PlannedDay, SightseeingOption, TransferLeg, TransportPreference } from "./types";
@@ -167,7 +168,22 @@ function addDays(iso: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** A stop with no hotel of its own, visited as a day out from the hotel at `baseId`. */
+export type DayTripPlan = {
+  tripPlaceId: string;
+  tripPlaceName: string;
+  baseId: string;
+  roundTripMinutes: number | null;
+  distanceKm: number | null;
+  mode: TransportMode;
+  /** Per person, there and back. */
+  priceInr: number;
+  includedInVehicle?: boolean;
+};
+
 export type DayPlanInput = {
+  /** Stops visited as day trips from a base stay; each takes one full day of that base's stay. */
+  dayTrips?: DayTripPlan[];
   stays: PlaceStay[];
   startDate: string;
   style: TripStyle;
@@ -282,6 +298,8 @@ export type DayPlanResult = {
    * different destination, or one the daily sightseeing cap left no room on.
    */
   unplacedDayChoices: { clusterId: string; title: string; day: number; reason: "wrong-place" | "no-room" }[];
+  /** Day trips the base stay had no free day for. */
+  unscheduledDayTrips: string[];
 };
 
 export type TransitOverflow = {
@@ -325,21 +343,17 @@ export function planDays(input: DayPlanInput): DayPlanResult {
   const eveningsAt = new Map<string, number>();
   /** Leisure days already given at each beach or island stop. */
   const leisureDaysAt = new Map<string, number>();
+  /** Day trips already given a day. */
+  const scheduledTrips = new Set<string>();
 
-  for (let stayIndex = 0; stayIndex < stays.length; stayIndex++) {
-    const stay = stays[stayIndex];
-    const bundle = bundles.get(stay.placeId);
-    const isFirst = stayIndex === 0;
-    const isLast = stayIndex === stays.length - 1;
-
-    // Rank once per place, then consume the queue across that place's days so a
-    // cluster is never repeated. Places with no clusters of their own fall back
-    // to their priced activities so the days are neither empty nor free.
-    let state = planned.get(stay.placeId);
+  /** The ranked outing queue of a place, built once and shared by every visit and day trip to it. */
+  const ensureState = (placeId: string) => {
+    const bundle = bundles.get(placeId);
+    let state = planned.get(placeId);
     if (!state) {
       const available = bundle?.clusters.length
         ? bundle.clusters
-        : syntheticClusters(bundle, stay.placeId);
+        : syntheticClusters(bundle, placeId);
       // Switched-off outings are still planned, so they hold their slot and the
       // traveller can tick them again; they are split out of the billed list
       // once the day is packed.
@@ -356,7 +370,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         manual ? seasonal.filter((c) => pinnedClusterIds.has(c.id)) : seasonal.filter((c) => !splurge(c)),
         bundle?.purposeActivities ?? [],
         style,
-        clusterBiasFor?.(stay.placeId) ?? [],
+        clusterBiasFor?.(placeId) ?? [],
       );
 
       // Anything the traveller explicitly asked for jumps the queue, so it is
@@ -370,9 +384,21 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         );
       }
       state = { available: seasonal, queue, notChosen }; // out of season is not on offer at all
-      planned.set(stay.placeId, state);
+      planned.set(placeId, state);
     }
-    const { available, queue, notChosen } = state;
+    return state;
+  };
+
+  for (let stayIndex = 0; stayIndex < stays.length; stayIndex++) {
+    const stay = stays[stayIndex];
+    const bundle = bundles.get(stay.placeId);
+    const isFirst = stayIndex === 0;
+    const isLast = stayIndex === stays.length - 1;
+
+    // Rank once per place, then consume the queue across that place's days so a
+    // cluster is never repeated. Places with no clusters of their own fall back
+    // to their priced activities so the days are neither empty nor free.
+    const { available, queue: stayQueue, notChosen } = ensureState(stay.placeId);
 
     // The arrival leg into this place: an airport transfer for the first stay,
     // an intercity hop thereafter.
@@ -522,8 +548,39 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       });
     }
 
+    // Day trips from this base: one full day each, on the last free days of the stay, so the first days go to
+    // the base itself. A trip the traveller pinned an outing for takes the day that outing was put on.
+    const tripSlots = new Map<number, DayTripPlan>();
+    {
+      const pending = (input.dayTrips ?? []).filter((t) => t.baseId === stay.placeId && !scheduledTrips.has(t.tripPlaceId));
+      const freeDays: number[] = [];
+      for (let d = 0; d < dayCount; d++) {
+        const departs = isLast && d === dayCount - 1;
+        if (!departs && d !== 0 && d >= transferDays) freeDays.push(d);
+      }
+      const slots = freeDays.slice(Math.max(0, freeDays.length - pending.length));
+      const open = new Set(slots);
+      const left = [...pending];
+      for (const t of [...pending]) {
+        const wanted = ensureState(t.tripPlaceId).queue.map((c) => dayChoice[c.id]).find((n) => n != null && open.has(n - dayNumber - 1));
+        if (wanted == null) continue;
+        tripSlots.set(wanted - dayNumber - 1, t);
+        open.delete(wanted - dayNumber - 1);
+        left.splice(left.indexOf(t), 1);
+      }
+      for (const d of slots) {
+        if (!open.has(d)) continue;
+        const t = left.shift();
+        if (t) tripSlots.set(d, t);
+      }
+      for (const t of tripSlots.values()) scheduledTrips.add(t.tripPlaceId);
+    }
+
     for (let d = 0; d < dayCount; d++) {
       dayNumber++;
+      const trip = tripSlots.get(d);
+      const activeId = trip ? trip.tripPlaceId : stay.placeId;
+      const queue = trip ? ensureState(trip.tripPlaceId).queue : stayQueue;
       const isArrivalDay = d === 0;
       // Later days still swallowed by the same journey — no hotel checkout,
       // no attractions, just the road, rail or water continuing underneath.
@@ -538,6 +595,8 @@ export function planDays(input: DayPlanInput): DayPlanResult {
           : "full";
 
       let budget = dayBudget(pace, group, kind);
+      // A day trip spends part of the day on the road: what is left is the time on site, never under the minimum.
+      if (trip) budget = Math.max(DAY_TRIP_MIN_ON_SITE_HOURS, budget - (trip.roundTripMinutes ?? 0) / 60);
       // The road to the airport is part of the last day.
       if (isDepartureDay && gateways?.departureMinutes) {
         budget = Math.max(0, budget - gateways.departureMinutes / 60);
@@ -579,7 +638,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       for (const cluster of queue.filter((c) => dayChoice[c.id] === dayNumber)) {
         if (used + cluster.durationHours > sightseeingCap + 1e-9) continue;
         queue.splice(queue.indexOf(cluster), 1);
-        placed.push({ ...toActivity(cluster, (c) => priceLookup(stay.placeId, c)), slot: placed.length });
+        placed.push({ ...toActivity(cluster, (c) => priceLookup(activeId, c)), slot: placed.length });
         used += cluster.durationHours;
       }
 
@@ -604,6 +663,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         const evenings = placedTours.filter((p) => p.evening).length;
         const daytime = placedTours.filter((p) => !p.evening);
         if (isEvening(c)) {
+          if (trip) return false; // the way back to the hotel is the evening
           // One evening show or cruise a day, none on the night of departure, and about one per three nights
           // at a stop: a Phuket stay is not three cabarets.
           const allowed = Math.max(1, Math.ceil(stay.nights / 3)) + (pace === "packed" ? 1 : 0);
@@ -625,7 +685,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         );
         if (index < 0) break;
         const [cluster] = queue.splice(index, 1);
-        placed.push({ ...toActivity(cluster, (c) => priceLookup(stay.placeId, c)), slot: placed.length });
+        placed.push({ ...toActivity(cluster, (c) => priceLookup(activeId, c)), slot: placed.length });
         used += cluster.durationHours;
         noteTour(cluster);
       }
@@ -637,7 +697,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       if (!placed.length && partialIndex >= 0 && budget >= DAY.minPartialVisitHours) {
         const [cluster] = queue.splice(partialIndex, 1);
         const hours = Math.min(cluster.durationHours, Math.max(DAY.minPartialVisitHours, allowanceFor(cluster)));
-        const activity = toActivity(cluster, (c) => priceLookup(stay.placeId, c));
+        const activity = toActivity(cluster, (c) => priceLookup(activeId, c));
         placed.push({ ...activity, hours: Number(hours.toFixed(1)), slot: 0 });
         used += hours;
       }
@@ -649,6 +709,13 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       used = activities.reduce((sum, a) => sum + a.hours, 0);
 
       const notes: string[] = [];
+      if (trip) {
+        notes.push(
+          `Day trip from ${stay.placeName} to ${trip.tripPlaceName} and back` +
+            (trip.roundTripMinutes ? ` — about ${formatDuration(trip.roundTripMinutes)} on the road in all` : "") +
+            `; you sleep in ${stay.placeName} tonight, so there is no hotel in ${trip.tripPlaceName}`,
+        );
+      }
       if (isArrivalDay && isFirst) {
         const verb = gateways?.arrival.kind === "rail" ? "Arrive at" : "Land at";
         notes.push(
@@ -725,6 +792,19 @@ export function planDays(input: DayPlanInput): DayPlanResult {
           dinner: mealPlan.dinner && !isDepartureDay,
         },
         notes,
+        ...(trip
+          ? {
+              dayTrip: {
+                tripPlaceId: trip.tripPlaceId,
+                tripPlaceName: trip.tripPlaceName,
+                roundTripMinutes: trip.roundTripMinutes,
+                distanceKm: trip.distanceKm,
+                mode: trip.mode,
+                priceInr: trip.priceInr,
+                ...(trip.includedInVehicle ? { includedInVehicle: true } : {}),
+              },
+            }
+          : {}),
         ...(arrival ? { arrival } : {}),
         ...(gateways && isArrivalDay && isFirst
           ? { airport: { kind: "arrival" as const, iata: gateways.arrival.iata, name: gateways.arrival.name, ...(gateways.arrival.kind === "rail" ? { hub: "rail" as const } : {}) } }
@@ -738,14 +818,14 @@ export function planDays(input: DayPlanInput): DayPlanResult {
     if (lastVisit.get(stay.placeId) !== stayIndex) continue;
 
     // Anything left over becomes an upsell rather than being silently dropped.
-    for (const cluster of [...queue, ...notChosen]) {
+    for (const cluster of [...stayQueue, ...notChosen]) {
       if (excludedClusterIds.has(cluster.id)) continue; // switched off and never placed: nothing to offer
       suggestions.push(toActivity(cluster, (c) => priceLookup(stay.placeId, c)));
     }
 
     // Everything the stay has to offer, with where it landed. What is neither
     // switched off nor left over made it into a day.
-    const leftover = new Set([...queue, ...notChosen].map((c) => c.id));
+    const leftover = new Set([...stayQueue, ...notChosen].map((c) => c.id));
     for (const cluster of available) {
       const status = excludedClusterIds.has(cluster.id) ? "excluded" : leftover.has(cluster.id) ? "unscheduled" : "planned";
       options.push({
@@ -755,13 +835,31 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         status,
       });
     }
+    for (const t of (input.dayTrips ?? []).filter((x) => x.baseId === stay.placeId)) {
+      const st = ensureState(t.tripPlaceId);
+      for (const cluster of [...st.queue, ...st.notChosen]) {
+        if (!excludedClusterIds.has(cluster.id)) suggestions.push(toActivity(cluster, (c) => priceLookup(t.tripPlaceId, c)));
+      }
+      const left = new Set([...st.queue, ...st.notChosen].map((c) => c.id));
+      for (const cluster of st.available) {
+        options.push({
+          ...toActivity(cluster, (c) => priceLookup(t.tripPlaceId, c)),
+          placeId: t.tripPlaceId,
+          placeName: t.tripPlaceName,
+          status: excludedClusterIds.has(cluster.id) ? "excluded" : left.has(cluster.id) ? "unscheduled" : "planned",
+        });
+      }
+    }
   }
 
   // Day choices that never landed: wrong destination, or no room under the cap.
   const idsOnDay = new Map<number, Set<string | null>>();
   for (const d of days) idsOnDay.set(d.dayNumber, new Set(d.activities.concat(d.excludedActivities).map((a) => a.clusterId)));
   const stayDays = new Map<string, number[]>();
-  for (const d of days) stayDays.set(d.placeId, [...(stayDays.get(d.placeId) ?? []), d.dayNumber]);
+  for (const d of days) {
+    stayDays.set(d.placeId, [...(stayDays.get(d.placeId) ?? []), d.dayNumber]);
+    if (d.dayTrip) stayDays.set(d.dayTrip.tripPlaceId, [...(stayDays.get(d.dayTrip.tripPlaceId) ?? []), d.dayNumber]);
+  }
   const everyCluster = new Map<string, { placeId: string; title: string }>();
   for (const [placeId, st] of planned) for (const c of st.available) everyCluster.set(c.id, { placeId, title: c.name });
   for (const [clusterId, day] of Object.entries(dayChoice)) {
@@ -774,5 +872,6 @@ export function planDays(input: DayPlanInput): DayPlanResult {
     }
   }
 
-  return { days, suggestions, options, transitOverflows, unplacedDayChoices };
+  const unscheduledDayTrips = (input.dayTrips ?? []).filter((t) => !scheduledTrips.has(t.tripPlaceId)).map((t) => t.tripPlaceId);
+  return { days, suggestions, options, transitOverflows, unplacedDayChoices, unscheduledDayTrips };
 }

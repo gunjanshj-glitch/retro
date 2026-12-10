@@ -44,6 +44,8 @@ function quote(
     startDate: "2026-12-21", adults: 2, childAges: [], travellerType: "couple", tripStyle: STYLE_FOR_TRAVELLER.couple,
     nationality: "IND", departureCity: "CCU", hotelStar: "4 Star", hotelZone: "Central", carrier: "FSC", cabin: "Economy",
     mealPlan: "breakfast", food: "no-preference", pace: "balanced", includeVisa: true, includeInsurance: true, includeFlight: true,
+    // These tests are about where the airport city's nights fall, so every stop keeps a hotel (day trips are tested in day-trips.test.ts).
+    stayModes: Object.fromEntries(placeIds.map((id) => [id, "overnight"])),
     placeIds, nights, ...extra,
   });
   return generateQuotation(request, { core, routes, visaRules, bundles: bundlesFor(placeIds), liveRates });

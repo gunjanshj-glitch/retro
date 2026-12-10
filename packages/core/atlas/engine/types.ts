@@ -229,6 +229,12 @@ export const QuoteRequest = z.object({
   /** Manual override of the automatic night split, keyed by place id. */
   nightOverrides: z.record(z.string(), z.number().int().min(0)).default({}),
   /**
+   * Whether a stop gets a hotel. "auto" (the default) makes a stop within 200 km of an overnight base a day
+   * trip from that base's hotel; "overnight" gives it its own hotel; "daytrip" asks for a day trip (kept only
+   * where it is feasible). Keyed by place id.
+   */
+  stayModes: z.record(z.string(), z.enum(["auto", "overnight", "daytrip"])).default({}),
+  /**
    * How the traveller gets from home to the trip's port of entry on a trip
    * inside their own country. Absent means "the better of flight and train for
    * the transport preference"; a flight is never ruled out because the trip is
@@ -388,6 +394,35 @@ export type PlannedDay = {
    * that leaves any of the day to plan. An evening arrival is a rest day.
    */
   arrival?: { atHotel: string; restDay: boolean; usableHours: number };
+  /**
+   * Set when this day is spent at a stop with no hotel of its own: the traveller leaves the hotel of
+   * `placeId` (the day's own place) in the morning, spends the day at `tripPlaceId` and comes back.
+   */
+  dayTrip?: {
+    tripPlaceId: string;
+    tripPlaceName: string;
+    roundTripMinutes: number | null;
+    distanceKm: number | null;
+    mode: TransportMode;
+    /** Per person, there and back, before markup. */
+    priceInr: number;
+    /** The day's transport is part of a day-rate vehicle already billed. */
+    includedInVehicle?: boolean;
+  };
+};
+
+/** How a stop is stayed at, for the picker: shown only where a choice exists. */
+export type StayChoice = {
+  placeId: string;
+  mode: "overnight" | "daytrip";
+  /** True where the stop is near enough to an overnight base for the traveller to choose either. */
+  canToggle: boolean;
+  /** The hotel stop a day trip goes out from, or would. */
+  baseId?: string;
+  baseName?: string;
+  distanceKm?: number;
+  /** Why a day trip is not possible or not kept. */
+  reason?: string;
 };
 
 export type PlaceStay = {
@@ -498,6 +533,8 @@ export type Quotation = {
   /** The land-service basis the quote was priced on (resolved from `request.transferBasis`). */
   serviceBasis?: "SIC" | "PVT";
   stays: PlaceStay[];
+  /** Stay or day trip, per selected stop, with whether the traveller may switch it. */
+  stayChoices?: StayChoice[];
   days: PlannedDay[];
   lineItems: LineItem[];
   /** Lines an admin switched off. Not in `lineItems` or any total; kept so they can be switched back on. */

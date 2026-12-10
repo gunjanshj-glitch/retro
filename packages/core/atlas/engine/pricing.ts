@@ -1022,6 +1022,17 @@ export function priceQuotation(input: PricingInput): {
     }
   }
 
+  // --- day trips: the road out to a stop with no hotel of its own, and back ---
+  for (const day of days) {
+    const trip = day.dayTrip;
+    if (!trip || trip.includedInVehicle || dayVehicle || trip.priceInr <= 0) continue;
+    const time = trip.roundTripMinutes != null ? ` · ${formatDuration(trip.roundTripMinutes)} there and back` : "";
+    const distance = trip.distanceKm ? ` · ${trip.distanceKm} km each way` : "";
+    push("intercity-transport", `Day trip — ${day.placeName} to ${trip.tripPlaceName} and back`,
+      `${trip.mode.replace(/_/g, " ")}${time}${distance}, back to the ${day.placeName} hotel the same day`,
+      pax.total, "person", trip.priceInr, true, "estimated", day.placeId);
+  }
+
   // --- intercity transport --------------------------------------------------
   for (const day of days) {
     if (!day.isTransferDay || !day.transfer || day.transfer.priceInr <= 0) continue;

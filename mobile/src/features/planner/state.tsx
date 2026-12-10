@@ -17,7 +17,7 @@ export function defaultRequest(): QuoteRequest {
     includeVisa: true, includeInsurance: false, includeFlight: false,
     interests: [], firstTimeVisitor: true, transportPreference: "balanced",
     legModes: {}, excludedActivityCodes: [], excludedClusterIds: [], excludedLineKeys: [], lineOverrides: {}, marginPct: null, componentMarginPct: {}, customLines: [], sightseeingMode: "auto",
-    addedActivityCodes: [], pinnedClusterIds: [], nightOverrides: {},
+    addedActivityCodes: [], pinnedClusterIds: [], nightOverrides: {}, stayModes: {},
   } as QuoteRequest;
 }
 
@@ -60,7 +60,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   const patch = useCallback((p: Partial<QuoteRequest>) => setRequest((r) => ({ ...r, ...p })), []);
   // Changing destinations invalidates per-place night overrides and pinned leg modes (same rule as the web planner).
   const setPlaces = useCallback((ids: string[] | ((cur: string[]) => string[])) => {
-    setRequest((r) => ({ ...r, placeIds: typeof ids === "function" ? ids(r.placeIds) : ids, nightOverrides: {}, legModes: {} }));
+    setRequest((r) => ({ ...r, placeIds: typeof ids === "function" ? ids(r.placeIds) : ids, nightOverrides: {}, stayModes: {}, legModes: {} }));
   }, []);
   const reset = useCallback(() => { setRequest(defaultRequest()); setStep("where"); void AsyncStorage.removeItem(KEY).catch(() => {}); }, []);
 

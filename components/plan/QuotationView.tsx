@@ -273,6 +273,13 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
     onChange({ ...request, nights: total, nightOverrides: overrides });
   };
 
+  /** Whether a stop has a hotel or is a day out from another stop's hotel, where the traveller may choose. */
+  const stayChoiceOf = (placeId: string) => quote.stayChoices?.find((c) => c.placeId === placeId);
+  const setStayMode = (placeId: string, mode: "overnight" | "daytrip") => {
+    // The night split is worked out afresh: a stop that gains or loses its hotel changes every stop's share.
+    onChange({ ...request, stayModes: { ...(request.stayModes ?? {}), [placeId]: mode }, nightOverrides: {} });
+  };
+
   /** Transfer days that are a real intercity hop, in itinerary order. */
   const transferLegs = useMemo(
     () =>
@@ -588,6 +595,17 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                   {stay.nights} night{stay.nights !== 1 && "s"}
                 </span>
               </div>
+              {stayChoiceOf(stay.placeId)?.mode === "daytrip" ? (
+                <div className="mt-3 flex flex-col gap-2" data-testid={`daytrip-${stay.placeId}`}>
+                  <p className="text-sm" style={{ color: "var(--muted)" }}>
+                    A day trip from {stayChoiceOf(stay.placeId)?.baseName}: you sleep in {stayChoiceOf(stay.placeId)?.baseName} and come back the same day, so there is no hotel here.
+                  </p>
+                  <button type="button" onClick={() => setStayMode(stay.placeId, "overnight")} className="self-start rounded-full border-[1.5px] px-3.5 py-1.5 text-sm font-semibold" style={{ borderColor: "var(--line)" }}>
+                    Stay overnight in {placeName}
+                  </button>
+                </div>
+              ) : (
+              <>
               <input
                 type="range"
                 min={0}
@@ -597,7 +615,14 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                 className="mt-3 h-8 w-full accent-[var(--accent)]"
                 aria-label={`Nights in ${placeName}`}
               />
-              {stay.nights === 0 && (
+              {stayChoiceOf(stay.placeId)?.canToggle && stay.nights > 0 && (
+                <button type="button" onClick={() => setStayMode(stay.placeId, "daytrip")} className="mt-1 text-xs font-semibold underline" style={{ color: "var(--muted)" }}>
+                  Make it a day trip from {stayChoiceOf(stay.placeId)?.baseName} (no hotel)
+                </button>
+              )}
+              </>
+              )}
+              {stayChoiceOf(stay.placeId)?.mode !== "daytrip" && stay.nights === 0 && (
                 <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
                   Not in this trip — slide right to add it back.
                 </p>
@@ -860,7 +885,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                   </span>
                   <span>
                     <span className="sr-only">Day {day.dayNumber} · </span>
-                    {day.placeName}
+                    {day.dayTrip ? `${day.dayTrip.tripPlaceName} — day trip from ${day.placeName}` : day.placeName}
                   </span>
                   {day.airport && (
                     <span
@@ -1490,17 +1515,31 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                 <span className="text-sm font-bold">{placeName}</span>
                 {free > 0 ? (
                   <span className="text-[11px] font-semibold" style={{ color: "var(--danger)" }}>{free} free day{free > 1 ? "s" : ""}</span>
-                ) : stay.nights === 0 ? (
+                ) : stay.nights === 0 && stayChoiceOf(stay.placeId)?.mode !== "daytrip" ? (
                   <span className="text-[11px]" style={{ color: "var(--muted)" }}>Not in this trip</span>
                 ) : null}
               </span>
+              {stayChoiceOf(stay.placeId)?.mode === "daytrip" ? (
+                <span className="ml-1 flex items-center gap-2" data-testid={`daytrip-${stay.placeId}`}>
+                  <span className="text-xs" style={{ color: "var(--muted)" }}>Day trip from {stayChoiceOf(stay.placeId)?.baseName}</span>
+                  <button type="button" onClick={() => setStayMode(stay.placeId, "overnight")} className="rounded-full border-[1.5px] px-3 py-1 text-xs font-semibold" style={{ borderColor: "var(--line)" }}>
+                    Stay overnight
+                  </button>
+                </span>
+              ) : (
               <span className="ml-1 flex items-center gap-1">
                 <button type="button" aria-label={`Fewer nights in ${placeName}`} disabled={stay.nights <= 0} onClick={() => setNights(stay.placeId, stay.nights - 1)} className={stepBtn} style={roundStyle}>−</button>
                 <span className="min-w-7 text-center text-base font-bold tabular-nums" aria-live="polite" aria-label={`${stay.nights} nights in ${placeName}`}>
                   {stay.nights}
                 </span>
                 <button type="button" aria-label={`More nights in ${placeName}`} disabled={stay.nights >= 14} onClick={() => setNights(stay.placeId, stay.nights + 1)} className={stepBtn} style={roundStyle}>+</button>
+                {stayChoiceOf(stay.placeId)?.canToggle && stay.nights > 0 && (
+                  <button type="button" onClick={() => setStayMode(stay.placeId, "daytrip")} className="ml-1 rounded-full border-[1.5px] px-2.5 py-1 text-[11px] font-semibold" style={{ borderColor: "var(--line)", color: "var(--muted)" }} title={`No hotel here: visit from ${stayChoiceOf(stay.placeId)?.baseName} for the day`}>
+                    Day trip
+                  </button>
+                )}
               </span>
+              )}
             </li>
           );
         })}
@@ -1570,7 +1609,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                 aria-label={`Day ${day.dayNumber}, ${day.placeName}: ${status}. Open the day-by-day plan.`}
               >
                 <span className="text-[10px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--muted)" }}>Day {day.dayNumber}</span>
-                <span className="w-full truncate text-sm font-bold" style={{ color: "var(--ink)" }}>{day.placeName}</span>
+                <span className="w-full truncate text-sm font-bold" style={{ color: "var(--ink)" }}>{day.dayTrip ? day.dayTrip.tripPlaceName : day.placeName}</span>
                 <span className="text-[11px] font-semibold" style={{ color: day.isFreeDay ? "var(--danger)" : "var(--accent)" }}>{status}</span>
               </button>
             </li>
