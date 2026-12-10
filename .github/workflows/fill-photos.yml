@@ -1,0 +1,59 @@
+# Fills every missing place / outing photo (Wikipedia -> Commons -> Openverse) and commits the result.
+#
+# Runs on a GitHub runner because Wikimedia rate-limits shared cloud IPs. It fetches only photo
+# metadata and hot-linked thumbnail URLs; no images are stored in the repository.
+#
+# Starts when this file is pushed on the branch below, or by hand (Actions -> Fill photos -> Run workflow;
+# a manual run needs this file on the default branch). Re-running only retries what is still missing.
+name: Fill photos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/cool-hypatia-0u6ud8]
+    paths: [.github/workflows/fill-photos.yml]
+
+concurrency:
+  group: fill-photos
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Build the atlas data the script reads
+        run: npm run build-atlas
+
+      - name: Fill missing photos
+        run: npx tsx scripts/fill-missing-photos.ts | tee photo-report.txt
+
+      - name: Rebuild the per-stop photo files (sanity check)
+        run: npm run build-trip-photos && npm run build-place-photo-index
+
+      - name: Commit the photo list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/activity-photos.json
+          if git diff --cached --quiet; then echo "Nothing new found"; exit 0; fi
+          git commit -m "Photos: fill missing stop and outing photos from Wikipedia, Commons and Openverse"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: photo-report
+          path: photo-report.txt
