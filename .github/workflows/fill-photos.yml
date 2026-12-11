@@ -5,6 +5,7 @@
 #
 # Starts when this file is pushed on the branch below, or by hand (Actions -> Fill photos -> Run workflow;
 # a manual run needs this file on the default branch). Re-running only retries what is still missing.
+# Last run for: Nov 2026 India import (53 new places).
 name: Fill photos
 
 on:
