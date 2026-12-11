@@ -275,7 +275,6 @@ Optional based on interests:
 
 * ATV ride on the dunes
 
-* Place / experience
 * Bactrian camel experience
 * Hunder village landscapes
 * Shyok Valley viewpoints
@@ -1038,7 +1037,6 @@ Suitability, monthly scores, nights, areas, clusters, activity codes and decisio
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Place / experience: Planning interpretation
 * Hunder sand dunes: Core cold-desert scenery; use designated visitor paths and parking.
 * Bactrian camel experience: Optional locally operated activity; verify operation, pricing, animal welfare and suitability before purchase.
 * Hunder village landscapes: Short village walks and agricultural scenery; seek permission before entering fields or private property.

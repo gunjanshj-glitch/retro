@@ -155,7 +155,7 @@ export function parseDrive(raw: string): Drive {
     const t = line.trim();
     if (!t.startsWith("|") || /^\|[\s:|-]+\|?$/.test(t)) continue;
     const cells = t.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
-    if (cells.length < 3 || /^id$/i.test(cells[0])) continue;
+    if (cells.length < 3 || /^(attraction\s+)?id$|^code$/i.test(cells[0]) || /^attraction$/i.test(cells[1])) continue;
     const m = /_A?_?([A-Z])_?\d+$/.exec(cells[0]) ?? /_([A-Z])_\d+$/.exec(cells[0]);
     attractions.push({ id: cells[0], tier: m?.[1] ?? "A", name: cells[1], note: cells[2] });
   }
@@ -694,7 +694,8 @@ function mergeExisting(existing: string, d: Drive, verifyNote: string): string {
   if (d.transfer) set(12, section(12, "AIRPORT TRANSFER LOGIC", subBlock(d.transfer)));
   // Attractions the existing priority list does not mention are added as optional.
   const existing16 = have.get(16) ?? "";
-  const missing = d.attractions.filter((a) => !normalise(existing16).includes(normalise(a.name))).slice(0, 8);
+  // All of them, not a capped few: a cap would add a different batch on every re-run.
+  const missing = d.attractions.filter((a) => !normalise(existing16).includes(normalise(a.name)));
   if (missing.length && keep(16)) {
     set(16, existing16.replace(/\n*(?:---\s*)?\n*$/, "") + `\n\n${/Optional based on interests/i.test(existing16) ? "" : "Optional based on interests:\n\n"}${missing.map((a) => `* ${a.name}`).join("\n")}\n\n---\n\n`);
   }
@@ -727,8 +728,13 @@ function mergeExisting(existing: string, d: Drive, verifyNote: string): string {
   ]
     .filter(Boolean)
     .join("\n");
-  const prior = have.get(36);
-  set(36, section(36, "DATA QUALITY", `${prior ? prior.replace(/^# 36\.[^\n]*\n+/, "").replace(/\n*(?:---\s*)?\n*$/, "") + "\n\n" : ""}${dq}`));
+  const prior = (have.get(36) ?? "")
+    .replace(/^# 36\.[^\n]*\n+/, "")
+    .replace(/\n*(?:---\s*)?\n*$/, "")
+    // A re-run replaces its own earlier note instead of stacking another one.
+    .replace(/Agency narrative file \(Nov 2026\) layered onto this file[\s\S]*$/, "")
+    .trim();
+  set(36, section(36, "DATA QUALITY", `${prior ? prior + "\n\n" : ""}${dq}`));
 
   out.sort((a, b) => a[0] - b[0]);
   return head.trimEnd() + "\n\n" + out.map(([, s]) => s.trimEnd() + "\n").join("\n") + "\n# END\n";
@@ -741,6 +747,8 @@ function mergeExisting(existing: string, d: Drive, verifyNote: string): string {
 const GATEWAY_BY_STATE: Record<string, string> = { "Andaman & Nicobar Islands": "IXZ", Lakshadweep: "AGX" };
 
 const FOLDER_SPELLING: Record<string, string> = { Telangana: "Telengana", Chhattisgarh: "Chattisgarh", Kerala: "Kerela" };
+
+const GENERATED_MARK = "This file was converted from the agency's narrative destination file";
 
 const UNVERIFIED_STATES = new Set(["Nagaland", "Manipur", "Mizoram", "Arunachal Pradesh"]);
 const STATE_FOLDER: Record<string, string> = {
@@ -769,7 +777,10 @@ function main() {
     if (!existsSync(base)) continue;
     for (const f of walk(base).filter((f) => f.endsWith(".md") && !f.includes("_supplements"))) {
       const hit = matcher.match(path.basename(f).replace(/\.md$/i, ""));
-      if (hit && !existing.has(hit.value.id)) existing.set(hit.value.id, f);
+      if (!hit || existing.has(hit.value.id)) continue;
+      // A file this importer wrote earlier is regenerated from the narrative, not merged with itself.
+      if (readFileSync(f, "utf8").includes(GENERATED_MARK)) continue;
+      existing.set(hit.value.id, f);
     }
   }
 

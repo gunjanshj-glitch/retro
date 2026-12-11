@@ -296,6 +296,7 @@ Optional based on interests:
 * Jain Glass Temple
 * Bhitargaon Temple
 * Allen Forest Zoo and Moti Jheel
+* Jajmau
 
 ---
 

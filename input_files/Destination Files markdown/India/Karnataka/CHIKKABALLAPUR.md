@@ -1209,7 +1209,6 @@ IMPORTANT:
 This Chikkaballapur file is suitable for itinerary design, traveller profiling, hotel-area strategy, and initial package planning.
 
 Nandi Hills sunrise 6 AM best + cloud bed Oct-Feb + valley view + Tipu Drop + Yoga Nandeeshwara + $2 + near Bengaluru 60km 1.5hr + walkable top + must sunrise + bikers #1 + family + photo + valley + sunrise + flat + easy + 1hr + must + crowded weekend sunrise + need early 4 AM Bengaluru + traffic jam 5-7 AM + parking issue. Skandagiri night trek 2 AM start + sunrise 6 AM cloud bed + 8km + $5 permit + $10 guide + must adventure + above clouds + Papagni Temple ruins + forest + leopard + need guide + permit + torch + jacket + water + moderate hard. Adiyogi Isha 112ft + light show 7 PM + free + must + Nandi foothills + 15km from Nandi + near Bengaluru 60km + #1 new attraction + crowd weekend evening + need early 6 PM + parking issue. Prices, hotel inventory, Skandagiri permit availability, and trek/cycling/paragliding timings must be live-verified before quotation.
- 
 
 Agency narrative file (Nov 2026) layered onto this file: arrival transfer notes, attractions (as optional priorities and attraction notes), food, shopping, nightlife, itinerary patterns, the three 6D5N itineraries and agent insights now come from the narrative.
 Suitability, monthly scores, nights, areas, clusters, activity codes and decision rules are unchanged from the earlier file.

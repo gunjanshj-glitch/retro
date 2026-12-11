@@ -243,7 +243,6 @@ Priority 75–89:
 
 Optional based on interests:
 
-* Place / experience
 * Korzok village
 * Tsomoriri wetland landscape
 * Seasonal birdwatching
@@ -975,7 +974,6 @@ Suitability, monthly scores, nights, areas, clusters, activity codes and decisio
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Place / experience: Planning interpretation
 * Tso Moriri: Core high-altitude lake attraction; use established permitted viewpoints.
 * Korzok village: Main visitor base and opportunity for respectful local cultural interaction.
 * Korzok Monastery: Cultural attraction; visitor access depends on local religious and operational arrangements.

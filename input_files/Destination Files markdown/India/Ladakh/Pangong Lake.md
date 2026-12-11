@@ -273,7 +273,6 @@ Optional based on interests:
 
 * Stargazing at the lake
 
-* Place / experience
 * Pangong Tso
 * Lukung visitor area
 * Spangmik village belt
@@ -281,6 +280,7 @@ Optional based on interests:
 * Tangtse corridor
 * Chang La approach
 * Nubra Valley extension
+* Hanle extension
 
 ---
 
@@ -1002,7 +1002,6 @@ Suitability, monthly scores, nights, areas, clusters, activity codes and decisio
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Place / experience: Planning interpretation
 * Pangong Tso: Core natural attraction; photograph changing colours from permitted viewpoints without entering sensitive shore habitats.
 * Lukung visitor area: Arrival-side lake views and practical stopping point; choose designated parking and established visitor facilities.
 * Spangmik village belt: Common overnight base and shoreline photography area; accommodation operations are seasonal.

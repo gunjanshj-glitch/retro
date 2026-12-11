@@ -344,7 +344,6 @@ Optional based on interests:
 * Vintage Car Museum
 * Cooking class
 
-* Attraction
 * City Palace museum complex
 * Bagore Ki Haveli / Gangaur Ghat
 * Fateh Sagar Lake
@@ -1138,7 +1137,6 @@ Suitability, monthly scores, nights, areas, clusters, activity codes and decisio
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Attraction: Planning interpretation
 * City Palace museum complex: Core heritage visit; allow a substantial walking block and check stairs and gallery access.
 * Jagdish Temple: Active temple near the old-city heritage circuit; footwear, dress and photography rules apply.
 * Lake Pichola: Lake scenery and separately ticketed boat options; weather, water and operator conditions apply.

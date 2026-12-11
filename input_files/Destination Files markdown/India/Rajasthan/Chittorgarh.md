@@ -252,7 +252,6 @@ Optional based on interests:
 * Sanwariya Seth Temple
 * Gaumukh Kund
 
-* Attraction
 * Rana Kumbha Palace ruins
 * Padmini Palace area
 * Meera / Kumbha Shyam temple area
@@ -260,6 +259,7 @@ Optional based on interests:
 * Kalika Mata Temple
 * Sanwaliya Ji, Mandafiya
 * Nagari heritage area
+* Udaipur extension
 
 ---
 
@@ -1051,7 +1051,6 @@ Suitability, monthly scores, nights, areas, clusters, activity codes and decisio
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Attraction: Planning interpretation
 * Chittorgarh Fort: Core extensive heritage complex; prioritize sections instead of walking the entire site.
 * Vijay Stambh: Landmark victory tower; interior climbing is not guaranteed and must be checked.
 * Kirti Stambh: Jain heritage tower; distinguish exterior viewing from any permitted interior access.

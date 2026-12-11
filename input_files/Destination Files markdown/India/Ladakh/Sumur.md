@@ -247,7 +247,6 @@ Priority 75–89:
 
 Optional based on interests:
 
-* Place / experience
 * Sumur village
 * Samstanling Monastery area
 * Nubra River valley landscapes
@@ -982,7 +981,6 @@ Suitability, monthly scores, nights, areas, clusters, activity codes and decisio
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Place / experience: Planning interpretation
 * Sumur village: Quiet village scenery and short walks; respect farmland and private homes.
 * Samstanling Monastery area: Core cultural focus from the source itinerary; check visitor access, prayer timings and walking requirements locally.
 * Nubra River valley landscapes: Scenic road stops and village surroundings; do not approach unstable banks or channels.

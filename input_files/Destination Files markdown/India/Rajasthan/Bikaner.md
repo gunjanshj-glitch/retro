@@ -292,7 +292,6 @@ Optional based on interests:
 * Gajner Palace
 * Desert camp evening
 
-* Attraction
 * Prachina Museum
 * Rampuria haveli streets
 * Lalgarh palace / museum areas
@@ -1126,7 +1125,6 @@ Suitability, monthly scores, nights, areas, clusters, activity codes and decisio
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Attraction: Planning interpretation
 * Junagarh Fort: Principal heritage attraction; allow time for interiors and museum sections.
 * Prachina Museum: Textiles and royal material culture in the Junagarh setting; confirm separate ticket arrangements.
 * Rampuria haveli streets: Architecture walk; many buildings are private, so exterior viewing is the default.

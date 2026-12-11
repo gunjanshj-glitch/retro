@@ -301,7 +301,6 @@ Optional based on interests:
 * Akbari Fort Museum
 * Camel safari in the dunes
 
-* Attraction
 * Ajmer Government Museum
 * Pushkar Lake and ghats
 * Varaha / Rangji temples
@@ -1138,7 +1137,6 @@ Suitability, monthly scores, nights, areas, clusters, activity codes and decisio
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Attraction: Planning interpretation
 * Ajmer Sharif Dargah: Major pilgrimage site; check entry/security arrangements and expect crowd-dependent walking.
 * Adhai Din Ka Jhonpra: Ajmer heritage stop; respect the active religious setting and local access instructions.
 * Ana Sagar Lake: Ajmer lakefront landscape; use established visitor areas.

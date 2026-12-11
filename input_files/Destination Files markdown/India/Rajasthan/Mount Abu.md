@@ -295,7 +295,6 @@ Optional based on interests:
 * Toad Rock
 * Arbuda Devi (Adhar Devi) Temple
 
-* Attraction
 * Toad Rock viewpoint
 * Achalgarh / Achaleshwar Mahadev
 * Mount Abu Wildlife Sanctuary
@@ -1130,7 +1129,6 @@ Suitability, monthly scores, nights, areas, clusters, activity codes and decisio
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Attraction: Planning interpretation
 * Nakki Lake: Core hill-town setting; boating depends on authorized operation, weather and safety conditions.
 * Dilwara Jain temples: Major marble-carving heritage; check visitor hours, dress, belongings and photography restrictions.
 * Guru Shikhar: High viewpoint and temple; the summit approach includes substantial steps.
