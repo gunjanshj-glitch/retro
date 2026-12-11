@@ -397,6 +397,14 @@
     "india/meghalaya": [
       "/packages/india/meghalaya/image-1.webp",
       "/packages/india/meghalaya/image-2.webp"
+    ],
+    "india/nagaland": [
+      "/packages/india/nagaland/image-1.webp",
+      "/packages/india/nagaland/image-2.webp"
+    ],
+    "india/manipur": [
+      "/packages/india/manipur/image-1.webp",
+      "/packages/india/manipur/image-2.webp"
     ]
   }
 }
