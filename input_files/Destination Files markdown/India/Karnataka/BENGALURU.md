@@ -74,6 +74,7 @@ Senior travelers | 80 | Flat Lalbagh + Cubbon + Palace + ISKCON + flat + metro +
 First-time travelers | 86 | Must for weather + gardens + palace + pubs + dosa + filter coffee + base for South
 Repeat travellers | 84 | New breweries + cafes + Nandi Hills + Skandagiri + Mysore + Coorg base
 Accessibility | 76 | Flat parks + hotels elevator + but Nandi Hills steps + Palace steps
+
 ---
 
 # 3. BEST FOR
@@ -290,36 +291,57 @@ Bengaluru budget = $30/day budget (hostel + dosa + coffee + auto + metro + pub $
 
 # 11. ARRIVAL INFORMATION
 
-Primary airport: Kempegowda International Airport BLR - 35km from MG Road 60-90min traffic, 40km from Whitefield 60min, 30km from Electronic City 60min. Taxi $12-$18, app cab Ola/Uber $10-$15, airport bus Vayu Vajra $2-$4 to MG Road/Koramangala/Whitefield/Electronic City.
+Primary airport:
 
-Railway: KSR Bengaluru City Junction SBC + Yesvantpur YPR + Bangalore Cantonment BNC - Major + well connected to Mysore 3hr, Chennai 6hr, Hyderabad 12hr, Mumbai 24hr, Delhi 36hr.
+Gateway:
 
-Road: Good - Mysore 150km 3hr, Coorg 250km 5hr, Ooty 270km 6hr, Hampi 340km 6hr, Chikmagalur 240km 5hr, Chennai 350km 6hr, Hyderabad 570km 8hr.
+Kempegowda International Airport (IATA: BLR) is the air gateway, about 35–40 km from central areas. As of 26 November 2026 no Namma Metro train runs to the airport; the Blue Line is still under construction, and reports target Hebbal–airport around September 2027 and the full line around March 2028. Taxi and Vayu Vajra bus options are the practical choices, with road times varying from about 45–120 minutes depending on traffic.
 
-From airport/railway to city:  
-- Airport→MG Road/Brigade: Taxi $15 90min traffic, Vayu Vajra bus $3 90min, Ola/Uber $12
-- Airport→Koramangala/Indiranagar: Taxi $14 80min, bus $3
-- Airport→Whitefield: Taxi $12 60min, bus $3
-- City Station→MG Road: Metro 20min $0.5 + auto $1
+Role:
+
+A city-and-garden hub for Karnataka heritage, museums, markets, cafe culture and easy extensions such as Bannerghatta and Nandi Hills.
+
+Recommended base:
+
+Choose by purpose: central/MG Road/Cubbon Park side for sightseeing, Basavanagudi/Jayanagar for traditional food and temples, Whitefield/Electronic City for business-style or tech-corridor stays, or an airport-side hotel for early/late flights. Check the actual road distance and peak-hour traffic before promising short transfers.
+
+Arrival discipline:
+
+Bangalore’s road times vary greatly: one source gives roughly 25–45 minutes from Yelahanka to the airport in current conditions and 75–120 minutes from Whitefield or Majestic. Rail arrivals may be at different Bengaluru stations; confirm the exact one on the ticket.
+
+Attached itinerary use:
+
+The supplied Bengaluru and Chikkaballapur text provides the sightseeing sequence. It also states that Incredible India lacks a standalone Chikkaballapur itinerary page and treats Nandi Hills as the main excursion; those are not independently verified here. The supplied Day 1 and Day 2 Bengaluru plans combine many sights and the Chikkaballapur plan is only a two-day circuit, so this file spreads them across a six-day structure without claiming a verified live schedule.
+
+---
 
 ---
 
 # 12. AIRPORT TRANSFER LOGIC
 
 ## Family
-Airport→Koramangala/Indiranagar family hotel by AC taxi $14 or Vayu Vajra bus $3 + metro + auto + Wonderla by private AC bus + family room + pool + Nandi Hills private car 4:30 AM sunrise.
 
-## Honeymoon  
-Private taxi to Taj West End Garden bungalow / Oberoi / Ritz-Carlton + private garden + pool + Nandi Hills private sunrise + UB City private dinner + brewery private + Lalbagh private.
+Pre-book the airport pickup and allow for traffic. If the flight lands late, keep the evening free rather than adding sightseeing.
 
-## Luxury  
-Private luxury car + Taj West End / Oberoi / Ritz-Carlton / ITC Gardenia / JW Marriott / Four Seasons + airport VIP lounge + private guide + Nandi private + brewery VIP.
+## Honeymoon
 
-## Budget  
-Vayu Vajra airport bus $2-$4 + metro $0.5 + auto $1-$2 + hostel near Koramangala/Indiranagar/Majestic + Nandi by shared car $10 + dosa $2 + filter coffee $1.
+Use a private transfer with a clear meeting point and enough rest before dinner.
 
-## Senior  
-AC taxi door-to-door + hotel near MG Road/UB City flat + elevator + Lalbagh flat + Cubbon flat + Palace lift? Actually steps + car + Nandi Hills car + avoid steps + Wonderla avoid rides.
+## Luxury
+
+Confirm a maintained vehicle, rested driver and parking/access plan. Premium service does not remove traffic.
+
+## Budget
+
+Compare Vayu Vajra bus and taxi options, remembering there is currently no airport metro. Combine bus with metro only where routes fit and luggage allows.
+
+## Route logic
+
+Kempegowda International Airport (BLR) is the air gateway, about 35–40 km from central areas. As of 26 November 2026 no Namma Metro train runs to the airport; the Blue Line is still under construction, and reports target Hebbal–airport around September 2027 and the full line around March 2028. Taxi and Vayu Vajra bus options are the practical choices, with road times varying from about 45–120 minutes depending on traffic.
+
+For the final night, choose a hotel and timing that reduce the risk of a long road transfer clashing with a flight. Plan extra time for peak-hour traffic.
+
+---
 
 ---
 
@@ -484,6 +506,14 @@ Priority 75–89:
 Optional based on interests:  
 - INNOVATIVE_FILM_CITY + JAWAHARLAL_NEHRU_PLANETARIUM + SNOW_CITY + LALBAGH_FLOWER_SHOW_JAN_AUG + NIGHTLIFE_TOIT_ARBOR_PECOS
 
+* Cubbon Park and Seshadri Iyer Memorial Hall
+* Bull Temple and Dodda Ganesha Temple, Basavanagudi
+* Tipu Sultan’s Summer Palace
+* Visvesvaraya Industrial and Technological Museum
+* Vidhana Soudha
+* Bannerghatta Biological Park
+* Nandi Hills and Chikkaballapur extension
+
 ---
 
 # 17. ACTIVITIES BY PURPOSE
@@ -639,58 +669,54 @@ Verify accessible room + elevator + private car.
 
 # 24. FOOD
 
-Bengaluru is particularly strong for:  
-- Dosa + Filter Coffee + South Indian + CTR + MTR + Nagarathpet + VV Puram Food Street - Benne masala dosa + ghee roast + CTR 1920 + MTR 1924 + oldest + filter coffee + must + $2-$4
-- Pubs + Breweries + Toit + Arbor + Pecos + Gyl + Indiranagar + Koramangala + MG Road + UB City + 100s pubs - #1 pub capital + Toit famous brewery + craft beer + $10-$15 + must at least 1 brewery + nightlife
-- Biryani + Nagarathpet + Shivaji Nagar + VV Puram + Koramangala + Indiranagar + kebabs + doner + Andhra + North Indian + Continental + Asian
-- VV Puram Food Street + Nagarathpet + Commercial Street Street food + chaat + dosa + idli + vada + pav bhaji + bajji + gobi
-- UB City fine dining + 5★ + JW + ITC + Oberoi + Taj + rooftop + fine dining + Italian + Japanese + Indian + coastal + Mangalore + Karavali
+## Food positioning
 
-Food experiences:  
-1. DOSA_CTR_MTR + FILTER_COFFEE - CTR Benne masala dosa + MTR ghee roast + 1920/1924 oldest + filter coffee + $2-$4 + must breakfast 8-11 AM + Malleshwaram + Basavanagudi.
-2. BREWERY_TOIT_ARBOR_PECOS + PUBS_INDIRANAGAR_KORAMANGALA_UB_CITY - Toit brewery #1 + Arbor + Pecos + Gyl + craft beer + $10-$15 + must evening 7-11 PM + Indiranagar 100ft + Koramangala + UB City rooftop.
-3. VV_PURAM_FOOD_STREET + NAGARATHPET + COMMERCIAL_STREET_STREET_FOOD - VV Puram Food Street 6-10 PM + chaat + dosa + idli + bajji + gobi + pav bhaji + $2-$5 + must night + family + Nagarathpet biryani + kebabs.
-4. BIRYANI_DONNE + ANDHRA + KARAVALI + MANGALORE + COASTAL + NAGARATHPET + SHIVAJI_NAGAR + KEBABS
-5. UB_CITY_FINE_DINING + 5★_ROOFTOP + ITC_GARDENIA + TAJ_WEST_END + OBEROI + RITZ + FILTER_COFFEE + THIRD_WAVE + CAFE_HOPPING_INDIRANAGAR_KORAMANGALA
+Classic Bengaluru meals include masala dosa and bisi bele bath, along with filter coffee, tiffin, Udupi-style vegetarian restaurants, Karnataka meals and the city’s craft-beer scene. Ask about spice level, allergies and Jain/vegetarian handling in advance.
 
-Family: Prioritise dosa CTR/MTR + filter coffee + VV Puram Food Street + Nagarathpet + mild biryani + Wonderla food court + Bannerghatta + ISKCON prasadam + Lalbagh + Cubbon picnic.  
-Honeymoon: Include Taj West End high tea + private brewery Toit + private UB City rooftop dinner + private dosa tasting CTR/MTR + private filter coffee + private VV Puram + private Lalbagh picnic.
+## By traveller type
+
+- Family: confirm mild options, allergies and early meals.
+- Honeymoon: choose one quiet dinner the hotel or restaurant can actually provide.
+- Luxury: request a confirmed menu and service plan.
+- Budget: compare meal plans with local eateries.
+
+## Rules
+
+Ask about hygiene, spice level and vegetarian handling. Respect temple-food and prasadam rules. Do not describe a dish as a signature specialty unless the kitchen confirms it.
+
+---
 
 ---
 
 # 25. SHOPPING
 
-Strong categories:  
-- MG Road + Brigade + Commercial Street + UB City + Phoenix + Forum + Indiranagar 100ft + Koramangala + Jayanagar 4th Block - Branded + high street + youth + boutique + high-end + luxury + UB City luxury + Phoenix + Forum malls + Commercial Street cheap + street shopping + 1000s shops + $5-$100 + bargaining + branded
-- Silk + Mysore Silk + Kanchipuram + Channapatna Toys + Sandalwood + Coffee + Spices - Mysore silk + sandalwood + Channapatna toys + coffee + spices + Lepakshi + Cauvery + Karnataka silk + handloom
-- Commercial Street - Cheap + street + youth fashion + $5-$20 + bargaining + 100s shops + shoes + clothes + accessories + street
-- UB City + Phoenix Marketcity + Forum + Orion + Lulu + Garuda + shopping malls + luxury + branded + high-end + food courts + multiplex
+## Shopping positioning
 
-Luxury shopping: UB City luxury + Phoenix + Forum + Garuda + high-end + branded + luxury + fine dining + rooftop  
-Budget: Commercial Street $5-$20 + MG Road + Brigade sale + Jayanagar 4th Block $10-$30 + VV Puram + Nagarathpet + Indiranagar 100ft sale + Koramangala $10-$30 + street.
+Practical purchases include silk, sandalwood and handicrafts from reputable government or established stores; Commercial Street, Chickpet and mall areas serve different tastes. Check receipts, material and hallmark/certification claims rather than assuming authenticity.
+
+## Rules
+
+Request receipts for valuable goods, check packaged-food labels and keep purchases voluntary. Drivers and guides should disclose commissions. Do not buy protected materials or antiquities.
+
+---
 
 ---
 
 # 26. NIGHTLIFE
 
-nightlife_level:  
-90
+## Evening positioning
 
-Suitable for:  
-- young + pub + brewery + Indiranagar + Koramangala + MG Road + UB City + 100s pubs + Toit + Arbor + Pecos + youth + start-ups + IT + party + 5 PM-12 AM best
-- couples - UB City rooftop + Taj West End Garden + brewery Toit + Indiranagar + Koramangala + MG Road + Brigade + pubs + breweries + fine dining + night drive
+Microbreweries, pubs and restaurants are part of Bengaluru evenings, as the supplied itinerary notes, but legal drinking age, closing times and local rules must be checked. Use licensed venues, arrange transport in advance and do not combine a late night with an early Nandi Hills departure.
 
-Not a primary requirement for:  
-- families with young kids wanting early sleep + pub noise
-- seniors wanting quiet
+## Appropriate evenings
 
-Travellers should generally prefer:  
-Indiranagar 100ft Toit + Arbor + Pecos + 100s pubs + breweries + Koramangala pubs + cafes + MG Road + Brigade pubs + UB City rooftop + luxury + Taj West End Garden bar + Oberoi bar + brewery hopping + Indiranagar + Koramangala + UB City + MG Road + Brigade + 7 PM-12 AM
+Early dinner, a short permitted daylight viewpoint and hotel rest. Avoid night drives and unsafe hill roads.
 
-over:  
-early sleep
+## Limits
 
-Note: Bengaluru nightlife = #1 pub capital of India + 100s pubs + breweries + Toit + Arbor + Pecos + Gyl + Indiranagar + Koramangala + MG Road + Brigade + UB City + rooftop + fine dining + 5 PM-12 AM best + pubs close 11:30 PM-12:30 AM + 5★ bars till 1 AM + young + IT + start-ups + youth + affordable vs Mumbai + beer + craft + must at least 1 brewery + Toit + Arbor. For big nightlife go to Indiranagar 100ft + Koramangala + UB City + MG Road. Main evening is brewery + pub + dosa + VV Puram Food Street + MG Road night + UB City rooftop.
+No guaranteed performances, bars, lighting displays or temple darshan are implied. Verify any event, restaurant and temple hours separately.
+
+---
 
 ---
 
@@ -760,117 +786,439 @@ avoid_when:
 
 # 28. SAMPLE ITINERARY PATTERNS
 
-#### 2 NIGHTS BENGALURU CITY + NANDI HILLS
-Day 1  
-Arrive BLR airport. Transfer to MG Road/Koramangala/Indiranagar hotel. Afternoon Lalbagh Botanical Garden + Glass House + Cubbon Park + Toy Train + Vidhan Soudha photo + Bangalore Palace Tudor + Tipu Summer Palace + ISKCON Temple + Bull Temple big Nandi + evening MG Road + Brigade Road shopping + Commercial Street + UB City luxury mall rooftop + brewery Toit Indiranagar + VV Puram Food Street dosa + filter coffee.
+## One local-day pattern
 
-Day 2  
-Early morning 4:30 AM private car to Nandi Hills 60km 60min sunrise best in South India + mist + clouds + Tipu Drop + fort + temple + breakfast + return 10 AM. Afternoon Wonderla Amusement Park 30km water + land rides + family or Bannerghatta Zoo Safari 25km tiger + lion + bear safari + butterfly park + HAL Museum + Visvesvaraya Museum + evening Indiranagar 100ft pubs + Koramangala + brewery hopping.
+Cubbon Park and the Library → Basavanagudi temples → Tipu’s Palace only if daylight and traffic permit; leave Bannerghatta and the museum/planetarium for another day.
 
-Day 3  
-Morning shopping MG Road + Brigade + Commercial Street + Jayanagar 4th Block + CTR/MTR dosa + filter coffee + departure BLR with gardens + palace + brewery + Nandi sunrise memories.
+## Three-day module
 
-Package Includes:  
-2 nights MG Road/Koramangala/Indiranagar hotel + private car + Nandi Hills + Lalbagh + Cubbon + Palace + Tipu + ISKCON + MG Road + brewery + Wonderla/Bannerghatta.
+Day 1: Cubbon Park and Basavanagudi. Day 2: Visvesvaraya Museum, Planetarium and Vidhana Soudha exterior. Day 3: Bannerghatta or Tipu’s Palace plus an easy evening.
 
-Excludes:  
-Skandagiri trek, Mysore day trip.
+## Six-day / five-night allocation
 
----
+Honeymoon and family: Bengaluru 5 nights.
 
-# 29. THREE-NIGHT CITY + FAMILY + NANDI PATTERN (IDEAL)
-Day 1  
-Arrive at BLR Airport/Railway and private transfer to hotel near MG Road / Koramangala / Indiranagar. Check-in rest. Afternoon Lalbagh Botanical Garden + Glass House + Cubbon Park + Toy Train + Vidhan Soudha + High Court + Attara Kacheri photo + Bangalore Palace Tudor + Tipu Sultan Summer Palace + Bangalore Fort + evening MG Road + Brigade Road + Commercial Street shopping + UB City luxury mall rooftop + brewery Toit/Arbor/Pecos Indiranagar + VV Puram Food Street.  
-Optional evening add-on: Indiranagar 100ft pub hopping + Koramangala + UB City rooftop.  
-Overnight: Bengaluru - MG Road / Koramangala / Indiranagar - Taj West End / Oberoi / Ritz-Carlton / ITC Gardenia / JW Marriott / budget 3★  
-Meals: Breakfast
+Luxury: Bengaluru 5 nights with a premium hotel and optional private guide.
 
-Day 2  
-Early morning 4:30 AM private car to Nandi Hills 60km 60min sunrise best in South India + mist + clouds + Tipu Drop + fort + temple + cycling + breakfast + return 10 AM rest. Afternoon Wonderla Amusement Park 30km water + land rides + family full day or Bannerghatta Biological Park + Zoo + Safari + tiger + lion + bear + butterfly park + HAL Museum + Visvesvaraya Museum + evening Koramangala + Indiranagar pubs + breweries.  
-Overnight: Bengaluru - MG Road / Koramangala / Indiranagar  
-Meals: Breakfast
+## Supplied-itinerary adaptation
 
-Day 3  
-After breakfast, ISKCON Temple + Bull Temple big Nandi + Gavi Gangadhareshwaram Cave Temple + Jayanagar 4th Block + Basavanagudi + VV Puram Food Street + CTR/MTR dosa + filter coffee + Ulsoor Lake boating + Visvesvaraya + HAL Museum + Planetarium + afternoon shopping MG Road + Brigade + Commercial Street + Jayanagar + Forum + Phoenix + evening UB City fine dining + brewery + farewell.  
-Overnight: Bengaluru - MG Road  
-Meals: Breakfast
+The supplied Bengaluru Day 1 combines Cubbon Park, Basavanagudi temples and Bannerghatta, and Day 2 combines museum, planetarium, Vidhana Soudha, Tipu’s Palace and microbreweries. Those stops are spread across several days because Bannerghatta is a dedicated south-side excursion and is closed on Tuesdays.
 
-Day 4  
-Morning at leisure - Shopping + dosa + filter coffee + check out and transfer to BLR airport 60-90min for departure with gardens + palace + Nandi sunrise + brewery + dosa memories.  
-Meals: Breakfast
+The supplied Chikkaballapur Day 1 begins with a dawn Nandi Hills trip, and its gates open at 6 am; the plan therefore needs a pre-dawn departure and cannot assume entry before opening.
+
+## Planning notes
+
+Do not combine Bannerghatta, Basavanagudi, Cubbon Park and several museum visits in one day; do not plan Bannerghatta for Tuesday; do not assume metro access to the airport.
 
 ---
 
-# 30. THREE-NIGHT FAMILY PATTERN
-Day 1  
-Arrive BLR, private van to MG Road/Koramangala family hotel with pool. Check-in rest. Afternoon Lalbagh Botanical Garden + Glass House + Cubbon Park Toy Train + Vidhan Soudha photo + Bangalore Palace + Tipu Summer Palace + ISKCON Temple + Bull Temple + evening MG Road + Commercial Street shopping + VV Puram Food Street.  
-Overnight: Bengaluru Family Hotel MG Road/Koramangala  
-Meals: Breakfast
+---
 
-Day 2  
-Breakfast. Early morning 4:30 AM Nandi Hills sunrise private car + mist + Tipu Drop + fort + breakfast + return 10 AM rest. Afternoon Bannerghatta Zoo Safari + butterfly park + zoo + safari tiger + lion + bear + Innovative Film City + Planetarium + evening Koramangala/Indiranagar pubs family restaurant + brewery non-alcoholic.  
-Overnight: Bengaluru Family Hotel  
-Meals: Breakfast
+# 29. 6 DAYS & 5 NIGHTS HONEYMOON ITINERARY
 
-Day 3  
-Breakfast. Full day Wonderla Amusement Park 30km water + land rides + family + kids love + lunch inside + evening UB City + MG Road + Brigade + Commercial Street + shopping + dosa CTR/MTR + filter coffee + farewell brewery.  
-Overnight: Bengaluru Family Hotel  
-Meals: Breakfast
+## Product definition
 
-Day 4  
-Breakfast. Check-out + shopping + dosa + departure BLR.  
-Meals: Breakfast
+Prioritize privacy, easy pacing and verified comfort. A café or brewery evening is optional, and a dawn hill trip should replace—not follow—a late night.
+
+Night allocation: Bengaluru 5 nights.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
+
+## DAY 1: ARRIVE AND SETTLE IN BENGALURU
+
+Morning:
+
+Land at BLR, meet the driver and allow generous traffic time for the airport road.
+
+Afternoon:
+
+Check in, lunch and rest.
+
+Evening:
+
+Easy Cubbon Park or hotel-area stroll only if energy allows.
+
+Honeymoon planning note: Request the agreed room and keep the first evening quiet.
+
+Overnight: Bengaluru.
+
+## DAY 2: BASAVANAGUDI TEMPLES AND TIPU’S SUMMER PALACE
+
+Morning:
+
+Visit the Bull Temple and Dodda Ganesha Temple in the morning.
+
+Afternoon:
+
+After lunch, visit Tipu’s Palace; do not add Bannerghatta.
+
+Evening:
+
+Dinner in a traditional vegetarian restaurant or cafe.
+
+Honeymoon planning note: Choose one memorable visit and keep time together.
+
+Overnight: Bengaluru.
+
+## DAY 3: LALBAGH, SHOPPING AND RELAXED LEISURE
+
+Morning:
+
+Choose a gentle garden visit or hotel morning instead of Bannerghatta.
+
+Afternoon:
+
+Rest and browse a verified shop or cafe.
+
+Evening:
+
+Enjoy a quiet dinner.
+
+Honeymoon planning note: Keep the main outing selective with rest.
+
+Overnight: Bengaluru.
+
+## DAY 4: MUSEUM, PLANETARIUM AND VIDHANA SOUDHA EXTERIOR
+
+Morning:
+
+Visit the Visvesvaraya Museum after breakfast.
+
+Afternoon:
+
+Visit the Planetarium if a suitable show is available, then view Vidhana Soudha from public areas.
+
+Evening:
+
+Choose a licensed microbrewery or café evening if wanted, with a planned ride home.
+
+Honeymoon planning note: Choose a gentle outing or private rest.
+
+Overnight: Bengaluru.
+
+## DAY 5: NANDI HILLS AND CHIKKABALLAPUR OR CITY LEISURE
+
+Morning:
+
+Leave very early for Nandi Hills if the group wants the dawn visit; otherwise sleep in and use a lighter city plan.
+
+Afternoon:
+
+Visit Bhoga Nandeeshwara Temple if time and energy permit, then return and rest.
+
+Evening:
+
+Early dinner and packing.
+
+Honeymoon planning note: Protect the transfer day and dinner.
+
+Overnight: Bengaluru.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to Kempegowda International Airport with a generous traffic and reporting margin.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, meal plan, vehicle sectors, parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume private monument access, hill entry before gate opening, or a particular hotel facility.
 
 ---
 
-# 31. THREE-NIGHT BUSINESS + PUBS PATTERN
-Day 1  
-Arrive BLR Airport + private car to Whitefield/Electronic City/MG Road business hotel ITC Gardenia/JW Marriott/Ritz-Carlton/Oberoi/Taj West End + check-in + business meetings Whitefield/Electronic City/Manyata + evening MG Road + Brigade + UB City rooftop + brewery Toit/Arbor/Pecos business dinner + Indiranagar 100ft pub + team dinner.  
-Overnight: Bengaluru Business Hotel - Whitefield / MG Road / UB City - ITC Gardenia / JW Marriott / Ritz-Carlton / Oberoi / Taj West End  
-Meals: Breakfast
+---
 
-Day 2  
-Breakfast. Morning meetings business + afternoon Lalbagh + Cubbon Park + Bangalore Palace + Tipu + ISKCON + Vidhan Soudha + evening Koramangala + Indiranagar brewery hopping + UB City fine dining + pub.  
-Overnight: Bengaluru Business Hotel  
-Meals: Breakfast
+# 30. 6 DAYS & 5 NIGHTS FAMILY ITINERARY
 
-Day 3  
-Breakfast. Early morning Nandi Hills sunrise private car 4:30 AM + team outing + breakfast + return + afternoon Mysore day trip 150km 3hr Mysore Palace + Chamundi Hills + Srirangapatna or shopping MG Road + Brigade + Commercial Street + Jayanagar + Forum + Phoenix + evening farewell UB City rooftop + brewery.  
-Overnight: Bengaluru Business Hotel  
-Meals: Breakfast
+## Product definition
 
-Day 4  
-Breakfast. Check-out + transfer BLR airport with business + pub + Nandi + gardens memories.  
-Meals: Breakfast
+Check heat, traffic, early starts and tolerance for long road days. Use a suitable private vehicle, schedule rest, and verify park/day closures such as Bannerghatta’s Tuesday closure.
+
+Night allocation: Bengaluru 5 nights.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
+
+## DAY 1: ARRIVE AND SETTLE IN BENGALURU
+
+Morning:
+
+Land at BLR, meet the driver and allow generous traffic time for the airport road.
+
+Afternoon:
+
+Check in, lunch and rest.
+
+Evening:
+
+Easy Cubbon Park or hotel-area stroll only if energy allows.
+
+Family planning note: Confirm beds, lift access and meal needs.
+
+Overnight: Bengaluru.
+
+## DAY 2: BASAVANAGUDI TEMPLES AND TIPU’S SUMMER PALACE
+
+Morning:
+
+Visit the Bull Temple and Dodda Ganesha Temple in the morning.
+
+Afternoon:
+
+After lunch, visit Tipu’s Palace; do not add Bannerghatta.
+
+Evening:
+
+Dinner in a traditional vegetarian restaurant or cafe.
+
+Family planning note: Use short sightseeing blocks with water and rest.
+
+Overnight: Bengaluru.
+
+## DAY 3: BANNERGHATTA BIOLOGICAL PARK (NOT TUESDAY)
+
+Morning:
+
+Depart early for Bannerghatta, checking safari and ticket arrangements.
+
+Afternoon:
+
+Take the safari and zoo at an easy pace; leave time for the return drive.
+
+Evening:
+
+Return for rest; no late venue plans after a long park day.
+
+Family planning note: Choose the easiest suitable alternative for the least-able traveller.
+
+Overnight: Bengaluru.
+
+## DAY 4: MUSEUM, PLANETARIUM AND VIDHANA SOUDHA EXTERIOR
+
+Morning:
+
+Visit the Visvesvaraya Museum after breakfast.
+
+Afternoon:
+
+Visit the Planetarium if a suitable show is available, then view Vidhana Soudha from public areas.
+
+Evening:
+
+Choose a licensed microbrewery or café evening if wanted, with a planned ride home.
+
+Family planning note: Keep the outing optional and flexible.
+
+Overnight: Bengaluru.
+
+## DAY 5: NANDI HILLS AND CHIKKABALLAPUR OR CITY LEISURE
+
+Morning:
+
+Leave very early for Nandi Hills if the group wants the dawn visit; otherwise sleep in and use a lighter city plan.
+
+Afternoon:
+
+Visit Bhoga Nandeeshwara Temple if time and energy permit, then return and rest.
+
+Evening:
+
+Early dinner and packing.
+
+Family planning note: Keep familiar meals and rest before departure.
+
+Overnight: Bengaluru.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to Kempegowda International Airport with a generous traffic and reporting margin.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, meal plan, vehicle sectors, parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume private monument access, hill entry before gate opening, or a particular hotel facility.
+
+---
+
+---
+
+# 31. 6 DAYS & 5 NIGHTS LUXURY ITINERARY
+
+## Product definition
+
+Use a verified premium hotel, a private vehicle and selective guiding. Luxury means reliability and privacy; it does not provide private access to public monuments, hill gates or park safaris.
+
+Night allocation: Bengaluru 5 nights with a premium hotel and optional private guide.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
+
+## DAY 1: ARRIVE AND SETTLE IN BENGALURU
+
+Morning:
+
+Land at BLR, meet the driver and allow generous traffic time for the airport road.
+
+Afternoon:
+
+Check in, lunch and rest.
+
+Evening:
+
+Easy Cubbon Park or hotel-area stroll only if energy allows.
+
+Luxury planning note: Confirm exact room category, power backup and luggage assistance.
+
+Overnight: Bengaluru.
+
+## DAY 2: BASAVANAGUDI TEMPLES AND TIPU’S SUMMER PALACE
+
+Morning:
+
+Visit the Bull Temple and Dodda Ganesha Temple in the morning.
+
+Afternoon:
+
+After lunch, visit Tipu’s Palace; do not add Bannerghatta.
+
+Evening:
+
+Dinner in a traditional vegetarian restaurant or cafe.
+
+Luxury planning note: Use a private guide where the site permits.
+
+Overnight: Bengaluru.
+
+## DAY 3: PRIVATE HERITAGE GUIDE AND PREMIUM LEISURE
+
+Morning:
+
+Take a private guide for a selective old-Bengaluru circuit.
+
+Afternoon:
+
+Return for lunch and spa/hotel time only if the property provides it.
+
+Evening:
+
+Reserve a verified premium restaurant.
+
+Luxury planning note: Keep the day light and verify premium services separately.
+
+Overnight: Bengaluru.
+
+## DAY 4: MUSEUM, PLANETARIUM AND VIDHANA SOUDHA EXTERIOR
+
+Morning:
+
+Visit the Visvesvaraya Museum after breakfast.
+
+Afternoon:
+
+Visit the Planetarium if a suitable show is available, then view Vidhana Soudha from public areas.
+
+Evening:
+
+Choose a licensed microbrewery or café evening if wanted, with a planned ride home.
+
+Luxury planning note: Transfer in comfort and avoid overpacking the day.
+
+Overnight: Bengaluru.
+
+## DAY 5: NANDI HILLS AND CHIKKABALLAPUR OR CITY LEISURE
+
+Morning:
+
+Leave very early for Nandi Hills if the group wants the dawn visit; otherwise sleep in and use a lighter city plan.
+
+Afternoon:
+
+Visit Bhoga Nandeeshwara Temple if time and energy permit, then return and rest.
+
+Evening:
+
+Early dinner and packing.
+
+Luxury planning note: Reconfirm airport timing and a safe margin.
+
+Overnight: Bengaluru.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to Kempegowda International Airport with a generous traffic and reporting margin.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, meal plan, vehicle sectors, parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume private monument access, hill entry before gate opening, or a particular hotel facility.
+
+---
 
 ---
 
 # 32. TRAVEL AGENT INSIGHTS
 
-#### What inexperienced planners often do wrong
-- Plan Lalbagh + Cubbon Park + Bangalore Palace + Tipu Summer Palace + ISKCON + MG Road + Brigade + Commercial Street + UB City + Wonderla + Bannerghatta + Nandi Hills in 1 day - Impossible + Nandi alone 4:30 AM-10 AM + Wonderla full day + Bannerghatta half day + city full day + traffic 10km 60min + tiring.
-- Do MG Road + Brigade afternoon 12-4 PM summer - Traffic + hot + crowded + better morning 10 AM-12 PM + evening 4-7 PM + pubs evening 7-11 PM + Nandi Hills sunrise early 4:30 AM + Lalbagh/Cubbon morning 8-11 AM.
-- Book hotel near Majestic/KR Market to save $20 - Noisy + unsafe + crowded + no metro? Actually metro but far + better Koramangala/Indiranagar/MG Road + safe + pubs + cafes + metro + auto.
-- Forget Nandi Hills sunrise 4:30 AM early start - Best sunrise in South India + mist + clouds + clear Oct-Feb best + need private car $30 + shared $10 + weekend crowded + need early 4 AM wake up + worth.
-- No metro + auto for MG Road + Commercial Street - Traffic heavy + parking issue + metro MG Road best + auto/Ola/Uber + avoid private car in city center + use metro Purple Line.
-- Skip brewery Toit to save $15 - #1 pub capital + must at least 1 brewery + Toit + Arbor + Pecos + craft beer + nightlife + youth + start-up culture + must for experience.
+## Product positioning
 
-#### What an experienced planner does differently
-1. Starts with purpose  
-   - City + gardens + weather = Lalbagh + Cubbon + Vidhan Soudha + Bangalore Palace + Tipu + ISKCON + MG Road + Brigade + UB City  
-   - Pubs + breweries + nightlife = Indiranagar Toit + Arbor + Pecos + Koramangala + UB City + MG Road + Brigade + 100s pubs + breweries + 5 PM-12 AM  
-   - Family = Wonderla + Bannerghatta Safari + Lalbagh + Cubbon + Nandi Hills + ISKCON + Visvesvaraya + HAL + Planetarium + Innovative Film City  
-   - Business = Whitefield + Electronic City + Manyata + MG Road + UB City + 5★ + meetings + brewery business dinner + Nandi weekend
+A city-and-garden hub for Karnataka heritage, museums, markets, cafe culture and easy extensions such as Bannerghatta and Nandi Hills.
 
-2. Groups by geography: MG Road + Brigade + UB City + Cubbon Park + Vidhan Soudha + Commercial Street + Bangalore Palace + Tipu + ISKCON + Lalbagh + Bull Temple + Jayanagar + VV Puram together city center 6-8km, Indiranagar + Koramangala + Jayanagar + VV Puram + CTR/MTR + pubs together south-east 6-8km, Nandi Hills 60km + Skandagiri 70km + Ramanagara 55km + Savandurga 60km together outskirts north/west, Wonderla 30km + Bannerghatta 25km + Electronic City + Whitefield together south/west outskirts.
+## What inexperienced planners often do wrong
 
-3. Uses hotel location strategically: MG ROAD / CUBBON / UB CITY for city + shopping + business + luxury + metro + near Lalbagh/Cubbon + Palace + shopping + 5★ Taj West End/Oberoi/Ritz. INDIRANAGAR / KORAMANGALA for pubs + breweries + cafes + youth + nightlife + boutique + 3★-4★ + near Toit + brewery + young + affordable. WHITEFIELD / ELECTRONIC CITY for business + IT + business hotels + near airport + conventions + IT + start-ups.
+- Assume an airport metro exists.
+- Combine multiple city sights and Bannerghatta in one day.
+- Plan Nandi Hills before the 6 am gate or after a late night out.
+- Copy attraction timings and fees from aggregators.
+- Ignore Bengaluru traffic and heat.
 
-4. Places Lalbagh + Cubbon morning 8-11 AM + Bangalore Palace + Tipu morning + ISKCON morning + MG Road shopping evening 4-7 PM + VV Puram Food Street night 7-9 PM + Indiranagar/Koramangala pubs breweries night 7 PM-12 AM + Nandi Hills sunrise early 4:30 AM-10 AM + Wonderla full day 10 AM-6 PM + Bannerghatta half day morning.
+## What an experienced planner does differently
 
-5. Treats Bengaluru as 2-3 areas/day + Nandi Hills separate early morning + Wonderla/Bannerghatta separate full/half day + not checklist 6 areas same day + traffic 10km 60min peak.
+- Chooses the base deliberately: Choose by purpose: central/MG Road/Cubbon Park side for sightseeing, Basavanagudi/Jayanagar for traditional food and temples, Whitefield/Electronic City for business-style or tech-corridor stays, or an airport-side hotel for early/late flights. Check the actual road distance and peak-hour traffic before promising short transfers.
+- Builds traffic buffers around airport and city transfers.
+- Reconfirms attraction hours, tickets and closures such as Tuesday at Bannerghatta.
+- Keeps long road transfers separate from sightseeing.
+- Documents inclusions, exclusions and extra-night responsibility.
 
-6. Always includes metro + auto + private car for Nandi/Wonderla/Bannerghatta/Mysore + Nandi sunrise 4:30 AM + brewery booking + Lalbagh flower show Jan/Aug + dosa CTR/MTR + filter coffee + VV Puram Food Street + water + hat + jacket for Nandi early morning cold + traffic buffer 60min.
+## Source reconciliation
+
+Nandi Hills sources differ: Karnataka Tourism lists 6 am–6 pm, while other pages report 6 am–7 pm or 6 am–8 pm, and a travel blog says the airport is 20 km away while Karnataka Tourism lists 35 km. Use current confirmation before sale.
+
+Tipu’s Palace is generally listed as open 8:30 am–5:30 pm, but another guide gives different timings; verify.
+
+## Destination-specific caution
+
+Do not combine Bannerghatta, Basavanagudi, Cubbon Park and several museum visits in one day; do not plan Bannerghatta for Tuesday; do not assume metro access to the airport.
+
+---
 
 ---
 
@@ -1032,5 +1380,22 @@ Nandi Hills sunrise 4:30 AM start + 60 km 60 min + mist + clouds + best Oct-Feb 
 
 Do not rely on generic Bengaluru package inclusions without confirming exact areas MG Road/Indiranagar/Koramangala/Whitefield, Nandi Hills sunrise private car or shared, Wonderla/Bannerghatta tickets included, Lalbagh/Cubbon/Palace tickets included, brewery included or not, hotel 5★ Taj West End/Oberoi/Ritz or 3★, dosa + VV Puram Food Street included, and whether Mysore/Coorg/Ooty day trip included.
 
+Agency narrative file (Nov 2026) layered onto this file: arrival transfer notes, attractions (as optional priorities and attraction notes), food, shopping, nightlife, itinerary patterns, the three 6D5N itineraries and agent insights now come from the narrative.
+Suitability, monthly scores, nights, areas, clusters, activity codes and decision rules are unchanged from the earlier file.
+
+---
+
+# 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
+
+* Cubbon Park and Seshadri Iyer Memorial Hall: Garden and library architecture; verify library opening and visitor access.
+* Bull Temple and Dodda Ganesha Temple, Basavanagudi: Active temples; check timings, dress code and queue.
+* Tipu Sultan’s Summer Palace: Teakwood heritage palace, listed as open 8:30 am–5:30 pm daily in guide sources; photography rules apply.
+* Visvesvaraya Industrial and Technological Museum: Science museum; best with children and a fixed time block.
+* Jawaharlal Nehru Planetarium: Astronomy shows; confirm schedule, language and booking.
+* Vidhana Soudha: Neo-Dravidian exterior landmark; do not promise interior entry.
+* Bannerghatta Biological Park: Safari/zoo excursion about 25 km south; the whole park is closed on Tuesdays and safaris run about 10:00 am–4:30 pm.
+* Nandi Hills and Chikkaballapur extension: About 60 km north; gate opens at 6 am, so it is a dawn-start excursion, not a casual stop.
+
+---
 
 # END

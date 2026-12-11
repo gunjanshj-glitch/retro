@@ -15,6 +15,7 @@
     "build-atlas": "tsx scripts/etl/build.ts",
     "destination-gaps": "tsx scripts/etl/destination-gaps.ts",
     "sync-pins": "tsx scripts/etl/sync-pins.ts",
+    "import-agency": "tsx scripts/etl/import-agency-narratives.ts",
     "check-destination": "tsx scripts/etl/check-destination-file.ts",
     "new-attraction": "tsx scripts/new-attraction.ts",
     "calibrate": "tsx scripts/etl/calibrate.ts",
@@ -42,6 +43,7 @@
     "cf:deploy:web": "wrangler deploy --env=\"\"",
     "cf:deploy": "npm run cf:deploy:api && npm run cf:deploy:web",
     "fetch-place-photos": "tsx scripts/fetch-place-photos.ts",
+    "fill-missing-photos": "tsx scripts/fill-missing-photos.ts && npm run build-trip-photos && npm run build-place-photo-index",
     "fetch-activity-photos": "tsx scripts/fetch-activity-photos.ts && npm run build-trip-photos",
     "quote-lines": "tsx scripts/etl/quote-lines.ts",
     "import-dmc": "python3 -I scripts/dmc/import_rate_sheet.py"

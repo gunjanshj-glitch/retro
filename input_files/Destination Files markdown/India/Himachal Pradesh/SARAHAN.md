@@ -31,11 +31,12 @@ Hindi + English basic in hotels, Bhimakali Temple guides.
 
 # 1. DESTINATION SUMMARY
 
-Short description:
+short_description:
 
-Sarahan, 2165m / 7100ft, is the gateway to Kinnaur + home to Bhimakali Temple - one of 51 Shakti Peeths + wooden architecture + 800 years old + former capital of Rampur Bushahr kingdom + Shrikhand Mahadev 5155m view + apple orchards + pheasantry + bird sanctuary. Famous for Bhimakali Temple + gateway Kinnaur + Shrikhand view + pheasant. Perfect for 1N break between Shimla/Narkanda and Sangla/Kalpa.
+A temple town at the gateway to Kinnaur, centred on the Bhimakali Temple, a tower-style wood-and-stone shrine and one of the 51 Shakti Peethas, with views of the Srikhand Mahadev range.
 
-travel_agent_summary:  
+travel_agent_summary:
+
 Sarahan works best as 1-night temple town + gateway stop between Shimla 2N + Kalpa 2N + Sangla 1N + Chitkul 1N circuit.
 
 For first-time visitors, balance Bhimakali Temple darshan + Bhimakali Palace + Shrikhand Mahadev view + Bird Pheasantry + apple orchards.
@@ -73,6 +74,7 @@ Senior travellers | 84 | Temple flat + HPTDC near temple + flat + car + easy + s
 First-time travelers | 86 | Must gateway Kinnaur + Bhimakali Temple + Shrikhand view + 1N break
 Repeat travellers | 78 | Temple repeat + new Kinnaur route + Shrikhand trek
 Accessibility | 72 | HPTDC + temple flat with help + road good + bus + car
+
 ---
 
 # 3. BEST FOR
@@ -321,20 +323,33 @@ Road:
 
 # 12. AIRPORT TRANSFER LOGIC
 
-Family:
-Private car/Innova from Shimla 170km $80 6hr / Chandigarh 260km $110 8hr to HPTDC Srikhand + family room + Shrikhand view + near temple + safe + acclimatization.
+## Family
 
-Honeymoon:
-Private car + HPTDC Srikhand Shrikhand view room + temple private + bird park + apple orchards + quiet + offbeat.
+Pre-book the gateway pickup and keep the first day light. Altitude and cold are real constraints on every Spiti day.
 
-Luxury:
-HPTDC Srikhand best $40-$50 + private car $50/day + premium room Shrikhand view + nearest luxury - Shimla 5★ $100-$200 + Kalpa Grand Shangri-La $80-$120.
+## Honeymoon
 
-Budget:
-HRTC bus Shimla-Sarahan $8 6hr + Narkanda-Sarahan $4 3hr + Rampur-Sarahan $2 2hr + homestay $18-$25 + dhaba $3.
+Use a private transfer with a rested driver and confirm heating and hot water before arrival.
 
-Senior:
-Private car door-to-door + HPTDC Srikhand near temple flat + elevator + minimal walking + car helps + acclimatization + easy.
+## Luxury
+
+Use a high-clearance 4x4 with an experienced hill driver. Premium service does not remove road closures.
+
+## Budget
+
+Compare HRTC buses, shared taxis and private cars; confirm timetables, because winter services are limited and routes depend on snow clearance.
+
+## Route logic
+
+Sarahan has no airport or railway. The nearest airport is Shimla’s Jubbarhatti (about 170 km) with limited flights; Chandigarh is about 275 km (roughly 7.5 hours), and Kalka is the nearest broad-gauge railhead via Shimla. Shimla to Sarahan is about 156–175 km, which different sources put at 5–7 hours.
+
+The Shimla–Kinnaur–Kaza road is about 412–468 km depending on source and takes roughly 20 hours of driving, so it needs night halts; Kaza is at about 3,650 m.
+
+## Return logic
+
+Plan the exit (back via Kinnaur, or onward to Manali in season) before booking. One-way vehicle drops add cost; confirm in the quote.
+
+---
 
 ---
 
@@ -446,6 +461,14 @@ Priority 75–89:
 
 Optional based on interests:
 - SHRIKHAND_MAHADEV_TREK_BASE_5_DAYS + BURAN_GHATI_TREK_BASE + BIRDING + APPLE_ORCHARDS_STAY
+
+* Sarahan Bhimakali complex courtyard
+* Srikhand Mahadev range view
+* Rampur Bushahr
+* Nirmand
+* Narkanda and Kufri (attached route)
+* Sainj Sun Temple (attached route)
+* Kinnaur onward (Sangla/Kalpa)
 
 ---
 
@@ -612,62 +635,54 @@ Verify accessible room + elevator + private car + near temple.
 
 # 24. FOOD
 
-Sarahan is particularly strong for:
-- HPTDC restaurant - Dal rice + rajma rice + local Himachali + momos + thukpa + $5-$8 + must + Shrikhand view + near temple
-- Dhaba - Dal rice $3 + momos $2 + thukpa $2 + maggi $2 + tea $1 + local + must + near bus stand + near temple + $3-$5
-- Himachali food - Rajma rice + kadhi rice + siddu + $3-$5 + local + authentic + must
-- Apple + orchards - Fresh apple + apple juice + seasonal + Sep-Oct harvest + must
+## Food positioning
 
-Food experiences:
-1. HPTDC_SRIKHAND_RESTAURANT - Dal rice + Shrikhand view + $5-$8 + must + near temple
-2. DHABA_NEAR_BUS_STAND - Dal rice $3 + momos $2 + thukpa $2 + maggi $2 + tea $1 + local + $3-$5 + must
-3. APPLE_ORCHARDS_FRESH_APPLE - Fresh apple + juice + Sep-Oct harvest + must + $1-$2
-4. HIMACHALI_RAJMA_RICE - Rajma + kadhi + siddu + $3-$5 + local + authentic + must
+Expect simple Himachali and North Indian meals in hotels and small eateries; confirm menus, since evening dining options are limited. Temple food rules apply for prasad.
 
-Family: Prioritise HPTDC restaurant + dhaba + early dining 7:30PM + safe + veg + kids menu  
-Honeymoon: Include HPTDC lawn dinner + Shrikhand view + quiet + apple orchards  
-Budget: Dhaba $3-$5 + momos $2 + thukpa $2 + HPTDC $5-$8
+## By traveller type
+
+- Family: confirm mild options, allergies and early meals.
+- Honeymoon: choose one quiet dinner the stay can actually provide.
+- Luxury: request a confirmed menu and service plan.
+- Budget: compare meal plans with local eateries.
+
+## Rules
+
+Ask about hygiene, spice level and vegetarian handling. Carry water and snacks on long road days. Do not describe a dish as a signature specialty unless the kitchen confirms it.
+
+---
 
 ---
 
 # 25. SHOPPING
 
-Strong categories:
-- Woolens + Kinnauri cap + shawls - Kinnauri cap $8 + shawl $15-$30 + woolens + muffler + gloves + small market + temple market + must
-- Temple prasad + souvenirs - Bhimakali Temple prasad + small souvenirs + $1-$5 + must + near temple
-- Apple + Kinnauri products - Fresh apple Sep-Oct + apple juice + Kinnauri shawl + cap + must
-- Handicrafts - Small + local + Kinnauri + $5-$15 + near temple + market
+## Shopping positioning
 
-Luxury shopping: None - Small market only + Kalpa + Sangla + Shimla + Manali have better  
-Budget: Small market + woolens $8-$15 + cap $8 + shawl $15 + prasad $1 + bargaining
+Shopping is limited to temple-side stalls and Rampur market. Buy Kinnauri shawls, caps or apples only from verified sellers; do not buy protected or antique objects.
+
+## Rules
+
+Request receipts for valuable goods, check packaged-food labels and keep purchases voluntary. Drivers and guides should disclose commissions. Do not buy protected materials or antiquities.
+
+---
 
 ---
 
 # 26. NIGHTLIFE
 
-nightlife_level:
-20
+## Evening positioning
 
-Suitable for:
-- temple travellers
-- families wanting early sleep
-- offbeat + silence lovers
-- birding travellers
-- senior travellers
+No nightlife. Evenings are quiet, with the temple aarti and early dinners; avoid night driving on the Jeori climb.
 
-Not a primary requirement for:
-- Young couples wanting bars
-- Business travellers wanting pubs
-- Solo travellers wanting clubs
-- Party seekers
+## Appropriate evenings
 
-Honeymoon travellers should generally prefer:
-HPTDC lawn + Shrikhand view + bonfire + stars + temple evening aarti + quiet + early sleep 9PM + apple orchards + silence + offbeat
+Early dinner, a short daylight stroll and hotel rest. Avoid night driving on mountain roads.
 
-over:
-late-night clubs till 3 AM
+## Limits
 
-Note: Sarahan nightlife = temple + early sleep 9PM + bonfire + stars + HPTDC lawn + quiet + silence + offbeat. For pubs/bars go to Shimla 170km + Mall Road + pubs + bars + nightlife or Sangla 90km + Kalpa 80km + cafes + bonfire + stars. Sarahan is temple town + gateway + offbeat + silence.
+No guaranteed events, bars, lighting displays or cultural performances are implied. Verify any activity separately.
+
+---
 
 ---
 
@@ -701,61 +716,439 @@ LOW_MEDIUM - Jeori flat + Karchham flat + Reckong Peo flat + Kalpa flat + Sangla
 
 # 28. SAMPLE ITINERARY PATTERNS
 
-## 1 NIGHT SARAHAN TEMPLE + GATEWAY - BEST FOR KINNAUR CIRCUIT - MOST COMMON
+## One local-day pattern
 
-Day 1 Arrive Sarahan from Shimla 170km 6hr / Narkanda 80km 3hr. Check-in HPTDC Hotel Srikhand + Shrikhand Mahadev view 5155m + valley view + near Bhimakali Temple. Afternoon Bhimakali Temple 51 Shakti Peeth + wooden architecture + 800 years old + Bhimakali Palace + museum + Rampur Bushahr history + Bird Pheasantry + Jujurana pheasant + monal + Western Tragopan + apple orchards + village walk + Sutlej Valley + deodar + small market + woolens + Kinnauri cap + shawls + evening aarti + HPTDC lawn + Shrikhand view + bonfire + stars + quiet + offbeat.
-Overnight: Sarahan - HPTDC Hotel Srikhand $30-$50
-Meals: Breakfast + Dinner + Temple prasad
+Bhimakali Temple at a quiet hour, then a short village walk and a Srikhand viewpoint on clear weather.
 
-Day 2 Morning Bhimakali Temple sunrise darshan + Shrikhand Mahadev sunrise view + apple orchards + village walk + check out and transfer to Sangla 90km 4hr + Kalpa 80km 3.5hr + Chitkul 115km 5hr + Reckong Peo 75km with Sarahan memories + temple + Shrikhand + apple orchards + birding.
+## Three-day module
 
----
+Day 1: Shimla to Sarahan. Day 2: temple and village. Day 3: Rampur or Nirmand.
 
-# 29. ONE-NIGHT HONEYMOON OFFBEAT PATTERN
+## Six-day / five-night allocation
 
-Day 1 Arrive Sarahan from Shimla 170km 6hr / Narkanda 80km 3hr + private car to HPTDC Srikhand Shrikhand view room + valley view + near Bhimakali Temple. Check-in rest + private temple darshan + evening aarti + Bird Park private + apple orchards private + HPTDC lawn private + Shrikhand view private sunset + village walk private + market private + woolens + cap + shawls + quiet + offbeat + honeymoon + offbeat + silence + zero crowd + temple + Shrikhand + apple orchards + offbeat + silence + zero crowd + honeymoon.
-Overnight: Sarahan - HPTDC Hotel Srikhand $40-$50 Shrikhand view room
-Meals: Breakfast + Dinner + Temple prasad + Bonfire
+Shimla 1 + Sarahan 3 + Shimla 1 = 5 nights.
 
-Day 2 Morning Bhimakali Temple sunrise darshan + Shrikhand Mahadev sunrise view + apple orchards + village walk + check out and transfer to Sangla 90km 4hr + Kalpa 80km 3.5hr + Chitkul 115km 5hr with honeymoon memories + temple + Shrikhand + apple orchards.
+## Attached-itinerary adaptation
 
----
+The attached Kinnaur package covers Sarahan, Sangla, Chitkul, Kalpa and Rampur over twelve days and returns by train from Kalka; the six-day versions here keep one corridor and drop Sangla and Chitkul.
 
-# 30. ONE-NIGHT FAMILY PATTERN
+## Planning notes
 
-Day 1 Arrive Sarahan from Shimla 170km 6hr / Narkanda 80km 3hr + private car to HPTDC Srikhand Shrikhand view room + family room + valley view + near Bhimakali Temple + near Bird Park + safe + family. Check-in rest + acclimatization for Kinnaur 2758m + Bhimakali Temple darshan + Palace + museum + Bird Pheasantry + Jujurana + monal + Western Tragopan + apple orchards + village walk + Sutlej Valley + deodar + small market + woolens + Kinnauri cap + shawls + HPTDC lawn + Shrikhand view + bonfire + stars + family + offbeat + temple + Shrikhand + apple orchards + safe + family + offbeat + temple + Shrikhand + apple orchards.
-Overnight: Sarahan - HPTDC Hotel Srikhand $30-$50 family room
-Meals: Breakfast + Dinner + Temple prasad
+Do not combine Sarahan with Sangla/Kalpa in a short loop, assume a fast Shimla transfer, or promise snow-free roads in winter.
 
-Day 2 Morning Bhimakali Temple sunrise darshan + Shrikhand Mahadev sunrise view + apple orchards + village walk + check out and transfer to Sangla 90km 4hr + Kalpa 80km 3.5hr + Chitkul 115km 5hr with family memories + temple + Shrikhand + apple orchards + birding + safe + family.
+Visit Bhimakali Temple at a calm hour on Day 3.
 
 ---
 
-# 31. ONE-NIGHT GATEWAY + ACCLIMATIZATION PATTERN
+---
 
-Day 1 Shimla 170km 6hr / Narkanda 80km 3hr -> Sarahan 2165m + Bhimakali Temple 51 Shakti Peeth + wooden architecture + 800 years old + Bhimakali Palace + museum + Rampur Bushahr + Bird Pheasantry + Jujurana + monal + Western Tragopan + HPTDC Srikhand + Shrikhand Mahadev view 5155m + apple orchards + Sutlej Valley + deodar + small market + woolens + Kinnauri cap + shawls + evening aarti + HPTDC lawn + Shrikhand view + bonfire + stars + quiet + offbeat + gateway Kinnaur + acclimatization for Kinnaur 2758m + Sangla 2680m + Kalpa 2758m + Chitkul 3450m + Nako 3662m + Tabo 3050m + Kaza 3650m.
-Day 2 Morning Bhimakali Temple sunrise darshan + Shrikhand Mahadev sunrise view + apple orchards + village walk + departure Sangla 90km 4hr + Kalpa 80km 3.5hr + Chitkul 115km 5hr with gateway + acclimatization + temple + Shrikhand + apple orchards + birding memories.
+# 29. 6 DAYS & 5 NIGHTS HONEYMOON ITINERARY
+
+## Product definition
+
+Prioritize privacy and scenery, but these are remote, cold, high-altitude roads with basic stays. Do not sell decorations, private dinners or heated rooms unless the supplier confirms them in writing.
+
+Night allocation: Shimla 1 + Sarahan 3 + Shimla 1 = 5 nights.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
+
+## DAY 1: ARRIVE IN SHIMLA
+
+Morning:
+
+Land at Chandigarh or Shimla, or arrive by rail at Kalka, and meet the driver.
+
+Afternoon:
+
+Check in, lunch and rest.
+
+Evening:
+
+Walk the Mall Road and Ridge if energy allows.
+
+Honeymoon planning note: Request a quiet first evening and confirm heating.
+
+Overnight: Shimla.
+
+## DAY 2: SHIMLA TO SARAHAN
+
+Morning:
+
+Leave via Narkanda and Rampur, with optional stops at Kufri or Narkanda.
+
+Afternoon:
+
+Drive to Jeori and take the 17 km climb to Sarahan.
+
+Evening:
+
+Check in, early dinner and rest.
+
+Honeymoon planning note: Keep the drive scenic with daylight stops only.
+
+Overnight: Sarahan.
+
+## DAY 3: BHIMAKALI TEMPLE AND VILLAGE WALK
+
+Morning:
+
+Visit Bhimakali Temple at a quiet hour; follow ritual rules.
+
+Afternoon:
+
+Take a short village walk and a clear-weather Srikhand view.
+
+Evening:
+
+Return for rest and a simple dinner.
+
+Honeymoon planning note: Choose one meaningful stop and rest early.
+
+Overnight: Sarahan.
+
+## DAY 4: RAMPUR OR NIRMAND EXCURSION
+
+Morning:
+
+Choose Rampur Bushahr (about 40 km) or Nirmand (about 58 km) only if time and energy allow.
+
+Afternoon:
+
+Return for lunch and rest.
+
+Evening:
+
+Quiet evening.
+
+Honeymoon planning note: Keep the day light and allow altitude recovery.
+
+Overnight: Sarahan.
+
+## DAY 5: SARAHAN TO SHIMLA
+
+Morning:
+
+Drive back to Shimla with comfort stops.
+
+Afternoon:
+
+Check in and rest.
+
+Evening:
+
+Farewell dinner and packing.
+
+Honeymoon planning note: Protect the final day and farewell dinner.
+
+Overnight: Shimla.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to Chandigarh, Kalka or Shimla airport with a road buffer; Shimla to Chandigarh is a long drive in traffic.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
+
+---
+
+# 30. 6 DAYS & 5 NIGHTS FAMILY ITINERARY
+
+## Product definition
+
+Check altitude tolerance, age, medical needs and long-road tolerance for every traveller. High-altitude Spiti is not recommended for infants, pregnant travellers or anyone with serious heart or lung conditions without medical advice.
+
+Night allocation: Shimla 1 + Sarahan 3 + Shimla 1 = 5 nights.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
+
+## DAY 1: ARRIVE IN SHIMLA
+
+Morning:
+
+Land at Chandigarh or Shimla, or arrive by rail at Kalka, and meet the driver.
+
+Afternoon:
+
+Check in, lunch and rest.
+
+Evening:
+
+Walk the Mall Road and Ridge if energy allows.
+
+Family planning note: Confirm beds, heating and meal needs.
+
+Overnight: Shimla.
+
+## DAY 2: SHIMLA TO SARAHAN
+
+Morning:
+
+Leave via Narkanda and Rampur, with optional stops at Kufri or Narkanda.
+
+Afternoon:
+
+Drive to Jeori and take the 17 km climb to Sarahan.
+
+Evening:
+
+Check in, early dinner and rest.
+
+Family planning note: Plan toilet, water and rest stops on long road days.
+
+Overnight: Sarahan.
+
+## DAY 3: BHIMAKALI TEMPLE AND VILLAGE WALK
+
+Morning:
+
+Visit Bhimakali Temple at a quiet hour; follow ritual rules.
+
+Afternoon:
+
+Take a short village walk and a clear-weather Srikhand view.
+
+Evening:
+
+Return for rest and a simple dinner.
+
+Family planning note: Choose the easiest suitable option for the least-able traveller.
+
+Overnight: Sarahan.
+
+## DAY 4: RAMPUR OR NIRMAND EXCURSION
+
+Morning:
+
+Choose Rampur Bushahr (about 40 km) or Nirmand (about 58 km) only if time and energy allow.
+
+Afternoon:
+
+Return for lunch and rest.
+
+Evening:
+
+Quiet evening.
+
+Family planning note: Keep the outing optional and flexible.
+
+Overnight: Sarahan.
+
+## DAY 5: SARAHAN TO SHIMLA
+
+Morning:
+
+Drive back to Shimla with comfort stops.
+
+Afternoon:
+
+Check in and rest.
+
+Evening:
+
+Farewell dinner and packing.
+
+Family planning note: Keep familiar meals and rest before departure.
+
+Overnight: Shimla.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to Chandigarh, Kalka or Shimla airport with a road buffer; Shimla to Chandigarh is a long drive in traffic.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
+
+---
+
+# 31. 6 DAYS & 5 NIGHTS LUXURY ITINERARY
+
+## Product definition
+
+Use the best verified lodging, a well-maintained high-clearance vehicle and an experienced driver. In these areas luxury means reliability and privacy; there are no luxury resorts to promise, and access to monasteries or protected areas cannot be made exclusive.
+
+Night allocation: Shimla 1 + Sarahan 3 + Shimla 1 = 5 nights.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
+
+## DAY 1: ARRIVE IN SHIMLA
+
+Morning:
+
+Land at Chandigarh or Shimla, or arrive by rail at Kalka, and meet the driver.
+
+Afternoon:
+
+Check in, lunch and rest.
+
+Evening:
+
+Walk the Mall Road and Ridge if energy allows.
+
+Luxury planning note: Confirm exact room category, heating and luggage assistance.
+
+Overnight: Shimla.
+
+## DAY 2: SHIMLA TO SARAHAN
+
+Morning:
+
+Leave via Narkanda and Rampur, with optional stops at Kufri or Narkanda.
+
+Afternoon:
+
+Drive to Jeori and take the 17 km climb to Sarahan.
+
+Evening:
+
+Check in, early dinner and rest.
+
+Luxury planning note: Verify vehicle, driver experience and road status.
+
+Overnight: Sarahan.
+
+## DAY 3: BHIMAKALI TEMPLE AND VILLAGE WALK
+
+Morning:
+
+Visit Bhimakali Temple at a quiet hour; follow ritual rules.
+
+Afternoon:
+
+Take a short village walk and a clear-weather Srikhand view.
+
+Evening:
+
+Return for rest and a simple dinner.
+
+Luxury planning note: Use a private guide where permitted.
+
+Overnight: Sarahan.
+
+## DAY 4: RAMPUR OR NIRMAND EXCURSION
+
+Morning:
+
+Choose Rampur Bushahr (about 40 km) or Nirmand (about 58 km) only if time and energy allow.
+
+Afternoon:
+
+Return for lunch and rest.
+
+Evening:
+
+Quiet evening.
+
+Luxury planning note: Keep the day light and verify premium services separately.
+
+Overnight: Sarahan.
+
+## DAY 5: SARAHAN TO SHIMLA
+
+Morning:
+
+Drive back to Shimla with comfort stops.
+
+Afternoon:
+
+Check in and rest.
+
+Evening:
+
+Farewell dinner and packing.
+
+Luxury planning note: Reconfirm onward transport and a safe margin.
+
+Overnight: Shimla.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to Chandigarh, Kalka or Shimla airport with a road buffer; Shimla to Chandigarh is a long drive in traffic.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
 
 ---
 
 # 32. TRAVEL AGENT INSIGHTS
 
+## Product positioning
+
+A temple town at the gateway to Kinnaur, centred on the Bhimakali Temple, a tower-style wood-and-stone shrine and one of the 51 Shakti Peethas, with views of the Srikhand Mahadev range.
+
 ## What inexperienced planners often do wrong
 
-- Skip Sarahan to save time Shimla 170km -> Sangla 90km / Kalpa 80km direct 8-9hr in 1 day - Tiring + long + no acclimatization + Kinnaur 2758m + Sangla 2680m + Kalpa 2758m + AMS risk + need Sarahan 2165m 1N acclimatization + rest + break.
-- Plan Sarahan afternoon only - Temple morning 8-10AM best darshan + evening aarti 6PM best + Shrikhand view morning 6-8AM best + bird park morning best.
-- Book Sarahan as luxury destination - No luxury hotels - Only HPTDC Srikhand $30-$50 best + basic hotels $18-$25 + homestays $18-$25 + basic + offbeat + temple town + quiet + silence.
-- No acclimatization to save time - Sarahan 2165m is acclimatization for Kinnaur 2758m + Kalpa 2758m + Sangla 2680m + Chitkul 3450m + need 1N rest + need water + need slow pace.
-- No jacket + woolens + winter Dec-Feb + cold -2°C + need jacket + snow boots + need warm clothes + summer night cold + need jacket.
+- Sell Spiti as a normal six-day hill holiday.
+- Ignore Kunzum Pass closure dates and the Chandratal season.
+- Skip acclimatization nights.
+- Promise overnights at the lake or luxury lodging.
+- Forget original ID and checkposts.
 
 ## What an experienced planner does differently
 
-1. Starts with purpose - Temple + Gateway = Bhimakali Temple 51 Shakti Peeth + wooden architecture + 800 years old + Bhimakali Palace + Bird Pheasantry + HPTDC Srikhand + Shrikhand Mahadev view 5155m + apple orchards + Sutlej Valley + deodar + 1N break + gateway Kinnaur + acclimatization for Kinnaur 2758m + Kalpa + Sangla + Chitkul.
-2. Groups by geography: Bhimakali Temple + Palace + Bird Park + HPTDC + market + apple orchards together town core walkable 1km, Jeori 15km + Karchham 60km + Reckong Peo 75km + Kalpa 80km + Sangla 90km + Chitkul 115km together Kinnaur gateway + apple orchards + Sutlej + Baspa + Kinner Kailash.
-3. Uses hotel location strategically: HPTDC SRIKHAND - SHRIKHAND VIEW + NEAR TEMPLE - BEST LOCATION - 1N BASE #1 TEMPLE + GATEWAY + SHRIKHAND VIEW + APPLE ORCHARDS + BIRD PARK + SAFE + FAMILY + OFFBEAT.
-4. Places Bhimakali Temple morning 8-10AM darshan + evening aarti 6PM + Shrikhand view morning 6-8AM best + Bird Park morning 9-11AM best + apple orchards morning + village walk morning + evening HPTDC lawn sunset + bonfire + stars.
-5. Treats Sarahan as 1N temple + gateway + acclimatization + not checklist 6 areas same day + Shimla 170km + Narkanda 80km + Rampur 60km + Jeori 15km + Karchham 60km + Reckong Peo 75km + Kalpa 80km + Sangla 90km + Chitkul 115km separate days.
-6. Always includes private car + guide for Bhimakali Temple + Palace + Bird Park + apple orchards + Shrikhand view + village walk + acclimatization + water + hat + jacket + woolens + honey + apple.
+- Chooses the base deliberately: Choose a verified hotel in Sarahan itself; the town is small, and rooms, heating and meals are limited. Use Shimla for the first and last nights.
+- Reconfirms road status the same week.
+- Uses the Shimla/Kinnaur approach in winter.
+- Builds weather and altitude alternatives.
+- Documents inclusions, exclusions and extra-night responsibility.
+
+## Lessons from the attached package
+
+The attached Retro Reverbnation Kinnaur & Kalpa package (April 2023, 11N/12D, Rs 22,000 per person double sharing plus train fare, with child rates of 50% for ages 3–5 and 85% for ages 5–11) runs Shimla–Kufri–Fagu–Narkanda–Rampur–Sarahan, then Sangla, Chitkul and Kalpa, and returns via Rampur to Kalka. It does not reach Spiti. Its prices, train legs and non-AC rooms are historical and are not reused. It also shows policy risks worth reviewing: it says the contract is not effective until full payment, treats a Day 1 no-show as forfeiting the amount for that traveller, and refuses cancellation if transport is late; agents should disclose such conditions and seek legal review before copying them.
+
+## Source reconciliation
+
+Most public pages are travel operators or blogs and disagree on distances, elevations and opening dates; confirm road status with the district administration.
+
+## Destination-specific caution
+
+Do not combine Sarahan with Sangla/Kalpa in a short loop, assume a fast Shimla transfer, or promise snow-free roads in winter.
+
+---
 
 ---
 
@@ -817,6 +1210,7 @@ Accessibility | 72
 Safety | 84
 First-time visitor | 86
 Photography | 82
+
 ---
 
 # 35. FINAL TRAVEL AGENT VERDICT
@@ -893,5 +1287,22 @@ Sarahan best + Bhimakali Temple 51 Shakti Peeth + wooden architecture + 800 year
 
 Do not rely on generic Sarahan package inclusions without confirming exact Bhimakali Temple darshan included + Bhimakali Palace included + Bird Pheasantry included + apple orchards walk included + Shrikhand Mahadev view included + village walk included + HPTDC Srikhand hotel area/homestay, acclimatisation included, and whether private car/jeep / guide/apple orchards stay included.
 
+Agency narrative file (Nov 2026) layered onto this file: arrival transfer notes, attractions (as optional priorities and attraction notes), food, shopping, nightlife, itinerary patterns, the three 6D5N itineraries and agent insights now come from the narrative.
+Suitability, monthly scores, nights, areas, clusters, activity codes and decision rules are unchanged from the earlier file.
+
 ---
+
+# 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
+
+* Bhimakali Temple: Tower-style Shakti Peeth temple of the former Bushahr rulers; check darshan hours, footwear, leather and photography rules.
+* Sarahan Bhimakali complex courtyard: Wood and stone architecture; observe ritual rules.
+* Srikhand Mahadev range view: Clear-day viewpoint; weather-dependent.
+* Rampur Bushahr: Market town about 39–42 km away; day-trip stop.
+* Nirmand: Cultural stop about 58 km away; long half-day.
+* Narkanda and Kufri (attached route): Scenic stops on the way from Shimla.
+* Sainj Sun Temple (attached route): Mentioned in the attached package; verify access.
+* Kinnaur onward (Sangla/Kalpa): Separate product beyond Sarahan.
+
+---
+
 # END

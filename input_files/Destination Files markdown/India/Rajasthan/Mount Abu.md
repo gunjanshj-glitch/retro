@@ -1,0 +1,1156 @@
+# DESTINATION KNOWLEDGE FILE
+
+# MOUNT ABU, INDIA
+
+destination_id: MOUNTABU_UDR
+destination_name: Mount Abu
+country: India
+state: Rajasthan
+continent: Asia
+region: South Asia
+
+destination_type:
+* HILL_STATION
+* RELIGIOUS_DESTINATION
+* HONEYMOON_DESTINATION
+* FAMILY_DESTINATION
+
+currency: Indian Rupee (INR)
+
+timezone: Indian Standard Time (IST)
+
+---
+
+# 1. DESTINATION SUMMARY
+
+short_description:
+
+Mount Abu is Rajasthan's only hill station, at about 1,220 m in the Aravallis near the Gujarat border. It is famous for the exquisitely carved marble Dilwara Jain temples, Nakki Lake, Sunset Point and Guru Shikhar, the highest point of the Aravallis, and is the headquarters of the Brahma Kumaris.
+
+travel_agent_summary:
+
+Two nights is the sweet spot: Dilwara and Nakki Lake with sunset on one day, Guru Shikhar and Achalgarh on the other, with time to stroll. It is hugely popular with Gujarati families, so Diwali week and May-June weekends are crowded and expensive; March and September-October are calmer. Dilwara allows non-Jains only around noon to 6 pm, and no photography.
+
+---
+
+# 2. DESTINATION SUITABILITY
+
+| Category | Score | Notes |
+| --- | ---: | --- |
+| Family | 85 | Lake boating, viewpoints and easy temple visits suit all ages. |
+| Family with young children | 78 | Good fit for family with young children in Mount Abu. |
+| Honeymoon | 75 | Rajasthan's only hill retreat, popular with couples from Gujarat and Rajasthan. |
+| Romantic | 78 | Good fit for romantic in Mount Abu. |
+| Luxury | 55 | Limited fit for luxury in Mount Abu. |
+| Budget | 75 | Good fit for budget in Mount Abu. |
+| Adventure | 50 | Limited fit for adventure in Mount Abu. |
+| Culture | 78 | Dilwara's 11th-13th century marble carving is world class. |
+| History | 70 | Good fit for history in Mount Abu. |
+| Food | 65 | Fair fit for food in Mount Abu. |
+| Shopping | 60 | Fair fit for shopping in Mount Abu. |
+| Nightlife | 30 | Weak fit for nightlife in Mount Abu. |
+| Relaxation | 72 | Good fit for relaxation in Mount Abu. |
+| Nature | 72 | Good fit for nature in Mount Abu. |
+| Photography | 75 | Good fit for photography in Mount Abu. |
+| Solo travel | 68 | Fair fit for solo travel in Mount Abu. |
+| Senior travelers | 75 | Good fit for senior travelers in Mount Abu. |
+| First-time travelers | 80 | Strong fit for first-time travelers in Mount Abu. |
+| Repeat travelers | 55 | Limited fit for repeat travelers in Mount Abu. |
+| Accessibility | 60 | Fair fit for accessibility in Mount Abu. |
+
+---
+
+# 3. BEST FOR
+
+* DILWARA_TEMPLES
+* NAKKI_LAKE
+* SUNSET_POINT
+* SUMMER_HILL_ESCAPE
+* GURU_SHIKHAR
+
+---
+
+# 4. NOT IDEAL FOR
+
+* SNOW_SEEKERS
+* NIGHTLIFE
+* QUIET_STAYS_DURING_DIWALI
+
+---
+
+# 5. BEST TRIP PURPOSES
+
+primary_purposes:
+
+* HILL_STATION_BREAK
+* FAMILY_HOLIDAY
+* HONEYMOON
+
+secondary_purposes:
+
+* JAIN_PILGRIMAGE
+* SPIRITUAL_RETREAT
+
+---
+
+# 6. IDEAL TRIP LENGTH
+
+minimum_nights:
+
+2
+
+ideal_nights:
+
+2
+
+maximum_recommended_nights_for_first_visit:
+
+3
+
+---
+
+# 8. MONTHLY DESTINATION SCORE
+
+| Month | Weather | Crowd | Price | Overall | Recommendation |
+| --- | ---: | ---: | ---: | ---: | --- |
+| January | 74 | 62 | 64 | 72 | Cold nights (near 0-5 C), sunny days; good for couples and seniors with woollens. |
+| February | 82 | 72 | 72 | 80 | Very good: crisp, clear and quiet. |
+| March | 86 | 74 | 74 | 84 | Excellent: mild and sunny, uncrowded weekdays. |
+| April | 84 | 58 | 60 | 78 | Pleasant (around 30 C) while the plains bake; school-holiday crowds start. |
+| May | 80 | 40 | 46 | 70 | Peak summer escape season: cool versus the plains but crowded and pricey. |
+| June | 74 | 52 | 56 | 68 | Busy until monsoon arrives; early rains freshen the hills. |
+| July | 70 | 70 | 74 | 70 | Monsoon: misty and green, Nakki Lake full; slippery viewpoints. |
+| August | 70 | 66 | 72 | 70 | Lush monsoon hills; weekend crowds from Gujarat. |
+| September | 78 | 72 | 74 | 76 | Green and fresh as rains taper; good value. |
+| October | 84 | 66 | 68 | 80 | Very good: clear skies, comfortable days. |
+| November | 82 | 46 | 50 | 72 | Pleasant, but Diwali week is the busiest of the year (Gujarati holidays). |
+| December | 76 | 52 | 54 | 72 | Cold nights, sunny days; Winter Festival late December. |
+
+---
+
+# 9. BUDGET POSITIONING
+
+Overall cost level:
+
+MEDIUM
+
+---
+
+# 11. ARRIVAL INFORMATION
+
+Primary airport:
+
+Nearest airport: Maharana Pratap Airport, Udaipur (IATA: UDR), 175 km. Ahmedabad (IATA: AMD) is 225 km
+
+Railhead: Abu Road station (28 km) on the Delhi-Ahmedabad line.
+
+---
+
+# 12. AIRPORT TRANSFER LOGIC
+
+## Family
+
+Pre-book a private pickup sized for passengers and luggage. Confirm child restraints where required and available, accessible boarding, rest/toilet stops and a reachable hotel contact. The final ascent is winding. Plan daylight arrival where possible, check luggage capacity and allow motion-sickness/rest stops. Confirm whether the booked property requires steep walking or steps beyond the parking point.
+
+## Honeymoon
+
+Choose a private transfer and the correct property arrival point. Build in time to settle in before a scenic dinner; do not add a major excursion simply because the room is not ready. Check whether a special arrival setup costs extra.
+
+## Luxury
+
+Arrange a dedicated chauffeur and a verified premium vehicle. Confirm terminal/station assistance, exact room category and luggage handling. “VIP” does not mean exemption from airline security, temple rules or public-monument ticketing.
+
+## Budget
+
+Compare the total door-to-door cost of train, bus and shared/local transport against a pre-booked cab. Confirm current operating schedules locally rather than assuming daily services or fixed airport-shuttle availability. Avoid a cheap remote hotel if repeated transfer costs erase the saving.
+
+## Route and departure logic
+
+Mount Abu has no airport of its own. Use Udaipur as the principal flight-plus-road gateway, and obtain a current route estimate to the exact hill hotel; do not quote the tourism page’s approximate airport distance as a fixed transfer duration.
+
+Abu Road railway station is the principal rail gateway below the hill station. Rajasthan Tourism describes a roughly 28 km onward hill-road link; the final hotel journey varies.
+
+Confirm the drop gateway when booking, especially on a multi-city itinerary. Keep airport reporting time separate from the surface-drive estimate. When an early flight makes a distant same-day road connection unrealistic, add or relocate a gateway night and update the night count transparently.
+
+---
+
+---
+
+# 13. GETTING AROUND
+
+Primary modes:
+
+* PRIVATE_CARS
+* LOCAL_TAXIS
+* WALKING
+
+---
+
+# 14. IMPORTANT AREAS
+
+## NAKKI LAKE / MARKET
+
+best_for:
+
+* FIRST_TIME_VISITORS
+* FAMILIES
+
+price_level:
+
+MEDIUM
+
+transport_convenience:
+
+80
+
+advantages:
+
+* Walk to the lake, market and Sunset Point road
+
+disadvantages:
+
+* Crowded on weekends and holidays
+
+recommended_for:
+
+* Families
+* Seniors
+* Couples
+
+---
+
+## DILWARA ROAD / OUTSKIRTS
+
+best_for:
+
+* COUPLES
+* QUIET_STAYS
+
+price_level:
+
+MEDIUM → HIGH
+
+transport_convenience:
+
+65
+
+advantages:
+
+* Quieter heritage and resort hotels (Palace Hotel Bikaner House, Cama Rajputana)
+
+disadvantages:
+
+* Need a car to reach the lake
+
+recommended_for:
+
+* Honeymooners
+* Seniors
+
+---
+
+# 15. MAJOR ATTRACTIONS
+
+MOUNTABU_A_DILWARA_JAIN_TEMPLES
+
+MOUNTABU_A_ARBUDA_DEVI_TEMPLE
+
+MOUNTABU_A_NAKKI_LAKE_BOATING
+
+MOUNTABU_A_TOAD_ROCK
+
+MOUNTABU_A_SUNSET_POINT
+
+MOUNTABU_A_HONEYMOON_POINT
+
+MOUNTABU_A_GURU_SHIKHAR
+
+MOUNTABU_A_ACHALGARH_FORT
+
+MOUNTABU_A_ACHALESHWAR_MAHADEV_TEMPLE
+
+MOUNTABU_A_BRAHMA_KUMARIS_PEACE_PARK
+
+MOUNTABU_A_TREVOR_S_TANK
+
+---
+
+# 16. FIRST-TIME VISITOR PRIORITY
+
+Priority 90–100:
+
+* Dilwara Jain Temples
+* Nakki Lake
+* Sunset Point
+
+Priority 75–89:
+
+* Guru Shikhar
+* Achalgarh Fort and Achaleshwar Mahadev
+
+Optional based on interests:
+
+* Brahma Kumaris Peace Park
+* Trevor's Tank
+* Toad Rock
+* Arbuda Devi (Adhar Devi) Temple
+
+* Toad Rock viewpoint
+* Achalgarh / Achaleshwar Mahadev
+* Mount Abu Wildlife Sanctuary
+* Designated sunset viewpoints
+
+---
+
+# 17. ACTIVITIES BY PURPOSE
+
+## Family
+
+* Nakki Lake boating
+* Sunset Point
+* Peace Park
+
+## Honeymoon
+
+* Sunset Point and Honeymoon Point
+* Nakki Lake shikara
+* Heritage hotel dinner
+
+## Culture
+
+* Dilwara temples
+* Brahma Kumaris museum and meditation
+* Achalgarh
+
+## Pilgrimage
+
+* Dilwara (Jain)
+* Arbuda Devi
+* Guru Shikhar Dattatreya temple
+
+## Adventure
+
+* Toad Rock climb
+* Guided trek in the wildlife sanctuary
+
+---
+
+# 24. FOOD
+
+## Food positioning
+
+Expect a mix of Rajasthani and Gujarati vegetarian meals, thalis, dal baati churma, snacks and familiar North Indian food. Dining variety depends on town versus secluded-property location; confirm Jain, no-onion/no-garlic and allergy requests with the kitchen.
+
+## Food experiences by traveller type
+
+- Family: choose freshly cooked meals, adjustable spice levels and a kitchen that understands allergies. Confirm children’s meals and any Jain or other dietary requirements before the excursion.
+- Honeymoon: reserve one scenic or private dinner, but compare the food, actual view and privacy separately. A rooftop or courtyard table is not necessarily exclusive.
+- Luxury: request a curated regional menu at a venue able to deliver it. Get the service location, inclusions and any minimum spend in writing.
+- Budget: compare meal plans with local restaurant costs and avoid paying for an expensive hotel meal plan on days spent away.
+- Food-focused travellers: use short tastings between a normal breakfast/lunch routine rather than a large uncontrolled street-food circuit.
+
+## Practical meal rules
+
+Schedule lunch and rest between outdoor blocks, especially in hot weather. Carry drinking water on drives, choose reputable vendors, check dairy freshness and disclose allergies. Do not assume every celebrated Rajasthani dish originated in this destination or is available at every restaurant. Religious-site restrictions take precedence over a generic regional menu.
+
+Local food grounding:
+
+---
+
+---
+
+# 25. SHOPPING
+
+## Recommended shopping approach
+
+Browse the town market and Nakki Lake approach for textiles, handicrafts, small ornaments and souvenirs. Verify material, workmanship and origin rather than assuming everything is locally made. Shopping is supplementary to hill scenery and temple heritage.
+
+## By traveller type
+
+- Family: keep one short souvenir session with a clear meeting point and spending limit.
+- Honeymoon: consider a small artwork, textile or personal memento rather than a long compulsory shopping tour.
+- Luxury: use a vetted artisan appointment if wanted; a guide’s introduction is not an independent authenticity guarantee.
+- Budget: compare quality and prices across a few shops, clarify whether bargaining is appropriate, and avoid purchases driven by pressure.
+
+## Buying rules
+
+Ask for receipts, precise material descriptions and provenance for valuable goods. Check food packaging and expiry dates. Confirm shipping, breakage liability and any export restrictions before purchasing antiques or animal-derived products. Do not collect materials from monuments or natural sites.
+
+Shopping is optional. Guides and drivers should disclose commissions, and declining a purchase must not affect the service.
+
+Local context:
+
+---
+
+---
+
+# 26. NIGHTLIFE
+
+## Evening positioning
+
+Nakki Lake-area dinners, a short town stroll and hotel relaxation are the main evening options. Some properties may have lounges or music, but do not promise a club circuit. Return from remote viewpoints before the road becomes difficult in darkness or fog.
+
+## Suitable evening patterns
+
+- Honeymoon: a reserved intimate dinner and a short scenic stop near the hotel.
+- Family: an early meal and one suitable cultural event, if the current schedule and duration work for children.
+- Luxury: curated property dining, a confirmed lounge or a private performance where actually permitted.
+- Budget: a short public-area evening stroll and a local meal, with a reliable return option.
+
+## Operating limits
+
+Public viewpoints, museums, temples and heritage grounds have their own hours; sunset does not imply access after closing. Check event schedules, restaurant service times and local restrictions for the actual date. Do not guarantee a festival, fireworks, music performance or clear sky on ordinary travel dates.
+
+Avoid isolated late-night walks, unlit steps, lake edges without barriers and driving after drinking. Arrange the return vehicle before leaving for an out-of-town dinner or viewpoint.
+
+Destination context:
+
+---
+
+---
+
+# 27. GEOGRAPHICAL CLUSTERS
+
+## CLUSTER 1 — DILWARA JAIN TEMPLES AND ARBUDA DEVI
+
+type:
+
+HALF DAY / TEMPLES
+
+attractions:
+
+* Dilwara Jain Temples
+* Arbuda Devi (Adhar Devi) Temple
+
+recommended_duration:
+
+Half day
+
+walking_intensity:
+
+MEDIUM
+
+price_per_person_inr:
+
+300
+
+Dilwara open to non-Jains roughly noon-6 pm, no cameras; Arbuda Devi has about 350 steps (optional).
+
+---
+
+## CLUSTER 2 — NAKKI LAKE AND SUNSET POINT
+
+type:
+
+HALF DAY / LAKE AND VIEWPOINT
+
+attractions:
+
+* Nakki Lake boating
+* Toad Rock
+* Sunset Point
+* Honeymoon Point
+
+recommended_duration:
+
+Half day
+
+walking_intensity:
+
+LOW_MEDIUM
+
+price_per_person_inr:
+
+400
+
+Afternoon boating, then Sunset Point; price includes a boat ride.
+
+---
+
+## CLUSTER 3 — GURU SHIKHAR AND ACHALGARH
+
+type:
+
+HALF DAY / HILLS AND FORT
+
+attractions:
+
+* Guru Shikhar
+* Achalgarh Fort
+* Achaleshwar Mahadev Temple
+
+recommended_duration:
+
+Half day
+
+walking_intensity:
+
+MEDIUM
+
+price_per_person_inr:
+
+300
+
+15 km north; around 300 steps at Guru Shikhar.
+
+---
+
+## CLUSTER 4 — PEACE PARK AND TREVOR'S TANK
+
+type:
+
+HALF DAY / GARDENS AND NATURE
+
+attractions:
+
+* Brahma Kumaris Peace Park
+* Trevor's Tank
+
+recommended_duration:
+
+Half day
+
+walking_intensity:
+
+LOW
+
+price_per_person_inr:
+
+300
+
+Easy, senior-friendly outing on the Guru Shikhar road.
+
+---
+
+# 28. SAMPLE ITINERARY PATTERNS
+
+## 1-day essential pattern
+
+Dilwara temples at their permitted visitor time → lunch → Nakki Lake → a designated sunset viewpoint only if daylight, weather and mobility allow.
+
+Use this only when a full local sightseeing day is available. Arrival, departure and regional transfer time are additional.
+
+## 3-day balanced pattern
+
+Day 1: Nakki Lake and town. Day 2: Dilwara and one nature/garden stop. Day 3: Guru Shikhar with limited walking or an Achalgarh outing, followed by departure or a final hill night.
+
+## 5-night / longer pattern
+
+Five nights is a deliberately relaxed hill retreat, not the minimum needed for the main sights. Use it for hotel leisure and optional permitted guided walks; an Udaipur–Mount Abu split is a different routing that must specify hotel changes and transfer days.
+
+## Source-derived itinerary design
+
+- Jaipur.md supplies the arrival → principal heritage → supporting culture/gardens → leisure → departure framework.
+- Jaisalmer.md supplies the principle of separating the urban core from a timed outer excursion and verifying activity inclusions. Its Sam/Khuri geography is not transferred to other cities.
+- Jodhpur.md supplies heritage-hotel, market, rural-excursion and guided-architecture planning patterns, not a licence to rename Mehrangarh or Blue City attractions.
+- Ranthambore.md supplies the value of limited daily activities, family rest and property-led luxury. Safari or tiger-sighting assumptions are not imported into these destinations.
+
+Several supplied files repeat Jaipur itinerary prose under other destination headings. The programmes below therefore adapt the useful structure while replacing copied geography with appropriate local routes, rather than reproducing those errors.
+
+## Pacing rules
+
+Plan one principal sightseeing block plus one lighter block, with lunch and rest between them. Use early or later outdoor slots during heat, subject to actual opening hours. Keep boating, ropeways, wildlife access and special events conditional. Never equate a hill-station stay with easy walking: Guru Shikhar, Toad Rock and some hotels have substantial steps or steep approaches.
+
+The next three itineraries provide six days and exactly five accommodation nights each. They are different traveller-oriented versions of the same destination product, not three guaranteed departures.
+
+---
+
+---
+
+# 29. 6 DAYS & 5 NIGHTS HONEYMOON ITINERARY
+
+## Product positioning
+
+Prioritize privacy, a well-chosen room, scenic meals and unhurried time together. This is a cultural leisure holiday, not a packed sightseeing tour. Book special dining and decorations separately; they are not automatic inclusions.
+
+Night allocation: Mt Abu base 5 nights; excursions return to the same hotel.
+
+This is a proposed itinerary adapted from the supplied Rajasthan templates, not a live confirmed package. Six days include arrival and departure; the first and last day depend on the actual transport schedule. For a late arrival or early departure, omit optional sightseeing rather than compressing it.
+
+## DAY 1: HILL ARRIVAL AND LAKE ORIENTATION
+
+Morning:
+
+Arrive at the confirmed airport or Abu Road station and meet the driver.
+
+Afternoon:
+
+Take the surface transfer, check in and rest after the winding ascent.
+
+Evening:
+
+Enjoy a short Nakki Lake-area stroll only if the arrival leaves enough daylight.
+
+Honeymoon planning note: Request the agreed room category and a quiet dinner; a honeymoon upgrade or early check-in must not be assumed.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 2: DILWARA AND EASY TOWN HERITAGE
+
+Morning:
+
+Confirm non-worshipper visitor hours before leaving for Dilwara; schedule the visit in the permitted window.
+
+Afternoon:
+
+Have lunch, complete the temple visit if its visitor window falls later, and return for rest.
+
+Evening:
+
+Enjoy town dining rather than adding a difficult night-time viewpoint transfer.
+
+Honeymoon planning note: Keep the guided portion selective and allow time for photographs without obstructing other visitors or worshippers.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 3: GURU SHIKHAR AND A SELECTED GARDEN STOP
+
+Morning:
+
+Leave after breakfast for Guru Shikhar if visibility is useful; summit steps are optional, not mandatory.
+
+Afternoon:
+
+Choose Peace Park if open and practical, then have lunch and return for rest.
+
+Evening:
+
+Relax at the property or take a brief accessible town outing.
+
+Honeymoon planning note: Choose one memorable meal or cultural experience rather than filling every evening with events.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 4: PRIVATE HILL RETREAT AND OPTIONAL VIEWPOINT
+
+Morning:
+
+Have a leisurely breakfast and choose a short garden or scenic drive rather than another strenuous climb.
+
+Afternoon:
+
+Reserve time together at the property; book wellness services only if actually offered.
+
+Evening:
+
+Take a pre-arranged sunset drive in clear conditions, followed by an intimate dinner.
+
+Honeymoon planning note: Prioritize flexibility and privacy over completing every optional stop.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 5: OPTIONAL NATURE AND LAKE LEISURE
+
+Morning:
+
+Visit Trevor’s Tank or take a permitted guided nature route after confirming local access.
+
+Afternoon:
+
+Have lunch and choose either hotel time or authorized Nakki Lake boating if conditions permit.
+
+Evening:
+
+Browse a few town shops and enjoy a farewell dinner.
+
+Honeymoon planning note: Leave time together at the property before the final dinner; any spa, pool or private setup depends on verified facilities.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 6: BREAKFAST, CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast as transport timing allows and complete checkout. A final nearby stop is optional only if it leaves a comfortable departure margin.
+
+Transfer:
+
+Descend to Abu Road for the booked train, or take the longer surface transfer to the booked airport. Allow the complete hill descent and highway drive before the airline’s required reporting time. For an early flight, move the final night closer to the airport and revise the allocation explicitly.
+
+Afternoon / evening:
+
+Depart on the confirmed service. No major excursion is included on the departure day; retain contingency time for traffic and transport changes.
+
+Overnight: None; tour ends on departure.
+
+Package confirmation checklist: rooms and meal plan; pickup/drop gateway; local vehicle access and parking; guide days; monument tickets; applicable taxes; cancellation terms; and all optional-activity costs. No private boat, folk performance, animal activity, spa service or special-access permit is included unless the quotation states it.
+
+---
+
+---
+
+# 30. 6 DAYS & 5 NIGHTS FAMILY ITINERARY
+
+## Product positioning
+
+Use a suitable private vehicle, a family-appropriate room configuration, dependable meals and a rest period each afternoon. Keep optional steps, ropeways, boating, camels and nature walks subject to individual age, mobility, weather and operator rules.
+
+Night allocation: Mt Abu base 5 nights; excursions return to the same hotel.
+
+This is a proposed itinerary adapted from the supplied Rajasthan templates, not a live confirmed package. Six days include arrival and departure; the first and last day depend on the actual transport schedule. For a late arrival or early departure, omit optional sightseeing rather than compressing it.
+
+## DAY 1: HILL ARRIVAL AND LAKE ORIENTATION
+
+Morning:
+
+Arrive at the confirmed airport or Abu Road station and meet the driver.
+
+Afternoon:
+
+Take the surface transfer, check in and rest after the winding ascent.
+
+Evening:
+
+Enjoy a short Nakki Lake-area stroll only if the arrival leaves enough daylight.
+
+Family planning note: Confirm beds, bathrooms, lift or ground-floor access, meal timings and any required child restraints before dispatch.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 2: DILWARA AND EASY TOWN HERITAGE
+
+Morning:
+
+Confirm non-worshipper visitor hours before leaving for Dilwara; schedule the visit in the permitted window.
+
+Afternoon:
+
+Have lunch, complete the temple visit if its visitor window falls later, and return for rest.
+
+Evening:
+
+Enjoy town dining rather than adding a difficult night-time viewpoint transfer.
+
+Family planning note: Use short storytelling stops and toilet/water breaks. Do not require children or seniors to climb towers, summit steps or rocky viewpoints.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 3: GURU SHIKHAR AND A SELECTED GARDEN STOP
+
+Morning:
+
+Leave after breakfast for Guru Shikhar if visibility is useful; summit steps are optional, not mandatory.
+
+Afternoon:
+
+Choose Peace Park if open and practical, then have lunch and return for rest.
+
+Evening:
+
+Relax at the property or take a brief accessible town outing.
+
+Family planning note: Agree a clear meeting point in markets and religious crowds. Reduce activities if anyone becomes tired.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 4: FLEXIBLE ACHALGARH OUTING
+
+Morning:
+
+Choose a short Achaleshwar visit if the family wants it; omit the rougher ruin climb.
+
+Afternoon:
+
+Return for lunch, games and rest, keeping a weather fallback at the hotel.
+
+Evening:
+
+Take a brief lakefront stroll with children supervised near the water.
+
+Family planning note: All listed optional experiences remain subject to suitability, access and the group’s comfort.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 5: OPTIONAL NATURE AND LAKE LEISURE
+
+Morning:
+
+Visit Trevor’s Tank or take a permitted guided nature route after confirming local access.
+
+Afternoon:
+
+Have lunch and choose either hotel time or authorized Nakki Lake boating if conditions permit.
+
+Evening:
+
+Browse a few town shops and enjoy a farewell dinner.
+
+Family planning note: Protect time for packing, a familiar meal and an early night rather than a late optional excursion.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 6: BREAKFAST, CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast as transport timing allows and complete checkout. A final nearby stop is optional only if it leaves a comfortable departure margin.
+
+Transfer:
+
+Descend to Abu Road for the booked train, or take the longer surface transfer to the booked airport. Allow the complete hill descent and highway drive before the airline’s required reporting time. For an early flight, move the final night closer to the airport and revise the allocation explicitly.
+
+Afternoon / evening:
+
+Depart on the confirmed service. No major excursion is included on the departure day; retain contingency time for traffic and transport changes.
+
+Overnight: None; tour ends on departure.
+
+Package confirmation checklist: rooms and meal plan; pickup/drop gateway; local vehicle access and parking; guide days; monument tickets; applicable taxes; cancellation terms; and all optional-activity costs. No private boat, folk performance, animal activity, spa service or special-access permit is included unless the quotation states it.
+
+---
+
+---
+
+# 31. 6 DAYS & 5 NIGHTS LUXURY ITINERARY
+
+## Product positioning
+
+Use the strongest verified local property for the budget, a dedicated chauffeur, selective private guiding and confirmed dining. Luxury improves comfort, service and flexibility; it does not confer exclusive public-monument access or remove local restrictions.
+
+Night allocation: Mt Abu base 5 nights; excursions return to the same hotel.
+
+This is a proposed itinerary adapted from the supplied Rajasthan templates, not a live confirmed package. Six days include arrival and departure; the first and last day depend on the actual transport schedule. For a late arrival or early departure, omit optional sightseeing rather than compressing it.
+
+## DAY 1: HILL ARRIVAL AND LAKE ORIENTATION
+
+Morning:
+
+Arrive at the confirmed airport or Abu Road station and meet the driver.
+
+Afternoon:
+
+Take the surface transfer, check in and rest after the winding ascent.
+
+Evening:
+
+Enjoy a short Nakki Lake-area stroll only if the arrival leaves enough daylight.
+
+Luxury planning note: Confirm the exact suite or room, vehicle type, luggage capacity and arrival assistance in writing; do not promise VIP security exemptions.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 2: DILWARA AND EASY TOWN HERITAGE
+
+Morning:
+
+Confirm non-worshipper visitor hours before leaving for Dilwara; schedule the visit in the permitted window.
+
+Afternoon:
+
+Have lunch, complete the temple visit if its visitor window falls later, and return for rest.
+
+Evening:
+
+Enjoy town dining rather than adding a difficult night-time viewpoint transfer.
+
+Luxury planning note: Use a knowledgeable private guide during normal permitted visiting hours. Any special access requires a separate written authorization.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 3: GURU SHIKHAR AND A SELECTED GARDEN STOP
+
+Morning:
+
+Leave after breakfast for Guru Shikhar if visibility is useful; summit steps are optional, not mandatory.
+
+Afternoon:
+
+Choose Peace Park if open and practical, then have lunch and return for rest.
+
+Evening:
+
+Relax at the property or take a brief accessible town outing.
+
+Luxury planning note: Reserve a regional lunch or a vetted craft consultation; disclose guide/shop commissions and leave purchasing optional.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 4: CURATED BUNGALOW AND SCENERY DAY
+
+Morning:
+
+Take a short private landscape drive or architecture-led outing with no compulsory summit climb.
+
+Afternoon:
+
+Return to a confirmed premium bungalow or resort for lunch and leisure; spa access must be verified.
+
+Evening:
+
+Arrange a private dinner at the property rather than assuming exclusive access to a public viewpoint.
+
+Luxury planning note: Confirm guide, dining and transport inclusions rather than treating premium wording as a service guarantee.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 5: OPTIONAL NATURE AND LAKE LEISURE
+
+Morning:
+
+Visit Trevor’s Tank or take a permitted guided nature route after confirming local access.
+
+Afternoon:
+
+Have lunch and choose either hotel time or authorized Nakki Lake boating if conditions permit.
+
+Evening:
+
+Browse a few town shops and enjoy a farewell dinner.
+
+Luxury planning note: Arrange a confirmed premium farewell meal and protect leisure time; spa and pool access must be verified per property.
+
+Overnight: Same selected Mt Abu property.
+
+## DAY 6: BREAKFAST, CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast as transport timing allows and complete checkout. A final nearby stop is optional only if it leaves a comfortable departure margin.
+
+Transfer:
+
+Descend to Abu Road for the booked train, or take the longer surface transfer to the booked airport. Allow the complete hill descent and highway drive before the airline’s required reporting time. For an early flight, move the final night closer to the airport and revise the allocation explicitly.
+
+Afternoon / evening:
+
+Depart on the confirmed service. No major excursion is included on the departure day; retain contingency time for traffic and transport changes.
+
+Overnight: None; tour ends on departure.
+
+Package confirmation checklist: rooms and meal plan; pickup/drop gateway; local vehicle access and parking; guide days; monument tickets; applicable taxes; cancellation terms; and all optional-activity costs. No private boat, folk performance, animal activity, spa service or special-access permit is included unless the quotation states it.
+
+---
+
+---
+
+# 32. TRAVEL AGENT INSIGHTS
+
+## Product positioning
+
+An Aravalli hill-station retreat combining Nakki Lake, Dilwara’s Jain architecture, viewpoints, gardens and low-key nature experiences.
+
+## What inexperienced planners often do wrong
+
+- Copy attraction names and daily routes from another Rajasthan city without checking geography.
+- Treat every airport or railway station as equally convenient and omit the true final-mile transfer.
+- Sell a six-day package as six full sightseeing days despite arrival and departure constraints.
+- Assume old forts, temples, towers, ghats, boats or hill hotels are step-free because a car can reach the area.
+- Promise private public-site access, room upgrades, perfect sunsets or seasonal activities without supplier confirmation.
+- Use long midday outdoor schedules and leave no time for meals, toilets, children or seniors.
+- Hide optional-activity charges, guide/shop commissions or changes to the night allocation.
+
+## What an experienced planner does differently
+
+- Chooses the base deliberately: Choose the Nakki Lake/town area for walkable restaurants and evening strolls; a quieter bungalow or resort for leisure; or a road-accessible property with parking for families and mobility-sensitive guests. Abu Road is not a Mount Abu hilltop hotel location.
+- Groups nearby attractions and treats outer excursions as separate route days.
+- Confirms opening days, worship windows, last entry, ticket categories and current photography restrictions before finalizing the sequence.
+- Verifies room type, access steps, meal plan, lift/ground-floor availability, pool/spa facilities and transport parking individually.
+- Reserves high-demand rooms and dining early for holidays, weddings, festivals and peak winter dates without inventing fixed annual event dates.
+- Builds a weather and closure fallback, and cuts an optional stop before reducing rest or departure margins.
+- Separates documented history from folklore and uses knowledgeable local guides for interpretation.
+- Uses a written quotation listing hotel nights, guide days, car kilometres/hours, parking, taxes, entry fees and optional extras.
+
+## Destination-specific caution
+
+Never equate a hill-station stay with easy walking: Guru Shikhar, Toad Rock and some hotels have substantial steps or steep approaches.
+
+## Best planning rule
+
+Sell the destination’s strongest experience, not an attraction count. Combine a sensible geographical route, protected leisure, regional meals and honest operating conditions.
+
+## Source and verification notes
+
+Adaptation sources: user-provided Jaipur.md, Jaisalmer.md, Jodhpur.md and Ranthambore.md. They inform the document structure, audience segmentation and itinerary-design principles; they are not independent confirmation of every local fact.
+
+Local public grounding: Rajasthan Tourism’s destination information.
+
+Current verification boundary: public destination and gateway context was checked during preparation. Actual flight/train schedules, live road status, hotel availability, prices, temple entry eligibility, monument hours, event programmes and activity permissions remain date-specific and unverified. No numeric destination score or fixed tariff has been invented. Confirm these items before sales or production use.
+
+---
+
+---
+
+# 33. DESTINATION DECISION RULES
+
+The following IF–THEN rules are proposed travel-agent guidance, not official regulations. Apply current supplier, site and transport conditions before confirmation.
+
+## Rule (guidance, not machine-evaluated)
+IF triplength = ONE_FULL_LOCAL_DAY
+
+THEN Dilwara temples at their permitted visitor time → lunch → Nakki Lake → a designated sunset viewpoint only if daylight, weather and mobility allow.
+
+Reason: A focused core route is more useful than a rushed collection of distant stops.
+
+## Rule (guidance, not machine-evaluated)
+IF triplength = THREE_DAYS
+
+THEN Day 1: Nakki Lake and town. Day 2: Dilwara and one nature/garden stop. Day 3: Guru Shikhar with limited walking or an Achalgarh outing, followed by departure or a final hill night.
+
+Reason: A balanced visit combines the defining experience with lighter culture, food and leisure.
+
+## Rule (guidance, not machine-evaluated)
+IF tripduration = SIX_DAYS_FIVE_NIGHTS
+
+THEN Five nights is a deliberately relaxed hill retreat, not the minimum needed for the main sights. Use it for hotel leisure and optional permitted guided walks; an Udaipur–Mount Abu split is a different routing that must specify hotel changes and transfer days.
+
+Reason: The night allocation and transfer logic should explain the package’s length honestly.
+
+## Rule (guidance, not machine-evaluated)
+IF travellertype = SENIOR_OR_MOBILITY_LIMITED
+
+THEN Verify hotel and site access individually; use shorter blocks and omit steep towers, rocky climbs or long ghat steps when unsuitable.
+
+Reason: Vehicle access does not guarantee accessible interiors or safe independent walking.
+
+## Rule (guidance, not machine-evaluated)
+IF interest = FOOD
+
+THEN Use the regional suggestions in section 24 but confirm the exact restaurant menu, dietary rules and hygiene.
+
+Reason: Regional dishes and religious-town restrictions are not interchangeable.
+
+## Rule (guidance, not machine-evaluated)
+IF interest = SHOPPING
+
+THEN Allocate a voluntary short market session and request receipts and provenance for valuable items.
+
+Reason: A guide referral or an antique label is not proof of authenticity.
+
+## Rule (guidance, not machine-evaluated)
+IF interest = HISTORY
+
+THEN Book a knowledgeable guide and distinguish architectural evidence, established events, later literature and legend.
+
+Reason: Good interpretation is more useful than an unsupported dramatic story.
+
+## Rule (guidance, not machine-evaluated)
+IF interest = CONVENTIONAL_NIGHTLIFE
+
+THEN Explain the actual evening setting in section 26 before booking.
+
+Reason: Cultural dinners and quiet resort evenings are not equivalent to a club district.
+
+## Rule (guidance, not machine-evaluated)
+IF transport = EARLY_FLIGHT_OR_DISTANT_GATEWAY
+
+THEN Allow the full surface journey plus reporting margin, or relocate the final night and revise the allocation.
+
+Reason: A regional road transfer should not be sold as a short airport shuttle.
+
+## Rule (guidance, not machine-evaluated)
+IF activity = OPTIONAL_OR_SUPPLIER_DEPENDENT
+
+THEN Confirm the operator, location, insurance/safety requirements, price and cancellation terms before adding it to inclusions.
+
+Reason: An attraction description does not establish live availability.
+
+IF:
+`traveler_type == FIRST_TIME_VISITOR`
+
+THEN:
+Start with the core clusters in section 27 and add an outer excursion only after the principal local experience is protected.
+
+Reason:
+First-time orientation should not be diluted by constant intercity movement.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 29: choose a quiet room, private transport, one special meal and genuine leisure time.
+
+Reason:
+Privacy and pacing are more dependable than an elaborate checklist.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 30 and check each attraction’s actual walking, steps, crowding and toilet access.
+
+Reason:
+A family label does not establish universal suitability for babies, children or older relatives.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 31 with verified room and service specifications, private guiding and reliable logistics.
+
+Reason:
+Premium wording should describe deliverable service, not assumed facilities or rule exemptions.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Choose a practical base, group nearby visits and compare total transport and meal costs.
+
+Reason:
+A lower room rate can be offset by expensive daily transfers.
+
+---
+
+IF:
+`weather == EXTREME_HEAT`
+
+THEN:
+Shorten outdoor visits, use shade and water breaks, and retain a midday hotel/rest block.
+
+Reason:
+The template must adapt to actual heat and individual tolerance.
+
+---
+
+IF:
+`weather == RAIN_OR_HIGH_WIND`
+
+THEN:
+Reconfirm boat, ropeway, hill-road, viewpoint and nature-route operation where applicable, and use a safe indoor/property fallback.
+
+Reason:
+Outdoor activity cannot be guaranteed by a confirmed hotel booking.
+
+---
+
+IF:
+`weather == FOG_HEAVY_RAIN_OR_POOR_VISIBILITY`
+
+THEN:
+Drop rocky climbs and distant viewpoints; choose safe town, temple or property time after checking access.
+
+Reason:
+Scenic driving and uneven trails become less rewarding and potentially unsafe in poor conditions.
+
+---
+
+# 36. DATA QUALITY
+
+Agency narrative file (Nov 2026) layered onto this file: arrival transfer notes, attractions (as optional priorities and attraction notes), food, shopping, nightlife, itinerary patterns, the three 6D5N itineraries and agent insights now come from the narrative.
+Suitability, monthly scores, nights, areas, clusters, activity codes and decision rules are unchanged from the earlier file.
+
+---
+
+# 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
+
+* Nakki Lake: Core hill-town setting; boating depends on authorized operation, weather and safety conditions.
+* Dilwara Jain temples: Major marble-carving heritage; check visitor hours, dress, belongings and photography restrictions.
+* Guru Shikhar: High viewpoint and temple; the summit approach includes substantial steps.
+* Toad Rock viewpoint: Optional stepped/rocky climb near Nakki Lake, not an accessible lakeside stroll.
+* Peace Park: Garden and contemplative visit; check entry and visitor arrangements.
+* Achalgarh / Achaleshwar Mahadev: Separate road outing with temple/ruin walking; adapt to mobility and conditions.
+* Trevor’s Tank: Nature and birdwatching setting; observe wildlife from a safe distance and confirm access.
+* Mount Abu Wildlife Sanctuary: Permitted guided nature routes only; do not promise big-cat sightings or unrestricted trekking.
+* Designated sunset viewpoints: Weather-dependent panorama; allow for crowds, walking and return transport.
+
+---
+
+# END

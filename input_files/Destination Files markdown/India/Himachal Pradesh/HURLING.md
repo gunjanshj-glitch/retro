@@ -71,6 +71,7 @@ Senior travelers | 60 | Village flat + barley fields flat + Spiti River flat + a
 First-time travelers | 68 | Offbeat Lower Spiti + Hurling village + barley fields + small Gompa + Spiti River + Sumdo + gateway Tabo Nako + offbeat + Trans-Himalaya entry
 Repeat travellers | 78 | New Hurling route + new Sumdo + new Tabo + Nako + Kalpa + Spiti circuit + barley fields + cold desert + offbeat + silence + zero crowd
 Accessibility | 50 | Homestay basic + but high altitude 3000m + AMS risk + Spiti ghats + winding + narrow + snow Nov-Apr Road closed + no elevator + basic
+
 ---
 
 # 3. BEST FOR
@@ -258,13 +259,33 @@ From airport/railway to Hurling:
 
 # 12. AIRPORT TRANSFER LOGIC
 
-Family: Shimla/Chandigarh/Delhi/Manali -> Hurling by private AC car $80-$140 8-18hr + family homestay near Hurling main village + valley view + Spiti River view + barley fields + small Gompa + family + Tabo 15km + Nako 35km + Sumdo 3km.
+## Family
 
-Offbeat Couple / Solo: Private car + homestay / camps Hurling private cottage + valley view + Spiti River view + barley fields + bonfire + Hurling village private + Sumdo private + Tabo private + Nako private + offbeat + silence + zero crowd.
+Pre-book the gateway pickup and keep the first day light. Altitude and cold are real constraints on every Spiti day.
 
-Budget: HRTC bus Shimla->Reckong Peo $15 + Reckong Peo->Nako $8 + Nako->Hurling $3 + Tabo->Hurling $1 + Kaza->Hurling $4 + shared jeep Nako->Tabo via Hurling $5 + homestay near main village $15-$25 + dhaba $3 + momos $2.
+## Honeymoon
 
-Senior: AC taxi door-to-door + homestay near Hurling main village flat + valley view + Spiti River view + barley fields + car for Sumdo + Tabo + Nako + avoid trek + high altitude 3000m + AMS risk + need acclimatisation + need car + need rest + need Diamox.
+Use a private transfer with a rested driver and confirm heating and hot water before arrival.
+
+## Luxury
+
+Use a high-clearance 4x4 with an experienced hill driver. Premium service does not remove road closures.
+
+## Budget
+
+Compare HRTC buses, shared taxis and private cars; confirm timetables, because winter services are limited and routes depend on snow clearance.
+
+## Route logic
+
+Hurling is a small village on the Kinnaur–Spiti road in Spiti tehsil; it has no airport or railway, and no tourist infrastructure of its own. Use the same gateways as Tabo (Chandigarh/Shimla, then NH-5 through Kinnaur). Public pages list its distance from Keylong at about 62–252 km and from Shimla at about 149 km, which conflict, so do not rely on them.
+
+The Shimla–Kinnaur–Kaza road is about 412–468 km depending on source and takes roughly 20 hours of driving, so it needs night halts; Kaza is at about 3,650 m.
+
+## Return logic
+
+Plan the exit (back via Kinnaur, or onward to Manali in season) before booking. One-way vehicle drops add cost; confirm in the quote.
+
+---
 
 ---
 
@@ -376,6 +397,12 @@ Priority 75–89:
 
 Optional based on interests:
 - PIN_VALLEY_TREK + DHANKAR_TREK + KAZA_TREK + KEY_TREK + KIBBER_TREK + CHICHAM_TREK + LANGZA_TREK + HIKKIM_TREK + KOMIC_TREK + NAKO_TREK + KALPA_TREK + SANGLA_TREK + CHITKUL_TREK + SPITI_CIRCUIT + CHANDRATAL + MANALI + SUMDO_TREK + HURLING_VILLAGE_TREK + BARLEY_FIELDS_TREK + SPITI_RIVER_TREK
+
+* Hurling village (Spiti)
+* Gue village and mummy
+* Kaza and Key/Kibber
+* Sumdo checkpost
+* Kinnaur gateway
 
 ---
 
@@ -496,31 +523,54 @@ Verify accessible room + private car + chains Nov-Apr + Diamox + AMS medicine + 
 
 # 24. FOOD
 
-Strong categories:
-- Tibetan Thukpa + Momos + Spitian Bread + Butter Tea + Barley + Homestay Food + Basic Dhaba - Thukpa $2 + momos $2 + Spitian bread $2 + butter tea $1 + barley $1 + homestay food included $15 + basic dhaba $3 + must + $3-$6 + Tibetan + Spitian + thukpa + momos + bread + butter tea + barley + homestay + dhaba + authentic + Tibetan + Spitian + culture + food + must + Tibetan + Spitian + culture + food + must
-- Spitian Food + Thukpa + Momos + Bread + Butter Tea + Thenthuk + Chutagi + Must + $2-$5 + Spitian + Food + Thukpa + Momos + Bread + Butter Tea + Thenthuk + Chutagi + Must + Spitian + Food + Thukpa + Momos + Bread + Butter Tea + Thenthuk + Chutagi + Must
-- Local Dhaba + Homestay + Momos + Thukpa + Bread + Butter Tea + Barley + Must + $3-$6 + Local + Dhaba + Homestay + Momos + Thukpa + Bread + Butter Tea + Barley + Must + Local + Dhaba + Homestay + Momos + Thukpa + Bread + Butter Tea + Barley + Must
+## Food positioning
+
+Hurling has no restaurants of note. Carry packed lunch or plan meals at Tabo or a guesthouse. Do not request meals from villagers as a tour product without prior arrangement.
+
+## By traveller type
+
+- Family: confirm mild options, allergies and early meals.
+- Honeymoon: choose one quiet dinner the stay can actually provide.
+- Luxury: request a confirmed menu and service plan.
+- Budget: compare meal plans with local eateries.
+
+## Rules
+
+Ask about hygiene, spice level and vegetarian handling. Carry water and snacks on long road days. Do not describe a dish as a signature specialty unless the kitchen confirms it.
+
+---
 
 ---
 
 # 25. SHOPPING
 
-Strong categories:
-- No Shopping - No Market + Only Homestay + Basic + Woolens + Local + Offbeat + No Mall + Tabo Kaza Market Better - No shopping + no market + only homestay + basic + woolens + local + offbeat + no mall + Tabo Kaza market better + nothing in Hurling + no shopping + no market + only homestay + basic + woolens + local + offbeat + no mall + Tabo Kaza market better + nothing in Hurling
-- Woolens + Caps + Mufflers + Gloves + Woolen + Shopping + Tabo Market + Kaza Market + Must + $5-$20 - Woolens + caps + mufflers + gloves + woolen + shopping + Tabo market + Kaza market + must + $5-$20 + woolens + caps + mufflers + gloves + woolen + shopping + Tabo market + Kaza market + must + $5-$20
-- No Shopping in Hurling - Tabo Market + Kaza Market + Nako Market + Shopping + Must - No shopping in Hurling + Tabo market + Kaza market + Nako market + shopping + must + no shopping in Hurling + Tabo market + Kaza market + Nako market + shopping + must
+## Shopping positioning
+
+There is no meaningful shopping. Buy handicrafts at Tabo or Kaza instead; do not ask villagers for photos for payment or treat the village as a display.
+
+## Rules
+
+Request receipts for valuable goods, check packaged-food labels and keep purchases voluntary. Drivers and guides should disclose commissions. Do not buy protected materials or antiquities.
+
+---
 
 ---
 
 # 26. NIGHTLIFE
 
-nightlife_level: 20
+## Evening positioning
 
-Suitable for: offbeat + silence + zero crowd + cold desert + Spiti River + barley fields + valley view + bonfire + quiet + spiritual + quiet + early sleep + meditation + stars + offbeat
+No nightlife. The village has no tourist evenings; avoid arriving after dark.
 
-Not a primary requirement for: party seekers wanting pubs + breweries till late - Go to Shimla 335km 11hr + Mall Road + pubs + bars + nightlife + party or Manali 185km 8hr + Old Manali + pubs + bars + nightlife + party or Kaza 65km 2.5hr + Kaza cafes + nightlife + party + basic
-Travellers should generally prefer: Homestay early sleep + Spiti River + cold desert + valley + barley fields + small Gompa + Sumdo + Tabo + Nako + Kaza + Dhankar + Pin Valley + Key + Kibber + Chicham + Langza + Hikkim + Komic + homestay bonfire + valley view + Spiti River view + barley fields + cold desert + valley view + bonfire + quiet + spiritual + quiet + early sleep 8 PM + bonfire + homestay + valley + river + desert + offbeat + quiet + spiritual + quiet + stars + offbeat + silence + zero crowd + cold desert + Spiti River + barley fields + valley view + bonfire + quiet + spiritual + quiet + early sleep 8 PM + bonfire + homestay + valley + river + desert + offbeat + quiet + spiritual + quiet
-over: late-night pubs + clubs
+## Appropriate evenings
+
+Early dinner, a short daylight stroll and hotel rest. Avoid night driving on mountain roads.
+
+## Limits
+
+No guaranteed events, bars, lighting displays or cultural performances are implied. Verify any activity separately.
+
+---
 
 ---
 
@@ -567,79 +617,443 @@ LOW_MEDIUM _ Kaza flat + Dhankar flat with help + Dhankar Lake trek 2km moderate
 
 # 28. SAMPLE ITINERARY PATTERNS
 
-## 0 NIGHT TRANSIT HALT - MOST COMMON
-Day 1 Nako 35km 1.5hr -> Sumdo 3km border check post + Spiti entry gate + Sumdo confluence + Spiti River + small river + confluence + Hurling main village 3km 10min + barley fields + small Gompa + Spiti River + cold desert + valley + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + 1hr halt + tea + barley photo + small Gompa photo + Spiti River photo + continue Tabo 15km 45min Monastery 996 AD + caves + Dhankar 30km Tabo + Pin 50km Tabo + Kaza 65km Hurling.
-Day 1 Continued Arrive Tabo 15km 45min from Hurling + Tabo Monastery 996 AD + 9 temples + frescoes + thangkas + UNESCO tentative + oldest + Ajanta + Tabo Caves + Spiti River + Tabo village old mud + Helipad sunset + valley view + Spiti River view + bonfire + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + overnight Tabo Deyzor Hotel.
+## One local-day pattern
 
-## 1 NIGHT HURLING OFFBEAT + ACCLIMATIZATION - BEST
-Day 1 Arrive Hurling from Nako 35km 1.5hr / Kalpa 115km 4hr / Sangla 155km 5hr / Chitkul 177km 6hr. Transfer to Hurling homestay/camps + valley view + Spiti River view + barley fields + small Gompa + check-in rest + valley view + Spiti River + cold desert + valley + desert + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan. Afternoon Hurling village walk + barley fields walk + small Gompa + Spiti River + Sumdo confluence 3km walk + Sumdo border + check post + Spiti entry gate + valley view + Spiti River view + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + sunset + stars + bonfire + homestay dinner + barley + momos + thukpa.
-Day 2 Morning at leisure - Hurling village sunrise + barley fields sunrise + small Gompa morning + Spiti River walk + valley view + cold desert + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + check out and transfer to Tabo 15km 45min for Tabo Monastery 996 AD + caves + Dhankar 30km Tabo + Pin 50km Tabo + Kaza 65km Hurling with Hurling + barley + small Gompa + Spiti River + Sumdo + valley + river + desert + silence + zero crowd + offbeat memories.
+A short, respectful stop at Hurling on the way between Tabo and Gue; no overnight stay.
 
-## 1 NIGHT HURLING + TABO COMBO
-Day 1 Nako 35km -> Sumdo 3km -> Hurling barley fields + small Gompa + Spiti River + Sumdo confluence + Sumdo border + 1hr halt + Tabo 15km 45min -> Tabo Monastery 996 AD + 9 temples + frescoes + thangkas + UNESCO tentative + oldest + Ajanta + Tabo Caves + Spiti River + Tabo village old mud + Helipad sunset + valley view + Spiti River view + bonfire + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + overnight Tabo Deyzor Hotel.
-Day 2 Morning Tabo Monastery sunrise + Tabo Caves morning + Spiti River walk + valley view + cold desert + Tabo village old mud + check out and transfer to Dhankar 30km Tabo + Pin Valley 50km Tabo + Kaza 65km Hurling + Key + Kibber + Chicham + Langza + Hikkim + Komic with Hurling + Tabo + barley + small Gompa + Spiti River + Sumdo + valley + river + desert + silence + zero crowd + offbeat + heritage memories.
+## Three-day module
 
----
+Day 1: Tabo. Day 2: Hurling and Gue stops. Day 3: Dhankar.
 
-# 29. TWO-NIGHT OFFBEAT + SILENCE PATTERN (FOR WRITER PHOTOGRAPHER)
-Day 1 Arrive at Hurling from Nako 35 km 1.5 hr / Kalpa 115 km 4 hr and private transfer to homestay near Hurling main village - Hurling homestay/camps. Check-in, rest + private cottage valley view + Spiti River view + barley fields + small Gompa + private balcony + bonfire. Afternoon Hurling village walk + barley fields walk + small Gompa + Spiti River + Sumdo confluence 3km walk + Sumdo border + check post + Spiti entry gate + valley view + Spiti River view + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + sunset + stars + bonfire + homestay dinner.
-Overnight: Hurling - Hurling homestay/camps
-Meals: Breakfast + Homestay dinner + Butter tea
+## Six-day / five-night allocation
 
-Day 2 After breakfast, full day Hurling + barley fields + small Gompa + Spiti River + Sumdo confluence + Sumdo border + check post + Spiti entry gate + valley view + Spiti River view + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + meditation + silence + zero crowd + stars + bonfire + homestay dinner + barley + momos + thukpa.
-Overnight: Hurling - Hurling homestay/camps
-Meals: Breakfast + Homestay dinner
+Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights, the same open-season corridor as Tabo, with Hurling as a short stop only.
 
-Day 3 Morning at leisure - Hurling village sunrise + barley fields sunrise + small Gompa morning + Spiti River walk + valley view + cold desert + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + check out and transfer to Tabo 15km 45min for Tabo Monastery 996 AD + caves with Hurling + barley + small Gompa + Spiti River + Sumdo + valley + river + desert + silence + zero crowd + offbeat memories.
-Meals: Breakfast + Tea
+## Feasibility of six days
 
----
+The road from Shimla to Kaza alone is about 412–468 km and roughly 20 hours of driving, so a six-day Spiti product is a compressed, one-way, open-season corridor. A comfortable Spiti product normally needs eight or more days with acclimatization nights; the six-day versions below are therefore for experienced, healthy travellers only.
 
-# 30. ONE-NIGHT HURLING + TABO + NAKO CIRCUIT PATTERN
-Day 1: Arrive at Hurling from Nako, 35 km, 1.5 hr, private car to Hurling homestay with valley view + Spiti River view + barley fields + small Gompa + family cottage + bonfire + valley view + Spiti River view + barley fields + small Gompa. Check-in rest. Afternoon Hurling village + barley fields + small Gompa + Spiti River + Sumdo confluence 3km + Sumdo border + check post + Spiti entry gate + valley view + Spiti River view + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + sunset + stars + bonfire + homestay dinner + barley + momos + thukpa.
-Overnight: Hurling Homestay - Hurling homestay/camps
-Meals: Breakfast + Homestay dinner
+## Attached-itinerary adaptation
 
-Day 2: Breakfast. Morning Tabo 15km 45min + Tabo Monastery 996 AD + 9 temples + frescoes + thangkas + UNESCO tentative + oldest + Ajanta + Tabo Caves + Spiti River + Tabo village old mud + Helipad sunset + valley view + Spiti River view + bonfire + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + afternoon Nako 35km Hurling 50km Tabo + Nako Lake + monastery + Nako village + Spiti gateway + lake + monastery + village + offbeat + departure Kalpa 115km Hurling 100km Tabo / Kaza 65km Hurling.
-Overnight: Nako / Tabo / Kaza
-Meals: Breakfast + Lunch
+The attached Kinnaur package covers Sarahan, Sangla, Chitkul, Kalpa and Rampur over twelve days and returns by train from Kalka; the six-day versions here keep one corridor and drop Sangla and Chitkul.
 
-Day 3: Breakfast. Morning Nako Lake + monastery + Nako village + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + departure Shimla 335km 11hr.
-Meals: Breakfast + Tea
+## Planning notes
+
+Do not sell Hurling as a standalone destination, promise homestays or meals, or treat the village as a cultural performance.
+
+Make a short, agreed visit to Hurling on Day 3 or Day 4 on the road between Tabo and Gue.
 
 ---
 
-# 31. ONE-NIGHT ACCLIMATIZATION PATTERN - KINNAUR SPITI CIRCUIT MUST
-Day 1 Kalpa 115km 4hr / Sangla 155km 5hr / Chitkul 177km 6hr -> Nako 35km Hurling -> Sumdo 3km border check post + Spiti entry gate + Sumdo confluence + Spiti River + small river + confluence + Hurling main village 3km 10min + barley fields + small Gompa + Spiti River + cold desert + valley + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + Hurling homestay + valley view + Spiti River view + barley fields + small Gompa + acclimatization + rest + Diamox + water + 3000m + AMS prevention + bonfire + homestay dinner + barley + momos + thukpa + butter tea + stars + silence + zero crowd.
-Day 2 Morning Hurling village sunrise + barley fields sunrise + small Gompa morning + Spiti River walk + valley view + cold desert + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + departure Tabo 15km 45min Monastery 996 AD + caves + Dhankar 30km Tabo + Pin 50km Tabo + Kaza 65km Hurling + Key + Kibber + Chicham + Langza + Hikkim + Komic with acclimatization + Hurling + barley + small Gompa + Spiti River + Sumdo + valley + river + desert + silence + zero crowd + offbeat + acclimatization memories.
+---
+
+# 29. 6 DAYS & 5 NIGHTS HONEYMOON ITINERARY
+
+## Product definition
+
+Prioritize privacy and scenery, but these are remote, cold, high-altitude roads with basic stays. Do not sell decorations, private dinners or heated rooms unless the supplier confirms them in writing.
+
+Night allocation: Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights, the same open-season corridor as Tabo, with Hurling as a short stop only.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price. Run it only in the open-road season; in winter, replace it with a Sarahan or Kinnaur-based plan.
+
+## DAY 1: ARRIVE AND DRIVE TO SARAHAN
+
+Morning:
+
+Land at Chandigarh or Shimla, meet the driver and begin NH-5 toward Sarahan; a late arrival needs a Shimla night instead.
+
+Afternoon:
+
+Take the long drive via Narkanda and Rampur, then the 17 km Jeori climb.
+
+Evening:
+
+Check in, have dinner and rest.
+
+Honeymoon planning note: Request a quiet first evening and confirm heating.
+
+Overnight: Sarahan.
+
+## DAY 2: SARAHAN TO KALPA
+
+Morning:
+
+Visit Bhimakali Temple early before leaving.
+
+Afternoon:
+
+Drive to Kalpa with comfort stops; no extra detours.
+
+Evening:
+
+Rest at Kalpa and review the next day’s road.
+
+Honeymoon planning note: Keep the drive scenic with daylight stops only.
+
+Overnight: Kalpa.
+
+## DAY 3: KALPA TO TABO
+
+Morning:
+
+Leave very early with ID ready for Jangi and Sumdo checkposts.
+
+Afternoon:
+
+Stop at Nako Lake, Make a short, agreed stop at Hurling on the road, keeping it respectful and brief.
+
+Evening:
+
+Arrive at Tabo, check in and rest at altitude.
+
+Honeymoon planning note: Choose one meaningful stop and rest early.
+
+Overnight: Tabo.
+
+## DAY 4: TABO TO KAZA
+
+Morning:
+
+Take a short monastery visit at Tabo before moving on.
+
+Afternoon:
+
+Drive on to Kaza and use the afternoon for acclimatization and rest.
+
+Evening:
+
+Rest, hydrate and avoid alcohol.
+
+Honeymoon planning note: Keep the day light and allow altitude recovery.
+
+Overnight: Kaza.
+
+## DAY 5: CHANDRATAL AND MANALI EXIT
+
+Morning:
+
+Leave Kaza early for Losar and Kunzum Pass.
+
+Afternoon:
+
+Visit Chandratal as a day visit only, park and walk; no overnight at the lake.
+
+Evening:
+
+Continue to Manali only if daylight and road status permit.
+
+Honeymoon planning note: Protect the final day and farewell dinner.
+
+Overnight: Manali.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel from Manali to Bhuntar airport or onward by overnight bus/road to Delhi, with a weather buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
+
+---
+
+# 30. 6 DAYS & 5 NIGHTS FAMILY ITINERARY
+
+## Product definition
+
+Check altitude tolerance, age, medical needs and long-road tolerance for every traveller. High-altitude Spiti is not recommended for infants, pregnant travellers or anyone with serious heart or lung conditions without medical advice.
+
+Night allocation: Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights, the same open-season corridor as Tabo, with Hurling as a short stop only.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price. Run it only in the open-road season; in winter, replace it with a Sarahan or Kinnaur-based plan.
+
+## DAY 1: ARRIVE AND DRIVE TO SARAHAN
+
+Morning:
+
+Land at Chandigarh or Shimla, meet the driver and begin NH-5 toward Sarahan; a late arrival needs a Shimla night instead.
+
+Afternoon:
+
+Take the long drive via Narkanda and Rampur, then the 17 km Jeori climb.
+
+Evening:
+
+Check in, have dinner and rest.
+
+Family planning note: Confirm beds, heating and meal needs.
+
+Overnight: Sarahan.
+
+## DAY 2: SARAHAN TO KALPA
+
+Morning:
+
+Visit Bhimakali Temple early before leaving.
+
+Afternoon:
+
+Drive to Kalpa with comfort stops; no extra detours.
+
+Evening:
+
+Rest at Kalpa and review the next day’s road.
+
+Family planning note: Plan toilet, water and rest stops on long road days.
+
+Overnight: Kalpa.
+
+## DAY 3: KALPA TO TABO
+
+Morning:
+
+Leave very early with ID ready for Jangi and Sumdo checkposts.
+
+Afternoon:
+
+Stop at Nako Lake, Make a short, agreed stop at Hurling on the road, keeping it respectful and brief.
+
+Evening:
+
+Arrive at Tabo, check in and rest at altitude.
+
+Family planning note: Choose the easiest suitable option for the least-able traveller.
+
+Overnight: Tabo.
+
+## DAY 4: TABO TO KAZA
+
+Morning:
+
+Take a short monastery visit at Tabo before moving on.
+
+Afternoon:
+
+Drive on to Kaza and use the afternoon for acclimatization and rest.
+
+Evening:
+
+Rest, hydrate and avoid alcohol.
+
+Family planning note: Keep the outing optional and flexible.
+
+Overnight: Kaza.
+
+## DAY 5: CHANDRATAL AND MANALI EXIT
+
+Morning:
+
+Leave Kaza early for Losar and Kunzum Pass.
+
+Afternoon:
+
+Treat Chandratal as optional; if anyone is unwell, skip it and drive straight to Manali after Kunzum Pass.
+
+Evening:
+
+Continue to Manali only if daylight and road status permit.
+
+Family planning note: Keep familiar meals and rest before departure.
+
+Overnight: Manali.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel from Manali to Bhuntar airport or onward by overnight bus/road to Delhi, with a weather buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
+
+---
+
+# 31. 6 DAYS & 5 NIGHTS LUXURY ITINERARY
+
+## Product definition
+
+Use the best verified lodging, a well-maintained high-clearance vehicle and an experienced driver. In these areas luxury means reliability and privacy; there are no luxury resorts to promise, and access to monasteries or protected areas cannot be made exclusive.
+
+Night allocation: Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights, the same open-season corridor as Tabo, with Hurling as a short stop only.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price. Run it only in the open-road season; in winter, replace it with a Sarahan or Kinnaur-based plan.
+
+## DAY 1: ARRIVE AND DRIVE TO SARAHAN
+
+Morning:
+
+Use a private, high-clearance vehicle and an experienced hill driver.
+
+Afternoon:
+
+Take the long drive via Narkanda and Rampur, then the 17 km Jeori climb.
+
+Evening:
+
+Check in, have dinner and rest.
+
+Luxury planning note: Confirm exact room category, heating and luggage assistance.
+
+Overnight: Sarahan.
+
+## DAY 2: SARAHAN TO KALPA
+
+Morning:
+
+Visit Bhimakali Temple early before leaving.
+
+Afternoon:
+
+Drive to Kalpa with comfort stops; no extra detours.
+
+Evening:
+
+Rest at Kalpa and review the next day’s road.
+
+Luxury planning note: Verify vehicle, driver experience and road status.
+
+Overnight: Kalpa.
+
+## DAY 3: KALPA TO TABO
+
+Morning:
+
+Leave very early with ID ready for Jangi and Sumdo checkposts.
+
+Afternoon:
+
+Stop at Nako Lake, Make a short, agreed stop at Hurling on the road, keeping it respectful and brief.
+
+Evening:
+
+Arrive at Tabo, check in and rest at altitude.
+
+Luxury planning note: Use a private guide where permitted.
+
+Overnight: Tabo.
+
+## DAY 4: TABO TO KAZA
+
+Morning:
+
+Take a short monastery visit at Tabo before moving on.
+
+Afternoon:
+
+Drive on to Kaza and use the afternoon for acclimatization and rest.
+
+Evening:
+
+Rest, hydrate and avoid alcohol.
+
+Luxury planning note: Keep the day light and verify premium services separately.
+
+Overnight: Kaza.
+
+## DAY 5: CHANDRATAL AND MANALI EXIT
+
+Morning:
+
+Leave Kaza early for Losar and Kunzum Pass.
+
+Afternoon:
+
+Visit Chandratal as a day visit only, park and walk; no overnight at the lake.
+
+Evening:
+
+Continue to Manali only if daylight and road status permit.
+
+Luxury planning note: Reconfirm onward transport and a safe margin.
+
+Overnight: Manali.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel from Manali to Bhuntar airport or onward by overnight bus/road to Delhi, with a weather buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
 
 ---
 
 # 32. TRAVEL AGENT INSIGHTS
 
+## Product positioning
+
+A tiny resettlement village of about 36–39 households (218 people per Census 2011) on the Spiti road, founded for people displaced from Kaurik after the 1962 war. It is a cultural stop, not a destination base.
+
 ## What inexperienced planners often do wrong
-- Skip Hurling + direct Nako 35km -> Tabo 15km in 1 day - Miss acclimatization + AMS risk + high altitude 3000m Hurling + 3280m Tabo + 3662m Nako + 3650m Kaza + need acclimatization + need 1 night Hurling or Tabo or Nako before Kaza 3650m + need rest + need water + need Diamox + need doctor + need acclimatization + must + high altitude + AMS risk + need acclimatization + must + high altitude 3000m + AMS risk + need acclimatization + must + skip Hurling + AMS risk + need acclimatization + must
-- Plan Hurling + Tabo + Nako + Kaza + Dhankar + Pin Valley + Key + Kibber + Chicham + Langza + Hikkim + Komic + Kalpa + Sangla + Chitkul in 1 day - Impossible + Hurling spread 3-65km + Tabo 15km 45min + Nako 35km 1.5hr + Kaza 65km 2.5hr + Dhankar 45km 1.5hr + Pin Valley 65km 2.5hr + Key 80km 3hr + Kibber 85km 3hr + Kalpa 115km 4hr + Sangla 155km 5hr + Chitkul 177km 6hr + need 2-3 days + trek + Tabo + Nako + Kaza + Dhankar + Pin + Key + Kibber + Chicham + Langza + Hikkim + Komic + Kalpa + Sangla + Chitkul + Spiti River + cold desert + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + ghats + winding + narrow + high altitude 3000-4587m + AMS risk + need car + jeep + guide + offroad + trek + Tabo + Nako + Kaza + Dhankar + Pin + Key + Kibber + Chicham + Langza + Hikkim + Komic + Kalpa + Sangla + Chitkul + Spiti River + cold desert + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + need 2-3 days + not 1 day.
-- Book Hurling as luxury destination - No luxury hotels - Only homestay $15-$25 + basic guesthouse $20-$30 + camps $25-$35 + basic + mud + cold + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan - Nearest luxury is Deyzor Hotel Tabo 15km $40-$80 + Spiti Villa Tabo $40-$60 + HPTDC Tabo $25-$40 + Kaza hotels $40-$80 + no luxury in Hurling + basic only + offbeat + zero crowd + silence + authentic
-- No acclimatization to save time - High altitude 3000m + AMS risk + headache + vomiting + need acclimatization + need 1 night Hurling or Tabo or Nako before Kaza 3650m + need rest + need water + need Diamox + need doctor + need acclimatization + must + high altitude + AMS risk + need acclimatization + must + high altitude 3000m + AMS risk + need acclimatization + must
-- No water + hat + sunscreen + high altitude + cold desert + sun strong + UV high + need water + hat + sunscreen + jacket + woolens + need acclimatization + need Diamox + need AMS medicine + high altitude + cold desert + sun strong + UV high + need water + hat + sunscreen + jacket + woolens + need acclimatization + need Diamox + need AMS medicine
-- Expect market + shopping + nightlife in Hurling - No market + no shopping + no nightlife + no shops + no dhaba + no medical + no ATM + no petrol + basic homestay mud + cold + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + small + basic + homestay + basic + mud + cold + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + small + basic + homestay + basic + mud + cold + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan
+
+- Sell Spiti as a normal six-day hill holiday.
+- Ignore Kunzum Pass closure dates and the Chandratal season.
+- Skip acclimatization nights.
+- Promise overnights at the lake or luxury lodging.
+- Forget original ID and checkposts.
 
 ## What an experienced planner does differently
-1. Starts with purpose
-   - Transit halt + acclimatization = Hurling main village + barley fields + small Gompa + Spiti River + Sumdo confluence 3km + Sumdo border + check post + Spiti entry gate + valley view + Spiti River view + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + 1hr halt + tea + barley photo + small Gompa photo + Spiti River photo + continue Tabo 15km 45min + acclimatization + rest + Diamox + water + 3000m + AMS prevention + bonfire + homestay dinner + barley + momos + thukpa + butter tea + stars + silence + zero crowd
-   - Offbeat + silence seeker = Hurling village + barley fields + small Gompa + Spiti River + Sumdo confluence + Sumdo border + check post + Spiti entry gate + valley view + Spiti River view + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + meditation + silence + zero crowd + stars + bonfire + homestay dinner + barley + momos + thukpa + butter tea + stars + silence + zero crowd + 1-2 nights + writer + photographer + meditation + silence + zero crowd + barley + Spiti River + cold desert + valley view + bonfire + quiet + spiritual + quiet + early sleep 8 PM + bonfire + homestay + valley + river + desert + offbeat + quiet + spiritual + quiet + stars + offbeat + silence + zero crowd
-   - Spiti circuit entry = Nako 35km -> Sumdo 3km border + check post + Spiti entry gate + Sumdo confluence + Hurling main village 3km + barley fields + small Gompa + Spiti River + cold desert + valley + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + Tabo 15km + Nako 35km + Kaza 65km + Dhankar 45km + Pin Valley 65km + Key 80km + Kibber 85km + gateway + border + check post + entry gate + Spiti + Kinnaur + must + gateway + border + check post + entry gate + Spiti + Kinnaur
 
-2. Groups by geography: Hurling main village + barley fields + small Gompa + Spiti River + Sumdo confluence 3km + Sumdo border + check post + Spiti entry gate together village core + border + 3km walkable + flat + easy + Sumdo trek 3km, Tabo 15km + Nako 35km + Sumdo 3km together Lower Spiti + Kinnaur gateway + 15-35km + 45min-1.5hr + car/jeep + bus, Kaza 65km + Dhankar 45km + Pin Valley 65km + Key 80km + Kibber 85km + Chicham + Langza + Hikkim + Komic 85-90km together Spiti core + side valleys + 65-90km + 2.5-3hr + car/jeep + bus + high altitude 3650-4587m + AMS risk.
+- Chooses the base deliberately: Do not plan an overnight in Hurling itself. Use Tabo or Nako/Kaza for stays, and keep Hurling to a short respectful visit if the community and the driver agree. Facilities are minimal.
+- Reconfirms road status the same week.
+- Uses the Shimla/Kinnaur approach in winter.
+- Builds weather and altitude alternatives.
+- Documents inclusions, exclusions and extra-night responsibility.
 
-3. Uses hotel location strategically: HURLING MAIN VILLAGE + HOMESTAY BARLEY FIELDS VIEW for offbeat + transit halt + acclimatization + silence + zero crowd + barley fields + small Gompa + Spiti River + Sumdo + valley view + Spiti River view + barley fields + small Gompa + near Sumdo + Tabo + Nako + safe + view + valley + river + desert + barley + small Gompa + homestay + basic + mud + cold + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + 0-1 night base #1 transit. TABO + DEYZOR HOTEL SPITI RIVER VIEW for heritage + family + Tabo Monastery + caves + Spiti River + village + Helipad sunset + valley view + Spiti River view + near Tabo Monastery + caves + Spiti River + village + safe + view + valley + river + desert + monastery + caves + homestay + guesthouse + valley + view + river + desert + monastery + caves + 15km from Hurling + 1-2 nights base #1 heritage. KAZA + MARKET + SPITI HQ for Spiti core + market + monastery + villages + highest + 65km from Hurling + 1-2 nights base #1 Spiti core.
+## Lessons from the attached package
 
-4. Places Hurling village morning 9-11 AM + barley fields 11 AM-12 PM + small Gompa 12-1 PM + Spiti River 1-2 PM + Sumdo confluence 3km afternoon + Sumdo border morning + Tabo morning + Nako morning + Kaza morning + Dhankar morning + Pin afternoon + valley views morning + desert mountain morning + valley + river + desert + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must
+The attached Retro Reverbnation Kinnaur & Kalpa package (April 2023, 11N/12D, Rs 22,000 per person double sharing plus train fare, with child rates of 50% for ages 3–5 and 85% for ages 5–11) runs Shimla–Kufri–Fagu–Narkanda–Rampur–Sarahan, then Sangla, Chitkul and Kalpa, and returns via Rampur to Kalka. It does not reach Spiti. Its prices, train legs and non-AC rooms are historical and are not reused. It also shows policy risks worth reviewing: it says the contract is not effective until full payment, treats a Day 1 no-show as forfeiting the amount for that traveller, and refuses cancellation if transport is late; agents should disclose such conditions and seek legal review before copying them.
 
-5. Treats Hurling as 0-1 night + transit halt 1hr + acclimatization 1 night + not checklist 6 areas same day + Hurling village + barley fields + small Gompa + Spiti River + Sumdo confluence 3km + Sumdo border + check post + Spiti entry gate + Tabo + Nako + Kaza + Dhankar + Pin + Key + Kibber + Chicham + Langza + Hikkim + Komic separate days + not checklist 6 areas same day + Hurling village + barley fields + small Gompa + Spiti River + Sumdo confluence 3km + Sumdo border + check post + Spiti entry gate + Tabo + Nako + Kaza + Dhankar + Pin + Key + Kibber + Chicham + Langza + Hikkim + Komic separate days.
+## Source reconciliation
 
-6. Always includes private car + jeep + guide for Hurling village + barley fields + small Gompa + Spiti River + Sumdo confluence + Sumdo border + check post + Spiti entry gate + Tabo + Nako + Kaza + Dhankar + Pin Valley + Key + Kibber + Chicham + Langza + Hikkim + Komic + Spiti Valley + cold desert + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + offbeat + quiet + private car + jeep + guide + torch + water + hat + Diamox + AMS medicine + jacket + snow boots + woolens + caps + honey + barley + momos + thukpa + butter tea + high altitude 3000-4587m + AMS risk + need acclimatization + need rest + need water + need Diamox + need experienced driver + snow + cold + desert + valley + river + desert + offbeat + quiet.
+Most public pages are travel operators or blogs and disagree on distances, elevations and opening dates; confirm road status with the district administration.
+
+## Destination-specific caution
+
+Do not sell Hurling as a standalone destination, promise homestays or meals, or treat the village as a cultural performance.
+
+---
 
 ---
 
@@ -795,5 +1209,23 @@ This Hurling file is suitable for itinerary design, traveller profiling, hotel-a
 Hurling village barley fields best + small Gompa + Spiti River + Sumdo confluence 3km + Sumdo border + check post + Spiti entry gate + valley view + Spiti River view + barley fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + 1hr halt + tea + barley photo + small Gompa photo + Spiti River photo + continue Tabo 15km 45min + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + must + village + barley + fields + small Gompa + valley + river + desert + barley + fields + small Gompa + valley + river + desert + must + high altitude 3000m + AMS risk + need acclimatization + need rest + need water + need Diamox + need guide + torch + water + hat + moderate + high altitude + AMS risk + need acclimatization + need rest + need water + need Diamox. Prices, hotel inventory, Sumdo border check post timings, and Tabo/Nako/Kaza jeep timings must be live-verified before quotation.
 
 Do not rely on generic Hurling package inclusions without confirming exact Hurling village included + barley fields included + small Gompa included + Spiti River included + Sumdo confluence 3km included + Sumdo border + check post + Spiti entry gate included + Tabo Monastery 15km included + Nako Lake 35km included + Kaza 65km included + Dhankar 45km included + Pin Valley 65km included + Key + Kibber + Chicham + Langza + Hikkim + Komic included or not, hotel area Hurling main village homestay/Tabo Deyzor Hotel/Kaza hotels, acclimatization included or not, and whether private car/jeep/guide included.
+
+Agency narrative file (Nov 2026) layered onto this file: arrival transfer notes, attractions (as optional priorities and attraction notes), food, shopping, nightlife, itinerary patterns, the three 6D5N itineraries and agent insights now come from the narrative.
+Suitability, monthly scores, nights, areas, clusters, activity codes and decision rules are unchanged from the earlier file.
+
+---
+
+# 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
+
+* Hurling village (Spiti): Small village on the road connecting Spiti to Kinnaur; a short respectful stop, not a stay.
+* Gue village and mummy: Nearby site; check access and hours.
+* Tabo Monastery: Primary cultural stop in this area.
+* Dhankar Monastery: Cliffside monastery; separate stage.
+* Nako Lake: Lake stop on the road in from Kinnaur.
+* Kaza and Key/Kibber: Next base; separate stage.
+* Sumdo checkpost: Border-area checkpoint where ID is checked.
+* Kinnaur gateway: Sarahan and Kalpa acclimatization stops.
+
+---
 
 # END

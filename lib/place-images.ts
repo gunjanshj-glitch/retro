@@ -2,6 +2,7 @@
 // `npm run fetch-place-photos` (reviewed Wikimedia Commons images, stored
 // locally with their credit). Descriptions below are our own short blurbs.
 import placePhotos from "@/content/place-photos.json";
+import activityPhotos from "@/content/activity-photos.json";
 
 type Curated = { seed: string; description: string };
 
@@ -248,6 +249,33 @@ type PhotoEntry =
   | { src: string; description?: string; illustration: true };
 const PHOTOS = placePhotos as Record<string, PhotoEntry>;
 
+/** Hot-linked photos for stops (Wikipedia, Commons, Openverse), keyed `place:<id>`; used when we host none ourselves. */
+type LinkedPhoto = { src: string; credit: string; license: string; source?: string; page?: string };
+const LINKED = (activityPhotos as { photos: Record<string, LinkedPhoto | null> }).photos;
+
+const LINKED_IDS = Object.keys(LINKED).filter((k) => k.startsWith("place:") && LINKED[k]).map((k) => k.slice(6));
+
+/** Map-marker names whose stop id in the atlas is spelled differently. Explicit, so nothing is matched by guesswork. */
+const MARKER_TO_STOP: Record<string, string> = {
+  "maasai-mara": "masaimara", seoul: "seol", hungary: "hungery", liechtenstein: "linchestine", edinburgh: "edinburg",
+  "nuwara-eliya": "nuwaraeliya", yala: "yale", phuentsholing: "phunotsiling", "ho-chi-minh-city": "hochiminh",
+  "nha-trang": "nathrang", singapore: "sentosa-island", "borneo-island": "bornea-island", crete: "crete-heraklion",
+};
+
+/** A map marker is named for people ("Ajmer & Pushkar"), a stop id is a slug: try the whole name, then each part. */
+function linkedPhotoFor(placeName: string): LinkedPhoto | null {
+  const candidates = [placeName, ...placeName.split(/\s*(?:&|\band\b|,)\s*/)].map(toSlug).filter(Boolean);
+  for (const slug of candidates) {
+    const alias = MARKER_TO_STOP[slug];
+    if (alias && LINKED[`place:${alias}`]) return LINKED[`place:${alias}`];
+    if (LINKED[`place:${slug}`]) return LINKED[`place:${slug}`];
+    // Only when it is unambiguous: "seoul" -> "south-korea-seoul", never a guess between two.
+    const near = LINKED_IDS.filter((id) => id.endsWith(`-${slug}`) || id.startsWith(`${slug}-`));
+    if (near.length === 1) return LINKED[`place:${near[0]}`];
+  }
+  return null;
+}
+
 /** Our own blurb for a place, wherever it was first written (keys predate the region slugs). */
 function curatedDescription(destSlug: string, placeName: string): string | undefined {
   const exact = PLACES[lookupKey(destSlug, placeName)]?.description;
@@ -267,6 +295,17 @@ export function getPlaceInfo(destSlug: string, placeName: string): PlaceInfo {
   const photo = PHOTOS[lookupKey(destSlug, placeName)];
   const description = curatedDescription(destSlug, placeName) ?? photo?.description;
   if (photo?.illustration) return { image: photo.src, illustration: true, description };
+  if (!photo) {
+    const linked = linkedPhotoFor(placeName);
+    if (linked) {
+      return {
+        image: linked.src,
+        credit: `Photo: ${linked.credit} · ${linked.license}, ${linked.source ?? "Wikimedia Commons"}`,
+        creditUrl: linked.page,
+        description,
+      };
+    }
+  }
   return {
     image: photo?.src,
     credit: photo ? `Photo: ${photo.credit} · ${photo.license}, Wikimedia Commons` : undefined,

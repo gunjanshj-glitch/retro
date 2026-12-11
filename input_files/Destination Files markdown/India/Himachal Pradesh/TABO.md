@@ -279,15 +279,33 @@ From airport/railway to Tabo:
 
 # 12. AIRPORT TRANSFER LOGIC
 
-Family: Shimla/Chandigarh/Delhi/Manali -> Tabo by private AC car $80-$150 8-19hr + family guesthouse near Tabo market + valley view + Spiti River view + family cottage + Tabo Monastery + caves + Dhankar + Pin + Kaza.
+## Family
 
-Honeymoon/Offbeat Couple: Private car + Deyzor Hotel Tabo / Spiti Villa Tabo private cottage + valley view + Spiti River view + bonfire + Tabo Monastery private + caves private + Dhankar private + Pin private + Kaza private + offbeat + heritage + quiet.
+Pre-book the gateway pickup and keep the first day light. Altitude and cold are real constraints on every Spiti day.
 
-Luxury: Private luxury car + Deyzor Hotel Tabo + private cottage + valley view + Spiti River view + bonfire + butler + private guide + Tabo Monastery private + caves private + Dhankar private + Pin private + Kaza private + heritage + offbeat.
+## Honeymoon
 
-Budget: HRTC bus Shimla->Reckong Peo $15 + Reckong Peo->Nako $8 + Nako->Tabo $4 + Kaza->Tabo $3 + shared jeep Tabo->Dhankar $5 + Tabo->Pin $8 + homestay near market $15-$25 + monastery guesthouse $15 + dhaba $4 + momos $2.
+Use a private transfer with a rested driver and confirm heating and hot water before arrival.
 
-Senior: AC taxi door-to-door + guesthouse near Tabo market flat + valley view + Spiti River view + car for Tabo Monastery + caves with help + Dhankar + Pin + Kaza + avoid Tabo Caves trek steep + high altitude 3280m + AMS risk + need acclimatisation + need car + need rest + need Diamox.
+## Luxury
+
+Use a high-clearance 4x4 with an experienced hill driver. Premium service does not remove road closures.
+
+## Budget
+
+Compare HRTC buses, shared taxis and private cars; confirm timetables, because winter services are limited and routes depend on snow clearance.
+
+## Route logic
+
+Tabo has no airport or railway. The usual gateways are Chandigarh or Shimla (Jubbarhatti airport, with limited flights) for the Kinnaur approach, and Bhuntar/Manali for the Kunzum approach in season. The Shimla–Kinnaur–Kaza road is about 412–468 km depending on source and takes roughly 20 hours of driving, so it needs night halts; Kaza is at about 3,650 m.
+
+The Shimla–Kinnaur–Kaza road is about 412–468 km depending on source and takes roughly 20 hours of driving, so it needs night halts; Kaza is at about 3,650 m.
+
+## Return logic
+
+Plan the exit (back via Kinnaur, or onward to Manali in season) before booking. One-way vehicle drops add cost; confirm in the quote.
+
+---
 
 ---
 
@@ -297,6 +315,8 @@ Primary modes:
 - PRIVATE CAR / TAXI / JEEP - Best for Tabo + Tabo Caves 1km + Dhankar 30km + Pin Valley 50km + Kaza 50km + Nako 65km + $40-$60/day + must + 4x4 chains Nov-Apr snow + ghats + winding + narrow + high altitude
 - SHARED JEEP / HRTC BUS - Kaza->Tabo 50km + Nako->Tabo 65km + Tabo->Dhankar 30km + Tabo->Pin 50km + shared jeep $5-$8 + bus $3-$4 + frequent + NH505 good + narrow + ghats + not for caves interior
 - WALKING / TREK - Tabo Monastery flat + Tabo village flat + Spiti River flat + Tabo Caves trek 1hr + Dhankar trek + Pin Valley trek + Kaza trek + high altitude trek + cold desert trek + monastery walk
+
+---
 
 # 14. IMPORTANT AREAS
 
@@ -373,6 +393,8 @@ disadvantages:
 
 recommended_for: Kaza market + Key Monastery + Kibber + Chicham Bridge + Langza Buddha + Hikkim post office + Komic highest village + Spiti core + 50-80km from Tabo
 
+---
+
 # 15. MAJOR ATTRACTIONS
 
 Core attraction IDs:
@@ -394,6 +416,13 @@ Priority 75–89:
 
 Optional based on interests:
 - PIN_VALLEY_TREK + DHANKAR_TREK + KAZA_TREK + KEY_TREK + KIBBER_TREK + CHICHAM_TREK + LANGZA_TREK + HIKKIM_TREK + KOMIC_TREK + NAKO_TREK + KALPA_TREK + SANGLA_TREK + CHITKUL_TREK + SPITI_CIRCUIT + CHANDRATAL + MANALI
+
+* Tabo Monastery complex
+* Gue
+* Nako Lake
+* Hurling village
+* Kaza and Key/Kibber area
+* Kinnaur gateway (Sarahan/Kalpa)
 
 ---
 
@@ -517,34 +546,54 @@ Verify accessible room + elevator + private car + chains Nov-Apr + Diamox + AMS 
 
 # 24. FOOD
 
-Strong categories:
-- Tibetan Thukpa + Momos + Spitian Bread + Butter Tea + Local Dhaba + Monastery Cafe + HPTDC Food + must
+## Food positioning
 
-- Spitian Food + Thukpa + Momos + Bread + Butter Tea + Thenthuk + Chutagi + Must
+Expect Spitian and Tibetan-style food: thukpa, momos, noodles and simple Indian meals, with local barley and seasonal vegetables. Meals depend on the guesthouse and the day; confirm vegetarian and allergy needs ahead.
 
-- Local Dhaba + HPTDC + Momos + Thukpa + Bread + Butter Tea + Must + $4-$8 + 
+## By traveller type
+
+- Family: confirm mild options, allergies and early meals.
+- Honeymoon: choose one quiet dinner the stay can actually provide.
+- Luxury: request a confirmed menu and service plan.
+- Budget: compare meal plans with local eateries.
+
+## Rules
+
+Ask about hygiene, spice level and vegetarian handling. Carry water and snacks on long road days. Do not describe a dish as a signature specialty unless the kitchen confirms it.
+
+---
+
 ---
 
 # 25. SHOPPING
 
-Strong categories:
-- Thangkas + Prayer Flags + Prayer Wheels + Woolens + Local Handicrafts + Monastery Souvenirs + Woolen Caps + Mufflers + Gloves - Thangkas $10-$30 + prayer flags $2 + prayer wheels $5 + woolens $10-$20 + handicrafts $5-$20 + monastery souvenirs $5-$15 + caps $5 + mufflers $5 + gloves $5 + shopping + Tabo market + monastery + Kaza market + must + thangkas + prayer flags + prayer wheels + woolens + handicrafts + monastery + souvenirs + caps + mufflers + gloves + shopping + market + monastery + Kaza market + must
-- Woolens + Caps + Mufflers + Gloves + Woolen + Shopping + Tabo Market + Monastery + Kaza Market + Must + $5-$20
-- Thangkas + Prayer Flags + Prayer Wheels + Handicrafts + Monastery Souvenirs + Shopping + Tabo Market + Monastery + Kaza Market + Must + $2-$30
+## Shopping positioning
+
+Shopping is limited to small shops selling woollens, Tibetan handicrafts and religious items; buy from reputable sellers with receipts and avoid antiques or protected materials.
+
+## Rules
+
+Request receipts for valuable goods, check packaged-food labels and keep purchases voluntary. Drivers and guides should disclose commissions. Do not buy protected materials or antiquities.
+
+---
 
 ---
 
 # 26. NIGHTLIFE
 
-nightlife_level: 25
+## Evening positioning
 
-Suitable for: offbeat + heritage + Buddhist + monastery + caves + Spiti River + desert mountain + valley view + bonfire + quiet + heritage + spiritual + quiet + early sleep + meditation
+No nightlife. Evenings are cold and quiet; some places offer star-gazing on clear nights but this is not guaranteed.
 
-Not a primary requirement for: party seekers wanting pubs + breweries till late - Go to Shimla 350km 12hr + Mall Road + pubs + bars + nightlife + party or Manali 200km 8-9hr + Old Manali + pubs + bars + nightlife + party
+## Appropriate evenings
 
-Travellers should generally prefer:
-Monastery meditation + early sleep + Spiti River + desert mountain + valley view + caves + Tabo village + Helipad sunset + Dhankar Monastery + Pin Valley + Kaza + Key Monastery + Kibber + Chicham Bridge + Langza Buddha + Hikkim Post Office + Komic highest village + guesthouse bonfire + valley view + Spiti River view + desert mountain + valley view + bonfire + quiet + heritage + spiritual + quiet + early sleep 10 PM + bonfire + guesthouse + valley + river + desert + offbeat + quiet + heritage + spiritual + quiet
-over: late-night pubs + clubs
+Early dinner, a short daylight stroll and hotel rest. Avoid night driving on mountain roads.
+
+## Limits
+
+No guaranteed events, bars, lighting displays or cultural performances are implied. Verify any activity separately.
+
+---
 
 ---
 
@@ -588,73 +637,443 @@ LOW_MEDIUM _ Kaza flat + Key flat with help + Kibber flat + Chicham Bridge flat 
 
 # 28. SAMPLE ITINERARY PATTERNS
 
-### 1 NIGHT TABO HERITAGE + MONASTERY + CAVES - PERFECT
-Day 1 Arrive Tabo from Nako 65km 3hr / Kaza 50km 2hr / Kalpa 100km 4hr. Transfer to Deyzor Hotel Tabo / HPTDC Tabo + valley view + Spiti River view + check-in rest + valley view + Spiti River + cold desert + valley + desert + monastery + caves. Afternoon Tabo Monastery 996 AD + 9 temples + frescoes + thangkas + UNESCO tentative + oldest + Ajanta of Himalayas + 1hr + Tabo Caves meditation caves 1km trek + 1hr + Spiti River + Tabo village old mud + Helipad sunset + valley view + Spiti River view + bonfire + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must.
-Day 2 Morning at leisure - Tabo Monastery sunrise + Tabo Caves morning + Spiti River walk + valley view + cold desert + Tabo village old mud + shopping thangkas + prayer flags + prayer wheels + woolens + check out and transfer to Kaza 50km 2hr for Key Monastery + Kibber + Chicham + Langza + Hikkim + Komic or Nako 65km 3hr for Kalpa with Tabo + monastery + caves + valley + river + desert + heritage memories.
+## One local-day pattern
+
+Tabo monastery and caves in the morning, a short Gue or Dhankar stop only if the road and the group allow.
+
+## Three-day module
+
+Day 1: arrive and acclimatize. Day 2: monastery and caves. Day 3: Dhankar or Gue.
+
+## Six-day / five-night allocation
+
+Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights, a one-way open-season corridor ending at Manali; not a winter product.
+
+## Feasibility of six days
+
+The road from Shimla to Kaza alone is about 412–468 km and roughly 20 hours of driving, so a six-day Spiti product is a compressed, one-way, open-season corridor. A comfortable Spiti product normally needs eight or more days with acclimatization nights; the six-day versions below are therefore for experienced, healthy travellers only.
+
+## Attached-itinerary adaptation
+
+The attached Kinnaur package covers Sarahan, Sangla, Chitkul, Kalpa and Rampur over twelve days and returns by train from Kalka; the six-day versions here keep one corridor and drop Sangla and Chitkul.
+
+## Planning notes
+
+Do not sell Tabo as a winter-roundtrip product from Shimla in six days, assume reliable mobile coverage, or promise luxury lodging.
+
+Spend the morning of Day 4 at Tabo before driving to Kaza.
 
 ---
 
-# 29. TWO-NIGHT TABO + DHANKAR + PIN VALLEY PATTERN (IDEAL)
-Day 1 Arrive at Tabo from Nako 65km 3hr / Kaza 50km 2hr / Kalpa 100km 4hr and private transfer to guesthouse near Tabo market - Deyzor Hotel Tabo / Spiti Villa Tabo / HPTDC Tabo. Check-in rest + private cottage valley view + Spiti River view + cold desert + valley + desert + monastery + caves + private balcony + bonfire. Afternoon Tabo Monastery 996 AD + 9 temples + frescoes + thangkas + UNESCO tentative + oldest + Ajanta + 1hr + Tabo Caves meditation caves 1km trek + 1hr + Spiti River + Tabo village old mud + Helipad sunset + valley view + Spiti River view + bonfire + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must.
-Overnight: Tabo - Deyzor Hotel Tabo / Spiti Villa Tabo / HPTDC Tabo
-Meals: Breakfast + Tibetan dinner
+---
 
-Day 2 After breakfast, Dhankar Monastery 30km + fort + monastery + 3894m + old + new monastery + Dhankar Lake 2km trek 4140m + lake + trek + Pin Valley 50km + Pin Valley National Park + cold desert + Pin River + Mudh village last village Pin Valley + Kungri Monastery + snow leopard + ibex + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must.
-Overnight: Tabo - Deyzor Hotel Tabo / Spiti Villa Tabo / HPTDC Tabo or Mudh Pin Valley homestay
-Meals: Breakfast + Bonfire
+# 29. 6 DAYS & 5 NIGHTS HONEYMOON ITINERARY
 
-Day 3 Morning at leisure - Tabo Monastery sunrise + Tabo Caves morning + Spiti River walk + valley view + cold desert + Tabo village old mud + shopping thangkas + prayer flags + prayer wheels + woolens + check out and transfer to Kaza 50km 2hr for Key Monastery + Kibber + Chicham + Langza + Hikkim + Komic with Tabo + monastery + caves + valley + river + desert + Dhankar + Pin + heritage + offbeat memories.
-Meals: Breakfast + Tibetan
+## Product definition
+
+Prioritize privacy and scenery, but these are remote, cold, high-altitude roads with basic stays. Do not sell decorations, private dinners or heated rooms unless the supplier confirms them in writing.
+
+Night allocation: Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights, a one-way open-season corridor ending at Manali; not a winter product.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price. Run it only in the open-road season; in winter, replace it with a Sarahan or Kinnaur-based plan.
+
+## DAY 1: ARRIVE AND DRIVE TO SARAHAN
+
+Morning:
+
+Land at Chandigarh or Shimla, meet the driver and begin NH-5 toward Sarahan; a late arrival needs a Shimla night instead.
+
+Afternoon:
+
+Take the long drive via Narkanda and Rampur, then the 17 km Jeori climb.
+
+Evening:
+
+Check in, have dinner and rest.
+
+Honeymoon planning note: Request a quiet first evening and confirm heating.
+
+Overnight: Sarahan.
+
+## DAY 2: SARAHAN TO KALPA
+
+Morning:
+
+Visit Bhimakali Temple early before leaving.
+
+Afternoon:
+
+Drive to Kalpa with comfort stops; no extra detours.
+
+Evening:
+
+Rest at Kalpa and review the next day’s road.
+
+Honeymoon planning note: Keep the drive scenic with daylight stops only.
+
+Overnight: Kalpa.
+
+## DAY 3: KALPA TO TABO
+
+Morning:
+
+Leave very early with ID ready for Jangi and Sumdo checkposts.
+
+Afternoon:
+
+Stop at Nako Lake, Look for a brief, respectful stop at Hurling or Gue if the day allows.
+
+Evening:
+
+Arrive at Tabo, check in and rest at altitude.
+
+Honeymoon planning note: Choose one meaningful stop and rest early.
+
+Overnight: Tabo.
+
+## DAY 4: TABO TO KAZA
+
+Morning:
+
+Spend the morning at Tabo Monastery and caves before the drive.
+
+Afternoon:
+
+Drive on to Kaza and use the afternoon for acclimatization and rest.
+
+Evening:
+
+Rest, hydrate and avoid alcohol.
+
+Honeymoon planning note: Keep the day light and allow altitude recovery.
+
+Overnight: Kaza.
+
+## DAY 5: CHANDRATAL AND MANALI EXIT
+
+Morning:
+
+Leave Kaza early for Losar and Kunzum Pass.
+
+Afternoon:
+
+Visit Chandratal as a day visit only, park and walk; no overnight at the lake.
+
+Evening:
+
+Continue to Manali only if daylight and road status permit.
+
+Honeymoon planning note: Protect the final day and farewell dinner.
+
+Overnight: Manali.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel from Manali to Bhuntar airport or onward by overnight bus/road to Delhi, with a weather buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
 
 ---
 
-# 30. THREE-NIGHT TABO + DHANKAR + PIN + KAZA CORE PATTERN
-Day 1 Arrive Tabo from Nako/Kalpa/Sangla, private car to Deyzor Hotel + check-in + Tabo Monastery 996 AD + 9 temples + frescoes + thangkas + UNESCO tentative + oldest + Ajanta + Tabo Caves meditation caves + Spiti River + Tabo village old mud + Helipad sunset + valley view + Spiti River view + bonfire + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + dinner bonfire + heritage briefing.
-Overnight: Tabo - Deyzor Hotel Tabo
-Meals: Breakfast + Tibetan dinner
+---
 
-Day 2 Breakfast. Early morning 6 AM jeep + guide to Dhankar Monastery 30km + fort + monastery + 3894m + Dhankar Lake 2km trek 4140m + lake + trek + Pin Valley 50km + Pin Valley National Park + cold desert + Pin River + Mudh village + Kungri Monastery + snow leopard + ibex + offbeat + valley + river + desert + lunch packed + return 4 PM + rest + evening bonfire + valley view + Spiti River view + desert mountain + valley view + bonfire + quiet + heritage + spiritual.
-Overnight: Tabo - Deyzor Hotel Tabo or Mudh Pin Valley homestay
-Meals: Breakfast + Packed lunch + Bonfire dinner
+# 30. 6 DAYS & 5 NIGHTS FAMILY ITINERARY
 
-Day 3 Breakfast. Morning Kaza 50km + market + Spiti HQ + Key Monastery 65km Tabo 15km Kaza + biggest monastery + Kibber village 70km Tabo 20km Kaza + Chicham Bridge highest + Langza Buddha + Hikkim post office + Komic highest village + must + Spiti + villages + must + family + offbeat + villages + must + valley + river + desert + villages + must + afternoon leisure + bonfire + valley view + Spiti River view + desert mountain + valley view + bonfire + quiet + heritage + spiritual + farewell.
-Overnight: Kaza - Hotel Spiti / Deyzor Kaza / HPTDC Kaza
-Meals: Breakfast + Dinner
+## Product definition
 
-Day 4 Breakfast. Morning Tabo Monastery sunrise + Tabo Caves morning + Spiti River walk + valley view + cold desert + Tabo village old mud + shopping thangkas + prayer flags + prayer wheels + woolens + check out + transfer Nako 65km 3hr or Manali 200km 8-9hr via Kunzum Pass + Atal Tunnel with Tabo + monastery + caves + valley + river + desert + Dhankar + Pin + Kaza + Key + Kibber + Chicham + Langza + Hikkim + Komic + heritage + offbeat memories.
-Meals: Breakfast
+Check altitude tolerance, age, medical needs and long-road tolerance for every traveller. High-altitude Spiti is not recommended for infants, pregnant travellers or anyone with serious heart or lung conditions without medical advice.
 
-# 31. ONE-NIGHT SPITI HERITAGE WEEKEND PATTERN
-Day 1 Nako 65km 3hr -> Tabo + Tabo Monastery 996 AD + 9 temples + frescoes + thangkas + UNESCO tentative + oldest + Ajanta + Tabo Caves meditation caves + Spiti River + Tabo village old mud + Helipad sunset + valley view + Spiti River view + bonfire + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + Deyzor Hotel Tabo + valley view + Spiti River view + bonfire + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must.
-Day 2 Morning Tabo Monastery sunrise + Tabo Caves morning + Spiti River walk + valley view + cold desert + Tabo village old mud + shopping thangkas + prayer flags + prayer wheels + woollens + departure Kaza 50km 2hr / Nako 65km 3hr / Kalpa 100km 4hr with Tabo + monastery + caves + valley + river + desert + heritage + offbeat memories.
+Night allocation: Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights, a one-way open-season corridor ending at Manali; not a winter product.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price. Run it only in the open-road season; in winter, replace it with a Sarahan or Kinnaur-based plan.
+
+## DAY 1: ARRIVE AND DRIVE TO SARAHAN
+
+Morning:
+
+Land at Chandigarh or Shimla, meet the driver and begin NH-5 toward Sarahan; a late arrival needs a Shimla night instead.
+
+Afternoon:
+
+Take the long drive via Narkanda and Rampur, then the 17 km Jeori climb.
+
+Evening:
+
+Check in, have dinner and rest.
+
+Family planning note: Confirm beds, heating and meal needs.
+
+Overnight: Sarahan.
+
+## DAY 2: SARAHAN TO KALPA
+
+Morning:
+
+Visit Bhimakali Temple early before leaving.
+
+Afternoon:
+
+Drive to Kalpa with comfort stops; no extra detours.
+
+Evening:
+
+Rest at Kalpa and review the next day’s road.
+
+Family planning note: Plan toilet, water and rest stops on long road days.
+
+Overnight: Kalpa.
+
+## DAY 3: KALPA TO TABO
+
+Morning:
+
+Leave very early with ID ready for Jangi and Sumdo checkposts.
+
+Afternoon:
+
+Stop at Nako Lake, Look for a brief, respectful stop at Hurling or Gue if the day allows.
+
+Evening:
+
+Arrive at Tabo, check in and rest at altitude.
+
+Family planning note: Choose the easiest suitable option for the least-able traveller.
+
+Overnight: Tabo.
+
+## DAY 4: TABO TO KAZA
+
+Morning:
+
+Spend the morning at Tabo Monastery and caves before the drive.
+
+Afternoon:
+
+Drive on to Kaza and use the afternoon for acclimatization and rest.
+
+Evening:
+
+Rest, hydrate and avoid alcohol.
+
+Family planning note: Keep the outing optional and flexible.
+
+Overnight: Kaza.
+
+## DAY 5: CHANDRATAL AND MANALI EXIT
+
+Morning:
+
+Leave Kaza early for Losar and Kunzum Pass.
+
+Afternoon:
+
+Treat Chandratal as optional; if anyone is unwell, skip it and drive straight to Manali after Kunzum Pass.
+
+Evening:
+
+Continue to Manali only if daylight and road status permit.
+
+Family planning note: Keep familiar meals and rest before departure.
+
+Overnight: Manali.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel from Manali to Bhuntar airport or onward by overnight bus/road to Delhi, with a weather buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
+
+---
+
+# 31. 6 DAYS & 5 NIGHTS LUXURY ITINERARY
+
+## Product definition
+
+Use the best verified lodging, a well-maintained high-clearance vehicle and an experienced driver. In these areas luxury means reliability and privacy; there are no luxury resorts to promise, and access to monasteries or protected areas cannot be made exclusive.
+
+Night allocation: Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights, a one-way open-season corridor ending at Manali; not a winter product.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price. Run it only in the open-road season; in winter, replace it with a Sarahan or Kinnaur-based plan.
+
+## DAY 1: ARRIVE AND DRIVE TO SARAHAN
+
+Morning:
+
+Use a private, high-clearance vehicle and an experienced hill driver.
+
+Afternoon:
+
+Take the long drive via Narkanda and Rampur, then the 17 km Jeori climb.
+
+Evening:
+
+Check in, have dinner and rest.
+
+Luxury planning note: Confirm exact room category, heating and luggage assistance.
+
+Overnight: Sarahan.
+
+## DAY 2: SARAHAN TO KALPA
+
+Morning:
+
+Visit Bhimakali Temple early before leaving.
+
+Afternoon:
+
+Drive to Kalpa with comfort stops; no extra detours.
+
+Evening:
+
+Rest at Kalpa and review the next day’s road.
+
+Luxury planning note: Verify vehicle, driver experience and road status.
+
+Overnight: Kalpa.
+
+## DAY 3: KALPA TO TABO
+
+Morning:
+
+Leave very early with ID ready for Jangi and Sumdo checkposts.
+
+Afternoon:
+
+Stop at Nako Lake, Look for a brief, respectful stop at Hurling or Gue if the day allows.
+
+Evening:
+
+Arrive at Tabo, check in and rest at altitude.
+
+Luxury planning note: Use a private guide where permitted.
+
+Overnight: Tabo.
+
+## DAY 4: TABO TO KAZA
+
+Morning:
+
+Spend the morning at Tabo Monastery and caves before the drive.
+
+Afternoon:
+
+Drive on to Kaza and use the afternoon for acclimatization and rest.
+
+Evening:
+
+Rest, hydrate and avoid alcohol.
+
+Luxury planning note: Keep the day light and verify premium services separately.
+
+Overnight: Kaza.
+
+## DAY 5: CHANDRATAL AND MANALI EXIT
+
+Morning:
+
+Leave Kaza early for Losar and Kunzum Pass.
+
+Afternoon:
+
+Visit Chandratal as a day visit only, park and walk; no overnight at the lake.
+
+Evening:
+
+Continue to Manali only if daylight and road status permit.
+
+Luxury planning note: Reconfirm onward transport and a safe margin.
+
+Overnight: Manali.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel from Manali to Bhuntar airport or onward by overnight bus/road to Delhi, with a weather buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
 
 ---
 
 # 32. TRAVEL AGENT INSIGHTS
 
-### What inexperienced planners often do wrong
-- Plan Tabo + Tabo Caves + Spiti River + Tabo village + Helipad sunset + Dhankar Monastery + Dhankar Lake + Pin Valley + Mudh + Kungri + Kaza + Key Monastery + Kibber + Chicham Bridge + Langza Buddha + Hikkim Post Office + Komic highest village + Nako + Kalpa + Sangla + Chitkul in 1 day - Impossible + Tabo spread 1-50km + Tabo Caves 1km trek 1hr + Dhankar 30km 1hr + Dhankar Lake 2km trek 1hr + Pin Valley 50km 2hr + Kaza 50km 2hr + Key 65km 2.5hr + Kibber 70km 3hr + Nako 65km 3hr + Kalpa 100km 4hr + Sangla 140km 5hr + Chitkul 162km 6hr + need 2-3 days + trek + caves + Dhankar + Pin + Kaza + Key + Kibber + Chicham + Langza + Hikkim + Komic + Nako + Kalpa + Sangla + Chitkul + Spiti River + cold desert + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + ghats + winding + narrow + high altitude 3280-4587m + AMS risk + need car + jeep + guide + offroad + trek + caves + Dhankar + Pin + Kaza + Key + Kibber + Chicham + Langza + Hikkim + Komic + Nako + Kalpa + Sangla + Chitkul + Spiti River + cold desert + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + need 2-3 days + not 1 day.
-- Do Tabo Monastery afternoon 12-3 PM + crowd + hot + better morning 9-11 AM + Tabo Caves morning 11 AM-12 PM + Spiti River morning 12-1 PM + Tabo village 1-2 PM + Helipad sunset 6 PM + Dhankar morning 9-11 AM + Dhankar Lake 11 AM-12 PM + Pin Valley afternoon + Kaza morning + Key morning + Kibber + Chicham + Langza + Hikkim + Komic afternoon + valley views morning + desert mountain morning + valley + river + desert.
-- Book homestay far from Tabo market + no Spiti River view + no valley view + far + better Tabo market + Deyzor Hotel outside + Spiti River view + valley view + near Tabo Monastery + caves + Spiti River + village + safe + view + valley + river + desert + monastery + caves + homestay + guesthouse + valley + view + river + desert + monastery + caves + small + basic + need Deyzor + Spiti Villa + HPTDC
-- Forget Tabo Caves guide to save $5 - Must + meditation caves + mud caves + history + Buddhist + must + Tabo + monastery + caves + history + Buddhist + must + family + offbeat + heritage + caves + mud + meditation + must + need guide + torch + water + hat + 1hr trek + moderate + need guide + torch + water + hat + moderate + $5 guide + free caves + must + caves + meditation + mud + history + Buddhist + must + near Tabo Monastery + 1km trek + moderate + need guide + torch + water + hat + moderate + must + caves + meditation + mud + history + Buddhist + must
-- No acclimatisation to save time - High altitude 3280m + AMS risk + headache + vomiting + need acclimatisation + need 1-2 days Narkanda/Kalpa/Sangla/Nako before Tabo + need rest + need water + need Diamox + need doctor + need acclimatisation + must + high altitude + AMS risk + need acclimatisation + must
-- Skip Tabo Monastery to save time - Must + 996 AD + oldest + Ajanta of Himalayas + 9 temples + frescoes + thangkas + UNESCO tentative + must + Tabo + monastery + oldest + Ajanta + frescoes + thangkas + must + family + offbeat + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must
+## Product positioning
 
-### What an experienced planner does differently
-1. Starts with purpose
-   - Buddhist pilgrimage + heritage = Tabo Monastery 996 AD + 9 temples + frescoes + thangkas + UNESCO tentative + oldest + Ajanta + Tabo Caves meditation caves + Spiti River + Tabo village old mud + Helipad sunset + valley view + Spiti River view + bonfire + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + family + offbeat + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + family + offbeat + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must
-   - Family = Tabo Monastery flat + Tabo Caves short trek + Spiti River flat + Tabo village flat + Helipad sunset flat + Dhankar Monastery with help + Pin Valley flat + Kaza flat + Key Monastery with help + Kibber flat + Chicham Bridge flat + Langza flat + Hikkim flat + Komic flat + safe + offbeat + high altitude careful + acclimatization + need rest + need water + need Diamox + family + offbeat + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must
-   - Adventure = Tabo Caves trek + Dhankar trek + Dhankar Lake trek 2km + Pin Valley trek + Mudh trek + Kungri trek + Kaza trek + Key trek + Kibber trek + Chicham trek + Langza trek + Hikkim trek + Komic trek + Spiti Valley trek + high altitude trek + cold desert trek + mountain biking Spiti + snow trek Nov-Apr + trek + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must
+The Spiti village of Tabo, known for its ancient monastery complex, cave shrines and the approach to Dhankar, Gue and Kaza.
 
-2. Groups by geography: Tabo market + Tabo Monastery + Tabo Caves 1km + Spiti River + Tabo village old mud + Helipad sunset together heritage core + Tabo 1km walkable + flat + easy + caves trek 1km moderate, Dhankar Monastery 30km + Dhankar Lake 2km trek + Pin Valley 50km + Mudh village + Kungri Monastery together Spiti side valleys + 30-50km + 1-2hr + car/jeep + trek Dhankar Lake 2km moderate, Kaza 50km + Key Monastery 65km + Kibber 70km + Chicham Bridge + Langza + Hikkim + Komic 70-80km together Spiti core + 50-80km + 2-3hr + car/jeep + high altitude 3650-4587m + AMS risk.
+## What inexperienced planners often do wrong
 
-3. Uses hotel location strategically: TABO MARKET + DEYZOR HOTEL SPITI RIVER VIEW for heritage + family + Tabo Monastery + caves + Spiti River + village + Helipad sunset + valley view + Spiti River view + near Tabo Monastery + caves + Spiti River + village + safe + view + valley + river + desert + monastery + caves + homestay + guesthouse + valley + view + river + desert + monastery + caves + 1-2 nights base #1. DHANKAR + PIN VALLEY + MUDH for Dhankar Monastery + Dhankar Lake + Pin Valley + Mudh village + Kungri Monastery + valley + river + desert + offbeat + 30-50km from Tabo + offbeat + valley + river + desert + 1-night Dhankar + Pin. KAZA + KEY + KIBBER + CHICHAM + LANGZA + HIKKIM + KOMIC for Spiti core + market + monastery + villages + highest + 50-80km from Tabo + offbeat + Spiti core + 1-2 nights Spiti core + Kaza + Key + Kibber + Chicham + Langza + Hikkim + Komic.
+- Sell Spiti as a normal six-day hill holiday.
+- Ignore Kunzum Pass closure dates and the Chandratal season.
+- Skip acclimatization nights.
+- Promise overnights at the lake or luxury lodging.
+- Forget original ID and checkposts.
 
-4. Places Tabo Monastery morning 9-11 AM + Tabo Caves 11 AM-12 PM + Spiti River 12-1 PM + Tabo village 1-2 PM + Helipad sunset 6 PM + Dhankar Monastery morning 9-11 AM + Dhankar Lake 11 AM-12 PM + Pin Valley afternoon + Kaza morning + Key morning + Kibber + Chicham + Langza + Hikkim + Komic afternoon + valley view’s morning + desert mountain morning + valley + river + desert
+## What an experienced planner does differently
 
-5. Treats Tabo as 2-3 areas/day + Tabo Monastery + caves + Spiti River + village + Helipad sunset separate half days + Dhankar + Pin + Kaza + Key + Kibber + Chicham + Langza + Hikkim + Komic separate days + not checklist 6 areas same day + trek + caves + Dhankar + Pin + Kaza + Key + Kibber + Chicham + Langza + Hikkim + Komic separate full day.
+- Chooses the base deliberately: There are simple guesthouses, homestays and a few small hotels; the stay at Tabo itself is basic. Verify heating, hot water, power and meal service in writing, and expect limited luxury options.
+- Reconfirms road status the same week.
+- Uses the Shimla/Kinnaur approach in winter.
+- Builds weather and altitude alternatives.
+- Documents inclusions, exclusions and extra-night responsibility.
 
-6. Always includes private car + jeep + guide for Tabo Monastery + Tabo Caves + Dhankar Monastery + Dhankar Lake + Pin Valley + Mudh village + Kungri Monastery + Kaza + Key Monastery + Kibber + Chicham Bridge + Langza Buddha + Hikkim Post Office + Komic highest village + Nako + Kalpa + Sangla + Chitkul + Spiti Valley + cold desert + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + valley + river + desert + valley + river + desert + must + family + offbeat + valley + river + desert + offbeat + quiet + private car + jeep + guide + torch + water + hat + Diamox + AMS medicine + jacket + snow boots + woolens + caps + honey + thangkas + prayer flags + high altitude 3280-4587m + AMS risk + need acclimatization + need rest + need water + need Diamox + need experienced driver + snow + cold + desert + valley + river + desert + offbeat + quiet.
+## Lessons from the attached package
+
+The attached Retro Reverbnation Kinnaur & Kalpa package (April 2023, 11N/12D, Rs 22,000 per person double sharing plus train fare, with child rates of 50% for ages 3–5 and 85% for ages 5–11) runs Shimla–Kufri–Fagu–Narkanda–Rampur–Sarahan, then Sangla, Chitkul and Kalpa, and returns via Rampur to Kalka. It does not reach Spiti. Its prices, train legs and non-AC rooms are historical and are not reused. It also shows policy risks worth reviewing: it says the contract is not effective until full payment, treats a Day 1 no-show as forfeiting the amount for that traveller, and refuses cancellation if transport is late; agents should disclose such conditions and seek legal review before copying them.
+
+## Source reconciliation
+
+Most public pages are travel operators or blogs and disagree on distances, elevations and opening dates; confirm road status with the district administration.
+
+## Destination-specific caution
+
+Do not sell Tabo as a winter-roundtrip product from Shimla in six days, assume reliable mobile coverage, or promise luxury lodging.
+
+---
 
 ---
 
@@ -809,5 +1228,23 @@ This Tabo file is suitable for itinerary design, traveller profiling, hotel-area
 Tabo Monastery 996 AD best + oldest + Ajanta of Himalayas + 9 temples + frescoes + thangkas + UNESCO tentative + 1hr + free + donation + must + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + family + offbeat + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + family + offbeat + heritage + Buddhist + Tibetan + culture + history + oldest + Ajanta + frescoes + thangkas + must + crowded Jun-Sep + need early + morning + need guide + need respect + no photo inside some temples + need permission. Tabo Caves 1km trek + meditation caves + mud caves + 1hr + $5 guide + free caves + must + heritage + Buddhist + Tibetan + culture + history + caves + mud + meditation + must + family + offbeat + heritage + caves + mud + meditation + must + need guide + torch + water + hat + moderate + need guide + torch + water + hat + moderate + high altitude 3280m + AMS risk + need acclimatization + need rest + need water + need Diamox + need guide + torch + water + hat + moderate + high altitude + AMS risk + need acclimatization. Prices, hotel inventory, Tabo Caves guide availability, and Dhankar/Pin/Kaza jeep timings must be live-verified before quotation.
 
 Do not rely on generic Tabo package inclusions without confirming exact Tabo Monastery included + Tabo Caves included + Spiti River included + Tabo village included + Helipad sunset included + Dhankar Monastery included + Dhankar Lake trek included + Pin Valley included + Mudh village included + Kungri Monastery included + Kaza included + Key Monastery included + Kibber + Chicham Bridge + Langza Buddha + Hikkim Post Office + Komic highest village included or not, hotel area Tabo market/Deyzor Hotel/Spiti Villa/HPTDC, Tabo Caves trek included or not, Dhankar Lake trek included or not, Pin Valley trek included or not, Kaza + Key + Kibber + Chicham + Langza + Hikkim + Komic included or not, and whether private car/jeep/guide included.
+
+Agency narrative file (Nov 2026) layered onto this file: arrival transfer notes, attractions (as optional priorities and attraction notes), food, shopping, nightlife, itinerary patterns, the three 6D5N itineraries and agent insights now come from the narrative.
+Suitability, monthly scores, nights, areas, clusters, activity codes and decision rules are unchanged from the earlier file.
+
+---
+
+# 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
+
+* Tabo Monastery complex: Ancient Buddhist monastery and cave site; check opening times, photography rules and any visitor restrictions.
+* Tabo caves: Cave shrines near the monastery; steep paths and altitude require care.
+* Gue: Village on the route; known for a mummy; verify access and hours.
+* Dhankar Monastery: Cliff-edge monastery near Tabo and Kaza; weather and road conditions affect access.
+* Nako Lake: Lake stop on the Kalpa–Tabo road; in the protected-village belt for foreigners.
+* Hurling village: Small roadside village near Tabo; see its own file.
+* Kaza and Key/Kibber area: Next base to the north; planned as a separate stage.
+* Kinnaur gateway (Sarahan/Kalpa): Acclimatization stops on the way.
+
+---
 
 # END

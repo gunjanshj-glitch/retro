@@ -82,6 +82,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "rome",
     ],
     good: [
+      "nabadwip",
       "kathmandu", "kandy", "dambulla", "trivandrum", "thekkady", "guwahati", "kolkata", "kolhapur",
       "bhubaneswar", "sanchi", "mcleod-ganj", "dharamshala", "tawang", "leh", "dharchula", "pithoragarh",
       "valley-of-flowers", "chopta-valley", "mount-abu", "thimphu", "paro", "punakha", "madaba", "meteora",
@@ -116,11 +117,13 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
   },
   wildlife: {
     top: [
+      "keibul-lamjao-national-park",
       "ranthambore", "corbett", "kaziranga", "bandhavgarh-and-kanha", "manas-national-park", "sundarbans",
       "masaimara", "amboseli-national-park", "pilanesberg", "chitwan", "yale", "bornea-island", "alipurduar",
       "thekkady",
     ],
     good: [
+      "loktak-lake", "diglipur",
       "bharatpur", "bhitarkanika", "similipal", "satkosia", "lake-naivasha", "sumatra", "cairns",
       "knysna", "oudtshoorn", "siliguri", "jabalpur", "nagpur", "pachmarhi", "bhalukpong", "tezpur", "majuli", "kaza",
       "hanle", "tso-moriri", "lofoten", "troms", "akureyri",
@@ -142,18 +145,21 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "cannes",
     ],
     good: [
+      "kalpeni", "diglipur",
       "panaji", "port-blair", "minicoy", "pattaya", "penang", "cebu", "bohol", "puerto-princesa", "nathrang",
       "danang", "port-louis", "nadi", "sigatoka", "crete-heraklion", "tenerife", "gran-canaria", "malaga", "marbella",
       "monaco", "sicily", "sorrento", "cinque-terre", "faro", "cascais", "funchal", "ras-al-khaimah", "sur", "sydney",
       "trivandrum", "puri", "visakhapatnam", "dubai",
     ],
     nice: [
+      "andrott", "chetlat", "kiltan",
       "colombo", "suva", "lautoka", "port-louis", "valencia", "sharjah", "muscat", "kanyakumari", "cochin",
       "alleppey", "mumbai", "rameswaram", "sumatra", "busan", "bornea-island", "ponta-delgada", "bari", "naples",
     ],
   },
   mountains: {
     top: [
+      "dzukou-valley",
       "gulmarg", "sonmarg", "pahalgam", "leh", "pangong-lake", "manali", "shimla", "auli", "darjeeling", "gangtok",
       "lachen-and-lachung", "tawang", "kaza", "munnar", "valley-of-flowers", "munsiyari", "pokhara", "paro",
       "punakha", "zermatt", "interlaken", "lauterbrunnen", "grindelwald", "engelberg", "st-moritz", "innsbruck",
@@ -162,6 +168,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "sapa", "nuwaraeliya",
     ],
     good: [
+      "phawngpui-blue-mountain", "pfutsero", "ukhrul", "mago", "jang", "shirui-kashong", "hmuifang", "tamenglong",
       "srinagar", "hunder", "kullu", "dharamshala", "kasol", "nainital", "pelling", "dirang", "bomdila", "chandratal",
       "kinnaur-and-kalpa", "sangla", "narkanda", "jispa", "ooty", "kodaikanal", "coorg", "chopta-valley", "binsar",
       "kausani", "ranikhet", "yusmarg", "gurez-valley", "aharbal", "lolab-valley", "daksum", "bangus-valley",
@@ -171,12 +178,14 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "gabala", "sheki", "salzburg", "rotorua",
     ],
     nice: [
+      "kohima", "reiek", "shergaon", "khonoma",
       "losar", "tabo", "mcleod-ganj", "almora", "mawsynram", "geneva", "zurich", "bern", "reykjavik", "tbilisi",
       "bishkek", "shamakhi", "kathmandu", "kandy", "mangan", "gyalshing", "namchi", "sumur", "hanle", "tso-moriri",
     ],
   },
   offbeat: {
     top: [
+      "dzukou-valley", "longwa", "khonoma", "shirui-kashong", "phawngpui-blue-mountain", "tamenglong", "kiphire", "mon", "tuensang", "ukhrul", "mago", "jang", "chetlat", "kiltan", "kalpeni", "andrott", "diglipur",
       "hanle", "sumur", "tso-moriri", "gurez-valley", "bangus-valley", "lolab-valley", "aharbal", "yusmarg",
       "chandratal", "losar", "sangla", "kinnaur-and-kalpa", "jispa", "mawsynram", "jowai", "dirang", "bomdila",
       "majuli", "munsiyari", "dharchula", "pithoragarh", "binsar", "kausani", "chopta-valley", "lachen-and-lachung",
@@ -185,6 +194,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "charwak-lake", "luang-prabang", "ghandruk", "phunotsiling", "wahiba-sands", "nizwa-and-misfah-village",
     ],
     good: [
+      "touphema", "pfutsero", "wokha", "zunheboto", "phek", "peren", "longleng", "shilloi-lake", "mokokchung", "loktak-lake", "keibul-lamjao-national-park", "jiribam", "churachandpur", "moirang", "champhai", "hmuifang", "reiek", "serchhip", "tam-dil-lake", "vantawng-falls", "lunglei", "shergaon", "senapati", "chandel", "sadu-chiru-waterfall",
       "tabo", "hurling", "sarahan", "narkanda", "tawang", "gyalshing", "namchi", "pelling", "daksum", "hunder",
       "kargil", "bhalukpong", "tezpur", "sivasagar", "neil-island", "agatti", "kavaratti", "chittorgarh", "bhuj",
       "madaba", "giethoorn", "rothenburg-ob-der-tauber", "hallstatt", "ronda", "mont-saint-michel", "colmar", "vik",
@@ -192,6 +202,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "wachau-valley", "cinque-terre", "clervaux", "vianden", "echternach", "torun",
     ],
     nice: [
+      "thoubal", "bishnupur", "kangpokpi", "dimapur",
       "bikaner", "kota", "jaisalmer", "kolhapur", "warangal", "bolpur", "bankura", "purulia", "malda", "murshidabad",
       "lublin",
     ],
@@ -199,12 +210,14 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
   // --- scored themes: the shortlist is a *floor*, lifting famous places whose file is thin -----------------------
   adventure: {
     top: [
+      "dzukou-valley",
       "leh", "pangong-lake", "kaza", "manali", "auli", "valley-of-flowers", "chopta-valley", "munsiyari",
       "adi-kailash", "om-parvat", "havelock-island", "agatti", "interlaken", "lauterbrunnen", "zermatt", "chamonix",
       "queenstown", "pokhara", "syabrubesi", "gudauri", "cairns", "gold-coast", "krabi", "el-nido", "bali", "sapa",
       "mt-fuji", "vik", "jokulsarlon", "lofoten", "wahiba-sands", "cappadocia",
     ],
     good: [
+      "phawngpui-blue-mountain", "shirui-kashong", "tamenglong", "diglipur", "kalpeni", "kiphire",
       "gulmarg", "sonmarg", "kasol", "dharamshala", "mcleod-ganj", "kullu", "jispa", "chandratal", "hunder", "kargil",
       "tso-moriri", "tawang", "dirang", "lachen-and-lachung", "pelling", "darjeeling", "panjtarni", "amarnath",
       "neil-island", "kavaratti", "haridwar", "cherrapunji", "ghandruk", "grindelwald", "innsbruck", "kitzbuhel",
@@ -212,6 +225,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "dubai", "phuket", "reykjavik", "golden-circle", "scottish-highlands",
     ],
     nice: [
+      "mago", "jang", "reiek",
       "shimla", "nainital", "binsar", "ranikhet", "bomdila", "engelberg", "boracay", "bohol", "langkawi",
       "amboseli-national-park",
     ],
@@ -282,6 +296,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "madurai", "mysuru", "bhubaneswar", "gwalior", "bikaner", "chittorgarh",
     ],
     good: [
+      "kohima", "khonoma", "longwa", "mon", "imphal", "aizawl", "moirang", "chandannagore", "nabadwip", "mokokchung", "bishnupur",
       "lucknow", "hyderabad", "amritsar", "ajmer-and-pushkar", "mandu", "sanchi", "mumbai", "kolkata", "ahmedabad",
       "kutna-hora", "cesky-krumlov", "budapest", "lisbon", "porto", "toledo", "siena", "pisa", "naples", "bologna",
       "verona", "heidelberg", "dresden", "bruges", "ghent", "edinburg", "oxford", "cambridge", "bath", "york",

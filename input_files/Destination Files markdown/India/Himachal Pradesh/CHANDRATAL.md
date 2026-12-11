@@ -32,11 +32,12 @@ English basic in camps, drivers. Hotels in Kaza/Manali: English OK.
 
 # 1. DESTINATION SUMMARY
 
-Short description:
+short_description:
 
-Chandratal Lake, 4300m / 14100ft, is Moon Lake + crescent shape + 2.5km circumference + 1km long + crystal clear blue-green-turquoise + near Kunzum Pass 4551m + 98km from Kaza + 120km from Manali + 55km from Losar + 32km from Batal + 2km trek from parking + 4x4 only Jun-Sep + camping 2km before lake + Milky Way + Star Gazing + zero light pollution + Chandra River source. Famous for moon shape, Milky Way photography, camping, Kunzum Pass base.
+A high-altitude crescent lake and Ramsar wetland at about 4,300 m, reached by a 14 km diversion road off the Batal–Kunzum route.
 
-travel_agent_summary:  
+travel_agent_summary:
+
 Chandratal works best as 1N camping extension between Kaza 2N and Manali 1N. Part of full Kinnaur-Spiti circuit 6-8N - Shimla 2N + Kalpa 2N + Tabo 1N + Kaza 2N + Chandratal 1N camping + Manali 1N.
 
 For first-time visitors, balance Chandratal Lake sunrise + Kunzum Pass 4551m + Batal + Losar + camping + bonfire + Milky Way.
@@ -77,6 +78,7 @@ Senior travellers | 62 | Flat with help + high altitude + AMS risk + need privat
 First-time travelers | 86 | Must Moon Lake + Milky Way + Kunzum Pass
 Repeat travellers | 88 | New camps + new route + Milky Way + snow leopard Dec-Mar
 Accessibility | 48 | Basic camps + 2km trek parking to lake + high altitude
+
 ---
 
 # 3. BEST FOR
@@ -263,38 +265,65 @@ Travel-agent rule:
 
 # 11. ARRIVAL INFORMATION
 
-Main access: No airport/railway at Chandratal. Access via road only.
+Primary airport:
 
-Primary airports:
-- Kullu Bhuntar KUU - 120km 6-7hr via Atal Tunnel + Gramphu + Batal + Kunzum Pass + Chandratal
-- Shimla JUB - 480km 16-17hr via Kinnaur + Spiti + Kaza + Losar + Batal + Kunzum
-- Chandigarh IXC - 580km 19-20hr via Shimla + Kinnaur + Spiti + Kaza + Losar + Batal + Kunzum
-- Delhi DEL - 820km 23-24hr via Chandigarh + Shimla + Kinnaur + Spiti + Kaza + Losar + Batal + Kunzum
+Gateway:
 
-Nearest towns:
-- Batal - 32km 1.5hr - Chandra Dhaba famous
-- Losar - 55km 2.5hr - Last village Spiti
-- Kaza - 98km 4hr - Spiti HQ + market + hotels
-- Manali - 120km 6-7hr - Gateway via Atal Tunnel
+Chandratal has no airport or railway. Reach it from Manali via Kunzum Pass and Batal, or from Kaza via Losar; the lake is about 21 km from Kunzum Pass by the access route, with the last road ending at a parking area and a short walk to the shore. Bhuntar (IATA: KUU) and Chandigarh are the nearest air gateways, with a long road transfer.
+
+Season status:
+
+Chandratal is usually reachable only from late May/June to early October; Kunzum closed on 13 November 2026, so the lake is unreachable now. Dates vary with snow clearance, and camps usually run mid-June onward.
+
+Role:
+
+A high-altitude crescent lake and Ramsar wetland at about 4,300 m, reached by a 14 km diversion road off the Batal–Kunzum route.
+
+Recommended base:
+
+Camping or overnight stays at the lake itself are banned; authorized camps are located at designated sites about 2–3 km from the shore near Batal, and visitors park and walk 1.5–2 km. Kaza or Manali are better bases.
+
+Arrival discipline:
+
+There is no mobile connectivity at Kunzum Pass or Chandratal. The diversion road is narrow with water crossings. Because of altitude, the safer sequence is to enter Spiti via Shimla/Kinnaur, spend 2–3 nights acclimatizing to Kaza (~3,650 m), then do Chandratal as a day visit from Kaza.
+
+Attached itinerary use:
+
+The attached Retro Reverbnation Kinnaur & Kalpa package (April 2023, 11N/12D, Rs 22,000 per person double sharing plus train fare, with child rates of 50% for ages 3–5 and 85% for ages 5–11) runs Shimla–Kufri–Fagu–Narkanda–Rampur–Sarahan, then Sangla, Chitkul and Kalpa, and returns via Rampur to Kalka. It does not reach Spiti. Its prices, train legs and non-AC rooms are historical and are not reused. For Spiti, the product below is therefore an adaptation of the Kinnaur approach, not a copy of the attached route.
+
+---
 
 ---
 
 # 12. AIRPORT TRANSFER LOGIC
 
-Family:
-Private 4x4 from Kaza 98km $80 4hr or Manali 120km $100-$120 6-7hr to premium camps + family tents + bonfire + valley view + Chandra River view + safe + acclimatization.
+## Family
 
-Honeymoon:
-Private 4x4 + premium camps + private sunset at lake + Milky Way private + bonfire + zero crowd + offbeat.
+Pre-book the gateway pickup and keep the first day light. Altitude and cold are real constraints on every Spiti day.
 
-Luxury:
-Premium camps $100-$120 + private 4x4 $100-$120 + private balcony + bonfire + valley view + private car.
+## Honeymoon
 
-Budget:
-Shared 4x4 Kaza-Chandratal $20 + Manali-Batal $15 + Batal-Chandratal $10 + basic camps $40 + dhaba $4.
+Use a private transfer with a rested driver and confirm heating and hot water before arrival.
 
-Senior:
-Private 4x4 door-to-door + premium camps + avoid 2km trek if needed + need Diamox + oxygen + walking stick + jacket -5°C.
+## Luxury
+
+Use a high-clearance 4x4 with an experienced hill driver. Premium service does not remove road closures.
+
+## Budget
+
+Compare HRTC buses, shared taxis and private cars; confirm timetables, because winter services are limited and routes depend on snow clearance.
+
+## Route logic
+
+Chandratal has no airport or railway. Reach it from Manali via Kunzum Pass and Batal, or from Kaza via Losar; the lake is about 21 km from Kunzum Pass by the access route, with the last road ending at a parking area and a short walk to the shore. Bhuntar (KUU) and Chandigarh are the nearest air gateways, with a long road transfer.
+
+The Shimla–Kinnaur–Kaza road is about 412–468 km depending on source and takes roughly 20 hours of driving, so it needs night halts; Kaza is at about 3,650 m.
+
+## Return logic
+
+Plan the exit (back via Kinnaur, or onward to Manali in season) before booking. One-way vehicle drops add cost; confirm in the quote.
+
+---
 
 ---
 
@@ -406,6 +435,13 @@ Priority 75–89:
 Optional based on interests:
 - DHANKAR_MONASTERY_32KM + PIN_VALLEY_52KM + TABO_MONASTERY_50KM + NAKO_LAKE_115KM + KALPA_200KM
 - MOUNTAIN_BIKING + SNOW_LEOPARD_TREK_DEC_MAR + MILKY_WAY_PHOTOGRAPHY
+
+* Chandratal Wildlife Sanctuary
+* Batal diversion road
+* Kunzum Pass (4,551 m)
+* Losar and Kaza
+* Authorized camps near Batal
+* Manali exit
 
 ---
 
@@ -556,58 +592,54 @@ Verify accessible camp + private 4x4 + Diamox + no snow season only Jun-Sep.
 
 # 24. FOOD
 
-Chandratal is particularly strong for:
-- Camps food - Dal rice + rajma rice + momos + thukpa + bread + butter tea + included + basic + $0
-- Batal dhaba - Famous Chandra Dhaba + dal rice $4 + momos $2.5 + thukpa $2.5 + maggi $2 + tea $1 + must
-- Kaza cafes - Himalayan Cafe best + Sol Cafe + German Bakery + Cafe Piti + Deyzor Cafe + $5-$8 + must
-- Spitian food - Thukpa + momos + Spitian bread + butter tea + thenthuk + chutagi + skyu + seabuckthorn tea + $2.5-$6
+## Food positioning
 
-Food experiences:
-1. CAMPS_DINNER_BONFIRE - Dal rice + bonfire + stars + Milky Way + included
-2. BATAL_CHANDRA_DHABA - Dal rice $4 + momos $2.5 + thukpa $2.5 + maggi $2 + tea $1 + famous + must
-3. KAZA_HIMALAYAN_CAFE - Best Cafe Kaza + $5-$8 + pizza + pasta + momos + thukpa + coffee + seabuckthorn
-4. MOMOS_THUKPA - Tibetan + Spitian + $2.5 + authentic + must
+Camp meals are basic: dal, rice, vegetables, tea, and noodles. Confirm meals with the camp; carry snacks and water, and respect the leave-no-trace rules.
+
+## By traveller type
+
+- Family: confirm mild options, allergies and early meals.
+- Honeymoon: choose one quiet dinner the stay can actually provide.
+- Luxury: request a confirmed menu and service plan.
+- Budget: compare meal plans with local eateries.
+
+## Rules
+
+Ask about hygiene, spice level and vegetarian handling. Carry water and snacks on long road days. Do not describe a dish as a signature specialty unless the kitchen confirms it.
+
+---
 
 ---
 
 # 25. SHOPPING
 
-Strong categories:
-- No shopping at Chandratal - Camps no shopping + Batal no shopping + Losar no shopping
-- Kaza Market 98km - Small market + thangkas $12-$36 + prayer flags $2.5 + prayer wheels $6 + woolens $12-$30 + fossil stones Langza $6 + seabuckthorn $4 + souvenirs $6-$18 + must
-- Woolens + Caps + Mufflers + Gloves + $5-$30 + Kaza Market + must
-- Fossil stones Langza + thangkas + prayer flags + seabuckthorn + Kaza Market
+## Shopping positioning
 
-Luxury shopping: None at Chandratal - Kaza Market only + Manali Mall Road 120km  
-Budget: Kaza Market $4-$36 + fossil stones $6 + prayer flags $2.5 + woolens $12 + bargaining
+There is no shopping at the lake. Buy handicrafts and woollens in Manali or Kaza.
+
+## Rules
+
+Request receipts for valuable goods, check packaged-food labels and keep purchases voluntary. Drivers and guides should disclose commissions. Do not buy protected materials or antiquities.
+
+---
 
 ---
 
 # 26. NIGHTLIFE
 
-nightlife_level:
-25
+## Evening positioning
 
-Suitable for:
-- offbeat couples
-- photographers
-- Milky Way chasers
-- adventure seekers
-- silence lovers
+Camp evenings are extremely cold, with night temperatures around -2°C to 4°C even in peak summer. There is no nightlife. Leave no trace and avoid fires unless allowed.
 
-Not a primary requirement for:
-- Families with young children wanting early sleep
-- Senior travellers wanting comfort
-- Party seekers wanting pubs
-- Luxury travellers wanting bars
+## Appropriate evenings
 
-Honeymoon travellers should generally prefer:
-Bonfire + stars + Milky Way + private camp + valley view + Chandra River view + early sleep 9PM + silence + zero crowd + moon lake
+Early dinner, a short daylight stroll and hotel rest. Avoid night driving on mountain roads.
 
-over:
-late-night pubs + clubs
+## Limits
 
-Note: Chandratal nightlife = bonfire + stars + Milky Way + early sleep 9 PM + no pubs + no clubs. For pubs, go to Manali 120km + Old Manali + pubs + bars or Kaza Market 98km + cafes close 9 PM + basic bonfire + stars + Milky Way. Chandratal best for Milky Way + Star Gazing + zero light pollution + cold desert + clear sky Jun-Sep best.
+No guaranteed events, bars, lighting displays or cultural performances are implied. Verify any activity separately.
+
+---
 
 ---
 
@@ -639,62 +671,443 @@ LOW - Kunzum flat with help + Batal flat + Losar flat + Kaza flat + Manali flat 
 
 # 28. SAMPLE ITINERARY PATTERNS
 
-#### 1 NIGHT CHANDRATAL CAMPING - BEST FOR MOON LAKE - MOST COMMON
+## One local-day pattern
 
-Day 1 Arrive Chandratal from Kaza 98km 4hr 4x4 / Manali 120km 6-7hr via Atal Tunnel + Gramphu + Batal + Kunzum Pass 4551m + Chandratal parking + 2km trek to lake 4300m + moon shape + crescent + crystal clear blue-green-turquoise + Milky Way + Star Gazing + camping 2km before lake + bonfire + stars + Milky Way + offbeat + zero crowd.
-Overnight: Chandratal - Premium camps $60-$120 / Basic camps $40-$60
-Meals: Breakfast + Dinner + Bonfire + Milky Way + Star Gazing
+A morning visit to the lake from camp, with a walk along the shore and no overnight at the water.
 
-Day 2 Morning Chandratal Lake sunrise + moon shape + crescent + crystal clear + 2km trek back parking + departure Manali 120km 6-7hr via Batal + Gramphu + Atal Tunnel or Kaza 98km 4hr 4x4 with Chandratal memories.
+## Three-day module
 
----
+Day 1: Kaza or Manali. Day 2: Chandratal. Day 3: return.
 
-# 29. ONE-NIGHT HONEYMOON OFFBEAT PATTERN
+## Six-day / five-night allocation
 
-Day 1 Arrive Chandratal from Kaza 98km 4hr 4x4 / Manali 120km 6-7hr + private 4x4 to premium camps valley view + Chandra River view. Check-in rest + private sunset at lake + moon shape + crescent + crystal clear + Milky Way private + bonfire + stars + Milky Way + private camp + valley view + Chandra River view + cold desert + bonfire + quiet + spiritual + zero crowd + offbeat + honeymoon.
-Overnight: Chandratal - Premium camps $60-$120
-Meals: Breakfast + Private Dinner + Bonfire + Milky Way + Star Gazing
+Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights; Chandratal is a day visit on Day 5 between Kaza and Manali, not an overnight at the lake.
 
-Day 2 Morning Chandratal Lake sunrise + moon shape + crescent + crystal clear + 2km trek back parking + departure Manali 120km 6-7hr via Batal + Gramphu + Atal Tunnel or Kaza 98km 4hr 4x4 with honeymoon memories.
+## Feasibility of six days
 
----
+The road from Shimla to Kaza alone is about 412–468 km and roughly 20 hours of driving, so a six-day Spiti product is a compressed, one-way, open-season corridor. A comfortable Spiti product normally needs eight or more days with acclimatization nights; the six-day versions below are therefore for experienced, healthy travellers only.
 
-# 30. ONE-NIGHT FAMILY PATTERN
+## Attached-itinerary adaptation
 
-Day 1 Arrive Chandratal from Kaza 98km 4hr 4x4 / Manali 120km 6-7hr + private 4x4 to premium camps valley view + Chandra River view + family camps + bonfire + valley view + Chandra River view + family + safe + view + valley + river + desert + acclimatisation + water 3-4L + Diamox + rest + high altitude careful + 4300m + AMS risk.
-Overnight: Chandratal - Premium camps / Basic camps family $40-$120
-Meals: Breakfast + Dinner + Bonfire + Milky Way
+The attached Kinnaur package covers Sarahan, Sangla, Chitkul, Kalpa and Rampur over twelve days and returns by train from Kalka; the six-day versions here keep one corridor and drop Sangla and Chitkul.
 
-Day 2 Morning Chandratal Lake sunrise + moon shape + crescent + crystal clear + 2km trek back parking + check out and transfer to Manali 120 km 6- 7 hr via Batal + Gramphu + Atal Tunnel or Kaza 98 km 4 hr 4x4 with family memories.
+## Planning notes
+
+Do not sell Chandratal after about mid-October or before June, guarantee the Batal road, or promise a shoreline camp.
+
+Take Chandratal as a Day 5 day visit from Kaza on the way to Manali.
 
 ---
 
-# 31. ONE-NIGHT ADVENTURE + CAMPING + MILKY WAY PATTERN
+---
 
-Day 1 Kaza 98km 4hr 4x4 / Manali 120km 6-7hr -> Chandratal + Chandratal Lake 4300m Moon Lake + crescent + crystal clear + 2km trek + camping 2km before lake + bonfire + stars + Milky Way + zero light pollution + cold desert + clear sky Jun-Sep best + Kunzum Pass 4551m + Batal + Losar + Kaza + Manali + moon shape + crescent + crystal clear + blue-green-turquoise + high altitude + cold desert + Chandra River source.
+# 29. 6 DAYS & 5 NIGHTS HONEYMOON ITINERARY
 
-Day 2 Morning Chandratal Lake sunrise + moon shape + crescent + crystal clear + 2km trek back parking + departure Manali 120 km 6- 7 hr via Batal + Gramphu + Atal Tunnel or Kaza 98 km 4 hr 4x4 with adventure memories + Milky Way + Star Gazing.
+## Product definition
+
+Prioritize privacy and scenery, but these are remote, cold, high-altitude roads with basic stays. Do not sell decorations, private dinners or heated rooms unless the supplier confirms them in writing.
+
+Night allocation: Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights; Chandratal is a day visit on Day 5 between Kaza and Manali, not an overnight at the lake.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price. Run it only in the open-road season; in winter, replace it with a Sarahan or Kinnaur-based plan.
+
+## DAY 1: ARRIVE AND DRIVE TO SARAHAN
+
+Morning:
+
+Land at Chandigarh or Shimla, meet the driver and begin NH-5 toward Sarahan; a late arrival needs a Shimla night instead.
+
+Afternoon:
+
+Take the long drive via Narkanda and Rampur, then the 17 km Jeori climb.
+
+Evening:
+
+Check in, have dinner and rest.
+
+Honeymoon planning note: Request a quiet first evening and confirm heating.
+
+Overnight: Sarahan.
+
+## DAY 2: SARAHAN TO KALPA
+
+Morning:
+
+Visit Bhimakali Temple early before leaving.
+
+Afternoon:
+
+Drive to Kalpa with comfort stops; no extra detours.
+
+Evening:
+
+Rest at Kalpa and review the next day’s road.
+
+Honeymoon planning note: Keep the drive scenic with daylight stops only.
+
+Overnight: Kalpa.
+
+## DAY 3: KALPA TO TABO
+
+Morning:
+
+Leave very early with ID ready for Jangi and Sumdo checkposts.
+
+Afternoon:
+
+Stop at Nako Lake, Look for a brief, respectful stop at Hurling or Gue if the day allows.
+
+Evening:
+
+Arrive at Tabo, check in and rest at altitude.
+
+Honeymoon planning note: Choose one meaningful stop and rest early.
+
+Overnight: Tabo.
+
+## DAY 4: TABO TO KAZA
+
+Morning:
+
+Take a short Tabo visit and leave early.
+
+Afternoon:
+
+Drive on to Kaza and use the afternoon for acclimatization and rest.
+
+Evening:
+
+Rest, hydrate and avoid alcohol.
+
+Honeymoon planning note: Keep the day light and allow altitude recovery.
+
+Overnight: Kaza.
+
+## DAY 5: CHANDRATAL AND MANALI EXIT
+
+Morning:
+
+Leave Kaza early for Losar and Kunzum Pass.
+
+Afternoon:
+
+Visit Chandratal as a day visit only, park and walk; no overnight at the lake.
+
+Evening:
+
+Continue to Manali only if daylight and road status permit.
+
+Honeymoon planning note: Protect the final day and farewell dinner.
+
+Overnight: Manali.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel from Manali to Bhuntar airport or onward by overnight bus/road to Delhi, with a weather buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
+
+---
+
+# 30. 6 DAYS & 5 NIGHTS FAMILY ITINERARY
+
+## Product definition
+
+Check altitude tolerance, age, medical needs and long-road tolerance for every traveller. High-altitude Spiti is not recommended for infants, pregnant travellers or anyone with serious heart or lung conditions without medical advice.
+
+Night allocation: Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights; Chandratal is a day visit on Day 5 between Kaza and Manali, not an overnight at the lake.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price. Run it only in the open-road season; in winter, replace it with a Sarahan or Kinnaur-based plan.
+
+## DAY 1: ARRIVE AND DRIVE TO SARAHAN
+
+Morning:
+
+Land at Chandigarh or Shimla, meet the driver and begin NH-5 toward Sarahan; a late arrival needs a Shimla night instead.
+
+Afternoon:
+
+Take the long drive via Narkanda and Rampur, then the 17 km Jeori climb.
+
+Evening:
+
+Check in, have dinner and rest.
+
+Family planning note: Confirm beds, heating and meal needs.
+
+Overnight: Sarahan.
+
+## DAY 2: SARAHAN TO KALPA
+
+Morning:
+
+Visit Bhimakali Temple early before leaving.
+
+Afternoon:
+
+Drive to Kalpa with comfort stops; no extra detours.
+
+Evening:
+
+Rest at Kalpa and review the next day’s road.
+
+Family planning note: Plan toilet, water and rest stops on long road days.
+
+Overnight: Kalpa.
+
+## DAY 3: KALPA TO TABO
+
+Morning:
+
+Leave very early with ID ready for Jangi and Sumdo checkposts.
+
+Afternoon:
+
+Stop at Nako Lake, Look for a brief, respectful stop at Hurling or Gue if the day allows.
+
+Evening:
+
+Arrive at Tabo, check in and rest at altitude.
+
+Family planning note: Choose the easiest suitable option for the least-able traveller.
+
+Overnight: Tabo.
+
+## DAY 4: TABO TO KAZA
+
+Morning:
+
+Take a short Tabo visit and leave early.
+
+Afternoon:
+
+Drive on to Kaza and use the afternoon for acclimatization and rest.
+
+Evening:
+
+Rest, hydrate and avoid alcohol.
+
+Family planning note: Keep the outing optional and flexible.
+
+Overnight: Kaza.
+
+## DAY 5: CHANDRATAL AND MANALI EXIT
+
+Morning:
+
+Leave Kaza early for Losar and Kunzum Pass.
+
+Afternoon:
+
+Treat Chandratal as optional; if anyone is unwell, skip it and drive straight to Manali after Kunzum Pass.
+
+Evening:
+
+Continue to Manali only if daylight and road status permit.
+
+Family planning note: Keep familiar meals and rest before departure.
+
+Overnight: Manali.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel from Manali to Bhuntar airport or onward by overnight bus/road to Delhi, with a weather buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
+
+---
+
+# 31. 6 DAYS & 5 NIGHTS LUXURY ITINERARY
+
+## Product definition
+
+Use the best verified lodging, a well-maintained high-clearance vehicle and an experienced driver. In these areas luxury means reliability and privacy; there are no luxury resorts to promise, and access to monasteries or protected areas cannot be made exclusive.
+
+Night allocation: Sarahan 1 + Kalpa 1 + Tabo 1 + Kaza 1 + Manali 1 = 5 nights; Chandratal is a day visit on Day 5 between Kaza and Manali, not an overnight at the lake.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price. Run it only in the open-road season; in winter, replace it with a Sarahan or Kinnaur-based plan.
+
+## DAY 1: ARRIVE AND DRIVE TO SARAHAN
+
+Morning:
+
+Use a private, high-clearance vehicle and an experienced hill driver.
+
+Afternoon:
+
+Take the long drive via Narkanda and Rampur, then the 17 km Jeori climb.
+
+Evening:
+
+Check in, have dinner and rest.
+
+Luxury planning note: Confirm exact room category, heating and luggage assistance.
+
+Overnight: Sarahan.
+
+## DAY 2: SARAHAN TO KALPA
+
+Morning:
+
+Visit Bhimakali Temple early before leaving.
+
+Afternoon:
+
+Drive to Kalpa with comfort stops; no extra detours.
+
+Evening:
+
+Rest at Kalpa and review the next day’s road.
+
+Luxury planning note: Verify vehicle, driver experience and road status.
+
+Overnight: Kalpa.
+
+## DAY 3: KALPA TO TABO
+
+Morning:
+
+Leave very early with ID ready for Jangi and Sumdo checkposts.
+
+Afternoon:
+
+Stop at Nako Lake, Look for a brief, respectful stop at Hurling or Gue if the day allows.
+
+Evening:
+
+Arrive at Tabo, check in and rest at altitude.
+
+Luxury planning note: Use a private guide where permitted.
+
+Overnight: Tabo.
+
+## DAY 4: TABO TO KAZA
+
+Morning:
+
+Take a short Tabo visit and leave early.
+
+Afternoon:
+
+Drive on to Kaza and use the afternoon for acclimatization and rest.
+
+Evening:
+
+Rest, hydrate and avoid alcohol.
+
+Luxury planning note: Keep the day light and verify premium services separately.
+
+Overnight: Kaza.
+
+## DAY 5: CHANDRATAL AND MANALI EXIT
+
+Morning:
+
+Leave Kaza early for Losar and Kunzum Pass.
+
+Afternoon:
+
+Visit Chandratal as a day visit only, park and walk; no overnight at the lake.
+
+Evening:
+
+Continue to Manali only if daylight and road status permit.
+
+Luxury planning note: Reconfirm onward transport and a safe margin.
+
+Overnight: Manali.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel from Manali to Bhuntar airport or onward by overnight bus/road to Delhi, with a weather buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan, vehicle sectors and driver allowances (including any one-way drop), parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume road access, mobile coverage, private monastery access or luxury lodging.
+
+---
 
 ---
 
 # 32. TRAVEL AGENT INSIGHTS
 
-#### What inexperienced planners often do wrong
+## Product positioning
 
-- Skip acclimatization + direct Manali 2050m -> Chandratal 4300m + Kunzum 4551m in 1 day - Impossible + high altitude 2050m-4551m + AMS risk + need Kaza 3650m 1N + Losar 4050m or Batal 3900m 1N + water 3-4L + Diamox + need rest.
-- Plan Chandratal afternoon only - Afternoon windy + cold -5°C + dust + morning 8-11AM best light + best weather + Milky Way night 10PM-3AM best.
-- Book Chandratal as luxury destination - No luxury hotels - Only premium camps $60-$120 + basic camps $40-$60 + tents + no 5★ + offbeat + cold desert + zero crowd.
-- No water + hat + sunscreen + high altitude + cold desert + sun strong + UV high + need water + hat + sunscreen + jacket + woolens + Diamox + AMS medicine + night -5°C.
-- Expect shopping + nightlife + pubs at Chandratal - No shopping + no nightlife + no pubs + only bonfire + stars + Milky Way + small + basic + offbeat + cold desert.
+A high-altitude crescent lake and Ramsar wetland at about 4,300 m, reached by a 14 km diversion road off the Batal–Kunzum route.
 
-#### What an experienced planner does differently
+## What inexperienced planners often do wrong
 
-1. Starts with purpose - Moon Lake + Milky Way = Chandratal Lake 4300m + 2km trek + Kunzum Pass 4551m + Batal + Losar + Kaza + Manali + moon shape + crescent + crystal clear + Milky Way + Star Gazing + camping + bonfire + 1N camping.
-2. Groups by geography: Chandratal Lake + parking + camps + 2km trek together moon lake core, Kunzum Pass 14km + Batal 32km + Losar 55km + Kaza 98km + Manali 120km together gateway + border + check post + Spiti-Lahaul.
-3. Uses hotel location strategically: CHANDRATAL PREMIUM CAMPS 2KM BEFORE LAKE - VALLEY VIEW + CHANDRA RIVER VIEW - BEST LOCATION - 1N BASE #1 MOON LAKE + MILKY WAY + STAR GAZING.
-4. Places Chandratal morning 9-11AM best light + Kunzum morning + Batal morning + Losar morning + Kaza morning + Milky Way night 10PM-3AM + stars night + Chandratal best for Milky Way + zero light pollution + cold desert + clear sky + Jun-Sep best.
-5. Treats Chandratal as 1N camping + not checklist 6 areas same day + Kaza 2N + Chandratal 1N + Manali 1N perfect + not 1 day Manali-Chandratal-Kaza.
-6. Always includes private 4x4 + guide + bonfire + Milky Way photography + water + hat + Diamox + jacket + snow boots + woolens + torch + 2km trek + camping + acclimatization.
+- Sell Spiti as a normal six-day hill holiday.
+- Ignore Kunzum Pass closure dates and the Chandratal season.
+- Skip acclimatization nights.
+- Promise overnights at the lake or luxury lodging.
+- Forget original ID and checkposts.
+
+## What an experienced planner does differently
+
+- Chooses the base deliberately: Camping or overnight stays at the lake itself are banned; authorized camps are located at designated sites about 2–3 km from the shore near Batal, and visitors park and walk 1.5–2 km. Kaza or Manali are better bases.
+- Reconfirms road status the same week.
+- Uses the Shimla/Kinnaur approach in winter.
+- Builds weather and altitude alternatives.
+- Documents inclusions, exclusions and extra-night responsibility.
+
+## Lessons from the attached package
+
+The attached Retro Reverbnation Kinnaur & Kalpa package (April 2023, 11N/12D, Rs 22,000 per person double sharing plus train fare, with child rates of 50% for ages 3–5 and 85% for ages 5–11) runs Shimla–Kufri–Fagu–Narkanda–Rampur–Sarahan, then Sangla, Chitkul and Kalpa, and returns via Rampur to Kalka. It does not reach Spiti. Its prices, train legs and non-AC rooms are historical and are not reused. It also shows policy risks worth reviewing: it says the contract is not effective until full payment, treats a Day 1 no-show as forfeiting the amount for that traveller, and refuses cancellation if transport is late; agents should disclose such conditions and seek legal review before copying them.
+
+## Source reconciliation
+
+Most public pages are travel operators or blogs and disagree on distances, elevations and opening dates; confirm road status with the district administration.
+
+## Destination-specific caution
+
+Do not sell Chandratal after about mid-October or before June, guarantee the Batal road, or promise a shoreline camp.
+
+---
 
 ---
 
@@ -833,5 +1246,22 @@ Chandratal Lake best + Kunzum Pass 4551m + Batal 3900m + Losar 4050m + Kaza 98km
 
 Do not rely on generic Chandratal package inclusions without confirming exact Chandratal Lake included + Kunzum Pass 4551m included + Batal 3900m included + Losar 4050m included + Kaza 98km included + Manali 120km included + moon shape + crescent + crystal clear + Milky Way + Star Gazing + camping 2km before lake + bonfire + stars + Milky Way + offbeat + zero crowd + silence + authentic + Spitian + Buddhist + Tibetan + Lahauli + moon shape + crescent + crystal clear + blue-green-turquoise + high altitude + cold desert + Chandra River source + mythology + folklore + must, hotel area Chandratal camps / Kaza Market / Manali, acclimatization included or not, and whether private 4x4 / jeep/guide / Milky Way photography included.
 
+Agency narrative file (Nov 2026) layered onto this file: arrival transfer notes, attractions (as optional priorities and attraction notes), food, shopping, nightlife, itinerary patterns, the three 6D5N itineraries and agent insights now come from the narrative.
+Suitability, monthly scores, nights, areas, clusters, activity codes and decision rules are unchanged from the earlier file.
+
+---
+
+# 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
+
+* Chandratal Lake: Crescent lake and Ramsar site; park and walk, with no driving to the shore.
+* Chandratal Wildlife Sanctuary: Protected area; follow forest rules.
+* Batal diversion road: Rough 14 km stretch with water crossings.
+* Kunzum Pass (4,551 m): High pass between Lahaul and Spiti.
+* Losar and Kaza: Spiti-side staging points.
+* Authorized camps near Batal: The only permitted overnight option near the lake.
+* Key Monastery: Kaza-area stop; separate.
+* Manali exit: Final stage.
+
+---
 
 # END
