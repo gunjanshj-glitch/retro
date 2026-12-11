@@ -49,3 +49,4 @@ jobs:
           git commit -m "Photos: copy hot-linked photos onto our own server (public/photos)"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+# re-run: localize photos for the Nov 2026 India batch
