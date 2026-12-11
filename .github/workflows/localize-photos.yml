@@ -1,0 +1,51 @@
+# Copies every hot-linked photo onto our own server (public/photos/) so visitors never depend on Wikimedia
+# being reachable, then commits the images and the rewritten content/activity-photos.json.
+#
+# Starts when this file is pushed on the branch below, or by hand (needs this file on the default branch).
+# Safe to re-run: it only copies what is still a link.
+name: Localize photos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/cool-hypatia-0u6ud8]
+    paths: [.github/workflows/localize-photos.yml]
+
+concurrency:
+  group: localize-photos
+  cancel-in-progress: false
+
+jobs:
+  localize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Copy the photos
+        run: npx tsx scripts/localize-photos.ts | tee localize-report.txt
+
+      - name: Save the result as an artifact first
+        uses: actions/upload-artifact@v4
+        with:
+          name: localize-report
+          path: localize-report.txt
+
+      - name: Commit photos and the rewritten list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/photos content/activity-photos.json
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "Photos: copy hot-linked photos onto our own server (public/photos)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
