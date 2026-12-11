@@ -955,157 +955,172 @@ Confirm the local safe-tide window and current guide requirement/fee for the dat
 
 These are proposed operational decision rules, not substitutes for current harbour, wildlife, immigration, health or operator instructions.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN From an established island base, choose Bharatpur, a safe-tide Natural Bridge visit and Laxmanpur I sunset only if the actual tide/daylight conditions fit. Never force the bridge into a ferry reporting window.
-
-Reason: Local sightseeing time is distinct from arriving by flight or ferry.
-
-## Rule 2
-
-IF duration = THREE_DESTINATION_DAYS
-
-THEN Day 1: arrive and one nearby beach. Day 2: Natural Bridge at a safe locally advised tide, plus rest and sunset. Day 3: optional Sitapur sunrise or village/property time before sailing. A longer stay can remain intentionally relaxed.
-
-Reason: A short module should protect the defining experience and recovery time.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Port Blair / Sri Vijaya Puram 1 night + Neil / Shaheed Dweep 3 nights + Port Blair / Sri Vijaya Puram 1 night = 5 nights. Havelock is deliberately omitted; including it requires reallocating nights and checking every sailing.
-
-Reason: Night counts must match actual ferry and hotel movements.
-
-## Rule 4
-
-IF traveller = FIRST_TIME_VISITOR
-
-THEN Choose core clusters and confirm transport before adding outer excursions.
-
-Reason: A short island trip is constrained by boats, not just road distance.
-
-## Rule 5
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 with private road transfers and protected leisure; do not make all marine activities compulsory.
-
-Reason: Privacy and pacing matter more than the number of island checkouts.
-
-## Rule 6
-
-IF traveller = FAMILY
-
-THEN Use section 10 after assessing boarding, medical/activity eligibility, walking and seasickness needs.
-
-Reason: Hotel category alone does not establish trip accessibility or water safety.
-
-## Rule 7
-
-IF traveller = LUXURY
-
-THEN Use section 11 with exact rooms, verified resort facilities and clear ferry/charter boundaries.
-
-Reason: Premium language must describe deliverable services, not assumed exclusivity.
-
-## Rule 8
-
-IF traveller = BUDGET
-
-THEN Compare full hotel, ferry, road-transfer, meal and cancellation costs.
-
-Reason: A cheap nominal package may omit important transfers and fees.
-
-## Rule 9
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = SENIOR_OR_MOBILITY_LIMITED
 
 THEN Check gangways, vessel boarding, toilets, hotel steps and beach/reef surfaces individually.
 
 Reason: Ground-floor cottages do not remove harbour and terrain barriers.
 
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF weather_or_harbour = UNSAFE_OR_CLOSED
 
 THEN Postpone or replace the activity/route through authorized arrangements; never force an unlicensed boat option.
 
 Reason: Safety decisions override confirmed vouchers.
 
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF activity = SWIMMING_OR_SNORKELLING
 
 THEN Enter only currently designated open zones with appropriate supervision and individual suitability.
 
 Reason: A scenic beach description is not a safety clearance.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF activity = SCUBA
 
 THEN Use a registered approved operator, medical/skill screening and at least the published 24-hour pre-flight interval, with longer restrictions followed where applicable.
 
 Reason: Diving has specific eligibility and flight-safety constraints.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF flight = NEXT_DAY
 
 THEN Be back in Sri Vijaya Puram and overnight there instead of remaining on Havelock/Neil.
 
 Reason: Same-day ferry-to-flight connections expose travellers to avoidable disruption risk.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF sailing = CANCELLED
 
 THEN Coordinate lawful rebooking, hotel changes and written cost/refund terms; keep guests informed.
 
 Reason: A cancellation can affect several independent suppliers.
 
-## Rule 15
-
-IF interest = FOOD_OR_SHOPPING
-
-THEN Use sections 4–5 and verify actual menus, material legality, receipts and opening.
-
-Reason: Island supply and protected marine materials require care.
-
-## Rule 16
-
+## Rule (guidance, not machine-evaluated)
 IF request = NIGHT_SWIMMING_OR_REEF_WALK
 
 THEN Do not include it; choose a permitted safe property-based evening.
 
 Reason: Darkness, water conditions and reef terrain add avoidable risk.
 
-## Rule 17
-
+## Rule (guidance, not machine-evaluated)
 IF quote = BASED_ON_ATTACHED_PROPOSALS
 
 THEN Reconcile dates, night counts, fares, child policies, room categories, meal promises and totals before sale.
 
 Reason: The supplied documents are provisional and contain internal inconsistencies.
 
-## Rule 18
-
+## Rule (guidance, not machine-evaluated)
 IF attraction = NATURAL_BRIDGE
 
 THEN Fit the visit to safe local tide/access advice and guide rules, with an alternative for unsuitable conditions or mobility.
 
 Reason: A fixed morning/afternoon checklist can conflict with safe access.
 
-## Rule 19
-
+## Rule (guidance, not machine-evaluated)
 IF priority = ALL_THREE_ISLANDS
 
 THEN Reallocate nights and verify each sailing explicitly or extend the trip; do not secretly remove a Neil night.
 
 Reason: A Neil-focused slow stay and a three-island express circuit are different products.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+From an established island base, choose Bharatpur, a safe-tide Natural Bridge visit and Laxmanpur I sunset only if the actual tide/daylight conditions fit. Never force the bridge into a ferry reporting window.
+
+Reason:
+Local sightseeing time is distinct from arriving by flight or ferry.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1: arrive and one nearby beach. Day 2: Natural Bridge at a safe locally advised tide, plus rest and sunset. Day 3: optional Sitapur sunrise or village/property time before sailing. A longer stay can remain intentionally relaxed.
+
+Reason:
+A short module should protect the defining experience and recovery time.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Port Blair / Sri Vijaya Puram 1 night + Neil / Shaheed Dweep 3 nights + Port Blair / Sri Vijaya Puram 1 night = 5 nights. Havelock is deliberately omitted; including it requires reallocating nights and checking every sailing.
+
+Reason:
+Night counts must match actual ferry and hotel movements.
+
+---
+
+IF:
+`traveler_type == FIRST_TIME_VISITOR`
+
+THEN:
+Choose core clusters and confirm transport before adding outer excursions.
+
+Reason:
+A short island trip is constrained by boats, not just road distance.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 with private road transfers and protected leisure; do not make all marine activities compulsory.
+
+Reason:
+Privacy and pacing matter more than the number of island checkouts.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after assessing boarding, medical/activity eligibility, walking and seasickness needs.
+
+Reason:
+Hotel category alone does not establish trip accessibility or water safety.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with exact rooms, verified resort facilities and clear ferry/charter boundaries.
+
+Reason:
+Premium language must describe deliverable services, not assumed exclusivity.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare full hotel, ferry, road-transfer, meal and cancellation costs.
+
+Reason:
+A cheap nominal package may omit important transfers and fees.
+
+---
+
+IF:
+`traveler_interest == FOOD OR SHOPPING`
+
+THEN:
+Use sections 4–5 and verify actual menus, material legality, receipts and opening.
+
+Reason:
+Island supply and protected marine materials require care.
 
 ---
 

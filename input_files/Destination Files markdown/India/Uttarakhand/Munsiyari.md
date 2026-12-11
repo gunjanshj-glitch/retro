@@ -947,149 +947,173 @@ This document is a proposed planning file, not a confirmed departure or an offic
 
 These are proposed operational decision rules, not substitutes for current official orders, medical advice or supplier terms.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN If already in Munsiyari, combine a short cultural visit, Nanda Devi area and accessible mountain views. Arrival from the foothills is not part of this one-day sightseeing allowance.
-
-Reason: Local sightseeing time excludes reaching the destination from a distant gateway.
-
-## Rule 2
-
-IF duration = THREE_DESTINATION_DAYS
-
-THEN After prior access: Day 1 town and views. Day 2 one graded guided nature walk. Day 3 local culture or Birthi if routing suits, then onward travel.
-
-Reason: A short visit should concentrate on the main local experience.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Almora 1 night + Munsiyari 3 nights + Almora 1 night = 5 nights. Both Almora–Munsiyari legs are substantial driving days; glacier expeditions and Dharchula are excluded.
-
-Reason: The written night count must match the actual geographic route.
-
-## Rule 4
-
-IF traveller = FIRST_TIME_VISITOR
-
-THEN Use the core clusters before adding regional extensions.
-
-Reason: A focused trip is more useful than a long attraction checklist.
-
-## Rule 5
-
-IF traveller = HONEYMOON
-
-THEN Use section 9, protect privacy and rest, and leave demanding walking optional.
-
-Reason: A scenic holiday does not require summit pressure or late transfers.
-
-## Rule 6
-
-IF traveller = FAMILY
-
-THEN Use section 10 only after individual walking/health suitability and actual access are checked.
-
-Reason: Children and older relatives need route-specific assessment, not a generic family label.
-
-## Rule 7
-
-IF traveller = LUXURY
-
-THEN Use section 11 with supplier-verified rooms, private logistics and realistic comfort disclosures.
-
-Reason: Premium service cannot create non-existent remote infrastructure.
-
-## Rule 8
-
-IF traveller = BUDGET
-
-THEN Compare whole-trip transport, room and meal costs, without removing safety or staging.
-
-Reason: A cheap remote room may increase vehicle cost and travel fatigue.
-
-## Rule 9
-
-IF traveller = SENIOR_OR_NONWALKER
-
-THEN Select accessible road-based stops and verify hotel/site steps; choose a different product where walking is essential.
-
-Reason: A vehicle reaching a trailhead is not step-free access to the attraction.
-
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF weather_or_road = UNSAFE
 
 THEN Postpone, reroute with authorization or use a safe fallback; never force a summit or bypass.
 
 Reason: The itinerary is subordinate to current local safety instructions.
 
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF health = ALTITUDE_SYMPTOMS
 
 THEN Do not ascend; obtain medical assessment and follow appropriate descent/evacuation advice when needed.
 
 Reason: Completing a package is never more important than health.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF flight = FIXED_EARLY_DEPARTURE
 
 THEN Review the full road and reporting margin and move/add a gateway night where necessary.
 
 Reason: Long mountain transfers are not reliably interchangeable with airport shuttles.
 
-## Rule 13
-
-IF interest = FOOD_OR_SHOPPING
-
-THEN Use sections 4 and 5 and confirm actual local supply and any religious restrictions.
-
-Reason: Remote destinations are not guaranteed retail or fine-dining centres.
-
-## Rule 14
-
-IF interest = NIGHTLIFE
-
-THEN Explain section 6 before booking and avoid party-focused promises.
-
-Reason: Quiet nature and pilgrimage evenings differ from metropolitan nightlife.
-
-## Rule 15
-
+## Rule (guidance, not machine-evaluated)
 IF request = ADDITIONAL_BORDER_OR_GLACIER_EXTENSION
 
 THEN Design a separate longer module with current access, health, guide and overnight requirements.
 
 Reason: A regional name does not establish feasibility within the existing six days.
 
-## Rule 16
-
+## Rule (guidance, not machine-evaluated)
 IF activity = OPTIONAL
 
 THEN Confirm price, operating permission, safety, suitability and cancellation terms explicitly.
 
 Reason: An activity mentioned in a destination file is not automatically included.
 
-## Rule 17
-
+## Rule (guidance, not machine-evaluated)
 IF supplier_quote = BASED_ON_2025_VOUCHER
 
 THEN Refresh all dates, rates, rooms, vehicles, permissions and schedules before sale.
 
 Reason: The attached document is route context, not a current confirmed offer.
 
-## Rule 18
-
+## Rule (guidance, not machine-evaluated)
 IF request = ALL_REGIONAL_SIGHTS_IN_ONE_DAY
 
 THEN Choose a single corridor and omit distant extras.
 
 Reason: Mountain geography rewards short deliberate routes, not linear lists of place names.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+If already in Munsiyari, combine a short cultural visit, Nanda Devi area and accessible mountain views. Arrival from the foothills is not part of this one-day sightseeing allowance.
+
+Reason:
+Local sightseeing time excludes reaching the destination from a distant gateway.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+After prior access: Day 1 town and views. Day 2 one graded guided nature walk. Day 3 local culture or Birthi if routing suits, then onward travel.
+
+Reason:
+A short visit should concentrate on the main local experience.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Almora 1 night + Munsiyari 3 nights + Almora 1 night = 5 nights. Both Almora–Munsiyari legs are substantial driving days; glacier expeditions and Dharchula are excluded.
+
+Reason:
+The written night count must match the actual geographic route.
+
+---
+
+IF:
+`traveler_type == FIRST_TIME_VISITOR`
+
+THEN:
+Use the core clusters before adding regional extensions.
+
+Reason:
+A focused trip is more useful than a long attraction checklist.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9, protect privacy and rest, and leave demanding walking optional.
+
+Reason:
+A scenic holiday does not require summit pressure or late transfers.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 only after individual walking/health suitability and actual access are checked.
+
+Reason:
+Children and older relatives need route-specific assessment, not a generic family label.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with supplier-verified rooms, private logistics and realistic comfort disclosures.
+
+Reason:
+Premium service cannot create non-existent remote infrastructure.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare whole-trip transport, room and meal costs, without removing safety or staging.
+
+Reason:
+A cheap remote room may increase vehicle cost and travel fatigue.
+
+---
+
+IF:
+`traveler_type == SENIOR OR NONWALKER`
+
+THEN:
+Select accessible road-based stops and verify hotel/site steps; choose a different product where walking is essential.
+
+Reason:
+A vehicle reaching a trailhead is not step-free access to the attraction.
+
+---
+
+IF:
+`traveler_interest == FOOD OR SHOPPING`
+
+THEN:
+Use sections 4 and 5 and confirm actual local supply and any religious restrictions.
+
+Reason:
+Remote destinations are not guaranteed retail or fine-dining centres.
+
+---
+
+IF:
+`traveler_interest == NIGHTLIFE`
+
+THEN:
+Explain section 6 before booking and avoid party-focused promises.
+
+Reason:
+Quiet nature and pilgrimage evenings differ from metropolitan nightlife.
 
 ---
 

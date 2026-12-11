@@ -856,109 +856,136 @@ Indian citizens can drive in through Rangpo with only a valid photo ID, and no p
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the core cluster and one meal stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Rangpo to Gangtok, Gangtok local and Gangtok leisure.
-
-Reason: Three days covers the main sights with rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Rangpo 1 + Gangtok 3 + Rangpo 1 = 5 nights (arrival and departure gateway nights). Luxury: Gangtok 5 nights in the best verified hotel (Rangpo as a transit stop only).
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = JULY_TO_SEPTEMBER
-
-THEN Avoid North Sikkim; keep a landslide buffer elsewhere.
-
-Reason: Highway closures for days.
-
-## Rule 5
-
-IF month = OCTOBER_TO_JUNE
-
-THEN Plan North Sikkim with a registered operator and a 4 pm Toong arrival.
-
-Reason: Open season with a permit cutoff.
-
-## Rule 6
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = INDIAN_CITIZEN_GANGTOK_PELLING_RAVANGLA
 
 THEN Photo ID only; no permit.
 
 Reason: No permit needed for these areas.
 
-## Rule 7
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = INDIAN_CITIZEN_DZONGU_OR_NORTH_SIKKIM
 
 THEN Arrange the PAP through a registered operator; original Voter ID, passport or driving licence.
 
 Reason: Aadhaar and PAN are refused.
 
-## Rule 8
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = FOREIGN_NATIONAL
 
 THEN Arrange a Restricted/Protected Area Permit before entry (online per one source).
 
 Reason: Rules vary by source.
 
-## Rule 9
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 10
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking road tolerance.
-
-Reason: Hill roads are winding.
-
-## Rule 11
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Premium lodging is limited.
-
-## Rule 12
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps, altitude and road stretches.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and permits before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the core cluster and one meal stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Rangpo to Gangtok, Gangtok local and Gangtok leisure.
+
+Reason:
+Three days covers the main sights with rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Rangpo 1 + Gangtok 3 + Rangpo 1 = 5 nights (arrival and departure gateway nights). Luxury: Gangtok 5 nights in the best verified hotel (Rangpo as a transit stop only).
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 7`
+
+AND:
+`travel_month <= 9`
+
+THEN:
+Avoid North Sikkim; keep a landslide buffer elsewhere.
+
+Reason:
+Highway closures for days.
+
+---
+
+IF:
+`travel_month >= 10`
+
+OR:
+`travel_month <= 6`
+
+THEN:
+Plan North Sikkim with a registered operator and a 4 pm Toong arrival.
+
+Reason:
+Open season with a permit cutoff.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking road tolerance.
+
+Reason:
+Hill roads are winding.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Premium lodging is limited.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps, altitude and road stretches.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

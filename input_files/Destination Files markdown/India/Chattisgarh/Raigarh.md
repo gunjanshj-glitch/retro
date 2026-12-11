@@ -849,109 +849,147 @@ Distances and hours for Raigarh sites were not verified here; confirm Tipakhol L
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the core cluster and one meal stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Tipakhol Lake, Raigarh town and Day trip.
-
-Reason: Three days covers the main sights with rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Raigarh 5 nights (day trips). Luxury: Raigarh 5 nights in the best verified hotel.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = JULY_TO_OCTOBER
-
-THEN Plan Chitrakote and skip Kanger Valley caves and Tirathgarh.
-
-Reason: The park and caves are closed mid-June to October.
-
-## Rule 5
-
-IF month = NOVEMBER_TO_JUNE
-
-THEN Include Kanger Valley and Achanakmar where relevant.
-
-Reason: They are open in the dry season.
-
-## Rule 6
-
-IF month = APRIL_TO_JUNE
-
-THEN Plan outdoor visits early or late and expect thin waterfalls.
-
-Reason: Summer reaches 40 °C.
-
-## Rule 7
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 8
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking road tolerance and walking.
-
-Reason: Road legs are long.
-
-## Rule 9
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Premium lodging is very limited.
-
-## Rule 10
-
-IF traveller = BUDGET
-
-THEN Compare trains, buses and shared taxis.
-
-Reason: Rail links are frequent on the main line.
-
-## Rule 11
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps and walking at each site.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF flight = SMALL_AIRPORT
 
 THEN Verify the flight; otherwise use Raipur.
 
 Reason: Regional flights are intermittent.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the core cluster and one meal stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Tipakhol Lake, Raigarh town and Day trip.
+
+Reason:
+Three days covers the main sights with rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Raigarh 5 nights (day trips). Luxury: Raigarh 5 nights in the best verified hotel.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 7`
+
+AND:
+`travel_month <= 10`
+
+THEN:
+Plan Chitrakote and skip Kanger Valley caves and Tirathgarh.
+
+Reason:
+The park and caves are closed mid-June to October.
+
+---
+
+IF:
+`travel_month >= 11`
+
+OR:
+`travel_month <= 6`
+
+THEN:
+Include Kanger Valley and Achanakmar where relevant.
+
+Reason:
+They are open in the dry season.
+
+---
+
+IF:
+`travel_month >= 4`
+
+AND:
+`travel_month <= 6`
+
+THEN:
+Plan outdoor visits early or late and expect thin waterfalls.
+
+Reason:
+Summer reaches 40 °C.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking road tolerance and walking.
+
+Reason:
+Road legs are long.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Premium lodging is very limited.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare trains, buses and shared taxis.
+
+Reason:
+Rail links are frequent on the main line.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps and walking at each site.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

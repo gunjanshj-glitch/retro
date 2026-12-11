@@ -895,101 +895,126 @@ The Western Group is open sunrise to sunset (reported as 6 am–6 pm or 8 am–6
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the core cluster and one meal stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Western Group temples, Khajuraho to Panna and Panna safari.
-
-Reason: Three days covers the main sights with rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Honeymoon: Khajuraho 2 + Panna 2 + Khajuraho 1 = 5 nights. Family: Khajuraho 2 + Panna 2 + Khajuraho 1 = 5 nights. Luxury: Khajuraho 3 + Panna 1 + Khajuraho 1 = 5 nights.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
+## Rule (guidance, not machine-evaluated)
 IF day = MONDAY_OR_FRIDAY
 
 THEN Check weekly closures before scheduling museums, Van Vihar or Gujari Mahal.
 
 Reason: Several sites close on Mondays or Fridays.
 
-## Rule 5
-
-IF month = APRIL_TO_JUNE
-
-THEN Plan outdoor visits early or late and keep a midday rest block.
-
-Reason: Madhya Pradesh summers are very hot.
-
-## Rule 6
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 7
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking heat, queues and walking tolerance.
-
-Reason: Suitability varies by traveller.
-
-## Rule 8
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Premium lodging is limited outside Indore and Bhopal.
-
-## Rule 9
-
-IF traveller = BUDGET
-
-THEN Compare trains, buses and shared taxis.
-
-Reason: Rail links are frequent on the main lines.
-
-## Rule 10
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps and walking at each site.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF request = BHASMA_AARTI
 
 THEN Book only on the official temple portal and confirm the pass before selling.
 
 Reason: Passes are limited and ID-linked.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the core cluster and one meal stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Western Group temples, Khajuraho to Panna and Panna safari.
+
+Reason:
+Three days covers the main sights with rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Honeymoon: Khajuraho 2 + Panna 2 + Khajuraho 1 = 5 nights. Family: Khajuraho 2 + Panna 2 + Khajuraho 1 = 5 nights. Luxury: Khajuraho 3 + Panna 1 + Khajuraho 1 = 5 nights.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 4`
+
+AND:
+`travel_month <= 6`
+
+THEN:
+Plan outdoor visits early or late and keep a midday rest block.
+
+Reason:
+Madhya Pradesh summers are very hot.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking heat, queues and walking tolerance.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Premium lodging is limited outside Indore and Bhopal.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare trains, buses and shared taxis.
+
+Reason:
+Rail links are frequent on the main lines.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps and walking at each site.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

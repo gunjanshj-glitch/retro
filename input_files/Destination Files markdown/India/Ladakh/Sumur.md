@@ -842,133 +842,135 @@ Verification scope: static destination context and general route identity only. 
 
 Each rule is a planning recommendation, subject to current health, weather, road and official access conditions.
 
-## Rule 1
-
+## Rule (guidance, not machine-evaluated)
 IF triplength = 1 local day
 
 THEN Use the focused local pattern in section 28; prior access and acclimatization remain additional.
 
 Reason: A sightseeing day is not the same as a complete airport-to-airport holiday.
 
-## Rule 2
-
+## Rule (guidance, not machine-evaluated)
 IF triplength = 3 destination days
 
 THEN Use the three-day module with an overnight near the attraction and a protected return to Leh.
 
 Reason: This reduces rushed travel while allowing weather and rest flexibility.
 
-## Rule 3
-
+## Rule (guidance, not machine-evaluated)
 IF tripduration = 6 days / 5 nights
 
 THEN Use the relevant section 29, 30 or 31 package; do not append every Ladakh highlight.
 
 Reason: The initial Leh acclimatization and final Leh night already consume three of the five nights.
 
-## Rule 4
-
-IF triptype = FIRST_TIME_VISITOR
-
-THEN Prioritize the core Sumur cluster before optional extensions.
-
-Reason: The defining local experience is more valuable than rushed transit through multiple distant places.
-
-## Rule 5
-
-IF triptype = HONEYMOON
-
-THEN Choose private transfers, a verified private room, short permitted sunset outings and quiet dinners.
-
-Reason: Privacy and manageable travel are more dependable than elaborate outdoor setups.
-
-## Rule 6
-
+## Rule (guidance, not machine-evaluated)
 IF priority = DUNES_AND_CAMELS
 
 THEN Prefer a Hunder base or reserve one dedicated Diskit–Hunder excursion day.
 
 Reason: Sumur is a quiet Nubra alternative, not the dunes location.
 
-## Rule 7
-
-IF travellertype = FAMILY
-
-THEN Assess altitude suitability individually, choose flexible private transport and keep optional walks genuinely optional.
-
-Reason: Children and older family members may need more conservative pacing than the standard outline.
-
-## Rule 8
-
-IF travellertype = LUXURY
-
-THEN Confirm facilities in writing and combine destination time with the strongest available Leh comfort. Choose a lodge, guesthouse or premium camp by verified facilities rather than the word luxury. Confirm room insulation, safe heating, bathroom type, meal service and backup electricity.
-
-Reason: Remote premium travel is defined by verified service and logistics, not a label.
-
-## Rule 9
-
-IF travellertype = BUDGET
-
-THEN Use simple meal-inclusive stays and shared transport only where current departures and the return plan are confirmed.
-
-Reason: Savings should not come from unsafe vehicles or skipped acclimatization.
-
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF travellerinterest = NATURE
 
 THEN Choose permitted viewpoints and distant wildlife observation; remain on designated roads.
 
 Reason: Protected habitats should not be disturbed for photographs.
 
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF travellerinterest = FOOD_OR_SHOPPING
 
 THEN Keep the remote visit focused on scenery and culture and allow shopping/restaurant time in Leh.
 
 Reason: The remote destination is not a substitute for an urban dining or retail base.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF travellertype = SENIOR_OR_MEDICALLY_VULNERABLE
 
 THEN Seek individual medical advice before booking, minimize exertion and retain a lower-altitude alternative.
 
 Reason: Vehicle access does not remove altitude risk or medical remoteness.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF altitude_symptoms = PRESENT
 
 THEN Do not ascend; obtain medical assessment and follow appropriate descent/evacuation advice if symptoms persist or worsen.
 
 Reason: Completing the itinerary is never more important than the traveller’s health.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF road_status = CLOSED_OR_UNCERTAIN
 
 THEN For first-time visitors prioritizing the famous dunes, replace Day 4 with a dedicated Diskit–Hunder excursion and omit Panamik. Stay in Hunder instead if dunes access matters more than Sumur’s quiet setting.
 
 Reason: An advertised route is not an assurance of current access.
 
-## Rule 15
-
+## Rule (guidance, not machine-evaluated)
 IF flight = NEXT_DAY
 
 THEN Return to and overnight in Leh rather than sleeping at the remote destination.
 
 Reason: Long mountain-road connections should not be coupled directly to a flight.
 
-## Rule 16
-
+## Rule (guidance, not machine-evaluated)
 IF interest = HANLE_OR_ADDITIONAL_REMOTE_LAKES
 
 THEN Extend the number of nights and verify each connecting road, permission and overnight point before confirming.
 
 Reason: The source files describe wider circuits that cannot all be delivered responsibly inside every six-day package.
+
+IF:
+`traveler_type == FIRST_TIME_VISITOR`
+
+THEN:
+Prioritize the core Sumur cluster before optional extensions.
+
+Reason:
+The defining local experience is more valuable than rushed transit through multiple distant places.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Choose private transfers, a verified private room, short permitted sunset outings and quiet dinners.
+
+Reason:
+Privacy and manageable travel are more dependable than elaborate outdoor setups.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Assess altitude suitability individually, choose flexible private transport and keep optional walks genuinely optional.
+
+Reason:
+Children and older family members may need more conservative pacing than the standard outline.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Confirm facilities in writing and combine destination time with the strongest available Leh comfort. Choose a lodge, guesthouse or premium camp by verified facilities rather than the word luxury. Confirm room insulation, safe heating, bathroom type, meal service and backup electricity.
+
+Reason:
+Remote premium travel is defined by verified service and logistics, not a label.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Use simple meal-inclusive stays and shared transport only where current departures and the return plan are confirmed.
+
+Reason:
+Savings should not come from unsafe vehicles or skipped acclimatization.
 
 ---
 

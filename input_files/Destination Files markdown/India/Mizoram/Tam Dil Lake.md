@@ -620,65 +620,126 @@ Check boat availability and weather.
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-IF DURATION = ONE_LOCAL_DAY
-THEN use only the first two core attractions near Tam Dil Lake and do not add an extension site.
-Reason: A single day cannot absorb transfers, permits and a meal break safely.
-
-## Rule 2
-IF DURATION = THREE_DAYS
-THEN use the three-day module in section 8 and keep Tam Dil Lake and boating as the anchor.
-Reason: Three days allow one transfer day and two local days only.
-
-## Rule 3
-IF DURATION = SIX_DAYS_FIVE_NIGHTS
-THEN use the allocation Aizawl 3 + Serchhip 2 = 5 nights and the product in section 9, 10 or 11 by traveller type.
-Reason: The six-day product is built around the stated base logic and departure buffer.
-
-## Rule 4
-IF MONTH = JUNE_TO_SEPTEMBER
-THEN treat as rainy-season travel: add landslide buffer days and confirm road status daily.
-Reason: Monsoon rain closes hill sections.
-
-## Rule 5
-IF TRAVELLER_TYPE = HONEYMOON
-THEN use section 9 and keep the evening and transfer rules for couples.
-Reason: Honeymoon pacing differs from a general sightseeing pace.
-
-## Rule 6
-IF TRAVELLER_TYPE = FAMILY
-THEN use section 10 and add buffer for children and seniors.
-Reason: Family days fail when a day is overloaded or a meal is missed.
-
-## Rule 7
-IF TRAVELLER_TYPE = LUXURY
-THEN use section 11 and pre-confirm vehicle, driver and hotel contacts.
-Reason: Luxury improves comfort and reliability but does not override closures, permits or weather.
-
-## Rule 8
-IF TRAVELLER_TYPE = BUDGET
-THEN use shared Sumo taxis on main roads, homestays and local eateries; keep a private-vehicle fallback.
-Reason: Shared services thin out on remote roads.
-
-## Rule 9
-IF TRAVELLER_TYPE = SENIOR_OR_LIMITED_MOBILITY
-THEN avoid steep walks and long hill sectors; choose near-road sites with rest stops.
-Reason: Hill roads and steps add fatigue and medical-access risk.
-
-## Rule 10
-IF WEATHER = HEAVY_RAIN_OR_FOG_OR_SNOW_OR_LANDSLIDE
-THEN shorten the sector, hold in the current base or swap to an indoor option; do not drive hill roads in poor visibility.
-Reason: Rain and landslides can close hill roads at short notice.
-
-## Rule 11
+## Rule (guidance, not machine-evaluated)
 IF SITE_OR_ROAD = CLOSED_OR_UNCERTAIN
 THEN confirm locally, swap in the nearest open core attraction and do not promise the closed site.
 Reason: Closures, permits, security holds and festival crowds can change at short notice.
 
-## Rule 12
+## Rule (guidance, not machine-evaluated)
 IF SOURCE = AGGREGATOR_OR_OLD_PROPOSAL
 THEN treat distances, fees, opening hours and festival dates as unverified until confirmed with the supplier or official source.
 Reason: Blogs and operator pages disagree and age quickly.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+use only the first two core attractions near Tam Dil Lake and do not add an extension site.
+
+Reason:
+A single day cannot absorb transfers, permits and a meal break safely.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+use the three-day module in section 8 and keep Tam Dil Lake and boating as the anchor.
+
+Reason:
+Three days allow one transfer day and two local days only.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+use the allocation Aizawl 3 + Serchhip 2 = 5 nights and the product in section 9, 10 or 11 by traveller type.
+
+Reason:
+The six-day product is built around the stated base logic and departure buffer.
+
+---
+
+IF:
+`travel_month >= 6`
+
+AND:
+`travel_month <= 9`
+
+THEN:
+treat as rainy-season travel: add landslide buffer days and confirm road status daily.
+
+Reason:
+Monsoon rain closes hill sections.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+use section 9 and keep the evening and transfer rules for couples.
+
+Reason:
+Honeymoon pacing differs from a general sightseeing pace.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+use section 10 and add buffer for children and seniors.
+
+Reason:
+Family days fail when a day is overloaded or a meal is missed.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+use section 11 and pre-confirm vehicle, driver and hotel contacts.
+
+Reason:
+Luxury improves comfort and reliability but does not override closures, permits or weather.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+use shared Sumo taxis on main roads, homestays and local eateries; keep a private-vehicle fallback.
+
+Reason:
+Shared services thin out on remote roads.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+avoid steep walks and long hill sectors; choose near-road sites with rest stops.
+
+Reason:
+Hill roads and steps add fatigue and medical-access risk.
+
+---
+
+IF:
+`weather == HEAVY_RAIN_OR_FOG_OR_SNOW_OR_LANDSLIDE`
+
+THEN:
+shorten the sector, hold in the current base or swap to an indoor option; do not drive hill roads in poor visibility.
+
+Reason:
+Rain and landslides can close hill roads at short notice.
 
 ---
 

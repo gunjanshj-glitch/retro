@@ -888,101 +888,133 @@ Chinchwad is a working city with heavy traffic; plan sights early and verify tem
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the core cluster and one meal stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Chinchwad temple day, Pune heritage day and Hill or leisure day.
-
-Reason: Three days covers the main sights with rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Pimpri-Chinchwad 5 nights with Pune day trips. Luxury: Pimpri-Chinchwad or Pune 5 nights in a verified premium hotel.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = APRIL_TO_JUNE
-
-THEN Plan outdoor visits early or late and keep a rest block.
-
-Reason: Summer reaches 40°C or more in the plains.
-
-## Rule 5
-
-IF month = JUNE_TO_SEPTEMBER
-
-THEN Check road and fort access in heavy rain.
-
-Reason: Monsoon changes access and trails.
-
-## Rule 6
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 7
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking heat and walking tolerance.
-
-Reason: Suitability varies by traveller.
-
-## Rule 8
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Premium lodging is limited.
-
-## Rule 9
-
-IF traveller = BUDGET
-
-THEN Compare trains, state buses and shared taxis.
-
-Reason: Public transport is frequent on main routes.
-
-## Rule 10
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps and walking at each site.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF flight = SMALL_AIRPORT
 
 THEN Verify the flight; otherwise use the nearest major airport.
 
 Reason: Regional schedules are limited and change.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the core cluster and one meal stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Chinchwad temple day, Pune heritage day and Hill or leisure day.
+
+Reason:
+Three days covers the main sights with rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Pimpri-Chinchwad 5 nights with Pune day trips. Luxury: Pimpri-Chinchwad or Pune 5 nights in a verified premium hotel.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 4`
+
+AND:
+`travel_month <= 6`
+
+THEN:
+Plan outdoor visits early or late and keep a rest block.
+
+Reason:
+Summer reaches 40°C or more in the plains.
+
+---
+
+IF:
+`travel_month >= 6`
+
+AND:
+`travel_month <= 9`
+
+THEN:
+Check road and fort access in heavy rain.
+
+Reason:
+Monsoon changes access and trails.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking heat and walking tolerance.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Premium lodging is limited.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare trains, state buses and shared taxis.
+
+Reason:
+Public transport is frequent on main routes.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps and walking at each site.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

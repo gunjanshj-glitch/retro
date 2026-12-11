@@ -672,75 +672,136 @@ The valley straddles Nagaland and Manipur; carry the permits required for Nagala
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-IF DURATION = ONE_LOCAL_DAY
-THEN use only the first two core attractions near Kohima and do not add an extension site.
-Reason: A single day cannot absorb transfers, permits and a meal break safely.
-
-## Rule 2
-IF DURATION = THREE_DAYS
-THEN use the three-day module in section 8 and keep Dzukou Valley meadows and ridges as the anchor.
-Reason: Three days allow one transfer day and two local days only.
-
-## Rule 3
-IF DURATION = SIX_DAYS_FIVE_NIGHTS
-THEN use the allocation Kohima 3 + Dzukou Valley 1 + Dimapur 1 = 5 nights and the product in section 9, 10 or 11 by traveller type.
-Reason: The six-day product is built around the stated base logic and departure buffer.
-
-## Rule 4
-IF MONTH = MAY_TO_SEPTEMBER
-THEN treat as rainy-season travel: add landslide buffer days, avoid remote high-altitude excursions and confirm road status daily.
-Reason: Monsoon rain closes hill sections and raises trek safety risk.
-
-## Rule 5
-IF TRAVELLER_TYPE = HONEYMOON
-THEN use section 9 and keep the evening and transfer rules for couples.
-Reason: Honeymoon pacing differs from a general sightseeing pace.
-
-## Rule 6
-IF TRAVELLER_TYPE = FAMILY
-THEN use section 10 and add buffer for children and seniors.
-Reason: Family days fail when a day is overloaded or a meal is missed.
-
-## Rule 7
-IF TRAVELLER_TYPE = LUXURY
-THEN use section 11 and pre-confirm vehicle, driver and hotel contacts.
-Reason: Luxury improves comfort and reliability but does not override closures, permits or weather.
-
-## Rule 8
-IF TRAVELLER_TYPE = BUDGET
-THEN use shared vehicles on main roads, homestays and local eateries; keep a private-vehicle fallback for the last sector.
-Reason: Shared services thin out on remote roads and the last service can leave early.
-
-## Rule 9
-IF TRAVELLER_TYPE = SENIOR_OR_LIMITED_MOBILITY
-THEN do not sell the trek; offer Kohima-based sights and Touphema, with a viewpoint drive if one is available.
-Reason: A 4 to 5 hour mountain trek each way is unsuitable for seniors or limited mobility.
-
-## Rule 10
-IF WEATHER = HEAVY_RAIN_OR_FOG_OR_SNOW_OR_LANDSLIDE
-THEN postpone the valley night, keep Kohima sights and decide again the next morning; avoid trekking in poor visibility or rain.
-Reason: Rain, fog and cold make the trail slippery and unsafe.
-
-## Rule 11
+## Rule (guidance, not machine-evaluated)
 IF SITE_OR_ROAD = CLOSED_OR_UNCERTAIN
 THEN confirm locally, swap in the nearest open core attraction and do not promise the closed site.
 Reason: Closures, permits, security holds and festival crowds can change at short notice.
 
-## Rule 12
+## Rule (guidance, not machine-evaluated)
 IF SOURCE = AGGREGATOR_OR_OLD_PROPOSAL
 THEN treat distances, fees, opening hours and festival dates as unverified until confirmed with the supplier or official source.
 Reason: Blogs and operator pages disagree and age quickly.
 
-## Rule 13
+## Rule (guidance, not machine-evaluated)
 IF MONTH = DECEMBER_OR_JANUARY
 THEN confirm cold, frost and fire status; add warm gear and a hotel fallback in Kohima.
 Reason: Winter conditions vary and some operators advise against December trekking.
 
-## Rule 14
+## Rule (guidance, not machine-evaluated)
 IF TRAVELLER_TYPE = FAMILY_WITH_CHILDREN_UNDER_10
 THEN skip the valley night and use Touphema or Kohima sights instead.
 Reason: The trek is long for young children.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+use only the first two core attractions near Kohima and do not add an extension site.
+
+Reason:
+A single day cannot absorb transfers, permits and a meal break safely.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+use the three-day module in section 8 and keep Dzukou Valley meadows and ridges as the anchor.
+
+Reason:
+Three days allow one transfer day and two local days only.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+use the allocation Kohima 3 + Dzukou Valley 1 + Dimapur 1 = 5 nights and the product in section 9, 10 or 11 by traveller type.
+
+Reason:
+The six-day product is built around the stated base logic and departure buffer.
+
+---
+
+IF:
+`travel_month >= 5`
+
+AND:
+`travel_month <= 9`
+
+THEN:
+treat as rainy-season travel: add landslide buffer days, avoid remote high-altitude excursions and confirm road status daily.
+
+Reason:
+Monsoon rain closes hill sections and raises trek safety risk.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+use section 9 and keep the evening and transfer rules for couples.
+
+Reason:
+Honeymoon pacing differs from a general sightseeing pace.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+use section 10 and add buffer for children and seniors.
+
+Reason:
+Family days fail when a day is overloaded or a meal is missed.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+use section 11 and pre-confirm vehicle, driver and hotel contacts.
+
+Reason:
+Luxury improves comfort and reliability but does not override closures, permits or weather.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+use shared vehicles on main roads, homestays and local eateries; keep a private-vehicle fallback for the last sector.
+
+Reason:
+Shared services thin out on remote roads and the last service can leave early.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+do not sell the trek; offer Kohima-based sights and Touphema, with a viewpoint drive if one is available.
+
+Reason:
+A 4 to 5 hour mountain trek each way is unsuitable for seniors or limited mobility.
+
+---
+
+IF:
+`weather == HEAVY_RAIN_OR_FOG_OR_SNOW_OR_LANDSLIDE`
+
+THEN:
+postpone the valley night, keep Kohima sights and decide again the next morning; avoid trekking in poor visibility or rain.
+
+Reason:
+Rain, fog and cold make the trail slippery and unsafe.
 
 ---
 

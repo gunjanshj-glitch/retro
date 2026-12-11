@@ -918,109 +918,133 @@ Jagaddhatri Puja is a peak event: last year's 446 pujas were split into five zon
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the French quarter and one sweet stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
+## Rule (guidance, not machine-evaluated)
 IF duration = TWO_DAYS
 
 THEN Day 1 the French quarter; Day 2 Bandel, Chinsurah and Serampore.
 
 Reason: This is the supplied regular-season trail.
 
-## Rule 3
-
+## Rule (guidance, not machine-evaluated)
 IF duration = THREE_DAYS_FESTIVAL
 
 THEN Use the Jagaddhatri module and book far ahead.
 
 Reason: Peak event; closures and crowds.
 
-## Rule 4
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Chandannagar 4 + Kolkata 1 = 5 nights. Luxury: Chandannagar 3 + Kolkata 2 = 5 nights (best verified hotels).
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 5
-
+## Rule (guidance, not machine-evaluated)
 IF month = NOVEMBER_JAGADDHATRI
 
 THEN Confirm the exact puja dates, route and vehicle bans.
 
 Reason: The festival moves with the lunar calendar.
 
-## Rule 6
-
-IF weather = CYCLONE_OR_HEAVY_RAIN_IN_PUJA_WEEK
-
-THEN Expect postponements and plan a buffer day.
-
-Reason: The 2026 procession was postponed three days.
-
-## Rule 7
-
-IF month = APRIL_TO_JUNE
-
-THEN Plan outdoor visits early or late.
-
-Reason: Summer is hot and humid.
-
-## Rule 8
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 9
-
-IF traveller = FAMILY
-
-THEN Use section 10 and avoid festival nights with young children.
-
-Reason: Crowds are very large.
-
-## Rule 10
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Chandannagar has few premium hotels.
-
-## Rule 11
-
-IF traveller = BUDGET
-
-THEN Use the Howrah local train and Kolkata stays.
-
-Reason: Trains run about every 20 minutes.
-
-## Rule 12
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Avoid festival nights and verify steps at each site.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the French quarter and one sweet stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Chandannagar 4 + Kolkata 1 = 5 nights. Luxury: Chandannagar 3 + Kolkata 2 = 5 nights (best verified hotels).
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`weather == CYCLONE_OR_HEAVY_RAIN_IN_PUJA_WEEK`
+
+THEN:
+Expect postponements and plan a buffer day.
+
+Reason:
+The 2026 procession was postponed three days.
+
+---
+
+IF:
+`travel_month >= 4`
+
+AND:
+`travel_month <= 6`
+
+THEN:
+Plan outdoor visits early or late.
+
+Reason:
+Summer is hot and humid.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 and avoid festival nights with young children.
+
+Reason:
+Crowds are very large.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Chandannagar has few premium hotels.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Use the Howrah local train and Kolkata stays.
+
+Reason:
+Trains run about every 20 minutes.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Avoid festival nights and verify steps at each site.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

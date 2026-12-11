@@ -868,117 +868,144 @@ Do not promise swimming at Krang Suri, a smooth airport transfer (it is 4–4.5 
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Thadlaskein Lake on the way, then the Nartiang monoliths and Durga temple, with an early return to Jowai.
-
-Reason: A focused plan is more reliable than a regional checklist.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Day 1: Thadlaskein and Nartiang. Day 2: Krang Suri. Day 3: Jowai town and rest.
-
-Reason: Three days protects the main experience and rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Jowai 3 + Shillong 1 + Guwahati 1 = 5 nights. Luxury: Shillong 1 + Jowai 2 (best verified stay) + Shillong 1 + Guwahati 1 = 5 nights.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = JUNE_TO_SEPTEMBER
-
-THEN Plan for heavy rain, landslide delays and a buffer night.
-
-Reason: Monsoon rain disrupts the hill roads.
-
-## Rule 5
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 6
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking road tolerance and steps.
-
-Reason: Suitability varies by traveller.
-
-## Rule 7
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel and vehicle verification.
-
-Reason: Premium lodging is limited outside Shillong and Guwahati.
-
-## Rule 8
-
-IF traveller = BUDGET
-
-THEN Compare shared sumos, taxis and homestays with total costs.
-
-Reason: The cheapest option may not suit remote villages.
-
-## Rule 9
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps, slopes and rest facilities for each site.
-
-Reason: Vehicle access does not guarantee trail access.
-
-## Rule 10
-
-IF weather = HEAVY_RAIN
-
-THEN Cancel exposed excursions and use a Shillong fallback.
-
-Reason: Roads, trails and boats can close quickly.
-
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF flight = TIGHT_DEPARTURE
 
 THEN Keep a Guwahati night before departure.
 
 Reason: Hill roads are slow and unpredictable.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF request = SWIM_AT_KRANG_SURI_AFTER_HEAVY_RAIN
 
 THEN Skip swimming and use the viewpoint only.
 
 Reason: Swimming depends on conditions.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF request = KRANG_SURI_PLUS_DAWKI_SAME_DAY
 
 THEN Decline.
 
 Reason: They are far apart (28–30 km and 65 km from Jowai).
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Thadlaskein Lake on the way, then the Nartiang monoliths and Durga temple, with an early return to Jowai.
+
+Reason:
+A focused plan is more reliable than a regional checklist.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1: Thadlaskein and Nartiang. Day 2: Krang Suri. Day 3: Jowai town and rest.
+
+Reason:
+Three days protects the main experience and rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Jowai 3 + Shillong 1 + Guwahati 1 = 5 nights. Luxury: Shillong 1 + Jowai 2 (best verified stay) + Shillong 1 + Guwahati 1 = 5 nights.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 6`
+
+AND:
+`travel_month <= 9`
+
+THEN:
+Plan for heavy rain, landslide delays and a buffer night.
+
+Reason:
+Monsoon rain disrupts the hill roads.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking road tolerance and steps.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel and vehicle verification.
+
+Reason:
+Premium lodging is limited outside Shillong and Guwahati.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare shared sumos, taxis and homestays with total costs.
+
+Reason:
+The cheapest option may not suit remote villages.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps, slopes and rest facilities for each site.
+
+Reason:
+Vehicle access does not guarantee trail access.
+
+---
+
+IF:
+`weather == HEAVY_RAIN`
+
+THEN:
+Cancel exposed excursions and use a Shillong fallback.
+
+Reason:
+Roads, trails and boats can close quickly.
 
 ---
 

@@ -875,160 +875,140 @@ These are planning files, not official access notices or supplier confirmations.
 
 These are proposed operational recommendations, not official regulations, current convoy orders or individual medical advice.
 
-## Rule 1
-
+## Rule (guidance, not machine-evaluated)
 IF duration \= ONE\_LOCAL\_DAY
 
 THEN From an existing capital hotel, take a pre-arranged early road/convoy transfer, authorized crossing, mangrove boat and cave walk. Add the mud-volcano site only if queues, mobility and the current return convoy allow it. Return to the same city hotel with no fixed afternoon appointment.
 
 Reason: Local attraction time is not the same as airport-to-destination access.
 
-## Rule 2
-
+## Rule (guidance, not machine-evaluated)
 IF duration \= THREE\_CALENDAR\_DAYS
 
 THEN Day 1: transfer from the capital, caves if operating and Baratang overnight. Day 2: mud-volcano visit and relaxed local time, with optional authorized Parrot Island viewing if a second local night is booked. Day 3: return under the current crossing/convoy arrangements. This is deliberately slower than a day trip.
 
 Reason: Both road travel and meaningful local time must fit the calendar.
 
-## Rule 3
-
+## Rule (guidance, not machine-evaluated)
 IF duration \= SIX\_DAYS\_FIVE\_NIGHTS
 
 THEN Sri Vijaya Puram 1 night → Baratang 2 nights → Sri Vijaya Puram 2 nights \= 5 nights. This is a Baratang-led nature-and-capital holiday, not a claim that Baratang alone needs five hotel nights.
 
 Reason: Hotel nights and staging days must be counted openly.
 
-## Rule 4
-
+## Rule (guidance, not machine-evaluated)
 IF traveller \= FIRST\_TIME\_VISITOR
 
 THEN Prioritize the defining nature experience and current route arrangements before extras.
 
 Reason: A reliable focused holiday is better than an overloaded list.
 
-## Rule 5
-
+## Rule (guidance, not machine-evaluated)
 IF traveller \= HONEYMOON
 
 THEN Use section 9 with protected rest, privacy and optional active elements.
 
 Reason: A pre-dawn road journey is not equivalent to resort leisure.
 
-## Rule 6
-
+## Rule (guidance, not machine-evaluated)
 IF traveller \= FAMILY
 
 THEN Use section 10 after an individual review of early starts, boat access, heat, mobility and health.
 
 Reason: Vehicle privacy does not establish universal family suitability.
 
-## Rule 7
-
+## Rule (guidance, not machine-evaluated)
 IF traveller \= LUXURY
 
 THEN Use section 11 with verified rooms, service and specialist support; disclose remote limits.
 
 Reason: Premium words cannot create non-existent facilities or convoy exemptions.
 
-## Rule 8
-
+## Rule (guidance, not machine-evaluated)
 IF traveller \= BUDGET
 
 THEN Confirm whole-trip transport, rooms, meals, permits and last-mile costs before comparing offers.
 
 Reason: A cheap bus/room price can omit crucial remote services.
 
-## Rule 9
-
+## Rule (guidance, not machine-evaluated)
 IF traveller \= SENIOR\_OR\_MOBILITY\_LIMITED
 
 THEN Obtain actual step, walk, ramp, boat and toilet information; use a different product when access is unsuitable.
 
 Reason: A road-reachable town does not establish accessible natural attractions.
 
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF protected\_reserve \= ON\_ROUTE
 
 THEN Treat the segment solely as authorized transit with no photography, gifts, contact-seeking or sightseeing stops.
 
 Reason: Protected-community dignity and legal safeguards take priority.
 
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF route\_or\_sea \= CLOSED\_OR\_UNSAFE
 
 THEN Postpone or use a lawful safe alternative; do not create an unlicensed boat or unauthorized road bypass.
 
 Reason: A sold voucher cannot override a closure.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF activity \= SWIMMING\_OR\_SNORKELLING
 
 THEN Use only currently permitted safe zones and qualified authorized supervision where required, with individual eligibility checks.
 
 Reason: Clear water or scenic photographs do not establish safe bathing.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF flight \= NEXT\_DAY
 
 THEN Be in Sri Vijaya Puram overnight rather than at a remote road destination.
 
 Reason: Long return transport should not be coupled to a fixed flight.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF request \= ALL\_REMOTE\_AND\_BEACH\_ISLANDS\_IN\_SIX\_DAYS
 
 THEN Extend the trip or choose a single regional focus with revised nights.
 
 Reason: Havelock/Neil and northern overland sectors have different transport chains.
 
-## Rule 15
-
+## Rule (guidance, not machine-evaluated)
 IF request \= RARE\_WILDLIFE\_OR\_BARE\_SANDBAR\_GUARANTEE
 
 THEN State that sightings, exposure and access depend on nature and current rules.
 
 Reason: An operator can arrange an opportunity, not guarantee an outcome.
 
-## Rule 16
-
+## Rule (guidance, not machine-evaluated)
 IF quote \= OLD\_BLOG\_OR\_PROVISIONAL\_PROPOSAL
 
 THEN Refresh route, permission, rates, room and schedule details before payment.
 
 Reason: A source page can retain outdated specifics even after an update date.
 
-## Rule 17
-
+## Rule (guidance, not machine-evaluated)
 IF request \= EARLY\_AFTERNOON\_RETURN
 
 THEN Do not guarantee it; quote a full-day excursion with no fixed onward connection.
 
 Reason: Checkposts, crossings, boats and road conditions can extend the day.
 
-## Rule 18
-
+## Rule (guidance, not machine-evaluated)
 IF request \= PARROT\_ISLAND\_ON\_DAY\_TRIP
 
 THEN Rebook as a confirmed local overnight or omit the evening outing.
 
 Reason: Dusk viewing does not normally fit the standard same-day convoy return.
 
-## Rule 19
-
+## Rule (guidance, not machine-evaluated)
 IF marketing \= ONLY\_ACTIVE\_MUD\_VOLCANO\_IN\_INDIA
 
 THEN Remove the unsupported exclusivity claim and explain the local gas-driven mud feature accurately.
 
 Reason: Other Andaman mud-volcano sites are also described in the supplied Diglipur sources.
 
-## Rule 20
-
+## Rule (guidance, not machine-evaluated)
 IF guest \= UNABLE\_TO\_BOARD\_SMALL\_BOAT\_OR\_WALK\_CAVE\_PATH
 
 THEN Offer a genuinely different suitable programme, not a promise of step-free cave access.

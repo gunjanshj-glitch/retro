@@ -929,117 +929,144 @@ Do not promise Wi-Fi, luxury or heated rooms in Mawlynnong homestays, a quick re
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Mawlynnong lanes and Sky View in the morning, Riwai root bridge and a Dawki boat ride after lunch, then back to Shillong.
-
-Reason: A focused plan is more reliable than a regional checklist.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Day 1: Shillong. Day 2: Mawlynnong, Riwai and Dawki. Day 3: Shillong sights.
-
-Reason: Three days protects the main experience and rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Shillong 1 + Mawlynnong homestay 2 + Shillong 1 + Guwahati 1 = 5 nights. Luxury: Shillong 4 (best verified hotel, with day trips) + Guwahati 1 = 5 nights, because Mawlynnong homestays are basic.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = JUNE_TO_SEPTEMBER
-
-THEN Plan for heavy rain, landslide delays and a buffer night.
-
-Reason: Monsoon rain disrupts the hill roads.
-
-## Rule 5
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 6
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking road tolerance and steps.
-
-Reason: Suitability varies by traveller.
-
-## Rule 7
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel and vehicle verification.
-
-Reason: Premium lodging is limited outside Shillong and Guwahati.
-
-## Rule 8
-
-IF traveller = BUDGET
-
-THEN Compare shared sumos, taxis and homestays with total costs.
-
-Reason: The cheapest option may not suit remote villages.
-
-## Rule 9
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps, slopes and rest facilities for each site.
-
-Reason: Vehicle access does not guarantee trail access.
-
-## Rule 10
-
-IF weather = HEAVY_RAIN
-
-THEN Cancel exposed excursions and use a Shillong fallback.
-
-Reason: Roads, trails and boats can close quickly.
-
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF flight = TIGHT_DEPARTURE
 
 THEN Keep a Guwahati night before departure.
 
 Reason: Hill roads are slow and unpredictable.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF request = DAWKI_BOAT_RIDE_IN_HEAVY_RAIN
 
 THEN Skip or postpone it.
 
 Reason: Boat rides depend on river level and weather.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF request = SAME_DAY_MAWLYNNONG_AND_CHERRAPUNJI
 
 THEN Decline; make them separate days.
 
 Reason: Both are long drives from Shillong.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Mawlynnong lanes and Sky View in the morning, Riwai root bridge and a Dawki boat ride after lunch, then back to Shillong.
+
+Reason:
+A focused plan is more reliable than a regional checklist.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1: Shillong. Day 2: Mawlynnong, Riwai and Dawki. Day 3: Shillong sights.
+
+Reason:
+Three days protects the main experience and rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Shillong 1 + Mawlynnong homestay 2 + Shillong 1 + Guwahati 1 = 5 nights. Luxury: Shillong 4 (best verified hotel, with day trips) + Guwahati 1 = 5 nights, because Mawlynnong homestays are basic.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 6`
+
+AND:
+`travel_month <= 9`
+
+THEN:
+Plan for heavy rain, landslide delays and a buffer night.
+
+Reason:
+Monsoon rain disrupts the hill roads.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking road tolerance and steps.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel and vehicle verification.
+
+Reason:
+Premium lodging is limited outside Shillong and Guwahati.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare shared sumos, taxis and homestays with total costs.
+
+Reason:
+The cheapest option may not suit remote villages.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps, slopes and rest facilities for each site.
+
+Reason:
+Vehicle access does not guarantee trail access.
+
+---
+
+IF:
+`weather == HEAVY_RAIN`
+
+THEN:
+Cancel exposed excursions and use a Shillong fallback.
+
+Reason:
+Roads, trails and boats can close quickly.
 
 ---
 

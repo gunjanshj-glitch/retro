@@ -921,125 +921,144 @@ Public context supports route identity and seasonal planning; it does not confir
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Kanaka Durga Temple at a quieter hour → lunch/rest → Prakasam Barrage sunset. Add Undavalli only when the day is not crowded by festival queues.
-
-Reason: A focused local plan is more reliable than a regional checklist.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Day 1: temple and barrage. Day 2: Undavalli and Amaravati. Day 3: Kondapalli craft visit and Bhavani Island if operating.
-
-Reason: Three days protects the main experience and rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Vijayawada 5 nights as a hub with three separate day corridors (Undavalli/Amaravati, Kondapalli, river/leisure). It is a relaxed city-and-river product, not five nights of compulsory monuments.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy, rest and low-effort scenery.
-
-Reason: Romance depends on pacing and verified comfort.
-
-## Rule 5
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking heat, spice, steps and long-road tolerance.
-
-Reason: Family suitability varies by traveller.
-
-## Rule 6
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel and service verification.
-
-Reason: Luxury cannot be assumed from the destination label.
-
-## Rule 7
-
-IF traveller = BUDGET
-
-THEN Compare complete transport, room, meal and ticket costs.
-
-Reason: The lowest room price may not be cheapest overall.
-
-## Rule 8
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps, parking, ramps and rest facilities for each site.
-
-Reason: Vehicle access does not guarantee monument access.
-
-## Rule 9
-
-IF weather = EXTREME_HEAT
-
-THEN Shift sightseeing to early morning and late afternoon.
-
-Reason: Heat affects walking, temples and long drives.
-
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF route_or_site = CLOSED_OR_UNCERTAIN
 
 THEN Replace it with a verified alternative rather than keeping the original slot.
 
 Reason: Opening and access vary by date.
 
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF flight = TIGHT_DEPARTURE
 
 THEN Add a gateway night or protect extra margin.
 
 Reason: Long road transfers are not interchangeable with airport shuttles.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF request = FIVE_CITY_SIX_DAY_ROUTE
 
 THEN Extend the trip or reduce the number of destinations.
 
 Reason: The attached route has several long road legs and heavy sightseeing days.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_BLOG
 
 THEN Confirm hours, fees and operations from the competent authority or operator before sale.
 
 Reason: Published values may be outdated or conflicting.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF date = DASARA_OR_MAJOR_FESTIVAL
 
 THEN Restructure darshan, parking and hotel logistics, and expect closures or crowd controls.
 
 Reason: The temple’s peak-period queues can dominate the day.
 
-## Rule 15
-
+## Rule (guidance, not machine-evaluated)
 IF interest = BUDDHIST_HERITAGE
 
 THEN Add Amaravati as a dedicated half-day and assign Guntur/Kondaveedu to a different product.
 
 Reason: Heritage depth requires separate pacing.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Kanaka Durga Temple at a quieter hour → lunch/rest → Prakasam Barrage sunset. Add Undavalli only when the day is not crowded by festival queues.
+
+Reason:
+A focused local plan is more reliable than a regional checklist.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1: temple and barrage. Day 2: Undavalli and Amaravati. Day 3: Kondapalli craft visit and Bhavani Island if operating.
+
+Reason:
+Three days protects the main experience and rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Vijayawada 5 nights as a hub with three separate day corridors (Undavalli/Amaravati, Kondapalli, river/leisure). It is a relaxed city-and-river product, not five nights of compulsory monuments.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy, rest and low-effort scenery.
+
+Reason:
+Romance depends on pacing and verified comfort.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking heat, spice, steps and long-road tolerance.
+
+Reason:
+Family suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel and service verification.
+
+Reason:
+Luxury cannot be assumed from the destination label.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare complete transport, room, meal and ticket costs.
+
+Reason:
+The lowest room price may not be cheapest overall.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps, parking, ramps and rest facilities for each site.
+
+Reason:
+Vehicle access does not guarantee monument access.
+
+---
+
+IF:
+`weather == EXTREME_HEAT`
+
+THEN:
+Shift sightseeing to early morning and late afternoon.
+
+Reason:
+Heat affects walking, temples and long drives.
 
 ---
 

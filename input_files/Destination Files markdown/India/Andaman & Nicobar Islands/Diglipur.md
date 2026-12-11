@@ -1050,173 +1050,178 @@ These are planning files, not official access notices or supplier confirmations.
 
 These are proposed operational recommendations, not official regulations, current convoy orders or individual medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN From an existing Diglipur/Kalipur stay, prioritize a permitted Ross–Smith outing if safely operating, followed by lunch/rest. Capital travel is additional. A one-day capital return excursion is not offered.
-
-Reason: Local attraction time is not the same as airport-to-destination access.
-
-## Rule 2
-
+## Rule (guidance, not machine-evaluated)
 IF duration = THREE_CALENDAR_DAYS
 
 THEN Minimal capital-to-capital road module: Day 1 drive north, Day 2 Ross–Smith if operating, Day 3 drive south. It has no dedicated Saddle Peak day and little recovery from weather cancellation; at least another local day is preferable.
 
 Reason: Both road travel and meaningful local time must fit the calendar.
 
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Sri Vijaya Puram 1 night → Diglipur/Kalipur 3 nights → Sri Vijaya Puram 1 night = 5 nights. Two full road-transfer days are protected; no Baratang cave detour is compulsory.
-
-Reason: Hotel nights and staging days must be counted openly.
-
-## Rule 4
-
-IF traveller = FIRST_TIME_VISITOR
-
-THEN Prioritize the defining nature experience and current route arrangements before extras.
-
-Reason: A reliable focused holiday is better than an overloaded list.
-
-## Rule 5
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 with protected rest, privacy and optional active elements.
-
-Reason: A pre-dawn road journey is not equivalent to resort leisure.
-
-## Rule 6
-
-IF traveller = FAMILY
-
-THEN Use section 10 after an individual review of early starts, boat access, heat, mobility and health.
-
-Reason: Vehicle privacy does not establish universal family suitability.
-
-## Rule 7
-
-IF traveller = LUXURY
-
-THEN Use section 11 with verified rooms, service and specialist support; disclose remote limits.
-
-Reason: Premium words cannot create non-existent facilities or convoy exemptions.
-
-## Rule 8
-
-IF traveller = BUDGET
-
-THEN Confirm whole-trip transport, rooms, meals, permits and last-mile costs before comparing offers.
-
-Reason: A cheap bus/room price can omit crucial remote services.
-
-## Rule 9
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = SENIOR_OR_MOBILITY_LIMITED
 
 THEN Obtain actual step, walk, ramp, boat and toilet information; use a different product when access is unsuitable.
 
 Reason: A road-reachable town does not establish accessible natural attractions.
 
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF protected_reserve = ON_ROUTE
 
 THEN Treat the segment solely as authorized transit with no photography, gifts, contact-seeking or sightseeing stops.
 
 Reason: Protected-community dignity and legal safeguards take priority.
 
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF route_or_sea = CLOSED_OR_UNSAFE
 
 THEN Postpone or use a lawful safe alternative; do not create an unlicensed boat or unauthorized road bypass.
 
 Reason: A sold voucher cannot override a closure.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF activity = SWIMMING_OR_SNORKELLING
 
 THEN Use only currently permitted safe zones and qualified authorized supervision where required, with individual eligibility checks.
 
 Reason: Clear water or scenic photographs do not establish safe bathing.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF flight = NEXT_DAY
 
 THEN Be in Sri Vijaya Puram overnight rather than at a remote road destination.
 
 Reason: Long return transport should not be coupled to a fixed flight.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF request = ALL_REMOTE_AND_BEACH_ISLANDS_IN_SIX_DAYS
 
 THEN Extend the trip or choose a single regional focus with revised nights.
 
 Reason: Havelock/Neil and northern overland sectors have different transport chains.
 
-## Rule 15
-
+## Rule (guidance, not machine-evaluated)
 IF request = RARE_WILDLIFE_OR_BARE_SANDBAR_GUARANTEE
 
 THEN State that sightings, exposure and access depend on nature and current rules.
 
 Reason: An operator can arrange an opportunity, not guarantee an outcome.
 
-## Rule 16
-
+## Rule (guidance, not machine-evaluated)
 IF quote = OLD_BLOG_OR_PROVISIONAL_PROPOSAL
 
 THEN Refresh route, permission, rates, room and schedule details before payment.
 
 Reason: A source page can retain outdated specifics even after an update date.
 
-## Rule 17
-
+## Rule (guidance, not machine-evaluated)
 IF request = SADDLE_PEAK_PLUS_LATE_MORNING_RETURN_DRIVE
 
 THEN Decline the combination and reserve a separate trekking day before the full road-return day.
 
 Reason: A demanding humid forest ascent is not a short pre-checkout attraction.
 
-## Rule 18
-
+## Rule (guidance, not machine-evaluated)
 IF sandbar = COVERED_OR_UNSAFE
 
 THEN Stay within open permitted areas and do not attempt the crossing.
 
 Reason: A tide forecast alone does not override swell or local closure instructions.
 
-## Rule 19
-
+## Rule (guidance, not machine-evaluated)
 IF request = TURTLES_ON_A_FIXED_NIGHT
 
 THEN Explain seasonal uncertainty and seek a lawful forest-guided opportunity without guarantees.
 
 Reason: Wild nesting/hatching and authority access do not follow a tour timetable.
 
-## Rule 20
-
+## Rule (guidance, not machine-evaluated)
 IF request = GOVERNMENT_OVERNIGHT_SHIP
 
 THEN Rebuild the itinerary only after an official dated sailing, berth, terminal and ticket are confirmed.
 
 Reason: A blog’s weekly frequency and duration are not a live transport contract.
 
-## Rule 21
-
+## Rule (guidance, not machine-evaluated)
 IF request = BARATANG_CAVES_AND_MUD_VOLCANO_EN_ROUTE
 
 THEN Add a staging night or a larger itinerary, or drop other commitments explicitly.
 
 Reason: The capital–Diglipur through-drive is already a full travel day.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+From an existing Diglipur/Kalipur stay, prioritize a permitted Ross–Smith outing if safely operating, followed by lunch/rest. Capital travel is additional. A one-day capital return excursion is not offered.
+
+Reason:
+Local attraction time is not the same as airport-to-destination access.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Sri Vijaya Puram 1 night → Diglipur/Kalipur 3 nights → Sri Vijaya Puram 1 night = 5 nights. Two full road-transfer days are protected; no Baratang cave detour is compulsory.
+
+Reason:
+Hotel nights and staging days must be counted openly.
+
+---
+
+IF:
+`traveler_type == FIRST_TIME_VISITOR`
+
+THEN:
+Prioritize the defining nature experience and current route arrangements before extras.
+
+Reason:
+A reliable focused holiday is better than an overloaded list.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 with protected rest, privacy and optional active elements.
+
+Reason:
+A pre-dawn road journey is not equivalent to resort leisure.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after an individual review of early starts, boat access, heat, mobility and health.
+
+Reason:
+Vehicle privacy does not establish universal family suitability.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with verified rooms, service and specialist support; disclose remote limits.
+
+Reason:
+Premium words cannot create non-existent facilities or convoy exemptions.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Confirm whole-trip transport, rooms, meals, permits and last-mile costs before comparing offers.
+
+Reason:
+A cheap bus/room price can omit crucial remote services.
 
 ---
 

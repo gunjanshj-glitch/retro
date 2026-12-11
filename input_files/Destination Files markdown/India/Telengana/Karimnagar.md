@@ -870,109 +870,130 @@ Do not promise airport service, direct trains, or a seamless same-day circuit of
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Lower Manair Dam and Elgandal Fort, with Kondagattu kept for another day.
-
-Reason: A focused plan is more reliable than a regional checklist.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Day 1: Manair and city. Day 2: Elgandal. Day 3: Kondagattu and Vemulawada.
-
-Reason: Three days protects the main experience and rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Karimnagar 4 nights + Hyderabad 1 night = 5 nights. Luxury: Karimnagar 3 nights + Hyderabad 2 nights = 5 nights, using Hyderabad for premium hospitality and the airport.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than monument count.
-
-## Rule 5
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking heat, steps and road tolerance.
-
-Reason: Suitability varies by traveller.
-
-## Rule 6
-
-IF traveller = LUXURY
-
-THEN Use section 11 with Hyderabad for premium nights and written service verification.
-
-Reason: Premium hospitality in the towns can be limited.
-
-## Rule 7
-
-IF traveller = BUDGET
-
-THEN Compare complete transport, room, meal and ticket costs.
-
-Reason: The lowest room price may not be cheapest overall.
-
-## Rule 8
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps, ramps, parking and rest facilities for each site.
-
-Reason: Vehicle access does not guarantee monument access.
-
-## Rule 9
-
-IF weather = EXTREME_HEAT
-
-THEN Shift outdoor sightseeing to early morning and late afternoon.
-
-Reason: Heat affects temples, forts and long drives.
-
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF site = CLOSED_OR_UNCERTAIN
 
 THEN Replace it with a verified alternative.
 
 Reason: Opening and access vary by date.
 
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF flight = TIGHT_DEPARTURE
 
 THEN Keep the final night in Hyderabad.
 
 Reason: Long road transfers should not be coupled to fixed departures.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF train = NEEDED
 
 THEN Verify current rail services and the last-mile road transfer.
 
 Reason: The district page notes no direct Hyderabad train and may be dated.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Lower Manair Dam and Elgandal Fort, with Kondagattu kept for another day.
+
+Reason:
+A focused plan is more reliable than a regional checklist.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1: Manair and city. Day 2: Elgandal. Day 3: Kondagattu and Vemulawada.
+
+Reason:
+Three days protects the main experience and rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Karimnagar 4 nights + Hyderabad 1 night = 5 nights. Luxury: Karimnagar 3 nights + Hyderabad 2 nights = 5 nights, using Hyderabad for premium hospitality and the airport.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than monument count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking heat, steps and road tolerance.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with Hyderabad for premium nights and written service verification.
+
+Reason:
+Premium hospitality in the towns can be limited.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare complete transport, room, meal and ticket costs.
+
+Reason:
+The lowest room price may not be cheapest overall.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps, ramps, parking and rest facilities for each site.
+
+Reason:
+Vehicle access does not guarantee monument access.
+
+---
+
+IF:
+`weather == EXTREME_HEAT`
+
+THEN:
+Shift outdoor sightseeing to early morning and late afternoon.
+
+Reason:
+Heat affects temples, forts and long drives.
 
 ---
 

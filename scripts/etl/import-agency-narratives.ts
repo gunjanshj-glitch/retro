@@ -517,6 +517,84 @@ function section(n: number, title: string, body: string): string {
   return `# ${n}. ${title}\n\n${body.trim()}\n\n---\n\n`;
 }
 
+// ---------------------------------------------------------------------------
+// Decision rules
+// ---------------------------------------------------------------------------
+// The narrative writes rules as `IF DURATION = THREE_DAYS` / `THEN ...` / `Reason: ...`. The engine
+// (packages/core/atlas/engine/rules.ts) only evaluates the machine form: `IF:` + a backticked
+// `variable operator value` line, `THEN:`, `Reason:`. Rules whose condition maps cleanly onto something the
+// planner knows (stay length, traveller type, stated interest, travel month, weather) are rewritten; every
+// other rule (source, flight, permit, site closed, ...) stays as prose, ahead of the machine rules, because
+// the engine cannot answer it.
+
+const RULE_MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+const TRAVELLER_VALUES: Record<string, string> = {
+  HONEYMOON: "HONEYMOON",
+  FAMILY: "FAMILY",
+  LUXURY: "LUXURY",
+  BUDGET: "BUDGET",
+  FIRST_TIME_VISITOR: "FIRST_TIME_VISITOR",
+  FRIENDS: "FRIENDS",
+  SOLO: "SOLO",
+  SENIOR_OR_LIMITED_MOBILITY: "SENIOR OR LIMITED_MOBILITY",
+  SENIOR_OR_NONWALKER: "SENIOR OR NONWALKER",
+};
+
+/** Machine-form condition lines for one `IF KEY = VALUE`, or null when the engine cannot evaluate it. */
+export function machineConditions(key: string, rawValue: string): string[] | null {
+  const k = key.toUpperCase().replace(/[^A-Z_]/g, "");
+  const v = rawValue.trim().toUpperCase().replace(/[^A-Z_]/g, "");
+  if (k === "DURATION") {
+    if (v === "ONE_LOCAL_DAY") return ["trip_length <= 1 nights"];
+    if (v === "THREE_DAYS" || v === "THREE_DESTINATION_DAYS") return ["trip_length == 2 nights"];
+    if (v === "SIX_DAYS_FIVE_NIGHTS") return ["trip_length >= 5 nights"];
+    return null;
+  }
+  if (k === "TRAVELLER" || k === "TRAVELLER_TYPE" || k === "TRAVELLERTYPE" || k === "TRIPTYPE") {
+    const mapped = TRAVELLER_VALUES[v];
+    return mapped ? [`traveler_type == ${mapped}`] : null;
+  }
+  if (k === "INTEREST") {
+    if (v === "FOOD_OR_SHOPPING") return ["traveler_interest == FOOD OR SHOPPING"];
+    if (v === "NIGHTLIFE") return ["traveler_interest == NIGHTLIFE"];
+    return null;
+  }
+  if (k === "MONTH") {
+    const m = /^([A-Z]+)_TO_([A-Z]+)$/.exec(v);
+    const a = m ? RULE_MONTHS.indexOf(m[1]) + 1 : 0;
+    const b = m ? RULE_MONTHS.indexOf(m[2]) + 1 : 0;
+    if (!a || !b) return null;
+    // A range that wraps the year (NOVEMBER_TO_FEBRUARY) is an OR of two bounds, otherwise an AND.
+    return a <= b ? [`travel_month >= ${a}`, `AND:travel_month <= ${b}`] : [`travel_month >= ${a}`, `OR:travel_month <= ${b}`];
+  }
+  if (k === "WEATHER") {
+    return /RAIN|SNOW|HEAT|FOG|STORM|CYCLONE|COLD|WIND/.test(v) ? [`weather == ${v}`] : null;
+  }
+  return null;
+}
+
+/** Rewrites a narrative decision-rules section into the machine form the engine parses. */
+export function convertRules(body: string): string {
+  const text = body.replace(/\r/g, "");
+  const blocks = text.split(/^##\s+Rule\b[^\n]*\n/im);
+  const intro = blocks.shift()?.trim() ?? "";
+  const prose: string[] = [];
+  const machine: string[] = [];
+  for (const blk of blocks) {
+    const m = /^\s*IF\s+([A-Za-z_]+)\s*=\s*([^\n]+)\n+\s*THEN\s+([\s\S]*?)(?:\n\s*Reason:\s*([\s\S]*?))?\s*$/i.exec(blk);
+    const conds = m ? machineConditions(m[1], m[2]) : null;
+    if (!m || !conds) {
+      if (blk.trim()) prose.push(`## Rule (guidance, not machine-evaluated)\n${blk.trim()}`);
+      continue;
+    }
+    const lines = conds.map((c, i) => (i === 0 ? `\`${c}\`` : `\n${c.replace(/^(AND|OR):/, "$1:\n\`")}\``));
+    const action = m[3].replace(/\s*\n\s*/g, " ").trim();
+    const reason = (m[4] ?? "").replace(/\s*\n\s*/g, " ").trim();
+    machine.push(`IF:\n${lines.join("\n")}\n\nTHEN:\n${action}\n${reason ? `\nReason:\n${reason}\n` : ""}`);
+  }
+  return [intro, prose.join("\n\n"), machine.join("\n---\n\n")].filter(Boolean).join("\n\n").trim();
+}
+
 function subBlock(sec: Sec | null): string {
   if (!sec) return "";
   return clean(sec.body).replace(/^#{3,4}\s/gm, "## ").trim();
@@ -641,7 +719,7 @@ function newFile(d: Drive, name: string, state: string, stateLabel: string, dv: 
     itinerary(d.family, 30, "6 DAYS & 5 NIGHTS FAMILY ITINERARY") +
     itinerary(d.luxury, 31, "6 DAYS & 5 NIGHTS LUXURY ITINERARY") +
     (d.insights ? section(32, "TRAVEL AGENT INSIGHTS", subBlock(d.insights)) : "") +
-    (d.rules ? section(33, "DESTINATION DECISION RULES", subBlock(d.rules)) : "") +
+    (d.rules ? section(33, "DESTINATION DECISION RULES", convertRules(subBlock(d.rules))) : "") +
     section(36, "DATA QUALITY", dq) +
     (d.attractionsRaw ? section(37, "ATTRACTION NOTES (PLANNING INTERPRETATION)", attrs.map((a) => `* ${a.name}: ${a.note}`).join("\n")) : "") +
 
@@ -716,7 +794,7 @@ function mergeExisting(existing: string, d: Drive, verifyNote: string): string {
   // Section 17 (activities by purpose) is deliberately NOT back-filled for an existing file: it ranks the day-plan
   // clusters, so adding derived lines would shift plans the agency's rates were calibrated against.
   // Decision rules: keep the existing ones; if there are none, take the narrative's.
-  if (d.rules && !keep(33)) set(33, section(33, "DESTINATION DECISION RULES", subBlock(d.rules)));
+  if (d.rules && !keep(33)) set(33, section(33, "DESTINATION DECISION RULES", convertRules(subBlock(d.rules))));
   // Planning interpretation of each attraction, kept as guidance under a number no template section uses.
   if (d.attractionsRaw && d.attractions.length) {
     set(37, section(37, "ATTRACTION NOTES (PLANNING INTERPRETATION)", d.attractions.map((a) => `* ${a.name}: ${a.note}`).join("\n")));

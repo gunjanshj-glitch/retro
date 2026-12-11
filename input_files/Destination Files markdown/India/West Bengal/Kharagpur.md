@@ -857,109 +857,140 @@ IIT Kharagpur is a restricted campus, so Hijli Shaheed Bhawan visits need prior 
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the core cluster and one meal stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Campus and Hijli Bhawan, Station and market and Day trip.
-
-Reason: Three days covers the main sights with rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Kharagpur 4 + Howrah 1 = 5 nights. Luxury: Kharagpur 4 + Howrah 1 in the best verified hotels.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
+## Rule (guidance, not machine-evaluated)
 IF day = FRIDAY
 
 THEN Do not schedule Cooch Behar Palace.
 
 Reason: It is closed on Fridays.
 
-## Rule 5
-
-IF month = MAY_TO_JULY
-
-THEN Plan mango-season stops in Malda; expect monsoon road delays.
-
-Reason: Mango season and monsoon rain.
-
-## Rule 6
-
-IF month = DECEMBER_TO_JANUARY
-
-THEN Plan for cold, foggy mornings in the north and book rail early.
-
-Reason: Winter fog slows roads and trains.
-
-## Rule 7
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 8
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking road tolerance and walking.
-
-Reason: Road legs are long.
-
-## Rule 9
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Premium lodging is limited outside Kolkata.
-
-## Rule 10
-
-IF traveller = BUDGET
-
-THEN Compare trains, buses and shared taxis.
-
-Reason: Rail links are frequent on the main lines.
-
-## Rule 11
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps and walking at each site.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF request = BORDER_CEREMONY
 
 THEN Verify access with the authorities before promising it.
 
 Reason: Access rules are not documented in the sources reviewed.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the core cluster and one meal stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Campus and Hijli Bhawan, Station and market and Day trip.
+
+Reason:
+Three days covers the main sights with rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Kharagpur 4 + Howrah 1 = 5 nights. Luxury: Kharagpur 4 + Howrah 1 in the best verified hotels.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 5`
+
+AND:
+`travel_month <= 7`
+
+THEN:
+Plan mango-season stops in Malda; expect monsoon road delays.
+
+Reason:
+Mango season and monsoon rain.
+
+---
+
+IF:
+`travel_month >= 12`
+
+OR:
+`travel_month <= 1`
+
+THEN:
+Plan for cold, foggy mornings in the north and book rail early.
+
+Reason:
+Winter fog slows roads and trains.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking road tolerance and walking.
+
+Reason:
+Road legs are long.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Premium lodging is limited outside Kolkata.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare trains, buses and shared taxis.
+
+Reason:
+Rail links are frequent on the main lines.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps and walking at each site.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

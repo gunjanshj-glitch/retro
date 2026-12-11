@@ -921,117 +921,140 @@ Do not guarantee that the pass is open, promise a quick crossing, or schedule th
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Leave Leh early for South Pullu and the summit, then return; do not add Nubra.
-
-Reason: A pass-only day tests altitude and closure risk.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Day 1 Leh acclimatization, Day 2 Leh rest and heritage, Day 3 Nubra via Khardung La.
-
-Reason: Two Leh days precede the crossing.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Leh 2 nights + Hunder/Diskit 2 nights + Leh 1 night = 5 nights. Luxury: Leh 2 nights (best verified hotel) + Hunder/Diskit 2 nights (best verified fixed camp or lodge) + Leh 1 night = 5 nights.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = NOVEMBER_TO_APRIL
-
-THEN Treat the pass as uncertain, use chains and a Leh operator, and keep a Leh buffer.
-
-Reason: Closures after snow last about 12–36 hours up to several days.
-
-## Rule 5
-
+## Rule (guidance, not machine-evaluated)
 IF arrival = LESS_THAN_48_HOURS_IN_LEH
 
 THEN Postpone the crossing.
 
 Reason: Altitude sickness risk.
 
-## Rule 6
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 7
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking altitude and medical needs.
-
-Reason: The pass is about 5,359 m.
-
-## Rule 8
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel, camp and vehicle verification.
-
-Reason: Premium service does not remove closures.
-
-## Rule 9
-
-IF traveller = BUDGET
-
-THEN Compare shared taxi, bus and private car with total costs.
-
-Reason: Winter services are limited.
-
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = SENIOR_OR_HEART_OR_LUNG_CONDITION
 
 THEN Skip the pass and keep to Leh at lower altitude.
 
 Reason: Oxygen at the summit is about 65–72% saturation on one tracker.
 
-## Rule 11
-
-IF weather = FRESH_SNOW_OR_ICE
-
-THEN Delay or cancel and wait in Leh.
-
-Reason: Snow and ice can close the climb for hours.
-
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF day = MONDAY
 
 THEN Verify that the pass is open to tourists.
 
 Reason: One report says Mondays are for BRO maintenance.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = FOREIGN_NATIONAL
 
 THEN Arrange a Protected Area Permit through a registered Leh agent.
 
 Reason: Most sources require a PAP.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Leave Leh early for South Pullu and the summit, then return; do not add Nubra.
+
+Reason:
+A pass-only day tests altitude and closure risk.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1 Leh acclimatization, Day 2 Leh rest and heritage, Day 3 Nubra via Khardung La.
+
+Reason:
+Two Leh days precede the crossing.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Leh 2 nights + Hunder/Diskit 2 nights + Leh 1 night = 5 nights. Luxury: Leh 2 nights (best verified hotel) + Hunder/Diskit 2 nights (best verified fixed camp or lodge) + Leh 1 night = 5 nights.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 11`
+
+OR:
+`travel_month <= 4`
+
+THEN:
+Treat the pass as uncertain, use chains and a Leh operator, and keep a Leh buffer.
+
+Reason:
+Closures after snow last about 12–36 hours up to several days.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking altitude and medical needs.
+
+Reason:
+The pass is about 5,359 m.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel, camp and vehicle verification.
+
+Reason:
+Premium service does not remove closures.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare shared taxi, bus and private car with total costs.
+
+Reason:
+Winter services are limited.
+
+---
+
+IF:
+`weather == FRESH_SNOW_OR_ICE`
+
+THEN:
+Delay or cancel and wait in Leh.
+
+Reason:
+Snow and ice can close the climb for hours.
 
 ---
 

@@ -617,65 +617,126 @@ Homestay capacity is small; book early.
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-IF DURATION = ONE_LOCAL_DAY
-THEN use only the first two core attractions near Shergaon and do not add an extension site.
-Reason: A single day cannot absorb transfers, permits and a meal break safely.
-
-## Rule 2
-IF DURATION = THREE_DAYS
-THEN use the three-day module in section 8 and keep Shergaon village and Sherdukpen culture as the anchor.
-Reason: Three days allow one transfer day and two local days only.
-
-## Rule 3
-IF DURATION = SIX_DAYS_FIVE_NIGHTS
-THEN use the allocation Tezpur 2 + Shergaon 2 + Bomdila 1 = 5 nights and the product in section 9, 10 or 11 by traveller type.
-Reason: The six-day product is built around the stated base logic and departure buffer.
-
-## Rule 4
-IF MONTH = DECEMBER_TO_FEBRUARY
-THEN treat as snow-season travel: confirm Sela status daily, carry warm gear and keep spare days.
-Reason: Snow and ice delay vehicles even with the Sela Tunnel.
-
-## Rule 5
-IF TRAVELLER_TYPE = HONEYMOON
-THEN use section 9 and keep the evening and transfer rules for couples.
-Reason: Honeymoon pacing differs from a general sightseeing pace.
-
-## Rule 6
-IF TRAVELLER_TYPE = FAMILY
-THEN use section 10 and add buffer for children and seniors.
-Reason: Family days fail when a day is overloaded or a meal is missed.
-
-## Rule 7
-IF TRAVELLER_TYPE = LUXURY
-THEN use section 11 and pre-confirm vehicle, driver and hotel contacts.
-Reason: Luxury improves comfort and reliability but does not override closures, permits or weather.
-
-## Rule 8
-IF TRAVELLER_TYPE = BUDGET
-THEN use shared Sumo taxis on main roads, homestays and local eateries; keep a private-vehicle fallback.
-Reason: Shared services are thin on remote sectors.
-
-## Rule 9
-IF TRAVELLER_TYPE = SENIOR_OR_LIMITED_MOBILITY
-THEN avoid high passes and long sectors; choose lower bases such as Dirang and add rest stops.
-Reason: Sela is above 4,000 m and altitude and cold add real risk.
-
-## Rule 10
-IF WEATHER = HEAVY_RAIN_OR_FOG_OR_SNOW_OR_LANDSLIDE
-THEN hold in the current base or swap to a lower-altitude option; do not cross Sela in poor visibility.
-Reason: Snow, ice and landslides can close the Sela-Tawang road at short notice.
-
-## Rule 11
+## Rule (guidance, not machine-evaluated)
 IF SITE_OR_ROAD = CLOSED_OR_UNCERTAIN
 THEN confirm locally, swap in the nearest open core attraction and do not promise the closed site.
 Reason: Closures, permits, security holds and festival crowds can change at short notice.
 
-## Rule 12
+## Rule (guidance, not machine-evaluated)
 IF SOURCE = AGGREGATOR_OR_OLD_PROPOSAL
 THEN treat distances, fees, opening hours and festival dates as unverified until confirmed with the supplier or official source.
 Reason: Blogs and operator pages disagree and age quickly.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+use only the first two core attractions near Shergaon and do not add an extension site.
+
+Reason:
+A single day cannot absorb transfers, permits and a meal break safely.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+use the three-day module in section 8 and keep Shergaon village and Sherdukpen culture as the anchor.
+
+Reason:
+Three days allow one transfer day and two local days only.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+use the allocation Tezpur 2 + Shergaon 2 + Bomdila 1 = 5 nights and the product in section 9, 10 or 11 by traveller type.
+
+Reason:
+The six-day product is built around the stated base logic and departure buffer.
+
+---
+
+IF:
+`travel_month >= 12`
+
+OR:
+`travel_month <= 2`
+
+THEN:
+treat as snow-season travel: confirm Sela status daily, carry warm gear and keep spare days.
+
+Reason:
+Snow and ice delay vehicles even with the Sela Tunnel.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+use section 9 and keep the evening and transfer rules for couples.
+
+Reason:
+Honeymoon pacing differs from a general sightseeing pace.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+use section 10 and add buffer for children and seniors.
+
+Reason:
+Family days fail when a day is overloaded or a meal is missed.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+use section 11 and pre-confirm vehicle, driver and hotel contacts.
+
+Reason:
+Luxury improves comfort and reliability but does not override closures, permits or weather.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+use shared Sumo taxis on main roads, homestays and local eateries; keep a private-vehicle fallback.
+
+Reason:
+Shared services are thin on remote sectors.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+avoid high passes and long sectors; choose lower bases such as Dirang and add rest stops.
+
+Reason:
+Sela is above 4,000 m and altitude and cold add real risk.
+
+---
+
+IF:
+`weather == HEAVY_RAIN_OR_FOG_OR_SNOW_OR_LANDSLIDE`
+
+THEN:
+hold in the current base or swap to a lower-altitude option; do not cross Sela in poor visibility.
+
+Reason:
+Snow, ice and landslides can close the Sela-Tawang road at short notice.
 
 ---
 

@@ -974,149 +974,161 @@ Current verification boundary: public destination and gateway context was checke
 
 The following IF–THEN rules are proposed travel-agent guidance, not official regulations. Apply current supplier, site and transport conditions before confirmation.
 
-## Rule 1
-
+## Rule (guidance, not machine-evaluated)
 IF triplength = ONE_FULL_LOCAL_DAY
 
 THEN Dilwara temples at their permitted visitor time → lunch → Nakki Lake → a designated sunset viewpoint only if daylight, weather and mobility allow.
 
 Reason: A focused core route is more useful than a rushed collection of distant stops.
 
-## Rule 2
-
+## Rule (guidance, not machine-evaluated)
 IF triplength = THREE_DAYS
 
 THEN Day 1: Nakki Lake and town. Day 2: Dilwara and one nature/garden stop. Day 3: Guru Shikhar with limited walking or an Achalgarh outing, followed by departure or a final hill night.
 
 Reason: A balanced visit combines the defining experience with lighter culture, food and leisure.
 
-## Rule 3
-
+## Rule (guidance, not machine-evaluated)
 IF tripduration = SIX_DAYS_FIVE_NIGHTS
 
 THEN Five nights is a deliberately relaxed hill retreat, not the minimum needed for the main sights. Use it for hotel leisure and optional permitted guided walks; an Udaipur–Mount Abu split is a different routing that must specify hotel changes and transfer days.
 
 Reason: The night allocation and transfer logic should explain the package’s length honestly.
 
-## Rule 4
-
-IF triptype = FIRST_TIME_VISITOR
-
-THEN Start with the core clusters in section 27 and add an outer excursion only after the principal local experience is protected.
-
-Reason: First-time orientation should not be diluted by constant intercity movement.
-
-## Rule 5
-
-IF triptype = HONEYMOON
-
-THEN Use section 29: choose a quiet room, private transport, one special meal and genuine leisure time.
-
-Reason: Privacy and pacing are more dependable than an elaborate checklist.
-
-## Rule 6
-
-IF travellertype = FAMILY
-
-THEN Use section 30 and check each attraction’s actual walking, steps, crowding and toilet access.
-
-Reason: A family label does not establish universal suitability for babies, children or older relatives.
-
-## Rule 7
-
-IF travellertype = LUXURY
-
-THEN Use section 31 with verified room and service specifications, private guiding and reliable logistics.
-
-Reason: Premium wording should describe deliverable service, not assumed facilities or rule exemptions.
-
-## Rule 8
-
-IF travellertype = BUDGET
-
-THEN Choose a practical base, group nearby visits and compare total transport and meal costs.
-
-Reason: A lower room rate can be offset by expensive daily transfers.
-
-## Rule 9
-
+## Rule (guidance, not machine-evaluated)
 IF travellertype = SENIOR_OR_MOBILITY_LIMITED
 
 THEN Verify hotel and site access individually; use shorter blocks and omit steep towers, rocky climbs or long ghat steps when unsuitable.
 
 Reason: Vehicle access does not guarantee accessible interiors or safe independent walking.
 
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF interest = FOOD
 
 THEN Use the regional suggestions in section 24 but confirm the exact restaurant menu, dietary rules and hygiene.
 
 Reason: Regional dishes and religious-town restrictions are not interchangeable.
 
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF interest = SHOPPING
 
 THEN Allocate a voluntary short market session and request receipts and provenance for valuable items.
 
 Reason: A guide referral or an antique label is not proof of authenticity.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF interest = HISTORY
 
 THEN Book a knowledgeable guide and distinguish architectural evidence, established events, later literature and legend.
 
 Reason: Good interpretation is more useful than an unsupported dramatic story.
 
-## Rule 13
-
-IF weather = EXTREME_HEAT
-
-THEN Shorten outdoor visits, use shade and water breaks, and retain a midday hotel/rest block.
-
-Reason: The template must adapt to actual heat and individual tolerance.
-
-## Rule 14
-
-IF weather = RAIN_OR_HIGH_WIND
-
-THEN Reconfirm boat, ropeway, hill-road, viewpoint and nature-route operation where applicable, and use a safe indoor/property fallback.
-
-Reason: Outdoor activity cannot be guaranteed by a confirmed hotel booking.
-
-## Rule 15
-
+## Rule (guidance, not machine-evaluated)
 IF interest = CONVENTIONAL_NIGHTLIFE
 
 THEN Explain the actual evening setting in section 26 before booking.
 
 Reason: Cultural dinners and quiet resort evenings are not equivalent to a club district.
 
-## Rule 16
-
+## Rule (guidance, not machine-evaluated)
 IF transport = EARLY_FLIGHT_OR_DISTANT_GATEWAY
 
 THEN Allow the full surface journey plus reporting margin, or relocate the final night and revise the allocation.
 
 Reason: A regional road transfer should not be sold as a short airport shuttle.
 
-## Rule 17
-
+## Rule (guidance, not machine-evaluated)
 IF activity = OPTIONAL_OR_SUPPLIER_DEPENDENT
 
 THEN Confirm the operator, location, insurance/safety requirements, price and cancellation terms before adding it to inclusions.
 
 Reason: An attraction description does not establish live availability.
 
-## Rule 18
+IF:
+`traveler_type == FIRST_TIME_VISITOR`
 
-IF weather = FOG_HEAVY_RAIN_OR_POOR_VISIBILITY
+THEN:
+Start with the core clusters in section 27 and add an outer excursion only after the principal local experience is protected.
 
-THEN Drop rocky climbs and distant viewpoints; choose safe town, temple or property time after checking access.
+Reason:
+First-time orientation should not be diluted by constant intercity movement.
 
-Reason: Scenic driving and uneven trails become less rewarding and potentially unsafe in poor conditions.
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 29: choose a quiet room, private transport, one special meal and genuine leisure time.
+
+Reason:
+Privacy and pacing are more dependable than an elaborate checklist.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 30 and check each attraction’s actual walking, steps, crowding and toilet access.
+
+Reason:
+A family label does not establish universal suitability for babies, children or older relatives.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 31 with verified room and service specifications, private guiding and reliable logistics.
+
+Reason:
+Premium wording should describe deliverable service, not assumed facilities or rule exemptions.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Choose a practical base, group nearby visits and compare total transport and meal costs.
+
+Reason:
+A lower room rate can be offset by expensive daily transfers.
+
+---
+
+IF:
+`weather == EXTREME_HEAT`
+
+THEN:
+Shorten outdoor visits, use shade and water breaks, and retain a midday hotel/rest block.
+
+Reason:
+The template must adapt to actual heat and individual tolerance.
+
+---
+
+IF:
+`weather == RAIN_OR_HIGH_WIND`
+
+THEN:
+Reconfirm boat, ropeway, hill-road, viewpoint and nature-route operation where applicable, and use a safe indoor/property fallback.
+
+Reason:
+Outdoor activity cannot be guaranteed by a confirmed hotel booking.
+
+---
+
+IF:
+`weather == FOG_HEAVY_RAIN_OR_POOR_VISIBILITY`
+
+THEN:
+Drop rocky climbs and distant viewpoints; choose safe town, temple or property time after checking access.
+
+Reason:
+Scenic driving and uneven trails become less rewarding and potentially unsafe in poor conditions.
 
 ---
 

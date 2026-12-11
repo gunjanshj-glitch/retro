@@ -892,109 +892,140 @@ Rambha is about 45 km from Berhampur and about 41 km from Gopalpur, and Rambha t
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the core cluster and one meal stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Gopalpur and Berhampur, Gopalpur to Rambha and Chilika day.
-
-Reason: Three days covers the main sights with rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Gopalpur 3 + Rambha 1 + Bhubaneswar 1 = 5 nights. Luxury: Gopalpur 4 + Bhubaneswar 1 = 5 nights in the best verified hotels.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = JULY_TO_OCTOBER
-
-THEN Skip Similipal, Kuldiha and Satkosia day visits unless confirmed open.
-
-Reason: Monsoon closures apply.
-
-## Rule 5
-
-IF month = NOVEMBER_TO_FEBRUARY
-
-THEN Book parks, camps and safaris early.
-
-Reason: Peak season for the parks and camps.
-
-## Rule 6
-
+## Rule (guidance, not machine-evaluated)
 IF month = OCTOBER_TO_DECEMBER_COAST
 
 THEN Check cyclone and rain forecasts for the coast.
 
 Reason: The Bay of Bengal coast is storm-prone.
 
-## Rule 7
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 8
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking road tolerance and walking.
-
-Reason: Road legs are long.
-
-## Rule 9
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Premium lodging is limited outside Bhubaneswar.
-
-## Rule 10
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = NON_HINDU_AT_LINGARAJ
 
 THEN Use the viewing platform.
 
 Reason: Entry is Hindus only.
 
-## Rule 11
-
-IF traveller = BUDGET
-
-THEN Compare trains, buses and shared taxis.
-
-Reason: Rail links are frequent on the coast line.
-
-## Rule 12
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps and walking at each site.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the core cluster and one meal stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Gopalpur and Berhampur, Gopalpur to Rambha and Chilika day.
+
+Reason:
+Three days covers the main sights with rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Gopalpur 3 + Rambha 1 + Bhubaneswar 1 = 5 nights. Luxury: Gopalpur 4 + Bhubaneswar 1 = 5 nights in the best verified hotels.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 7`
+
+AND:
+`travel_month <= 10`
+
+THEN:
+Skip Similipal, Kuldiha and Satkosia day visits unless confirmed open.
+
+Reason:
+Monsoon closures apply.
+
+---
+
+IF:
+`travel_month >= 11`
+
+OR:
+`travel_month <= 2`
+
+THEN:
+Book parks, camps and safaris early.
+
+Reason:
+Peak season for the parks and camps.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking road tolerance and walking.
+
+Reason:
+Road legs are long.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Premium lodging is limited outside Bhubaneswar.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare trains, buses and shared taxis.
+
+Reason:
+Rail links are frequent on the coast line.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps and walking at each site.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

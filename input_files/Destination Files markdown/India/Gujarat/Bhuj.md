@@ -952,117 +952,140 @@ Aina Mahal is listed 9–12 and 3–6 (one source says 9–5), closed on Thursda
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the core cluster and one meal stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Aina Mahal, Prag Mahal and museum (not Thursday), Craft village loop and Bhuj to Dhordo.
-
-Reason: Three days covers the main sights with rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Bhuj 3 + Dhordo 1 + Bhuj 1 = 5 nights. Luxury: Bhuj 2 + Dhordo 2 + Bhuj 1 = 5 nights (best verified stays).
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
+## Rule (guidance, not machine-evaluated)
 IF day = MONDAY
 
 THEN Do not schedule Akshardham or Laxmi Vilas Palace.
 
 Reason: They are reported closed on Mondays.
 
-## Rule 5
-
+## Rule (guidance, not machine-evaluated)
 IF day = WEDNESDAY_OR_2ND_4TH_SATURDAY
 
 THEN Do not schedule the Watson Museum.
 
 Reason: It is closed on those days.
 
-## Rule 6
-
-IF month = APRIL_TO_JUNE
-
-THEN Plan outdoor visits early or late and keep a rest block.
-
-Reason: Gujarat summers are very hot.
-
-## Rule 7
-
+## Rule (guidance, not machine-evaluated)
 IF period = CHRISTMAS_NEW_YEAR_OR_DIWALI_WEEK
 
 THEN Book Rann Utsav and Bhuj hotels far ahead.
 
 Reason: These are peak periods.
 
-## Rule 8
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 9
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking heat, queues and walking tolerance.
-
-Reason: Suitability varies by traveller.
-
-## Rule 10
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Premium lodging is limited outside the big cities.
-
-## Rule 11
-
-IF traveller = BUDGET
-
-THEN Compare trains, buses and shared taxis.
-
-Reason: Rail links are frequent on the main line.
-
-## Rule 12
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps and walking at each site.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF request = ALCOHOL_BAR_EVENING
 
 THEN Do not promise it.
 
 Reason: Gujarat is an alcohol-restricted state; confirm rules.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the core cluster and one meal stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Aina Mahal, Prag Mahal and museum (not Thursday), Craft village loop and Bhuj to Dhordo.
+
+Reason:
+Three days covers the main sights with rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Bhuj 3 + Dhordo 1 + Bhuj 1 = 5 nights. Luxury: Bhuj 2 + Dhordo 2 + Bhuj 1 = 5 nights (best verified stays).
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 4`
+
+AND:
+`travel_month <= 6`
+
+THEN:
+Plan outdoor visits early or late and keep a rest block.
+
+Reason:
+Gujarat summers are very hot.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking heat, queues and walking tolerance.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Premium lodging is limited outside the big cities.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare trains, buses and shared taxis.
+
+Reason:
+Rail links are frequent on the main line.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps and walking at each site.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

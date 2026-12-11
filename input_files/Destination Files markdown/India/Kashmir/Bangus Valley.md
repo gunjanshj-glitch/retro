@@ -857,117 +857,148 @@ Do not promise a winter visit, a premium hotel in Bangus, or phone coverage; do 
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Bodh Bangus walks and meadow picnics, with a confirmed return time before dusk.
-
-Reason: A focused plan is more reliable than a regional checklist.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Day 1: drive to Handwara/Kupwara. Day 2: Bodh Bangus. Day 3: Lokut Bangus or Lolab link.
-
-Reason: Three days protects the main experience and rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Srinagar 1 night + Handwara / Kupwara 3 nights + Srinagar 1 night = 5 nights. Luxury: Srinagar 1 night + Handwara / Kupwara 2 nights + Srinagar 2 nights = 5 nights, using Srinagar for the stronger hospitality and recovery.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = NOVEMBER_TO_APRIL
-
-THEN Treat road access as uncertain and use Srinagar-based fallbacks.
-
-Reason: Bangus can become impractical in winter because snowfall limits ordinary vehicles; do not assume a November–April visit is possible.
-
-## Rule 5
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 6
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking altitude, cold and road tolerance.
-
-Reason: Suitability varies by traveller.
-
-## Rule 7
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel and service verification.
-
-Reason: Luxury cannot be assumed in remote valleys.
-
-## Rule 8
-
-IF traveller = BUDGET
-
-THEN Compare shared and private options with total costs.
-
-Reason: The lowest transport price may not suit remote roads.
-
-## Rule 9
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps, walking distance and altitude for each site.
-
-Reason: Vehicle access does not guarantee viewpoint access.
-
-## Rule 10
-
-IF weather = SNOW_OR_HEAVY_RAIN
-
-THEN Cancel the remote day and use the Srinagar fallback.
-
-Reason: Road closures can occur quickly.
-
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = FOREIGN_NATIONAL
 
 THEN Confirm permissions with the relevant district office before sale.
 
 Reason: Public sources disagree on foreign-national rules.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
 
-## Rule 13
-
-IF weather = SNOW_OR_HEAVY_RAIN
-
-THEN Cancel the meadow day and use the Srinagar fallback.
-
-Reason: Winter snowfall can make Bangus impractical.
-
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF request = BANGUS_PLUS_LOLAB_ONE_DAY
 
 THEN Choose one valley and make the other a separate day.
 
 Reason: The valleys are far apart and require early starts.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Bodh Bangus walks and meadow picnics, with a confirmed return time before dusk.
+
+Reason:
+A focused plan is more reliable than a regional checklist.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1: drive to Handwara/Kupwara. Day 2: Bodh Bangus. Day 3: Lokut Bangus or Lolab link.
+
+Reason:
+Three days protects the main experience and rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Srinagar 1 night + Handwara / Kupwara 3 nights + Srinagar 1 night = 5 nights. Luxury: Srinagar 1 night + Handwara / Kupwara 2 nights + Srinagar 2 nights = 5 nights, using Srinagar for the stronger hospitality and recovery.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 11`
+
+OR:
+`travel_month <= 4`
+
+THEN:
+Treat road access as uncertain and use Srinagar-based fallbacks.
+
+Reason:
+Bangus can become impractical in winter because snowfall limits ordinary vehicles; do not assume a November–April visit is possible.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking altitude, cold and road tolerance.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel and service verification.
+
+Reason:
+Luxury cannot be assumed in remote valleys.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare shared and private options with total costs.
+
+Reason:
+The lowest transport price may not suit remote roads.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps, walking distance and altitude for each site.
+
+Reason:
+Vehicle access does not guarantee viewpoint access.
+
+---
+
+IF:
+`weather == SNOW_OR_HEAVY_RAIN`
+
+THEN:
+Cancel the remote day and use the Srinagar fallback.
+
+Reason:
+Road closures can occur quickly.
+
+---
+
+IF:
+`weather == SNOW_OR_HEAVY_RAIN`
+
+THEN:
+Cancel the meadow day and use the Srinagar fallback.
+
+Reason:
+Winter snowfall can make Bangus impractical.
 
 ---
 

@@ -896,101 +896,133 @@ Chambal Riverfront entry is reported both as a free online booking (entry 10 am,
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the core cluster and one meal stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Garh Palace and old city, Kota to Bundi and Bundi stepwells and town.
-
-Reason: Three days covers the main sights with rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Kota 3 nights + Bundi 2 nights = 5 nights. Luxury: Kota 2 nights + Bundi 3 nights in the best verified heritage hotels.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = APRIL_TO_JUNE
-
-THEN Plan outdoor visits early or late and keep a midday rest block.
-
-Reason: Temperatures regularly pass 40 °C.
-
-## Rule 5
-
-IF month = DECEMBER_TO_JANUARY
-
-THEN Plan for cold, foggy dawns and book early.
-
-Reason: Peak season; dawns are 5–8 °C with fog.
-
-## Rule 6
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 7
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking heat and early-start tolerance.
-
-Reason: Suitability varies by traveller.
-
-## Rule 8
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Premium lodging is limited.
-
-## Rule 9
-
-IF traveller = BUDGET
-
-THEN Compare trains, buses and shared taxis.
-
-Reason: Rail links are frequent.
-
-## Rule 10
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps and walking at each site.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF day = FRIDAY
 
 THEN Do not schedule Deeg Palace.
 
 Reason: It is closed on Fridays.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the core cluster and one meal stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Garh Palace and old city, Kota to Bundi and Bundi stepwells and town.
+
+Reason:
+Three days covers the main sights with rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Kota 3 nights + Bundi 2 nights = 5 nights. Luxury: Kota 2 nights + Bundi 3 nights in the best verified heritage hotels.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 4`
+
+AND:
+`travel_month <= 6`
+
+THEN:
+Plan outdoor visits early or late and keep a midday rest block.
+
+Reason:
+Temperatures regularly pass 40 °C.
+
+---
+
+IF:
+`travel_month >= 12`
+
+OR:
+`travel_month <= 1`
+
+THEN:
+Plan for cold, foggy dawns and book early.
+
+Reason:
+Peak season; dawns are 5–8 °C with fog.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking heat and early-start tolerance.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Premium lodging is limited.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare trains, buses and shared taxis.
+
+Reason:
+Rail links are frequent.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps and walking at each site.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

@@ -858,117 +858,148 @@ Do not combine Aharbal with Sinthan Top in one day, sell Kausar Nag as a casual 
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Aharbal waterfall and a short forest walk, with a Shopian orchard stop if in season.
-
-Reason: A focused plan is more reliable than a regional checklist.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Day 1: drive and settle. Day 2: waterfall and forest paths. Day 3: Shopian/Kulgam orchard or rest.
-
-Reason: Three days protects the main experience and rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Srinagar 1 night + Aharbal / Kulgam 3 nights + Srinagar 1 night = 5 nights. Luxury: Srinagar 1 night + Aharbal / Kulgam 2 nights + Srinagar 2 nights = 5 nights, using Srinagar for the stronger hospitality and recovery.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = NOVEMBER_TO_APRIL
-
-THEN Treat road access as uncertain and use Srinagar-based fallbacks.
-
-Reason: Seasonal conditions vary with snow and rain; do not promise winter access, and avoid trekking in poor conditions. Sources describe the usual visiting window as warmer months, but exact dates are not verified here.
-
-## Rule 5
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 6
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking altitude, cold and road tolerance.
-
-Reason: Suitability varies by traveller.
-
-## Rule 7
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel and service verification.
-
-Reason: Luxury cannot be assumed in remote valleys.
-
-## Rule 8
-
-IF traveller = BUDGET
-
-THEN Compare shared and private options with total costs.
-
-Reason: The lowest transport price may not suit remote roads.
-
-## Rule 9
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps, walking distance and altitude for each site.
-
-Reason: Vehicle access does not guarantee viewpoint access.
-
-## Rule 10
-
-IF weather = SNOW_OR_HEAVY_RAIN
-
-THEN Cancel the remote day and use the Srinagar fallback.
-
-Reason: Road closures can occur quickly.
-
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = FOREIGN_NATIONAL
 
 THEN Confirm permissions with the relevant district office before sale.
 
 Reason: Public sources disagree on foreign-national rules.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF request = KAUSAR_NAG_TREK
 
 THEN Plan a separate trekking product with guides, permits as applicable, camping gear and acclimatization.
 
 Reason: The trek is typically 3–4 days and high-altitude.
 
-## Rule 14
+IF:
+`trip_length <= 1 nights`
 
-IF weather = HEAVY_RAIN_OR_SNOW
+THEN:
+Aharbal waterfall and a short forest walk, with a Shopian orchard stop if in season.
 
-THEN Skip the waterfall and trails and choose a Srinagar fallback.
+Reason:
+A focused plan is more reliable than a regional checklist.
 
-Reason: Forest and river paths are unsafe in poor weather.
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1: drive and settle. Day 2: waterfall and forest paths. Day 3: Shopian/Kulgam orchard or rest.
+
+Reason:
+Three days protects the main experience and rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Srinagar 1 night + Aharbal / Kulgam 3 nights + Srinagar 1 night = 5 nights. Luxury: Srinagar 1 night + Aharbal / Kulgam 2 nights + Srinagar 2 nights = 5 nights, using Srinagar for the stronger hospitality and recovery.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 11`
+
+OR:
+`travel_month <= 4`
+
+THEN:
+Treat road access as uncertain and use Srinagar-based fallbacks.
+
+Reason:
+Seasonal conditions vary with snow and rain; do not promise winter access, and avoid trekking in poor conditions. Sources describe the usual visiting window as warmer months, but exact dates are not verified here.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking altitude, cold and road tolerance.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel and service verification.
+
+Reason:
+Luxury cannot be assumed in remote valleys.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare shared and private options with total costs.
+
+Reason:
+The lowest transport price may not suit remote roads.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps, walking distance and altitude for each site.
+
+Reason:
+Vehicle access does not guarantee viewpoint access.
+
+---
+
+IF:
+`weather == SNOW_OR_HEAVY_RAIN`
+
+THEN:
+Cancel the remote day and use the Srinagar fallback.
+
+Reason:
+Road closures can occur quickly.
+
+---
+
+IF:
+`weather == HEAVY_RAIN_OR_SNOW`
+
+THEN:
+Skip the waterfall and trails and choose a Srinagar fallback.
+
+Reason:
+Forest and river paths are unsafe in poor weather.
 
 ---
 

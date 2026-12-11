@@ -931,117 +931,144 @@ Do not promise Sinthan access, a same-day Srinagar round trip with Aharbal, or c
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Daksum trout stream and Kokernag gardens, with Sinthan Top only if road status is confirmed.
-
-Reason: A focused plan is more reliable than a regional checklist.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Day 1: drive to Kokernag/Daksum. Day 2: Sinthan Top. Day 3: Achabal and return.
-
-Reason: Three days protects the main experience and rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Srinagar 1 night + Kokernag / Daksum 3 nights + Srinagar 1 night = 5 nights. Luxury: Srinagar 1 night + Kokernag / Daksum 2 nights + Srinagar 2 nights = 5 nights, using Srinagar for the stronger hospitality and recovery.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
-IF month = NOVEMBER_TO_APRIL
-
-THEN Treat road access as uncertain and use Srinagar-based fallbacks.
-
-Reason: Snow and ice decide the road status. Fresh snow closed NH-244/Sinthan on 13 November 2026 and traffic was restored on 15 November; in winter the road often closes or has limited hours, so treat Sinthan as a late spring–autumn product.
-
-## Rule 5
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 6
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking altitude, cold and road tolerance.
-
-Reason: Suitability varies by traveller.
-
-## Rule 7
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel and service verification.
-
-Reason: Luxury cannot be assumed in remote valleys.
-
-## Rule 8
-
-IF traveller = BUDGET
-
-THEN Compare shared and private options with total costs.
-
-Reason: The lowest transport price may not suit remote roads.
-
-## Rule 9
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps, walking distance and altitude for each site.
-
-Reason: Vehicle access does not guarantee viewpoint access.
-
-## Rule 10
-
-IF weather = SNOW_OR_HEAVY_RAIN
-
-THEN Cancel the remote day and use the Srinagar fallback.
-
-Reason: Road closures can occur quickly.
-
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = FOREIGN_NATIONAL
 
 THEN Confirm permissions with the relevant district office before sale.
 
 Reason: Public sources disagree on foreign-national rules.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF road = SINTHAN_CLOSED
 
 THEN Use Kokernag, Verinag and Achabal as the fallback.
 
 Reason: Snow closures can occur without notice.
 
-## Rule 14
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = ALTITUDE_SENSITIVE
 
 THEN Use a lower-altitude alternative and keep the pass optional.
 
 Reason: The top is above 3,700 m.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Daksum trout stream and Kokernag gardens, with Sinthan Top only if road status is confirmed.
+
+Reason:
+A focused plan is more reliable than a regional checklist.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1: drive to Kokernag/Daksum. Day 2: Sinthan Top. Day 3: Achabal and return.
+
+Reason:
+Three days protects the main experience and rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Srinagar 1 night + Kokernag / Daksum 3 nights + Srinagar 1 night = 5 nights. Luxury: Srinagar 1 night + Kokernag / Daksum 2 nights + Srinagar 2 nights = 5 nights, using Srinagar for the stronger hospitality and recovery.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 11`
+
+OR:
+`travel_month <= 4`
+
+THEN:
+Treat road access as uncertain and use Srinagar-based fallbacks.
+
+Reason:
+Snow and ice decide the road status. Fresh snow closed NH-244/Sinthan on 13 November 2026 and traffic was restored on 15 November; in winter the road often closes or has limited hours, so treat Sinthan as a late spring–autumn product.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking altitude, cold and road tolerance.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel and service verification.
+
+Reason:
+Luxury cannot be assumed in remote valleys.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare shared and private options with total costs.
+
+Reason:
+The lowest transport price may not suit remote roads.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps, walking distance and altitude for each site.
+
+Reason:
+Vehicle access does not guarantee viewpoint access.
+
+---
+
+IF:
+`weather == SNOW_OR_HEAVY_RAIN`
+
+THEN:
+Cancel the remote day and use the Srinagar fallback.
+
+Reason:
+Road closures can occur quickly.
 
 ---
 

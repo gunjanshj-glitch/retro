@@ -938,109 +938,133 @@ Do not promise swimming or boating at the ghats, access to working tanneries, or
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Phool Bagh and the Memorial Church in the morning, JK Temple and Atal Ghat after.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Day 1 Civil Lines and the barrage, Day 2 Bithoor and JK Temple, Day 3 Bhitargaon and zoo.
-
-Reason: This covers the main sights without overload.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Kanpur 4 nights + Lucknow 1 night = 5 nights. Luxury: Kanpur 3 nights (best verified five-star) + Lucknow 2 nights (best verified hotel) = 5 nights.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
+## Rule (guidance, not machine-evaluated)
 IF day = MONDAY
 
 THEN Do not schedule the zoo.
 
 Reason: It is closed on Mondays.
 
-## Rule 5
-
-IF month = APRIL_TO_JUNE
-
-THEN Plan outdoor visits early morning and late afternoon.
-
-Reason: Summer heat is extreme.
-
-## Rule 6
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 7
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking heat and walking tolerance.
-
-Reason: Suitability varies by traveller.
-
-## Rule 8
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written hotel verification.
-
-Reason: Premium hotels in Kanpur are limited.
-
-## Rule 9
-
-IF traveller = BUDGET
-
-THEN Compare trains, shared taxis and city stays.
-
-Reason: Rail links are frequent.
-
-## Rule 10
-
-IF traveller = SENIOR_OR_LIMITED_MOBILITY
-
-THEN Verify steps and walking at each site.
-
-Reason: Vehicle access does not guarantee site access.
-
-## Rule 11
-
+## Rule (guidance, not machine-evaluated)
 IF request = VARANASI_OR_AYODHYA_IN_SAME_TRIP
 
 THEN Plan separate days or extend the trip.
 
 Reason: Varanasi is 320–357 km and Ayodhya 203–242 km away.
 
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF flight = TIGHT_DEPARTURE
 
 THEN Keep a Lucknow night before departure.
 
 Reason: Road transfers from Kanpur are slow.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm hours, fees and operations before sale.
 
 Reason: Published values may be outdated or conflicting.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Phool Bagh and the Memorial Church in the morning, JK Temple and Atal Ghat after.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Day 1 Civil Lines and the barrage, Day 2 Bithoor and JK Temple, Day 3 Bhitargaon and zoo.
+
+Reason:
+This covers the main sights without overload.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Kanpur 4 nights + Lucknow 1 night = 5 nights. Luxury: Kanpur 3 nights (best verified five-star) + Lucknow 2 nights (best verified hotel) = 5 nights.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 4`
+
+AND:
+`travel_month <= 6`
+
+THEN:
+Plan outdoor visits early morning and late afternoon.
+
+Reason:
+Summer heat is extreme.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking heat and walking tolerance.
+
+Reason:
+Suitability varies by traveller.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written hotel verification.
+
+Reason:
+Premium hotels in Kanpur are limited.
+
+---
+
+IF:
+`traveler_type == BUDGET`
+
+THEN:
+Compare trains, shared taxis and city stays.
+
+Reason:
+Rail links are frequent.
+
+---
+
+IF:
+`traveler_type == SENIOR OR LIMITED_MOBILITY`
+
+THEN:
+Verify steps and walking at each site.
+
+Reason:
+Vehicle access does not guarantee site access.
 
 ---
 

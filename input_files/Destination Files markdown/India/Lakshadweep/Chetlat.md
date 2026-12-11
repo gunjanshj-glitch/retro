@@ -880,109 +880,132 @@ Chetlat is listed as an inhabited island with a helipad, but no reliable source 
 
 These are proposed planning rules, not official orders or medical advice.
 
-## Rule 1
-
-IF duration = ONE_LOCAL_DAY
-
-THEN Keep to the core lagoon and one meal stop.
-
-Reason: A short local plan is more reliable.
-
-## Rule 2
-
-IF duration = THREE_DAYS
-
-THEN Arrive in Agatti, Agatti to Kavaratti and Kavaratti leisure.
-
-Reason: Three days covers the core with rest.
-
-## Rule 3
-
-IF duration = SIX_DAYS_FIVE_NIGHTS
-
-THEN Agatti 1 + Kavaratti 3 + Agatti 1, with a Chetlat day trip only if permitted. Luxury: Same, with the best verified stays.
-
-Reason: The itinerary must show where each night is spent.
-
-## Rule 4
-
+## Rule (guidance, not machine-evaluated)
 IF permit = NOT_APPROVED
 
 THEN Do not buy flights or non-refundable stays.
 
 Reason: The permit lists islands and dates.
 
-## Rule 5
-
+## Rule (guidance, not machine-evaluated)
 IF island = NOT_NAMED_IN_PERMIT
 
 THEN Do not include it.
 
 Reason: Unscheduled island hopping is not allowed.
 
-## Rule 6
-
-IF month = OCTOBER_TO_MARCH
-
-THEN Sell lagoon and water-sports programmes.
-
-Reason: Calmest seas.
-
-## Rule 7
-
-IF month = JUNE_TO_AUGUST
-
-THEN Avoid inter-island plans; allow helicopter fallbacks.
-
-Reason: Boats withdrawn.
-
-## Rule 8
-
+## Rule (guidance, not machine-evaluated)
 IF island = ANDROTT_OR_KILTAN_OR_CHETLAT
 
 THEN Sell only with written confirmation.
 
 Reason: Tourist routes are not established.
 
-## Rule 9
-
-IF traveller = HONEYMOON
-
-THEN Use section 9 and protect privacy and recovery time.
-
-Reason: Pacing matters more than attraction count.
-
-## Rule 10
-
-IF traveller = FAMILY
-
-THEN Use section 10 after checking sea tolerance.
-
-Reason: Sea sectors can be rough.
-
-## Rule 11
-
-IF traveller = LUXURY
-
-THEN Use section 11 with written stay verification.
-
-Reason: Premium lodging is very limited.
-
-## Rule 12
-
+## Rule (guidance, not machine-evaluated)
 IF traveller = NIGHTLIFE_SEEKER
 
 THEN Do not sell Lakshadweep.
 
 Reason: No nightlife; alcohol is generally unavailable.
 
-## Rule 13
-
+## Rule (guidance, not machine-evaluated)
 IF source = AGGREGATOR_OR_OLD_PROPOSAL
 
 THEN Confirm island status, fees and schedules before sale.
 
 Reason: Published values change.
+
+IF:
+`trip_length <= 1 nights`
+
+THEN:
+Keep to the core lagoon and one meal stop.
+
+Reason:
+A short local plan is more reliable.
+
+---
+
+IF:
+`trip_length == 2 nights`
+
+THEN:
+Arrive in Agatti, Agatti to Kavaratti and Kavaratti leisure.
+
+Reason:
+Three days covers the core with rest.
+
+---
+
+IF:
+`trip_length >= 5 nights`
+
+THEN:
+Agatti 1 + Kavaratti 3 + Agatti 1, with a Chetlat day trip only if permitted. Luxury: Same, with the best verified stays.
+
+Reason:
+The itinerary must show where each night is spent.
+
+---
+
+IF:
+`travel_month >= 10`
+
+OR:
+`travel_month <= 3`
+
+THEN:
+Sell lagoon and water-sports programmes.
+
+Reason:
+Calmest seas.
+
+---
+
+IF:
+`travel_month >= 6`
+
+AND:
+`travel_month <= 8`
+
+THEN:
+Avoid inter-island plans; allow helicopter fallbacks.
+
+Reason:
+Boats withdrawn.
+
+---
+
+IF:
+`traveler_type == HONEYMOON`
+
+THEN:
+Use section 9 and protect privacy and recovery time.
+
+Reason:
+Pacing matters more than attraction count.
+
+---
+
+IF:
+`traveler_type == FAMILY`
+
+THEN:
+Use section 10 after checking sea tolerance.
+
+Reason:
+Sea sectors can be rough.
+
+---
+
+IF:
+`traveler_type == LUXURY`
+
+THEN:
+Use section 11 with written stay verification.
+
+Reason:
+Premium lodging is very limited.
 
 ---
 
