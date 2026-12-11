@@ -266,28 +266,59 @@ Where saving money is usually NOT recommended:
 
 # 11. ARRIVAL INFORMATION
 
-Primary airport: Kempegowda International Airport Bengaluru BLR - 40km from Chikkaballapur 1hr, 20km from Nandi Hills 45min, nearest major.
+Primary airport:
 
-Railway: Chikkaballapur Railway Station CBP - Bengaluru City SBC 60 km 1.5 hr, Nandi Halt NDI, frequent passenger + MEMU from Bengaluru.
+Gateway:
 
-Road: Excellent NH44 Bellary Road 6-lane + Nandi Hills ghats 8km steep + Skandagiri base 10km + Adiyogi 15km from Nandi base + Lepakshi 30km + Hyderabad 530 km 8 hr.
+Fly into Kempegowda International Airport (IATA: BLR), then continue by road. Nandi Hills is listed about 35 km from the airport and 60 km from Bengaluru; one source says Chikkaballapur is a bus connection from Bengaluru and a local vehicle covers the final hill stage. Because older guides disagree, obtain a live driving estimate.
 
-From airport/railway to Chikkaballapur:
-- BLR Airport -> Chikkaballapur/Nandi: Taxi $12-$15 45min-1hr, KSRTC bus Airport -> Chikkaballapur $3 1hr, Bike rental $10/day from Bengaluru
+Role:
 
-- Bengaluru City -> Nandi Hills: Taxi $20-$25 1.5hr, KSRTC bus Majestic -> Chikkaballapur $2 2hr + auto to Nandi base $3 + bus to Nandi top $1, Bike $10/day 1.5hr best for bikers
+A hill-fort and heritage day-trip district: Nandi Hills, Bhoga Nandeeshwara Temple, Muddenahalli, Isha/Adiyogi-side visit and Vidurashwatha.
+
+Recommended base:
+
+Choose a Chikkaballapur/Nandi-side stay for early hill access, or use Bengaluru for premium hospitality and day-trip. Verify hotel standards, hot water, power backup and the actual distance to Nandi Hills gate, since the hill is about 10 km from the town.
+
+Arrival discipline:
+
+Nandi Hills gates open at 6 am; official sources list 6 am–6 pm but others differ, so verify. Nandi Hills has fees per person and vehicle category, and weekend access can be restricted by crowds or temporary orders. Muddenahalli is about 7 km from Chikkaballapur.
+
+Attached itinerary use:
+
+The supplied Bengaluru and Chikkaballapur text provides the sightseeing sequence. It also states that Incredible India lacks a standalone Chikkaballapur itinerary page and treats Nandi Hills as the main excursion; those are not independently verified here. The supplied Day 1 and Day 2 Bengaluru plans combine many sights and the Chikkaballapur plan is only a two-day circuit, so this file spreads them across a six-day structure without claiming a verified live schedule.
+
+---
+
+---
 
 # 12. AIRPORT TRANSFER LOGIC
 
-Family: BLR Airport/Bengaluru -> Nandi Hills -> Chikkaballapur private AC car $20-$25 1-1.5hr + family resort near Nandi base + valley view + pool + family cottage + near Nandi + Bhoga + Adiyogi.
+## Family
 
-Honeymoon/Weekend Couple: Private car + Discovery Village Nandi Hills / Q-Stays private cottage + valley view + bonfire + Nandi sunrise private + Adiyogi private + Skandagiri private trek + bonfire private.
+Pre-book the airport pickup and allow for traffic. If the flight lands late, keep the evening free rather than adding sightseeing.
 
-Luxury: Private luxury car + Discovery Village + private cottage + valley view + pool + butler + private guide + Nandi sunrise private + Bhoga private + Adiyogi private + Skandagiri private + Lepakshi private.
+## Honeymoon
 
-Budget/Bikers: Bike rental Bengaluru $10/day + 4 AM ride to Nandi Hills sunrise + KSRTC bus + auto $2-$3 + homestay near Nandi base $20 + Nandi dosa $1 + filter coffee $1.
+Use a private transfer with a clear meeting point and enough rest before dinner.
 
-Senior: AC taxi door-to-door + resort near Nandi base flat + elevator + valley view + car for Nandi + Bhoga + Adiyogi + Muddenahalli + Lepakshi + avoid Skandagiri trek + Gudibande steps.
+## Luxury
+
+Confirm a maintained vehicle, rested driver and parking/access plan. Premium service does not remove traffic.
+
+## Budget
+
+Compare Vayu Vajra bus and taxi options, remembering there is currently no airport metro. Combine bus with metro only where routes fit and luggage allows.
+
+## Route logic
+
+Fly into Kempegowda International Airport (BLR), then continue by road. Nandi Hills is listed about 35 km from the airport and 60 km from Bengaluru; one source says Chikkaballapur is a bus connection from Bengaluru and a local vehicle covers the final hill stage. Because older guides disagree, obtain a live driving estimate.
+
+For the final night, choose a hotel and timing that reduce the risk of a long road transfer clashing with a flight. Plan extra time for peak-hour traffic.
+
+---
+
+---
 
 # 13. GETTING AROUND
 
@@ -392,6 +423,13 @@ Priority 75–89:
 Optional based on interests:
 - AWANAHALLI_OFFBEAT + AMRUTH_SAROVAR + JATAYU_THEME_PARK_LEPAKSHI + NANDI_STEPS + BRAHMAGIRI_VIEW + OFFBEAT_VILLAGE_TREK + PARAGLIDING_NANDI
 
+* Nandi Hills (Nandidurga)
+* Bhoga Nandeeshwara Temple, Nandi village
+* Vidurashwatha
+* Isha / Adiyogi-side visit
+* Skandagiri or Avalabetta extension
+* Bengaluru extension
+
 ---
 
 # 17. ACTIVITIES BY PURPOSE
@@ -474,6 +512,8 @@ Adventure-like experiences should be interpreted as:
 - Nandi Adventure - Nandi Hills cycling + paragliding + zip-line + steps + offroad + jeep + cycling + paragliding + Nandi top + valley + view + misty + adventure + family + kids + cycling + offbeat
 - Bikers Ride - Bengaluru to Nandi Hills sunrise bike ride 60km 1.5hr + 4 AM start + dosa + filter coffee + Bhoga Temple + back - #1 bikers ride South India + adventure + bike + sunrise + cloud bed + valley
 
+---
+
 # 22. SENIOR TRAVEL
 
 senior_suitability: 78
@@ -514,28 +554,54 @@ Verify accessible room + elevator + private car.
 
 # 24. FOOD
 
-Strong categories:
-- Nandi Hills Dosa + Filter Coffee + Chikkaballapur Puliyogare + Bisi Bele Bath + Muddenahalli Meals + Adiyogi Isha Cafe + Chikkaballapur Local - Nandi Hills dosa $1 + filter coffee $1 + puliyogare $2 + bisi bele bath $2 + Muddenahalli meals $3 + Adiyogi cafe $3 + local + must + $3-$5 + Nandi + Chikkaballapur + local + dosa + coffee + meals + must + family + bikers + dosa + coffee
-- Adiyogi Isha Cafe + South Indian + North Indian + Healthy + Millet + Filter Coffee + Must + Adiyogi + Nandi foothills + cafe + $3-$5 + Adiyogi + light show + meditation + cafe + healthy + millet + filter coffee + dosa + must
-- Chikkaballapur Local + Puliyogare + Bisi Bele Bath + Akki Roti + Ragi Mudde + Filter Coffee + Dosa + Idli + Vada + Local + Must + $2-$3 + Chikkaballapur + local + puliyogare + bisi bele bath + akki roti + ragi mudde + filter coffee + dosa + idli + vada + local + must
+## Food positioning
+
+Expect simple South Indian meals, tiffins, Karnataka thalis and hotel dining. Pre-order early breakfast for sunrise starts; do not assume a restaurant is open before the gate. Ask local hosts about regional dishes.
+
+## By traveller type
+
+- Family: confirm mild options, allergies and early meals.
+- Honeymoon: choose one quiet dinner the hotel or restaurant can actually provide.
+- Luxury: request a confirmed menu and service plan.
+- Budget: compare meal plans with local eateries.
+
+## Rules
+
+Ask about hygiene, spice level and vegetarian handling. Respect temple-food and prasadam rules. Do not describe a dish as a signature specialty unless the kitchen confirms it.
+
+---
 
 ---
 
 # 25. SHOPPING
 
-Strong categories:
-- Nandi Honey + Bhoga Prasadam + Adiyogi Souvenirs + Isha Shop + Rudraksha + Vibhuti + Local Honey + Coffee Powder - Nandi honey $5 + Bhoga prasadam $2 + Adiyogi souvenirs $5-$20 + Isha shop $5-$20 + Rudraksha $5 + Vibhuti $2 + honey $5 + coffee $5 + shopping + Nandi + Bhoga + Adiyogi + must
-- Lepakshi Handicrafts + Kalamkari + Wood Carvings + Leather Toys + Lepakshi + Handicrafts + Kalamkari + Wood + Leather + Shopping + Lepakshi + Handicrafts + Must + $10-$20
+## Shopping positioning
+
+Local shopping is modest: village market goods, snacks and souvenirs. Bengaluru is better for silk and handicrafts. Do not promise a Chikkaballapur specialty unless the seller can explain the product and origin.
+
+## Rules
+
+Request receipts for valuable goods, check packaged-food labels and keep purchases voluntary. Drivers and guides should disclose commissions. Do not buy protected materials or antiquities.
+
+---
 
 ---
 
 # 26. NIGHTLIFE
 
-nightlife_level: 40
-Suitable for: weekend couple + bikers + family - resort bonfire + Adiyogi light show 7 PM + Nandi sunset + early sleep + sunrise prep 4 AM wake up
-Not a primary requirement for: party seekers wanting pubs + breweries till late - Go to Bengaluru 60km 1hr + Indiranagar + Koramangala + Toit + pubs + breweries + nightlife
-Travellers should generally prefer: Resort bonfire + valley view + Nandi Hills + Adiyogi light show 7 PM + Nandi sunset + early sleep + sunrise prep 4 AM wake up + Nandi dosa + filter coffee + Adiyogi meditation + resort pool + bonfire + valley + misty + romantic + weekend + Nandi + Adiyogi
-over: late-night pubs + clubs
+## Evening positioning
+
+Quiet resort dinners and early rest. Nandi Hills night/early access is controlled by police checkposts; do not plan unofficial overnight parking or pre-dawn ascent.
+
+## Appropriate evenings
+
+Early dinner, a short permitted daylight viewpoint and hotel rest. Avoid night drives and unsafe hill roads.
+
+## Limits
+
+No guaranteed performances, bars, lighting displays or temple darshan are implied. Verify any event, restaurant and temple hours separately.
+
+---
 
 ---
 
@@ -560,63 +626,439 @@ walking_intensity: LOW - Adiyogi flat + Lepakshi flat + Awanahalli flat + easy +
 
 # 28. SAMPLE ITINERARY PATTERNS
 
-#### 0 NIGHT BENGALURU BIKERS DAY TRIP - MOST POPULAR
-4 AM Bengaluru start: bike/car, 60km, 1.5hr via NH44 Bellary Road. 
-6 AM Nandi Hills sunrise + cloud bed winter Oct-Feb + Tipu Drop + Yoga Nandeeshwara Temple top + valley view + Bangalore view + cool + photo. 
-8 AM Nandi Hills breakfast dosa + filter coffee $1-$2. 
-9:30 AM Bhoga Nandeeshwara Temple 1000yr Chola Hoysala Vijayanagara + Arunachaleshwara + Uma Maheshwara + intricate + 15km from Nandi base. 
-11 AM Muddenahalli Sir M Visvesvaraya Museum + birthplace + 15km. 
-12:30 PM Back to Bengaluru 60 km 1.5 hr. 
-2 PM Reach Bengaluru with sunrise + temple + cloud bed memories.
+## One local-day pattern
 
-#### 1 NIGHT WEEKEND + SKANDAGIRI NIGHT TREK PATTERN - IDEAL
-Day 1
-4 AM Bengaluru start -> 6 AM Nandi Hills sunrise + cloud bed + Tipu Drop + Yoga Nandeeshwara + 8 AM Nandi dosa + coffee + 9:30 AM Bhoga Nandeeshwara Temple 1000yr + 11 AM Muddenahalli Museum + 1 PM check-in Discovery Village Nandi Hills resort near Nandi base + valley view + pool + rest + 5 PM Gudibande Fort sunset monolith + 7 PM Adiyogi Isha 112ft light show Divya Darshanam + meditation + night stay resort + bonfire.
-Overnight: Chikkaballapur - Nandi Base Resort - Discovery Village / Q-Stays / Cicada
-Meals: Breakfast + Adiyogi cafe + Bonfire
+Nandi Hills at the gate opening, then the Bhoga Nandeeshwara Temple and a restful lunch.
 
-Day 2
-2 AM wake up + 2:30 AM Skandagiri night trek start + 8km trek 4hr + forest + torch + guide + permit + 6 AM Skandagiri sunrise above clouds cloud bed + Papagni Temple ruins + valley + misty + 9 AM back base + breakfast + 11 AM Kalavara Durga short trek or Lepakshi Temple 30km hanging pillar + monolithic Nandi 27ft + frescoes + 2 PM drive back Bengaluru 60km 1.5hr with Nandi + Skandagiri + Adiyogi memories.
-Meals: Breakfast + Trek water + Lepakshi lunch
+## Three-day module
 
----
+Day 1: Nandi Hills and Nandi village. Day 2: Muddenahalli and a second heritage stop. Day 3: Isha-side or Bengaluru connection.
 
-# 29. TWO-NIGHT TREKKERS + ADVENTURE PATTERN
+## Six-day / five-night allocation
 
-Day 1 Nandi Hills sunrise + Bhoga Nandeeshwara + Muddenahalli + Adiyogi light show.
-Day 2 Skandagiri night trek + Kalavara Durga + Gudibande Fort + Nandi cycling + paragliding.
-Day 3 Lepakshi + Awanahalli + Amruth Sarovar + back Bengaluru.
+Honeymoon and family: Chikkaballapur 4 nights + Bengaluru 1 night.
+
+Luxury: Chikkaballapur 3 nights + Bengaluru 2 nights.
+
+## Supplied-itinerary adaptation
+
+The supplied Bengaluru Day 1 combines Cubbon Park, Basavanagudi temples and Bannerghatta, and Day 2 combines museum, planetarium, Vidhana Soudha, Tipu’s Palace and microbreweries. Those stops are spread across several days because Bannerghatta is a dedicated south-side excursion and is closed on Tuesdays.
+
+The supplied Chikkaballapur Day 1 begins with a dawn Nandi Hills trip, and its gates open at 6 am; the plan therefore needs a pre-dawn departure and cannot assume entry before opening.
+
+## Planning notes
+
+Do not promise a guaranteed sunrise view, pre-6 am hill access, or that the supplied itinerary’s Vidurashwatha wording is verified; do not combine Nandi Hills, Muddenahalli and a city transfer in a tight single day.
 
 ---
 
-# 30. FAMILY DAY TRIP PATTERN
+---
 
-4 AM Bengaluru -> 6 AM Nandi Hills sunrise + cloud bed + Tipu Drop + Yoga Nandeeshwara + 8 AM Nandi dosa + coffee + 9:30 AM Bhoga Temple + 11 AM Muddenahalli + 12 PM Adiyogi (if time) + 2 PM back Bengaluru. No trek. Family car + kids-friendly.
+# 29. 6 DAYS & 5 NIGHTS HONEYMOON ITINERARY
+
+## Product definition
+
+Prioritize privacy, easy pacing and verified comfort. A café or brewery evening is optional, and a dawn hill trip should replace—not follow—a late night.
+
+Night allocation: Chikkaballapur 4 nights + Bengaluru 1 night.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
+
+## DAY 1: ARRIVE AND SETTLE IN CHIKKABALLAPUR
+
+Morning:
+
+Land at BLR and transfer to the booked stay; allow for traffic.
+
+Afternoon:
+
+Check in, lunch and rest.
+
+Evening:
+
+Short local stroll or early dinner.
+
+Honeymoon planning note: Request the agreed room and keep the first evening quiet.
+
+Overnight: Chikkaballapur.
+
+## DAY 2: NANDI HILLS AND BHOGA NANDEESHWARA TEMPLE
+
+Morning:
+
+Arrive before the 6 am gate for sunrise; allow queue/traffic time and avoid unofficial pre-dawn entry.
+
+Afternoon:
+
+Visit Bhoga Nandeeshwara Temple in the village and return for rest.
+
+Evening:
+
+Quiet dinner and early night.
+
+Honeymoon planning note: Choose one memorable visit and keep time together.
+
+Overnight: Chikkaballapur.
+
+## DAY 3: MUDDENAHALLI AND VIDURASHWATHA
+
+Morning:
+
+Visit Muddenahalli, the birthplace of Sir M. Visvesvaraya.
+
+Afternoon:
+
+Travel to Vidurashwatha only if opening and distance are confirmed.
+
+Evening:
+
+Return for rest and dinner.
+
+Honeymoon planning note: Keep the main outing selective with rest.
+
+Overnight: Chikkaballapur.
+
+## DAY 4: QUIET RESORT DAY AND OPTIONAL TREK
+
+Morning:
+
+Choose a slow morning or short supervised nature walk.
+
+Afternoon:
+
+Rest at the hotel; do not add a pre-dawn trek.
+
+Evening:
+
+Arrange a quiet dinner.
+
+Honeymoon planning note: Choose a gentle outing or private rest.
+
+Overnight: Chikkaballapur.
+
+## DAY 5: CHIKKABALLAPUR TO BENGALURU
+
+Morning:
+
+Transfer to Bengaluru.
+
+Afternoon:
+
+Check in and optional short city stop.
+
+Evening:
+
+Rest before departure.
+
+Honeymoon planning note: Protect the transfer day and dinner.
+
+Overnight: Bengaluru.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to Kempegowda International Airport with a generous traffic and reporting margin.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, meal plan, vehicle sectors, parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume private monument access, hill entry before gate opening, or a particular hotel facility.
 
 ---
 
-# 31. LUXURY WEEKEND PATTERN
+---
 
-Stay Discovery Village Nandi Hills private cottage valley view + private balcony + bonfire + private Nandi sunrise + private Bhoga Temple + private Adiyogi light show + private Skandagiri trek + private car + private guide + butler + pool + spa + bonfire + valley + Nandi view + weekend honeymoon.
+# 30. 6 DAYS & 5 NIGHTS FAMILY ITINERARY
+
+## Product definition
+
+Check heat, traffic, early starts and tolerance for long road days. Use a suitable private vehicle, schedule rest, and verify park/day closures such as Bannerghatta’s Tuesday closure.
+
+Night allocation: Chikkaballapur 4 nights + Bengaluru 1 night.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
+
+## DAY 1: ARRIVE AND SETTLE IN CHIKKABALLAPUR
+
+Morning:
+
+Land at BLR and transfer to the booked stay; allow for traffic.
+
+Afternoon:
+
+Check in, lunch and rest.
+
+Evening:
+
+Short local stroll or early dinner.
+
+Family planning note: Confirm beds, lift access and meal needs.
+
+Overnight: Chikkaballapur.
+
+## DAY 2: NANDI HILLS AND BHOGA NANDEESHWARA TEMPLE
+
+Morning:
+
+Arrive before the 6 am gate for sunrise; allow queue/traffic time and avoid unofficial pre-dawn entry.
+
+Afternoon:
+
+Visit Bhoga Nandeeshwara Temple in the village and return for rest.
+
+Evening:
+
+Quiet dinner and early night.
+
+Family planning note: Use short sightseeing blocks with water and rest.
+
+Overnight: Chikkaballapur.
+
+## DAY 3: MUDDENAHALLI AND VIDURASHWATHA
+
+Morning:
+
+Visit Muddenahalli, the birthplace of Sir M. Visvesvaraya.
+
+Afternoon:
+
+Travel to Vidurashwatha only if opening and distance are confirmed.
+
+Evening:
+
+Return for rest and dinner.
+
+Family planning note: Choose the easiest suitable alternative for the least-able traveller.
+
+Overnight: Chikkaballapur.
+
+## DAY 4: QUIET RESORT DAY AND OPTIONAL TREK
+
+Morning:
+
+Choose a slow morning or short supervised nature walk.
+
+Afternoon:
+
+Rest at the hotel; do not add a pre-dawn trek.
+
+Evening:
+
+Arrange a quiet dinner.
+
+Family planning note: Keep the outing optional and flexible.
+
+Overnight: Chikkaballapur.
+
+## DAY 5: CHIKKABALLAPUR TO BENGALURU
+
+Morning:
+
+Transfer to Bengaluru.
+
+Afternoon:
+
+Check in and optional short city stop.
+
+Evening:
+
+Rest before departure.
+
+Family planning note: Keep familiar meals and rest before departure.
+
+Overnight: Bengaluru.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to Kempegowda International Airport with a generous traffic and reporting margin.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, meal plan, vehicle sectors, parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume private monument access, hill entry before gate opening, or a particular hotel facility.
+
+---
+
+---
+
+# 31. 6 DAYS & 5 NIGHTS LUXURY ITINERARY
+
+## Product definition
+
+Use a verified premium hotel, a private vehicle and selective guiding. Luxury means reliability and privacy; it does not provide private access to public monuments, hill gates or park safaris.
+
+Night allocation: Chikkaballapur 3 nights + Bengaluru 2 nights.
+
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
+
+## DAY 1: ARRIVE AND SETTLE IN CHIKKABALLAPUR
+
+Morning:
+
+Land at BLR and transfer to the booked stay; allow for traffic.
+
+Afternoon:
+
+Check in, lunch and rest.
+
+Evening:
+
+Short local stroll or early dinner.
+
+Luxury planning note: Confirm exact room category, power backup and luggage assistance.
+
+Overnight: Chikkaballapur.
+
+## DAY 2: NANDI HILLS AND BHOGA NANDEESHWARA TEMPLE
+
+Morning:
+
+Arrive before the 6 am gate for sunrise; allow queue/traffic time and avoid unofficial pre-dawn entry.
+
+Afternoon:
+
+Visit Bhoga Nandeeshwara Temple in the village and return for rest.
+
+Evening:
+
+Quiet dinner and early night.
+
+Luxury planning note: Use a private guide where the site permits.
+
+Overnight: Chikkaballapur.
+
+## DAY 3: MUDDENAHALLI AND VIDURASHWATHA
+
+Morning:
+
+Visit Muddenahalli, the birthplace of Sir M. Visvesvaraya.
+
+Afternoon:
+
+Travel to Vidurashwatha only if opening and distance are confirmed.
+
+Evening:
+
+Return for rest and dinner.
+
+Luxury planning note: Keep the day light and verify premium services separately.
+
+Overnight: Chikkaballapur.
+
+## DAY 4: PREMIUM TRANSFER TO BENGALURU
+
+Morning:
+
+Take a private guide for a selective Muddenahalli or temple visit.
+
+Afternoon:
+
+Drive to Bengaluru, check into the verified premium hotel and rest.
+
+Evening:
+
+Take a short Cubbon Park or hotel-area evening.
+
+Luxury planning note: Transfer in comfort and avoid overpacking the day.
+
+Overnight: Bengaluru.
+
+## DAY 5: BENGALURU HERITAGE LEISURE
+
+Morning:
+
+Visit Cubbon Park and the Library area if open.
+
+Afternoon:
+
+Visit Tipu’s Palace if time permits and see Vidhana Soudha from public areas.
+
+Evening:
+
+Reserve a premium dinner; microbrewery is optional.
+
+Luxury planning note: Reconfirm airport timing and a safe margin.
+
+Overnight: Bengaluru.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to Kempegowda International Airport with a generous traffic and reporting margin.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, meal plan, vehicle sectors, parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume private monument access, hill entry before gate opening, or a particular hotel facility.
+
+---
 
 ---
 
 # 32. TRAVEL AGENT INSIGHTS
 
-#### What inexperienced planners often do wrong
-- Plan Nandi Hills sunrise + Skandagiri sunrise same morning - Impossible + Skandagiri night trek 2 AM-8 AM + Nandi sunrise 6 AM same time conflict + need separate days + Skandagiri night + Nandi morning next day or previous day.
-- Do Nandi Hills afternoon 12-3 PM + hot + crowd + no sunrise + no cloud bed + best 5-7 AM only + need 4 AM start Bengaluru + traffic jam 5-7 AM Nandi ghats + miss sunrise.
-- Book Skandagiri without permit/guide to save $15 - Forest + night + leopard + wild + need guide + permit mandatory + Forest Dept check + fine + risky + leeches + slippery + need guide + torch + water + jacket + need booking weekend + mandatory.
-- Weekend Nandi without 4 AM start - Traffic jam Nandi ghats 5-7 AM + 2hr jam + miss sunrise + cloud bed + parking issue + need 4 AM start Bengaluru + must + early + 4 AM start + must.
-- Plan Chikkaballapur 3-4 nights - Boring after 1-2N + no 5_ luxury + no beach + no nightlife + no shopping + only Nandi + Skandagiri + Adiyogi + Bhoga + Gudibande + Lepakshi + 1N enough + max 2N.
+## Product positioning
 
-#### What an experienced planner does differently
-1. Starts with purpose - Weekend sunrise = Nandi Hills sunrise + cloud bed winter + Bhoga Temple + Adiyogi light show + bikers 4 AM ride, Adventure = Skandagiri night trek + Kalavara Durga + Gudibande Fort + Nandi cycling + paragliding, Family = Nandi drive + Bhoga flat + Adiyogi flat + Muddenahalli + Gudibande easy + Lepakshi flat
-2. Groups by geography: Nandi Hills + Bhoga Nandeeshwara + Muddenahalli together 15km circuit morning 4 AM-12 PM car/bike, Skandagiri + Kalavara Durga + Gudibande together trek circuit 10-30km night/morning jeep/guide, Adiyogi evening 7 PM light show + Lepakshi day 30km circuit car
-3. Uses hotel location strategically: NANDI BASE RESORT - Discovery Village near Nandi base valley view for Nandi sunrise + Bhoga + Adiyogi + Skandagiri base + family + bikers + weekend, CHIKKABALLAPUR TOWN - Town hotels for budget + bus stand + market + near Skandagiri base + Gudibande road
-4. Places Nandi Hills sunrise 6 AM + Bhoga Temple morning 9-11 AM + Muddenahalli 11 AM-12 PM + Adiyogi light show evening 7 PM + Skandagiri night trek 2 AM start + sunrise 6 AM + Gudibande Fort sunset + Lepakshi morning + Nandi dosa 8 AM + filter coffee
-5. Treats Chikkaballapur as 0-1N weekend + Nandi + Bhoga + Adiyogi half day + Skandagiri night trek separate night + not checklist 6 areas same morning + trek separate full night
-6. Always includes private car/bike + guide + permit for Skandagiri + Nandi entry + Bhoga Temple + Adiyogi + Gudibande + Lepakshi + trek shoes + torch + jacket + water + hat + raincoat monsoon + leech socks + early start 4 AM Bengaluru + 2 AM Skandagiri start + need experienced driver/biker + ghats + forest + night + leopard + need guide + permit
+A hill-fort and heritage day-trip district: Nandi Hills, Bhoga Nandeeshwara Temple, Muddenahalli, Isha/Adiyogi-side visit and Vidurashwatha.
+
+## What inexperienced planners often do wrong
+
+- Assume an airport metro exists.
+- Combine multiple city sights and Bannerghatta in one day.
+- Plan Nandi Hills before the 6 am gate or after a late night out.
+- Copy attraction timings and fees from aggregators.
+- Ignore Bengaluru traffic and heat.
+
+## What an experienced planner does differently
+
+- Chooses the base deliberately: Choose a Chikkaballapur/Nandi-side stay for early hill access, or use Bengaluru for premium hospitality and day-trip. Verify hotel standards, hot water, power backup and the actual distance to Nandi Hills gate, since the hill is about 10 km from the town.
+- Builds traffic buffers around airport and city transfers.
+- Reconfirms attraction hours, tickets and closures such as Tuesday at Bannerghatta.
+- Keeps long road transfers separate from sightseeing.
+- Documents inclusions, exclusions and extra-night responsibility.
+
+## Source reconciliation
+
+Nandi Hills sources differ: Karnataka Tourism lists 6 am–6 pm, while other pages report 6 am–7 pm or 6 am–8 pm, and a travel blog says the airport is 20 km away while Karnataka Tourism lists 35 km. Use current confirmation before sale.
+
+Tipu’s Palace is generally listed as open 8:30 am–5:30 pm, but another guide gives different timings; verify.
+
+## Destination-specific caution
+
+Do not promise a guaranteed sunrise view, pre-6 am hill access, or that the supplied itinerary’s Vidurashwatha wording is verified; do not combine Nandi Hills, Muddenahalli and a city transfer in a tight single day.
+
+---
 
 ---
 
@@ -679,7 +1121,6 @@ Skandagiri night trek 8km + Kalavara Durga 3km + Gudibande Fort trek 1hr + Nandi
 
 Reason:
 Best night trek near Bengaluru + above clouds + cloud bed + monolith fort + cycling + paragliding.
-
 
 ---
 
@@ -769,5 +1210,22 @@ This Chikkaballapur file is suitable for itinerary design, traveller profiling, 
 
 Nandi Hills sunrise 6 AM best + cloud bed Oct-Feb + valley view + Tipu Drop + Yoga Nandeeshwara + $2 + near Bengaluru 60km 1.5hr + walkable top + must sunrise + bikers #1 + family + photo + valley + sunrise + flat + easy + 1hr + must + crowded weekend sunrise + need early 4 AM Bengaluru + traffic jam 5-7 AM + parking issue. Skandagiri night trek 2 AM start + sunrise 6 AM cloud bed + 8km + $5 permit + $10 guide + must adventure + above clouds + Papagni Temple ruins + forest + leopard + need guide + permit + torch + jacket + water + moderate hard. Adiyogi Isha 112ft + light show 7 PM + free + must + Nandi foothills + 15km from Nandi + near Bengaluru 60km + #1 new attraction + crowd weekend evening + need early 6 PM + parking issue. Prices, hotel inventory, Skandagiri permit availability, and trek/cycling/paragliding timings must be live-verified before quotation.
  
+
+Agency narrative file (Nov 2026) layered onto this file: arrival transfer notes, attractions (as optional priorities and attraction notes), food, shopping, nightlife, itinerary patterns, the three 6D5N itineraries and agent insights now come from the narrative.
+Suitability, monthly scores, nights, areas, clusters, activity codes and decision rules are unchanged from the earlier file.
+
+---
+
+# 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
+
+* Nandi Hills (Nandidurga): Hill fortress for sunrise views, Tipu’s Drop and summit shrines; 6 am gate, crowd and access orders vary.
+* Bhoga Nandeeshwara Temple, Nandi village: Twin Shiva temple complex dated variously 9th–10th century; about 8 km from Chikkaballapur and 55 km from Bengaluru.
+* Muddenahalli: Birthplace of Sir M. Visvesvaraya; about 7 km from Chikkaballapur.
+* Vidurashwatha: Described in the supplied itinerary as a sacred tree and memorial; verify visitor arrangements and wording before sale.
+* Isha / Adiyogi-side visit: Sadhguru Sannidhi/Isha visit mentioned in the supplied itinerary; confirm current access and dress rules.
+* Skandagiri or Avalabetta extension: Optional trek with forest and weather-dependent rules; not included by default.
+* Bengaluru extension: Tipu’s Palace, Vidhana Soudha exterior, Cubbon Park and museums from the supplied city itinerary.
+
+---
 
 # END

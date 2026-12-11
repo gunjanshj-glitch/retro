@@ -58,6 +58,18 @@ For adventure and nature travelers, trekking past oak and deodar forests to Triu
 
 ---
 
+# 1. DESTINATION SUMMARY
+
+short_description:
+
+A Tibetan-culture hill base: Tsuglagkhang/Dalai Lama Temple, Tibet Museum, Bhagsu, Dharamkot, Naddi, Triund and nearby Kangra Valley sights.
+
+travel_agent_summary:
+
+Choose by walkability: McLeod Ganj town for markets and cafes, Dharamkot/Bhagsu for quieter village feel, Naddi for views, or lower Dharamshala for easier road access. Verify steep lanes, parking, heating and hot water. McLeod Ganj is a year-round hill base, but winters are cold and trekking rules change. No official winter closure of Triund was confirmed, yet Kangra authorities required prior SP permission in recent winters and cancel it on weather alerts.
+
+---
+
 # 2. DESTINATION SUITABILITY
 
 | Category | Score | Notes |
@@ -388,23 +400,31 @@ Christmas, New Year, long weekends, summer holidays, major festivals, and peak t
 
 ## Family
 
-Pre-booked private **sedan / MPV / Innova-type vehicle** from Kangra Airport; best for luggage, children, elderly members and direct hotel drop-off.
+Pre-book the airport or railhead pickup and allow for weather and road delay. Keep the first day light, especially after an overnight bus or long drive.
 
 ## Honeymoon
 
-Pre-booked private sedan or comfortable SUV from Kangra Airport; ideal for privacy, scenic stops and direct transfer to a boutique or valley-view property.
-
-**reason:**
-
-McLeod Ganj involves steep hill roads and narrow local streets. A private transfer avoids unnecessary changes and makes luggage handling considerably easier.
+Use a private transfer with a clear meeting point and enough rest before dinner.
 
 ## Luxury
 
-Premium SUV / Innova Crysta / chauffeur-driven vehicle from Kangra Airport with luggage assistance and direct hotel transfer.
+Confirm a maintained vehicle, an experienced hill driver and parking/access at the hotel. Premium service does not remove mountain-road risk.
 
 ## Budget
 
-Shared taxi, public transport or locally arranged taxi from Kangra Airport to Dharamshala/McLeod Ganj. Confirm the total fare before departure, particularly for private airport transfers.
+Compare overnight HRTC/Volvo buses, shared taxis and private cars with the complete door-to-door cost; confirm timetables. Overnight buses can save a hotel night but reduce first-day energy.
+
+## Route logic
+
+Kangra (Gaggal) Airport is the air gateway, about 13–15 km from Dharamshala town with a further short drive of about 10 km up to McLeod Ganj; flights are mainly from Delhi and limited, so book after checking the schedule. Pathankot is the nearest broad-gauge railhead at about 86–91 km, around 2–3 hours by road; there is no train to McLeod Ganj.
+
+From Delhi it is about 475–500 km (9–12 hours), from Chandigarh about 240 km and from Manali about 230 km (6.5–7 hours).
+
+## Return logic
+
+Protect the final day for departure. Because hill flights and roads are weather-sensitive, add a buffer and do not schedule a major excursion on departure day.
+
+---
 
 ---
 
@@ -970,6 +990,13 @@ MCLEOD_A_BIR–BILLING
 * War Memorial
 * HPCA Stadium
 
+Optional based on interests:
+
+* Tsuglagkhang Complex / Dalai Lama Temple
+* Dharamkot and Naddi viewpoints
+* Triund (about 2,850 m)
+* Kangra Fort and Dal Lake
+
 ---
 
 # 17. ACTIVITIES BY PURPOSE
@@ -1271,84 +1298,58 @@ McLeod Ganj's hills, stairs, narrow lanes and uneven paths make accessibility hi
 
 # 24. FOOD
 
-**McLeod Ganj is particularly strong for:**
+## Food positioning
 
-* Tibetan cuisine – momos, thukpa, thenthuk, tingmo and Tibetan curries.
-* Himachali food – siddu, rajma, madra, dham-style meals and local breads.
-* Israeli and Middle Eastern-influenced backpacker food.
-* Italian food, pizza, pasta and bakery cafés.
-* Coffee, hot chocolate, cakes, pancakes and mountain-view café dining.
-* Vegetarian and vegan food, particularly around the backpacker/café districts.
+Tibetan food is the signature: momos, thukpa and Tibetan bread, plus cafes serving Indian, Israeli-style and continental options. Ask about vegetarian preparation and cross-contamination; do not promise any café’s hours or menu.
 
-**Food experiences:**
+## By traveller type
 
-* Tibetan momos.
-* Thukpa or thenthuk on cold evenings.
-* Tingmo with Tibetan curry.
-* Himachali thali.
-* Siddu with ghee/chutney.
-* Tibetan butter tea.
-* Mountain-view breakfast.
-* Café hopping around Bhagsu, Jogiwara Road and McLeod Ganj.
+- Family: confirm mild options, allergies and early meals.
+- Honeymoon: choose one quiet dinner the property can actually provide.
+- Luxury: request a confirmed menu and service plan.
+- Budget: compare meal plans with local eateries.
 
-**Family:**
-Choose restaurants with indoor seating, clean washrooms and flexible menus. Momos, noodles, rice, dal, parathas, pasta, pizza and soups are easy family choices.
+## Meal-plan clarity
 
-**Honeymoon:**
-Choose a mountain-view café breakfast, sunset coffee at Naddi and one private or premium dinner.
+The attached package lists MAP (lunch and dinner) but also excludes lunch, which is contradictory; state the meal plan unambiguously in every quote.
 
-**Luxury:**
-Focus on boutique-hotel dining, curated Tibetan/Himachali menus, private dining, mountain views and personalised service rather than expecting a large fine-dining ecosystem.
+## Rules
 
-**Budget:**
-Local Tibetan restaurants and simple cafés offer particularly good value. A 2026 budget guide estimates approximately ₹400–600/day for food when relying on local cafés and Tibetan meals.
+Ask about hygiene, spice level and vegetarian handling. Respect temple-food and langar rules. Do not describe a dish as a signature specialty unless the kitchen confirms it.
+
+---
 
 ---
 
 # 25. SHOPPING
 
-**Strong categories:**
+## Shopping positioning
 
-* Tibetan handicrafts.
-* Prayer flags and Buddhist decorative items.
-* Thangka-style artwork.
-* Tibetan jewellery.
-* Singing bowls.
-* Prayer wheels and spiritual souvenirs.
-* Woollens and Himachali products.
-* Tibetan books and cultural literature.
-* Handmade bags and textiles.
-* Local teas, honey, jams and mountain products.
+Buy Tibetan handicrafts, prayer wheels, thangka-style art, jewelry and wool items from reputable shops. Ask about the material and origin, and avoid purchasing items that look like antiques or protected materials. Kangra tea can be a local gift when sold by a verified seller.
 
-**Luxury shopping:**
+## Rules
 
-McLeod Ganj is **not a major luxury-shopping destination**. Its strength is authentic Tibetan and Himalayan handicrafts, spiritual products, handmade textiles and cultural souvenirs rather than international luxury brands.
+Request receipts for valuable goods, check packaged-food labels and keep purchases voluntary. Drivers and guides should disclose commissions. Do not buy protected materials or antiquities.
+
+---
 
 ---
 
 # 26. NIGHTLIFE
 
-**nightlife_level:**
-55–60
+## Evening positioning
 
-McLeod Ganj has a **relaxed café-and-social nightlife** rather than a major clubbing scene. Evening activity centres around cafés, bakeries, live music, restaurants, backpacker spaces and occasional cultural performances. Cafés are a major part of the destination's identity.
+A quiet café-and-live-music scene, early closing in many places, and cold evenings. Verify venues, rules and transport; do not assume a late-night club scene.
 
-**Suitable for:**
+## Appropriate evenings
 
-* Couples seeking relaxed café evenings.
-* Young adults and backpackers.
-* Solo travelers meeting other travelers.
-* Digital nomads and long-stay visitors.
-* Travelers interested in live music and relaxed social spaces.
-* Visitors wanting Tibetan food and warm drinks rather than intense partying.
+Early dinner, a short daylight viewpoint and hotel rest. Avoid steep unlit lanes and night mountain driving.
 
-**Not a primary requirement for:**
+## Limits
 
-* Families.
-* Senior travelers.
-* Luxury travelers expecting resort-style nightlife.
-* Clubbers seeking large nightclubs and major DJs.
-* Travelers expecting Goa/Delhi/Chandigarh-style nightlife.
+No guaranteed events, bars, lighting displays or cultural performances are implied. Verify any activity, alcohol policy and venue hours separately.
+
+---
 
 ---
 
@@ -1682,352 +1683,441 @@ HIGH to VERY HIGH
 
 # 28. SAMPLE ITINERARY PATTERNS
 
+## One local-day pattern
 
-Night 1
+Tsuglagkhang, Tibet Museum and a market-lane walk, with Bhagsu at sunset only if energy allows.
 
+## Three-day module
 
-* **Day 1:**  
-Arrive at Chandigarh Airport → Private transfer to Manali → Scenic drive through the Kullu Valley → Hotel check-in → Rest and acclimatise → Evening walk around Mall Road and Manali Market → Café or bakery stop → Dinner.
+Day 1: McLeod Ganj core. Day 2: Bhagsu and Dharamkot. Day 3: Norbulingka and Kangra Fort, or Triund for fit guests.
 
+## Six-day / five-night allocation
 
-Night 2
+Honeymoon and family: McLeod Ganj 5 nights as a compact hub.
 
+Luxury: McLeod Ganj/Dharamshala premium base 5 nights; confirm a verified property rather than assuming a brand.
 
-* **Day 2:**  
- Morning: Hadimba Devi Temple → Dhungri Forest → Museum of Himachal Culture and Folk Art.
+## Attached-itinerary adaptation
 
- Afternoon: Manu Temple → Old Manali lanes → Local lunch at a café or Tibetan restaurant → Hotel rest. Evening: Beas River walk → Café time or relaxed photography around Old Manali → Dinner.
+The attached package covers Delhi arrival, a Mandi night, Manali/Kullu/Parvati Valley, Dharamshala and Amritsar over nine days. This file keeps only one valley base and spreads sightseeing over a realistic six-day pattern. The attached Manali to Dharamshala day is about 230 km and 6.5–7 hours on hill roads, so it should not be reduced to a short transfer.
 
-Night 3
+## Planning notes
 
-
-* **Day 3:**  
-Morning: Excursion to Solang Valley → Snow play / skiing / snowboarding / zorbing / paragliding / ropeway experience, depending on season and weather. 
-
-Afternoon: Continue towards Atal Tunnel and Sissu, subject to road access and local conditions → Scenic mountain viewpoints and waterfall stops → Packed lunch or local lunch. Evening: Return to Manali → Rest at hotel → Warm Himachali or Tibetan dinner.
-
-
-Night 4
-
-
-* **Day 4:**  
-Morning: Vashisht Temple → Natural hot springs → Village lanes and mountain viewpoints. 
-
-Afternoon: Jogini Waterfall walk, depending on walking comfort and weather → Lunch at Vashisht → Hotel rest. Evening: Relaxed riverside walk or quiet café time → Optional spa or wellness treatment → Dinner.
-
-
-
-Night 5
-
-
-* **Day 5:**  
-Option 1 (heritage and culture): Naggar Castle → Naggar Village → Roerich Art Gallery → Traditional Himachali lunch → Temple or orchard surroundings → Evening return to Manali. Option 2 (nature and relaxation): Kullu Valley drive → Riverside scenery → Kullu shawl shopping → Apple orchards and village photography → Relaxed lunch → Return to Manali. Dinner and relaxed hotel evening.
-
-
-
-
-* **Day 6:**  
- Flexible day: Sethan Village for seasonal snow experiences, Kothi Village and mountain viewpoints, Van Vihar and Beas River walks, or a relaxed local Manali day. 
-
-Afternoon: Leisure time for shopping, photography, café visits, spa treatment, local handicraft shopping, or hotel balcony time. Evening: Special Himachali dinner or romantic mountain-view dinner → Overnight in Manali.
-
-* **Day 7:**  
-Breakfast → Checkout → Departure transfer from Manali to Chandigarh Airport / Railway Station.
+Do not promise a Triund snow view, a quick Gaggal transfer without checking the flight, or flat walking in McLeod Ganj; do not combine Triund with a long drive.
 
 ---
 
-# 29. SIX-NIGHT / SEVEN-DAY HONEYMOON PATTERN
+---
 
-## Night 1
+# 29. 6 DAYS & 5 NIGHTS HONEYMOON ITINERARY
 
-* **Day 1: Railway Station / Airport Pickup**  
-  Morning pickup from Chandigarh Railway Station or Chandigarh Airport → Scenic private transfer to Shimla through Himalayan valleys and mountain roads → Check-in at a romantic valley-view hotel → Rest and acclimatise.
+## Product definition
 
-  Late afternoon: Visit Jakhoo Hanuman Temple by private vehicle or lift → Continue to The Ridge, Shimla Kali Bari Temple, Wax Museum, Christ Church, Rani Jhansi Park, Scandal Point, Lakkar Bazaar, and The Mall by walk, subject to time and walking comfort.
+Prioritize privacy, scenery and slow pacing. Do not sell decorations, private dinners or heated rooms unless the supplier confirms them in writing.
 
-  Evening: Couple walk around The Mall → Café or bakery stop → Romantic dinner at the hotel.  
-  **Overnight in Shimla.**
+Night allocation: McLeod Ganj 5 nights as a compact hub.
 
-***
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
 
-## Night 2
+## DAY 1: ARRIVE IN MCLEOD GANJ
 
-* **Day 2: Kufri, Fagu and Chail Excursion**  
-  After breakfast, proceed for a private sightseeing excursion to Green Valley, Kufri, Fagu, Himalayan Adventure Park, and Chail.
+Morning:
 
-  Optional: Horse riding or seasonal snow activities at Kufri, at an additional cost and subject to weather and local conditions.
+Land at Gaggal or arrive by road and meet the driver; allow for steep final lanes.
 
-  Enjoy scenic photography, forest views, and relaxed couple time around Fagu or Chail. Avoid packing too many activities into the day; select one main activity in addition to the scenic drive.
+Afternoon:
 
-  Return to Shimla by late afternoon or evening → Free time for balcony relaxation, spa treatment, or a quiet café visit → Special dinner.  
-  **Overnight in Shimla.**
+Check in, lunch and rest.
 
-***
+Evening:
 
-## Night 3
+Short main-square walk and early dinner.
 
-* **Day 3: Shimla to Manali Transfer**  
-  After breakfast, check out from the Shimla hotel and begin the private transfer to Manali.
+Honeymoon planning note: Request a quiet first evening and confirm room warmth.
 
-  Enjoy the scenic mountain journey through valleys, forests, and riverside landscapes. En-route, stop at suitable viewpoints and Pandoh Dam, subject to road conditions and available time.
+Overnight: McLeod Ganj.
 
-  Continue towards Manali → Check-in at the hotel → Rest after the long journey.
+## DAY 2: TSUGLAGKHANG AND TIBET MUSEUM
 
-  Evening: Relaxed dinner at the hotel or a short couple walk near the property, depending on arrival time.  
-  **Overnight in Manali.**
+Morning:
 
-***
+Visit the complex early, when it is calm, and follow security rules.
 
-## Night 4
+Afternoon:
 
-* **Day 4: Manali Local Sightseeing**  
-  After breakfast, visit Hadimba Devi Temple and the nearby Ghatotkach Temple amid cedar forests.
+Visit Tibet Museum and browse lanes.
 
-  Continue to the Beas River, Vashisht Temple and Vashisht Kund, Manu Temple, Manali Clubhouse, Van Vihar, Himalayan Nyinmapa Tibetan Buddhist Monastery, and Manali Mall, selecting the attractions according to available time and walking comfort.
+Evening:
 
-  Return to the hotel by late afternoon or evening → Rest and enjoy private balcony time.
+Café dinner; keep it relaxed.
 
-  Evening: Café date or relaxed walk at Manali Mall → Dinner at the hotel.  
-  **Overnight in Manali.**
+Honeymoon planning note: Keep the first full day easy and scenic.
 
-***
+Overnight: McLeod Ganj.
 
-## Night 5
+## DAY 3: BHAGSU AND DHARAMKOT
 
-* **Day 5: Solang Valley and Atal Tunnel Excursion**  
-  After breakfast, proceed by private vehicle to Solang Valley.
+Morning:
 
-  Enjoy mountain scenery, snow views, and optional activities such as snow play, cable-car rides, or other seasonal adventure activities, at an additional cost and subject to weather and operational conditions.
+Walk to Bhagsunag and the waterfall at an easy pace.
 
-  Continue towards Atal Tunnel, Sissu Village, and Sissu Lake if the road, weather, and local regulations permit. Keep the excursion flexible during winter or adverse weather.
+Afternoon:
 
-  Return to Manali by late afternoon → Rest at the hotel.
+Continue to Dharamkot or Naddi viewpoints.
 
-  Evening: Spend quiet couple time at Manali Mall, enjoy a warm café meal, or arrange a private dinner at the hotel.  
-  **Overnight in Manali.**
+Evening:
 
-***
+Sunset and early dinner; avoid dark steep lanes.
 
-## Night 6
+Honeymoon planning note: Choose one meaningful outing and keep time together.
 
-* **Day 6: Manali to Kasol / Manikaran Excursion**  
-  After breakfast, check out from the Manali hotel and proceed towards Kasol.
+Overnight: McLeod Ganj.
 
-  En-route, stop at suitable viewpoints around Pandoh Dam, Sundar Nagar Lake, the rafting point, and Bhuntar, depending on the route and available time.
+## DAY 4: GENTLE NORBULINGKA DAY
 
-  Continue through the Parvati Valley to Kasol → Visit Manikaran Sahib Gurudwara and Manikaran Hot Springs.
+Morning:
 
-  Since this is a long road journey, avoid adding too many stops. Check in to the Kasol hotel or resort by late afternoon or evening → Rest and enjoy the peaceful valley setting.
+Take a slow Norbulingka visit instead of Triund.
 
-  Evening: Quiet riverside or balcony time, followed by a relaxed dinner.  
-  **Overnight in Kasol.**
+Afternoon:
 
-***
+Rest, then browse a verified handicraft shop.
 
-## Night 7
+Evening:
 
-* **Day 7: Trip Ends with Happy Memories**  
-  After breakfast, check out from the Kasol hotel.
+Quiet dinner.
 
-  Private transfer towards Chandigarh or Kalka Railway Station, depending on the departure arrangement. Because the journey from Kasol to the plains is long, keep the departure schedule comfortable and avoid booking an early train or flight.
+Honeymoon planning note: Keep the day light and optional.
 
-  Depart with beautiful memories of Shimla’s colonial charm, Kufri’s mountain scenery, Manali’s valleys, Solang’s snow experiences, and Kasol’s peaceful riverside atmosphere.
+Overnight: McLeod Ganj.
+
+## DAY 5: SIDHPUR, KANGRA FORT OR FLEXIBLE DAY
+
+Morning:
+
+Visit Norbulingka or Kangra Fort, or keep a slow café morning.
+
+Afternoon:
+
+Rest and shop.
+
+Evening:
+
+Farewell dinner and packing.
+
+Honeymoon planning note: Protect the final day and dinner.
+
+Overnight: McLeod Ganj.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to the booked airport, railhead or bus stand with a weather and road buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan (state whether lunch is included), vehicle sectors and driver allowances, parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume reliable flights, private temple access or trek permission.
 
 ---
 
-# 30. SIX-NIGHT / SEVEN-DAY FAMILY ITINERARY
+---
 
-## Night 1
+# 30. 6 DAYS & 5 NIGHTS FAMILY ITINERARY
 
-* **Day 1: Chandigarh Station / Airport Pickup**  
-  Pick up from Chandigarh Railway Station / Chandigarh Airport in the morning and transfer to Shimla by private vehicle. Enjoy the scenic valleys and mountain roads en route.  
-  Check in to the Shimla hotel and take some rest. In the late afternoon, proceed for local sightseeing: Jakhoo Hanuman Temple, The Ridge, Shimla Kali Bari Temple, Wax Museum, Christ Church, Rani Jhansi Park, Scandal Point, Lakkar Bazaar, and The Mall by walk.  
-  Return to the hotel by evening → Dinner at the hotel → Overnight stay in Shimla.
+## Product definition
 
-***
+Check cold, steep lanes, road time and altitude tolerance for every traveller. Use a suitable private vehicle and treat trekking elements as optional.
 
-## Night 2
+Night allocation: McLeod Ganj 5 nights as a compact hub.
 
-* **Day 2: Shimla Offbeat Sightseeing – Kufri, Fagu & Chail**  
-  After breakfast, proceed for a family excursion to Kufri, Fagu, Himalayan Nature Park, Himalayan Adventure Park, and Chail.  
-  At Kufri, enjoy the mountain scenery and optional horse riding or seasonal snow activities at an additional cost. Families may also enjoy the adventure park, subject to age, weather, and operating conditions.  
-  Continue towards Fagu for scenic views and photography, followed by Chail forest surroundings and optional Chail Palace visit.  
-  Return to Shimla by late afternoon / evening → Evening free for leisure → Dinner at the hotel → Overnight stay in Shimla.
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
 
-***
+## DAY 1: ARRIVE IN MCLEOD GANJ
 
-## Night 3
+Morning:
 
-* **Day 3: Shimla to Manali Transfer**  
-  After breakfast, check out from the Shimla hotel and drive towards Manali through the scenic valleys of Himachal Pradesh.  
-  En route, enjoy views of Sundernagar, Mandi, Pandoh Dam, Hanogi Mata Temple, and the Kullu Valley. Depending on time, stop at a Kullu shawl outlet or local handicraft centre.  
-  Continue the journey to Manali and check in to the hotel on arrival. The rest of the evening is free for rest after the long mountain drive.  
-  Dinner at the hotel → Overnight stay in Manali.
+Land at Gaggal or arrive by road and meet the driver; allow for steep final lanes.
 
-***
+Afternoon:
 
-## Night 4
+Check in, lunch and rest.
 
-* **Day 4: Manali Local Sightseeing**  
-  After breakfast, proceed for Manali local sightseeing. Visit Hadimba Devi Temple, Ghatotkach Temple, Beas River, Vashisht Temple, Vashisht Kund, Manu Temple, Manali Clubhouse, Van Vihar, and the Himalayan Nyinmapa Tibetan Buddhist Monastery.  
-  Later, enjoy a relaxed walk around Manali Mall Road for shopping, cafés, snacks, and family time.  
-  Return to the hotel by late afternoon / evening → Evening free for leisure → Dinner at the hotel → Overnight stay in Manali.
+Evening:
 
-***
+Short main-square walk and early dinner.
 
-## Night 5
+Family planning note: Confirm beds, heating and meal needs.
 
-* **Day 5: Solang Valley and Atal Tunnel Excursion**  
-  After breakfast, start the excursion to Solang Valley. Enjoy the snow-covered landscapes or mountain scenery, depending on the season. Optional activities may include snow play, ropeway rides, snow tubing, or other adventure activities at an additional cost.  
-  Continue towards Atal Tunnel, subject to weather, road conditions, traffic, and local access regulations. If permitted, visit Sissu Village and Sissu Lake.  
-  Return to Manali by late afternoon / evening. Later, spend quality family time at Manali Mall by local transport.  
-  Dinner at the hotel → Overnight stay in Manali.
+Overnight: McLeod Ganj.
 
-***
+## DAY 2: TSUGLAGKHANG AND TIBET MUSEUM
 
-## Night 6
+Morning:
 
-* **Day 6: Manali to Kasol / Manikaran Excursion and Transfer**  
-  After breakfast, check out from the Manali hotel and proceed towards Kasol / Manikaran.  
-  En route, enjoy scenic stops around Kullu Valley, including Pandoh Dam, Sundarnagar Lake, the Beas or Parvati Valley viewpoints, rafting point, Bhuntar, and local markets, depending on time and road conditions.  
-  Continue to Manikaran and visit Manikaran Sahib Gurudwara and the famous Manikaran hot springs. Guests may spend some peaceful time in the surrounding Parvati Valley.  
-  Proceed to Kasol and check in to the hotel by late afternoon / evening. Take rest after the journey.  
-  Evening free for leisure or a short riverside / market walk, subject to local conditions → Dinner at the hotel → Overnight stay in Kasol.
+Visit the complex early, when it is calm, and follow security rules.
 
-***
+Afternoon:
 
-## Night 7
+Visit Tibet Museum and browse lanes.
 
-* **Day 7: Trip Ends with Happy Memories**  
-  After breakfast, check out from the Kasol hotel and transfer to Chandigarh Railway Station / Chandigarh Airport for your onward journey.  
-  The trip ends with happy memories of Shimla, Manali, Kullu, Kasol, and Manikaran.
+Evening:
+
+Café dinner; keep it relaxed.
+
+Family planning note: Use short sightseeing blocks with rest.
+
+Overnight: McLeod Ganj.
+
+## DAY 3: BHAGSU AND DHARAMKOT
+
+Morning:
+
+Walk to Bhagsunag and the waterfall at an easy pace.
+
+Afternoon:
+
+Continue to Dharamkot or Naddi viewpoints.
+
+Evening:
+
+Sunset and early dinner; avoid dark steep lanes.
+
+Family planning note: Choose the easiest suitable option for the least-able traveller.
+
+Overnight: McLeod Ganj.
+
+## DAY 4: GENTLE NORBULINGKA DAY
+
+Morning:
+
+Take a slow Norbulingka visit instead of Triund.
+
+Afternoon:
+
+Rest, then browse a verified handicraft shop.
+
+Evening:
+
+Quiet dinner.
+
+Family planning note: Keep the outing optional and flexible.
+
+Overnight: McLeod Ganj.
+
+## DAY 5: SIDHPUR, KANGRA FORT OR FLEXIBLE DAY
+
+Morning:
+
+Visit Norbulingka or Kangra Fort, or keep a slow café morning.
+
+Afternoon:
+
+Rest and shop.
+
+Evening:
+
+Farewell dinner and packing.
+
+Family planning note: Keep familiar meals and rest before departure.
+
+Overnight: McLeod Ganj.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to the booked airport, railhead or bus stand with a weather and road buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan (state whether lunch is included), vehicle sectors and driver allowances, parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume reliable flights, private temple access or trek permission.
 
 ---
 
-# 31. SIX-NIGHT / SEVEN-DAY LUXURY ITINERARY
+---
 
-## Night 1
+# 31. 6 DAYS & 5 NIGHTS LUXURY ITINERARY
 
-* **Day 1: Chandigarh Airport / Railway Station to Shimla**
+## Product definition
 
-  Private premium vehicle pickup from Chandigarh Airport or Railway Station → Scenic transfer through the Himalayan valleys with planned comfort stops → Check-in at a luxury heritage hotel, boutique property, or valley-view resort in Shimla / Mashobra → Welcome drink and rest.
+Use the best verified hotel, a private vehicle and selective guiding. Luxury here means reliability and privacy; it does not provide private access to temples, security-controlled complexes or trek permissions.
 
-  Late afternoon: Private guided sightseeing of Jakhoo Hanuman Temple, followed by The Ridge, Christ Church, Scandal Point, Rani Jhansi Park, and the colonial buildings around Mall Road. Continue with a relaxed walk through Lakkar Bazaar and the central heritage lanes.
+Night allocation: McLeod Ganj/Dharamshala premium base 5 nights; confirm a verified property rather than assuming a brand.
 
-  Evening: Return to the hotel → Private balcony tea, spa treatment, or time beside the fireplace → Curated Himachali dinner with valley views → Overnight stay in Shimla.
+This is a six-calendar-day, five-night proposed adaptation, not a live confirmed departure or fixed price.
 
-***
+## DAY 1: ARRIVE IN MCLEOD GANJ
 
-## Night 2
+Morning:
 
-* **Day 2: Kufri, Fagu, and Chail Luxury Excursion**
+Land at Gaggal and transfer privately to the hotel.
 
-  After a leisurely breakfast, depart in a private chauffeur-driven SUV for Kufri and Fagu → Scenic drive through pine and cedar forests → Green Valley photography stop → Kufri sightseeing.
+Afternoon:
 
-  Optional activities: Private nature walk, Himalayan Nature Park visit, horse riding, seasonal snow experience, or a curated adventure activity with local assistance.
+Check in and rest.
 
-  Continue towards Fagu for peaceful mountain views and a relaxed lunch at a premium resort or selected countryside restaurant → Proceed to Chail for forest scenery, Chail Palace surroundings, and quiet heritage photography.
+Evening:
 
-  Return to Shimla by late afternoon / evening → High tea at the hotel → Spa, indoor relaxation, or private balcony time → Special dinner → Overnight stay in Shimla.
+Take a quiet main-square walk.
 
-***
+Luxury planning note: Confirm exact room category, heating and luggage assistance.
 
-## Night 3
+Overnight: McLeod Ganj.
 
-* **Day 3: Shimla Heritage and Cultural Experience**
+## DAY 2: TSUGLAGKHANG AND TIBET MUSEUM
 
-  After breakfast, visit Viceregal Lodge / Rashtrapati Niwas and the Indian Institute of Advanced Study with a private guide → Explore the heritage architecture and landscaped surroundings at an unhurried pace.
+Morning:
 
-  Continue to the Himachal State Museum for regional art, history, sculptures, and traditional artefacts → Visit Summer Hill and enjoy a peaceful pine-forest drive.
+Use a private guide for a selective visit.
 
-  Afternoon: Return to the hotel for lunch and rest → Optional spa treatment, wellness session, or in-room relaxation.
+Afternoon:
 
-  Evening: Private colonial heritage walk covering Gaiety Heritage Cultural Complex, The Ridge, Christ Church, and Mall Road → Afternoon tea or hot chocolate at a premium café → Fine-dining dinner at the hotel → Overnight stay in Shimla.
+Browse verified shops and rest.
 
-***
+Evening:
 
-## Night 4
+Reserve a quiet dinner.
 
-* **Day 4: Shimla to Mashobra / Naldehra Luxury Transfer**
+Luxury planning note: Verify private vehicle and driver experience.
 
-  After breakfast, check out from the Shimla hotel and transfer by private luxury vehicle to Mashobra or Naldehra → Scenic forest drive through pine and cedar landscapes → Check-in at a premium mountain resort or luxury retreat.
+Overnight: McLeod Ganj.
 
-  Afternoon: Resort lunch followed by leisure time → Enjoy the property’s spa, private balcony, heated indoor facilities, or guided forest walk.
+## DAY 3: BHAGSU AND NADDI VIEWPOINTS
 
-  Late afternoon: Visit Naldehra Golf Course and surrounding cedar forests → Optional horse riding or relaxed photography session → Return to the resort.
+Morning:
 
-  Evening: Private mountain-view dinner, bonfire-style experience where available, or in-room dining → Overnight stay in Mashobra / Naldehra.
+Take an easy Bhagsunag walk or vehicle-based viewpoint stop.
 
-***
+Afternoon:
 
-## Night 5
+Rest in the hotel.
 
-* **Day 5: Naldehra, Mashobra, and Slow Mountain Experience**
+Evening:
 
-  Begin with a leisurely breakfast overlooking the hills → Guided nature walk through the forest surroundings or a gentle private excursion around Mashobra.
+Reserve a sunset viewpoint dinner if available.
 
-  Visit selected viewpoints and quiet countryside areas → Optional horse riding at Naldehra, golf-course visit, photography session, or private picnic-style lunch arranged by the resort.
+Luxury planning note: Use a private guide where permitted.
 
-  Afternoon: Return to the resort for spa therapy, wellness time, afternoon tea, or relaxed balcony time with mountain views.
+Overnight: McLeod Ganj.
 
-  Evening: Sunset viewing from the property or a nearby scenic point → Chef-curated Himachali dinner featuring local specialties such as siddu, chana madra, rajma, kadhi, and regional breads → Overnight stay in Mashobra / Naldehra.
+## DAY 4: NORBULINGKA AND KANGRA FORT
 
-***
+Morning:
 
-## Night 6
+Take a private cultural day with a guide.
 
-* **Day 6: Scenic Toy Train or Flexible Luxury Day**
+Afternoon:
 
-  After breakfast, choose one of the following luxury experiences:
+Return for lunch and rest.
 
-  **Option 1 – Scenic railway experience:**  
-  Enjoy a reserved section of the Kalka–Shimla Toy Train on a suitable route → Scenic views of tunnels, bridges, forests, and mountain valleys → Private vehicle transfer back to the hotel.
+Evening:
 
-  **Option 2 – Relaxed Shimla experience:**  
-  Visit Annandale and the Army Heritage Museum → Continue to Tara Devi Temple or Sankat Mochan Temple → Return to central Shimla for premium shopping at Himachal Emporium, Lakkar Bazaar, and selected local boutiques.
+Quiet dinner.
 
-  Afternoon: Leisure lunch followed by rest at the hotel or resort → Optional spa treatment, private photography session, or curated café visit.
+Luxury planning note: Keep the day light and verify premium services separately.
 
-  Evening: Farewell sunset experience at The Ridge, Jakhoo Hill, or a private valley-view terrace → Celebration dinner with personalised service → Overnight stay in Mashobra / Naldehra or Shimla, depending on departure logistics.
+Overnight: McLeod Ganj.
 
-***
+## DAY 5: FLEXIBLE LEISURE
 
-## Night 7
+Morning:
 
-* **Day 7: Shimla to Chandigarh Departure**
+Choose a hotel morning or optional short outing.
 
-  Enjoy a relaxed breakfast at the hotel → Final mountain-view tea or short property walk → Checkout with luggage assistance.
+Afternoon:
 
-  Private chauffeur-driven transfer to Chandigarh Airport or Chandigarh Railway Station → Departure with scenic views of the Himalayan foothills and comfortable rest stops en route.
+Pack and rest.
+
+Evening:
+
+Farewell dinner.
+
+Luxury planning note: Reconfirm airport timing and a safe margin.
+
+Overnight: McLeod Ganj.
+
+## DAY 6: CHECKOUT AND DEPARTURE
+
+Morning:
+
+Have breakfast, check out and confirm the vehicle and reporting time.
+
+Transfer:
+
+Travel to the booked airport, railhead or bus stand with a weather and road buffer.
+
+Afternoon / evening:
+
+Depart on the confirmed service; no major attraction is scheduled today.
+
+Overnight: none included after Day 6.
+
+## Quotation checklist
+
+Specify five hotel nights, room types, heating, meal plan (state whether lunch is included), vehicle sectors and driver allowances, parking, guide and entry fees, taxes, cancellation terms and extra-night responsibility. Do not assume reliable flights, private temple access or trek permission.
+
+---
 
 ---
 
 # 32. TRAVEL AGENT INSIGHTS
 
-### What inexperienced planners often do wrong
+## Product positioning
 
-* Pack too many attractions into one day and underestimate McLeod Ganj’s steep roads and walking time.
-* Treat McLeod Ganj, Bhagsu, Dharamkot, Naddi, Dharamshala, and Triund as if they are all within easy walking distance.
-* Plan Triund without considering fitness, weather, trail conditions, or the trek’s physical demands.
-* Book hotels without checking road access, steep lanes, stairs, heating, parking, and actual walking distance from the main road.
-* Visit Bhagsu Waterfall, Triund, and other outdoor areas without checking monsoon conditions and trail safety.
-* Ignore traffic between McLeod Ganj, Dharamshala, Naddi, Norbulingka, and Kangra-area attractions.
-* Leave no flexibility for rain, fog, landslides, road delays, or changes in trekking conditions.
-* Focus only on monasteries and viewpoints while missing Dharamkot’s cafés, Tibetan food, local markets, wellness experiences, and slower village atmosphere.
+A Tibetan-culture hill base: Tsuglagkhang/Dalai Lama Temple, Tibet Museum, Bhagsu, Dharamkot, Naddi, Triund and nearby Kangra Valley sights.
 
-### What an experienced planner does differently
+## What inexperienced planners often do wrong
 
-* Plans McLeod Ganj as a relaxed **3–4-night stay**, with longer stays for trekking or Kangra/Bir excursions.
-* Combines one Tibetan cultural experience, one nature experience, one scenic viewpoint, and sufficient café/relaxation time each day.
-* Keeps the arrival day light for check-in, local walking, food, and settling into the hill environment.
-* Chooses the hotel area according to the traveller: **Main Square/Temple Road for convenience, Bhagsu for cafés and backpacker atmosphere, Dharamkot for trekking and wellness, and Naddi for views and peaceful stays**.
-* Checks weather, trail conditions, local transport, attraction timings, and trekking permissions/requirements before confirming outdoor excursions.
-* Keeps one flexible period for rain, fog, shopping, café time, monastery visits, or hotel relaxation.
-* Matches the itinerary to the traveller’s **fitness level, age, walking ability, season, and purpose of travel**.
-* Uses walking for the compact McLeod Ganj–Bhagsu–Dharamkot circuit, but taxis for Naddi, Norbulingka, Lower Dharamshala, Kangra and other spread-out excursions.
-* Treats **Triund as the main adventure experience**, rather than trying to combine it with multiple major sightseeing stops on the same day.
+- Treat side valleys or treks as simple stops.
+- Plan Delhi-to-hill and hill-to-hill days as short transfers.
+- Assume flights run on every date.
+- Copy old prices, hotel names and flight numbers.
+- Ignore winter permissions, snow and cold.
 
-***
+## What an experienced planner does differently
+
+- Chooses the base deliberately: Choose by walkability: McLeod Ganj town for markets and cafes, Dharamkot/Bhagsu for quieter village feel, Naddi for views, or lower Dharamshala for easier road access. Verify steep lanes, parking, heating and hot water.
+- Reconfirms attraction hours, tickets and trek rules.
+- Builds weather alternatives for each outdoor day.
+- States the meal plan and exclusions clearly.
+- Documents inclusions, exclusions and extra-night responsibility.
+
+## Lessons from the attached package
+
+The attached Retro Reverbnation package is a 2023 itinerary (Manali–Kullu–Dharamshala–Amritsar, 8N/9D, INR 36,500 per person for three travellers). Its flights, hotel names and price are historical and are not reused. It also shows policy risks worth reviewing: it says the contract is not effective until full payment, treats a Day 1 no-show as forfeiting the amount for that traveller, and says no cancellation is entertained if flights or transport are late. Agents should disclose such conditions before sale and avoid copying them without legal review.
+
+## Source reconciliation
+
+Public sources are mostly travel guides and operators and disagree on some distances, flight frequency and festival dates; confirm with the district administration, airline or road/forest authority.
+
+## Destination-specific caution
+
+Do not promise a Triund snow view, a quick Gaggal transfer without checking the flight, or flat walking in McLeod Ganj; do not combine Triund with a long drive.
+
+---
+
+---
 
 # 33. DESTINATION DECISION RULES
 
@@ -2596,9 +2686,6 @@ It delivers a distinctive mix of **Tibetan culture, Himalayan scenery, monasteri
 
 **Excellent destination — 88/100.**
 
-
-
-
 ---
 
 # 36. DATA QUALITY
@@ -2624,5 +2711,23 @@ IMPORTANT:
 Prices, opening hours, schedules, visa requirements, availability, accessibility and operational conditions must NOT be treated as permanently valid from this document.
 
 These must be sourced from structured, refreshable data.
+
+Agency narrative file (Nov 2026) layered onto this file: arrival transfer notes, attractions (as optional priorities and attraction notes), food, shopping, nightlife, itinerary patterns, the three 6D5N itineraries and agent insights now come from the narrative.
+Suitability, monthly scores, nights, areas, clusters, activity codes and decision rules are unchanged from the earlier file.
+
+---
+
+# 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
+
+* Tsuglagkhang Complex / Dalai Lama Temple: Main Tibetan temple and residence complex; check security rules, dress and photography.
+* Tibet Museum: Museum in the temple complex; listed adult ticket ₹20 in 2026 on one guide.
+* Bhagsunag Temple and Bhagsu Waterfall: Temple and short uphill waterfall walk about 2–3 km from McLeod Ganj.
+* Dharamkot and Naddi viewpoints: Quieter village and sunset-view areas near McLeod Ganj.
+* Triund (about 2,850 m): 9 km one-way from McLeod Ganj, climbing about 1,000 m; entry registration at Gallu with a daily cap and a possible winter permission layer.
+* Norbulingka Institute: Tibetan cultural institute in Sidhpur; verify opening times.
+* Kangra Fort and Dal Lake: Separate half-day cultural/lake outings.
+* Bir Billing: Separate paragliding/Tibetan-colony area; confirm weather and bookings.
+
+---
 
 # END

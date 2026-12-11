@@ -67,7 +67,7 @@
             "Cairo",
             "Luxor",
             "Alexandria",
-	    "Hurghada",
+            "Hurghada",
             "Nile"
           ],
           "description": "13 days trip built around Cairo, Luxor, Hurghada, Alexandria, Nile Cruise at your pace — no rushed coaches, no fixed groups. It's one of the Africa journeys we shape by hand through Africa, and every detail here is a starting point we'll tailor to you.",
@@ -158,7 +158,7 @@
             "Knysna",
             "Garden Route",
             "Oudtshoorn",
-			"Suncity"
+            "Suncity"
           ],
           "description": "10 days trip built around Johannesburg, Cape Town, Pilanesberg, Knysna, Garden Route, Oudtshoorn at your pace — no rushed coaches, no fixed groups. It's one of the Africa journeys we shape by hand through Africa, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
@@ -410,7 +410,7 @@
           ],
           "places": [
             "Moscow",
-			"Murmansk",
+            "Murmansk",
             "Teriberka",
             "Kirovsk",
             "Lovozero"
@@ -1746,24 +1746,29 @@
         },
         {
           "country": "Lakshadweep",
-          "subregion": "West India",
+          "subregion": "Islands",
           "places": [
             "Kavaratti",
             "Agatti",
             "Bangaram",
             "Kadmat",
-            "Minicoy"
+            "Minicoy",
+            "Andrott",
+            "Chetlat",
+            "Kalpeni",
+            "Kiltan"
           ]
         },
         {
           "country": "Andaman & Nicobar Islands",
-          "subregion": "West India",
+          "subregion": "Islands",
           "places": [
             "Port Blair",
             "Havelock Island",
             "Neil Island",
             "Baratang Island",
-            "Ross Island"
+            "Ross Island",
+            "Diglipur"
           ]
         },
         {
@@ -1889,7 +1894,7 @@
         },
         {
           "country": "Assam",
-          "subregion": "North India",
+          "subregion": "North-East India",
           "places": [
             "Guwahati",
             "Kaziranga",
@@ -1901,7 +1906,7 @@
         },
         {
           "country": "Meghalaya",
-          "subregion": "North India",
+          "subregion": "North-East India",
           "places": [
             "Shillong",
             "Mawlynnong",
@@ -1913,13 +1918,76 @@
         },
         {
           "country": "Arunachal Pradesh",
-          "subregion": "North India",
+          "subregion": "North-East India",
           "places": [
             "Bhalukpong",
             "Dirang",
             "Tawang",
             "Bomdila",
-            "Guwahati"
+            "Guwahati",
+            "Jang",
+            "Shergaon",
+            "Mago"
+          ]
+        },
+        {
+          "country": "Nagaland",
+          "places": [
+            "Kohima",
+            "Dimapur",
+            "Khonoma",
+            "Kisama (Hornbill Festival Venue)",
+            "Dzukou Valley",
+            "Touphema",
+            "Pfutsero",
+            "Mokokchung",
+            "Wokha",
+            "Mon",
+            "Longwa",
+            "Tuensang",
+            "Zunheboto",
+            "Phek",
+            "Peren",
+            "Kiphire",
+            "Longleng",
+            "Shilloi Lake"
+          ],
+          "subregion": "North-East India"
+        },
+        {
+          "country": "Manipur",
+          "places": [
+            "Imphal",
+            "Loktak Lake",
+            "Moirang",
+            "Keibul Lamjao National Park",
+            "Bishnupur",
+            "Thoubal",
+            "Ukhrul",
+            "Shirui Kashong",
+            "Senapati",
+            "Churachandpur",
+            "Tamenglong",
+            "Chandel",
+            "Jiribam",
+            "Kangpokpi",
+            "Sadu Chiru Waterfall"
+          ],
+          "subregion": "North-East India"
+        },
+        {
+          "country": "Mizoram",
+          "subregion": "North-East India",
+          "places": [
+            "Aizawl",
+            "Champhai",
+            "Hmuifang",
+            "Lunglei",
+            "Phawngpui Blue Mountain",
+            "Reiek",
+            "Serchhip",
+            "Tam Dil Lake",
+            "Vantawng Falls"
           ]
         },
         {
@@ -1935,7 +2003,7 @@
         },
         {
           "country": "Maharashtra",
-          "subregion": "North India",
+          "subregion": "West India",
           "places": [
             "Mumbai",
             "Pune",
@@ -1979,7 +2047,7 @@
         },
         {
           "country": "Gujarat",
-          "subregion": "North India",
+          "subregion": "West India",
           "places": [
             "Ahmedabad",
             "Surat",
@@ -1992,7 +2060,7 @@
         },
         {
           "country": "Madhya Pradesh",
-          "subregion": "North India",
+          "subregion": "Central India",
           "places": [
             "Indore",
             "Bhopal",
@@ -2009,7 +2077,7 @@
         },
         {
           "country": "Chhattisgarh",
-          "subregion": "North India",
+          "subregion": "Central India",
           "places": [
             "Raipur",
             "Bhilai",
@@ -2025,7 +2093,7 @@
         },
         {
           "country": "Odisha",
-          "subregion": "North India",
+          "subregion": "East India",
           "places": [
             "Bhubaneswar",
             "Cuttack",
@@ -2042,8 +2110,8 @@
           ]
         },
         {
-          "country": "West Bengal",
-          "subregion": "North India",
+          "country": "West Bengal (Paschimbanga)",
+          "subregion": "East India",
           "places": [
             "Kolkata",
             "Howrah",
@@ -2062,12 +2130,15 @@
             "Midnapore",
             "Bangaon",
             "Cooch Behar",
-            "Sundarbans"
+            "Sundarbans",
+            "Nabadwip",
+            "Krishnanagar",
+            "Chandannagore"
           ]
         },
         {
           "country": "Sikkim",
-          "subregion": "North India",
+          "subregion": "North-East India",
           "places": [
             "Gangtok",
             "Namchi",
@@ -2085,7 +2156,8 @@
             "Ranchi",
             "Deoghar",
             "Hazaribagh"
-          ]
+          ],
+          "subregion": "East India"
         }
       ],
       "packages": [
@@ -2407,7 +2479,7 @@
             "Bangus Valley",
             "Lolab Valley",
             "Aharbal",
-			"Daksum",
+            "Daksum",
             "Sinthan Top"
           ],
           "description": "6 days trip built around Yusmarg, Gurez Valley, Bangus Valley, Lalab Valley, Aharbal, Sinthan Top at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
@@ -2451,8 +2523,8 @@
         },
         {
           "name": "Arunachal Pradesh",
-          "duration": "8N, 9D",
-          "price": "66000",
+          "duration": "10N, 11D",
+          "price": "75000",
           "countries": [
             "India"
           ],
@@ -2461,15 +2533,79 @@
             "Dirang",
             "Tawang",
             "Bomdila",
-            "Guwahati"
+            "Guwahati",
+            "Jang",
+            "Shergaon",
+            "Mago"
           ],
-          "description": "9 days trip built around Bhalukpong, Dirang, Tawang, Bomdila, Guwahati at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "11 days trip built around Bhalukpong, Dirang, Tawang, Bomdila, Guwahati, Jang, Shergaon, Mago at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Bhalukpong: Enter Arunachal through forested valleys, clear rivers and peaceful landscapes ideal for nature walks and river adventures.",
             "Dirang: Unwind amid apple and kiwi orchards, hot springs, monasteries and the serene beauty of Sangti Valley.",
             "Tawang: Discover the magnificent Tawang Monastery, Sela Pass, frozen lakes, Nuranang Falls and unforgettable Himalayan panoramas.",
             "Bomdila: Enjoy cool mountain air, Buddhist monasteries and sweeping views of snow-clad Himalayan peaks.",
-            "Guwahati: Begin or end the journey with Kamakhya Temple, Brahmaputra views and the city's vibrant Assamese cultural spirit."
+            "Guwahati: Begin or end the journey with Kamakhya Temple, Brahmaputra views and the city's vibrant Assamese cultural spirit.",
+            "Jang: Visit the quiet Tawang-district town known for its Monpa culture, mountain views and the nearby Nuranang (Jang) Falls.",
+            "Shergaon: Experience the Sherdukpen tribal heritage, bamboo-and-forest scenery and peaceful village life in West Kameng.",
+            "Mago: Trek to a remote Himalayan Monpa village near the Chuna and Mago Chu valleys, with yak herders, snow peaks and untouched wilderness."
+          ]
+        },
+        {
+          "name": "Nagaland",
+          "duration": "8N, 9D",
+          "price": "52000",
+          "countries": [
+            "India"
+          ],
+          "places": [
+            "Kohima",
+            "Dimapur",
+            "Khonoma",
+            "Kisama (Hornbill Festival Venue)",
+            "Dzukou Valley",
+            "Touphema",
+            "Mokokchung",
+            "Mon",
+            "Longwa"
+          ],
+          "description": "9 days trip built around Kohima, Dimapur, Khonoma, Kisama (Hornbill Festival Venue), Dzukou Valley, Touphema, Mokokchung, Mon, Longwa at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "highlights": [
+            "Kohima: Walk through the hill capital's WWII Cemetery, State Museum and the buzzing Naga Bazaar.",
+            "Dimapur: Arrive at the state's gateway city, with the ancient Kachari Ruins and lively local markets.",
+            "Khonoma: Discover Asia's first green village, with terraced fields, Angami heritage and warrior-era stories.",
+            "Kisama: Visit the Naga Heritage Village, the stage of the famed Hornbill Festival and a showcase of all Naga tribes.",
+            "Dzukou Valley: Hike to a misty valley of seasonal flowers, rolling green ridges and breathtaking sunrise views.",
+            "Touphema: Stay in a traditional Angami tourist village with bamboo cottages and sweeping hill vistas.",
+            "Mokokchung: Meet the Ao Naga community in their cultural heartland, set among scenic hills and traditional villages.",
+            "Mon: Explore the land of the Konyak tribe, known for tattooed elders, traditional chief's houses and rich folk traditions.",
+            "Longwa: Stand in a unique border village where the India–Myanmar boundary runs through the Angh's house."
+          ]
+        },
+        {
+          "name": "Manipur",
+          "duration": "6N, 7D",
+          "price": "45000",
+          "countries": [
+            "India"
+          ],
+          "places": [
+            "Imphal",
+            "Loktak Lake",
+            "Moirang",
+            "Keibul Lamjao National Park",
+            "Ukhrul",
+            "Shirui Kashong",
+            "Senapati"
+          ],
+          "description": "7 days trip built around Imphal, Loktak Lake, Moirang, Keibul Lamjao National Park, Ukhrul, Shirui Kashong, Senapati at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "highlights": [
+            "Imphal: Explore Kangla Fort, Ima Keithel (the all-women market), the INA Memorial and Manipur State Museum.",
+            "Loktak Lake: Glide across the largest freshwater lake in the Northeast, dotted with floating phumdi islands.",
+            "Moirang: Visit the INA Memorial where the tricolour was first hoisted, and learn about the Moirang Kangleirol legends.",
+            "Keibul Lamjao National Park: Spot the rare Sangai (dancing deer) in the world's only floating national park.",
+            "Ukhrul: Discover Tangkhul Naga culture, caves and misty hill landscapes.",
+            "Shirui Kashong: Hike to the peak where the rare Shirui Lily blooms every May–June.",
+            "Senapati: Enjoy rolling hills, waterfalls and traditional Naga and Kuki villages along the route north."
           ]
         },
         {
@@ -2713,7 +2849,7 @@
           ]
         },
         {
-          "name": "West Bengal",
+          "name": "West Bengal (Paschimbanga)",
           "duration": "19N, 20D",
           "price": "70000",
           "countries": [
@@ -2737,7 +2873,10 @@
             "Midnapore",
             "Bangaon",
             "Cooch Behar",
-            "Sundarbans"
+            "Sundarbans",
+            "Nabadwip",
+            "Krishnanagar",
+            "Chandannagore"
           ],
           "description": "20 days trip built around Kolkata, Howrah, Durgapur, Bolpur, Purulia, Bankura, Siliguri, Bardhaman, Malda, Murshidabad, Haldia, Kharagpur, Darjeeling, Alipurduar, Midnapore, Bangaon, Cooch Behar, Sundarbans at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
           "highlights": [
@@ -2755,7 +2894,7 @@
             "Kharagpur: Experience the energy of a major railway town, with nearby forests, lakes and quiet weekend escapes into rural Bengal.",
             "Darjeeling: Wake to Kanchenjunga vistas, misty tea gardens, the historic toy train and the timeless charm of the Queen of the Hills.",
             "Alipurduar: Enter the Dooars through tea gardens, Buxa Tiger Reserve, Jaldapara's wildlife and Bhutan-facing mountain landscapes.",
-            "Midnapore: Explore the cultural landscapes of West Bengal through ancient temples, rural heritage, forests and the peaceful Subarnarekha region.",
+            "Midnapore: Explore the cultural landscapes of West Bengal (Paschimbanga) through ancient temples, rural heritage, forests and the peaceful Subarnarekha region.",
             "Bangaon: Discover a vibrant border town enriched by local markets, cultural traditions and its connection to the Petrapole frontier.",
             "Cooch Behar: Admire the regal Cooch Behar Palace, historic temples, Sagardighi and the bird-rich waters of Rasik Beel.",
             "Sundarbans: Cruise through a UNESCO-listed mangrove wilderness of winding creeks, island villages and elusive Royal Bengal tigers."

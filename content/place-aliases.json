@@ -59,5 +59,16 @@
   "Trans Siberian Russia": "Russia",
   "_singapore": "The rate card and destination file cover Singapore city-wide, but the master lists Singapore's attractions as its places. Anchor them to Sentosa Island; the other five inherit by country-peer estimation.",
   "singapore": "Sentosa Island",
-  "Sentosa": "Sentosa Island"
+  "Sentosa": "Sentosa Island",
+
+  "_agency_narrative_import": "Drive narrative files (Nov 2026 batch): filename spellings that differ from the master.",
+  "Thane_Navi_Mumbai": "Thane & Navi Mumbai",
+  "Jalgaon_Dhule": "Jalgaon & Dhule",
+  "Baharampore_Berhampur": "Berhampur",
+  "Garhwal_Region": "Garhwal Range",
+  "MtAbu": "Mount Abu",
+  "Bongaon": "Bangaon",
+  "Phawngpui_Blue_Mountain": "Phawngpui Blue Mountain",
+  "Khardung_La_Pass": "Khardong La Pass",
+  "Pangong": "Pangong Lake"
 }

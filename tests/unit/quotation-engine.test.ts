@@ -94,8 +94,9 @@ describe("compiled data", () => {
     expect(india[0].name).toBe("India");
     expect(core.states.length).toBeGreaterThan(20);
     expect(core.states.every((s) => s.countryId === india[0].id)).toBe(true);
+    // The Nov 2026 master tags every state with one of seven subregions (it used to be three).
     expect(core.subregions.map((s) => s.name).sort()).toEqual([
-      "North India", "South India", "West India",
+      "Central India", "East India", "Islands", "North India", "North-East India", "South India", "West India",
     ]);
   });
 

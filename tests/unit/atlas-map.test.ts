@@ -114,10 +114,10 @@ describe("geometry", () => {
         return [[0, 0], [0.15, 0], [-0.15, 0], [0, 0.15], [0, -0.15]].some(([dx, dy]) => inside(f.geometry, p.lon! + dx, p.lat! + dy));
       });
     });
-    // Known today (23): atoll and island resorts too small for 1:50m coastlines (Maldives, Lakshadweep, Andamans,
+    // Known today (27; Andrott, Chetlat, Kalpeni and Kiltan joined the Lakshadweep group in Nov 2026): atoll and island resorts too small for 1:50m coastlines (Maldives, Lakshadweep, Andamans,
     // Seychelles, Greek islands, Capri), Hong Kong, Abu Dhabi and Rameswaram on the shoreline, and the
     // whole-country centroids (Portugal, Denmark, Liechtenstein). A new name here is most likely a wrong pin.
-    expect(outside.length, outside.map((p) => p.name).join(", ")).toBeLessThanOrEqual(23);
+    expect(outside.length, outside.map((p) => p.name).join(", ")).toBeLessThanOrEqual(27);
   });
 });
 
