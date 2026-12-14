@@ -979,6 +979,118 @@
           "Chopta Valley: Explore the 'Mini Switzerland of India,' featuring lush meadows, ancient temples like Tungnath, and breathtaking mountain vistas."
         ]
       }
+    },
+    {
+      "id": 32,
+      "name": "Tripura",
+      "packageName": "Tripura",
+      "packageSlug": "tripura",
+      "places": [
+        "Agartala",
+        "Neermahal (Melaghar)",
+        "Sepahijala",
+        "Udaipur (Tripura Sundari Temple)",
+        "Unakoti",
+        "Kailashahar"
+      ],
+      "tagline": "5 Nights, 6 Days · Agartala, Neermahal (Melaghar), Sepahijala, Udaipur (Tripura Sundari Temple), Unakoti, Kailashahar",
+      "offer": {
+        "days": 6,
+        "price_from_usd": 38000,
+        "price_includes_flight": false,
+        "summary": "6 days trip built around Agartala, Neermahal (Melaghar), Sepahijala, Udaipur (Tripura Sundari Temple), Unakoti, Kailashahar at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+        "highlights": [
+          "Agartala: Tour the Ujjayanta Palace and State Museum, the royal-era heart of the capital.",
+          "Neermahal (Melaghar): Visit the lake palace set in Rudrasagar Lake, the only water palace in the north-east.",
+          "Sepahijala: Walk through a wildlife sanctuary of forest, birds and primates, just outside Agartala.",
+          "Udaipur (Tripura Sundari Temple): Pause at the old lake town and the Shakti shrine of Tripura Sundari.",
+          "Unakoti: See giant rock-cut Shaivite carvings set in a forested hillside.",
+          "Kailashahar: Overnight at the gateway town to Unakoti, with a quieter, small-town feel."
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "name": "Bihar",
+      "packageName": "Bihar",
+      "packageSlug": "bihar",
+      "places": [
+        "Patna",
+        "Nalanda",
+        "Rajgir",
+        "Bodh Gaya",
+        "Gaya",
+        "Vaishali"
+      ],
+      "tagline": "7 Nights, 8 Days · Patna, Nalanda, Rajgir, Bodh Gaya, Gaya, Vaishali",
+      "offer": {
+        "days": 8,
+        "price_from_usd": 38000,
+        "price_includes_flight": false,
+        "summary": "8 days trip built around Patna, Nalanda, Rajgir, Bodh Gaya, Gaya, Vaishali at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+        "highlights": [
+          "Patna: Visit Takht Sri Harmandir Sahib, Golghar, the Patna Museum and the ruins of ancient Pataliputra at Kumhrar.",
+          "Nalanda: Walk the ruins of the ancient Buddhist university and visit its museum.",
+          "Rajgir: Explore the hill town with ancient Buddhist and Jain associations and the Vishwa Shanti Stupa.",
+          "Bodh Gaya: Visit the Mahabodhi Temple, the Buddhist pilgrimage site where the Buddha attained enlightenment.",
+          "Gaya: Visit the Vishnupad Temple, a key Hindu pilgrimage stop on the Phalgu river.",
+          "Vaishali: See the early Buddhist and Jain heritage sites of an ancient republic north of the Ganga."
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "name": "Haryana",
+      "packageName": "Haryana",
+      "packageSlug": "haryana",
+      "places": [
+        "Gurugram",
+        "Faridabad (Surajkund)",
+        "Kurukshetra",
+        "Panipat",
+        "Pinjore",
+        "Morni Hills"
+      ],
+      "tagline": "5 Nights, 6 Days · Gurugram, Faridabad (Surajkund), Kurukshetra, Panipat, Pinjore, Morni Hills",
+      "offer": {
+        "days": 6,
+        "price_from_usd": 30000,
+        "price_includes_flight": false,
+        "summary": "6 days trip built around Gurugram, Faridabad (Surajkund), Kurukshetra, Panipat, Pinjore, Morni Hills at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+        "highlights": [
+          "Gurugram: Base yourself in the modern city of malls, cafes and the nearby Sultanpur bird sanctuary.",
+          "Faridabad (Surajkund): Visit the Surajkund area, known for its crafts mela held in February.",
+          "Kurukshetra: Visit Brahma Sarovar and Jyotisar, linked to the Mahabharata and the Bhagavad Gita.",
+          "Panipat: See the historic battlefield town known for three decisive battles.",
+          "Pinjore: Stroll the Mughal-style Pinjore Gardens at the foot of the Shivaliks.",
+          "Morni Hills: Take a cool hill drive to Haryana's only hill station, with lakes and forest viewpoints."
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "name": "Delhi",
+      "packageName": "Delhi",
+      "packageSlug": "delhi",
+      "places": [
+        "New Delhi",
+        "Old Delhi",
+        "South Delhi",
+        "Connaught Place"
+      ],
+      "tagline": "5 Nights, 6 Days · New Delhi, Old Delhi, South Delhi, Connaught Place",
+      "offer": {
+        "days": 6,
+        "price_from_usd": 28000,
+        "price_includes_flight": false,
+        "summary": "6 days trip built around New Delhi, Old Delhi, South Delhi, Connaught Place at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+        "highlights": [
+          "New Delhi: See India Gate, Kartavya Path and the Rashtrapati Bhavan area.",
+          "Old Delhi: Explore the Red Fort, Jama Masjid and the food and market lanes of Chandni Chowk.",
+          "South Delhi: Visit Humayun's Tomb, Qutub Minar and the Lotus Temple.",
+          "Connaught Place: Shop and dine around the colonial-era circle and nearby Dilli Haat."
+        ]
+      }
     }
   ],
   "map_area": {
@@ -2908,6 +3020,160 @@
         "type": "city",
         "group": 27,
         "country": "Sikkim"
+      },
+      {
+        "name": "Agartala",
+        "lat": 23.832,
+        "lng": 91.287,
+        "type": "city",
+        "country": "Tripura"
+      },
+      {
+        "name": "Neermahal (Melaghar)",
+        "lat": 23.511,
+        "lng": 91.304,
+        "type": "city",
+        "country": "Tripura"
+      },
+      {
+        "name": "Sepahijala",
+        "lat": 23.667,
+        "lng": 91.317,
+        "type": "city",
+        "country": "Tripura"
+      },
+      {
+        "name": "Udaipur (Tripura Sundari Temple)",
+        "lat": 23.506,
+        "lng": 91.484,
+        "type": "city",
+        "country": "Tripura"
+      },
+      {
+        "name": "Unakoti",
+        "lat": 24.317,
+        "lng": 92.07,
+        "type": "city",
+        "country": "Tripura"
+      },
+      {
+        "name": "Kailashahar",
+        "lat": 24.332,
+        "lng": 92.007,
+        "type": "city",
+        "country": "Tripura"
+      },
+      {
+        "name": "Patna",
+        "lat": 25.594,
+        "lng": 85.138,
+        "type": "city",
+        "country": "Bihar"
+      },
+      {
+        "name": "Bodh Gaya",
+        "lat": 24.696,
+        "lng": 84.987,
+        "type": "city",
+        "country": "Bihar"
+      },
+      {
+        "name": "Nalanda",
+        "lat": 25.136,
+        "lng": 85.443,
+        "type": "city",
+        "country": "Bihar"
+      },
+      {
+        "name": "Rajgir",
+        "lat": 25.027,
+        "lng": 85.421,
+        "type": "city",
+        "country": "Bihar"
+      },
+      {
+        "name": "Vaishali",
+        "lat": 25.988,
+        "lng": 85.128,
+        "type": "city",
+        "country": "Bihar"
+      },
+      {
+        "name": "Gaya",
+        "lat": 24.796,
+        "lng": 85,
+        "type": "city",
+        "country": "Bihar"
+      },
+      {
+        "name": "Gurugram",
+        "lat": 28.46,
+        "lng": 77.027,
+        "type": "city",
+        "country": "Haryana"
+      },
+      {
+        "name": "Faridabad (Surajkund)",
+        "lat": 28.48,
+        "lng": 77.289,
+        "type": "city",
+        "country": "Haryana"
+      },
+      {
+        "name": "Kurukshetra",
+        "lat": 29.97,
+        "lng": 76.878,
+        "type": "city",
+        "country": "Haryana"
+      },
+      {
+        "name": "Panipat",
+        "lat": 29.391,
+        "lng": 76.964,
+        "type": "city",
+        "country": "Haryana"
+      },
+      {
+        "name": "Pinjore",
+        "lat": 30.794,
+        "lng": 76.916,
+        "type": "city",
+        "country": "Haryana"
+      },
+      {
+        "name": "Morni Hills",
+        "lat": 30.701,
+        "lng": 77.09,
+        "type": "city",
+        "country": "Haryana"
+      },
+      {
+        "name": "New Delhi",
+        "lat": 28.614,
+        "lng": 77.209,
+        "type": "city",
+        "country": "Delhi"
+      },
+      {
+        "name": "Old Delhi",
+        "lat": 28.656,
+        "lng": 77.241,
+        "type": "city",
+        "country": "Delhi"
+      },
+      {
+        "name": "South Delhi",
+        "lat": 28.549,
+        "lng": 77.2,
+        "type": "city",
+        "country": "Delhi"
+      },
+      {
+        "name": "Connaught Place",
+        "lat": 28.632,
+        "lng": 77.217,
+        "type": "city",
+        "country": "Delhi"
       }
     ]
   }

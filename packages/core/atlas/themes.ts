@@ -79,10 +79,10 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "varanasi", "ayodhya", "haridwar", "amritsar", "katra-vaishno-devi", "rameswaram", "puri", "ujjain", "madurai",
       "kanyakumari", "nashik", "ajmer-and-pushkar", "omkareshwar", "deoghar", "anandpur-sahib", "amarnath",
       "panjtarni", "adi-kailash", "om-parvat", "lake-mansarovar", "darchen", "dirapuk", "zuthulphuk", "nainital",
-      "rome",
+      "rome", "bodh-gaya", "gaya", "kurukshetra",
     ],
     good: [
-      "nabadwip",
+      "nabadwip", "vaishali", "rajgir", "nalanda", "udaipur-tripura-sundari-temple", "unakoti",
       "kathmandu", "kandy", "dambulla", "trivandrum", "thekkady", "guwahati", "kolkata", "kolhapur",
       "bhubaneswar", "sanchi", "mcleod-ganj", "dharamshala", "tawang", "leh", "dharchula", "pithoragarh",
       "valley-of-flowers", "chopta-valley", "mount-abu", "thimphu", "paro", "punakha", "madaba", "meteora",
@@ -123,7 +123,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "thekkady",
     ],
     good: [
-      "loktak-lake", "diglipur",
+      "loktak-lake", "diglipur", "sepahijala",
       "bharatpur", "bhitarkanika", "similipal", "satkosia", "lake-naivasha", "sumatra", "cairns",
       "knysna", "oudtshoorn", "siliguri", "jabalpur", "nagpur", "pachmarhi", "bhalukpong", "tezpur", "majuli", "kaza",
       "hanle", "tso-moriri", "lofoten", "troms", "akureyri",
@@ -178,7 +178,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "gabala", "sheki", "salzburg", "rotorua",
     ],
     nice: [
-      "kohima", "reiek", "shergaon", "khonoma",
+      "kohima", "reiek", "shergaon", "khonoma", "morni-hills",
       "losar", "tabo", "mcleod-ganj", "almora", "mawsynram", "geneva", "zurich", "bern", "reykjavik", "tbilisi",
       "bishkek", "shamakhi", "kathmandu", "kandy", "mangan", "gyalshing", "namchi", "sumur", "hanle", "tso-moriri",
     ],
@@ -194,7 +194,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "charwak-lake", "luang-prabang", "ghandruk", "phunotsiling", "wahiba-sands", "nizwa-and-misfah-village",
     ],
     good: [
-      "touphema", "pfutsero", "wokha", "zunheboto", "phek", "peren", "longleng", "shilloi-lake", "mokokchung", "loktak-lake", "keibul-lamjao-national-park", "jiribam", "churachandpur", "moirang", "champhai", "hmuifang", "reiek", "serchhip", "tam-dil-lake", "vantawng-falls", "lunglei", "shergaon", "senapati", "chandel", "sadu-chiru-waterfall",
+      "unakoti", "sepahijala", "kailashahar", "neermahal-melaghar", "morni-hills", "touphema", "pfutsero", "wokha", "zunheboto", "phek", "peren", "longleng", "shilloi-lake", "mokokchung", "loktak-lake", "keibul-lamjao-national-park", "jiribam", "churachandpur", "moirang", "champhai", "hmuifang", "reiek", "serchhip", "tam-dil-lake", "vantawng-falls", "lunglei", "shergaon", "senapati", "chandel", "sadu-chiru-waterfall",
       "tabo", "hurling", "sarahan", "narkanda", "tawang", "gyalshing", "namchi", "pelling", "daksum", "hunder",
       "kargil", "bhalukpong", "tezpur", "sivasagar", "neil-island", "agatti", "kavaratti", "chittorgarh", "bhuj",
       "madaba", "giethoorn", "rothenburg-ob-der-tauber", "hallstatt", "ronda", "mont-saint-michel", "colmar", "vik",
@@ -202,7 +202,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "wachau-valley", "cinque-terre", "clervaux", "vianden", "echternach", "torun",
     ],
     nice: [
-      "thoubal", "bishnupur", "kangpokpi", "dimapur",
+      "thoubal", "bishnupur", "kangpokpi", "dimapur", "vaishali",
       "bikaner", "kota", "jaisalmer", "kolhapur", "warangal", "bolpur", "bankura", "purulia", "malda", "murshidabad",
       "lublin",
     ],
@@ -296,7 +296,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "madurai", "mysuru", "bhubaneswar", "gwalior", "bikaner", "chittorgarh",
     ],
     good: [
-      "kohima", "khonoma", "longwa", "mon", "imphal", "aizawl", "moirang", "chandannagore", "nabadwip", "mokokchung", "bishnupur",
+      "nalanda", "rajgir", "bodh-gaya", "patna", "kurukshetra", "panipat", "old-delhi", "new-delhi", "agartala", "unakoti", "kohima", "khonoma", "longwa", "mon", "imphal", "aizawl", "moirang", "chandannagore", "nabadwip", "mokokchung", "bishnupur",
       "lucknow", "hyderabad", "amritsar", "ajmer-and-pushkar", "mandu", "sanchi", "mumbai", "kolkata", "ahmedabad",
       "kutna-hora", "cesky-krumlov", "budapest", "lisbon", "porto", "toledo", "siena", "pisa", "naples", "bologna",
       "verona", "heidelberg", "dresden", "bruges", "ghent", "edinburg", "oxford", "cambridge", "bath", "york",
