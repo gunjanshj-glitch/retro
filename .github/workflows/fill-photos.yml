@@ -65,3 +65,4 @@ jobs:
         with:
           name: photo-report
           path: photo-report.txt
+# re-run: photos for the Dec 2026 India batch (Tripura, Bihar, Haryana, Delhi)

@@ -2158,6 +2158,52 @@
             "Hazaribagh"
           ],
           "subregion": "East India"
+        },
+        {
+          "country": "Tripura",
+          "subregion": "North-East India",
+          "places": [
+            "Agartala",
+            "Neermahal (Melaghar)",
+            "Sepahijala",
+            "Udaipur (Tripura Sundari Temple)",
+            "Unakoti",
+            "Kailashahar"
+          ]
+        },
+        {
+          "country": "Bihar",
+          "subregion": "East India",
+          "places": [
+            "Patna",
+            "Bodh Gaya",
+            "Nalanda",
+            "Rajgir",
+            "Vaishali",
+            "Gaya"
+          ]
+        },
+        {
+          "country": "Haryana",
+          "subregion": "North India",
+          "places": [
+            "Gurugram",
+            "Faridabad (Surajkund)",
+            "Kurukshetra",
+            "Panipat",
+            "Pinjore",
+            "Morni Hills"
+          ]
+        },
+        {
+          "country": "Delhi",
+          "subregion": "North India",
+          "places": [
+            "New Delhi",
+            "Old Delhi",
+            "South Delhi",
+            "Connaught Place"
+          ]
         }
       ],
       "packages": [
@@ -3015,6 +3061,102 @@
             "Nainital: Enjoy boating on the beautiful Naini Lake, peaceful hill views, and the spiritual charm of Naina Devi Temple.",
             "Valley of Flowers: Trek through this UNESCO World Heritage site, famed for its vibrant alpine meadows, endemic flora, and stunning high-altitude scenery.",
             "Chopta Valley: Explore the 'Mini Switzerland of India,' featuring lush meadows, ancient temples like Tungnath, and breathtaking mountain vistas."
+          ]
+        },
+        {
+          "name": "Tripura",
+          "duration": "5N, 6D",
+          "price": "38000",
+          "countries": [
+            "India"
+          ],
+          "places": [
+            "Agartala",
+            "Neermahal (Melaghar)",
+            "Sepahijala",
+            "Udaipur (Tripura Sundari Temple)",
+            "Unakoti",
+            "Kailashahar"
+          ],
+          "description": "6 days trip built around Agartala, Neermahal (Melaghar), Sepahijala, Udaipur (Tripura Sundari Temple), Unakoti, Kailashahar at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "highlights": [
+            "Agartala: Tour the Ujjayanta Palace and State Museum, the royal-era heart of the capital.",
+            "Neermahal (Melaghar): Visit the lake palace set in Rudrasagar Lake, the only water palace in the north-east.",
+            "Sepahijala: Walk through a wildlife sanctuary of forest, birds and primates, just outside Agartala.",
+            "Udaipur (Tripura Sundari Temple): Pause at the old lake town and the Shakti shrine of Tripura Sundari.",
+            "Unakoti: See giant rock-cut Shaivite carvings set in a forested hillside.",
+            "Kailashahar: Overnight at the gateway town to Unakoti, with a quieter, small-town feel."
+          ]
+        },
+        {
+          "name": "Bihar",
+          "duration": "7N, 8D",
+          "price": "38000",
+          "countries": [
+            "India"
+          ],
+          "places": [
+            "Patna",
+            "Nalanda",
+            "Rajgir",
+            "Bodh Gaya",
+            "Gaya",
+            "Vaishali"
+          ],
+          "description": "8 days trip built around Patna, Nalanda, Rajgir, Bodh Gaya, Gaya, Vaishali at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "highlights": [
+            "Patna: Visit Takht Sri Harmandir Sahib, Golghar, the Patna Museum and the ruins of ancient Pataliputra at Kumhrar.",
+            "Nalanda: Walk the ruins of the ancient Buddhist university and visit its museum.",
+            "Rajgir: Explore the hill town with ancient Buddhist and Jain associations and the Vishwa Shanti Stupa.",
+            "Bodh Gaya: Visit the Mahabodhi Temple, the Buddhist pilgrimage site where the Buddha attained enlightenment.",
+            "Gaya: Visit the Vishnupad Temple, a key Hindu pilgrimage stop on the Phalgu river.",
+            "Vaishali: See the early Buddhist and Jain heritage sites of an ancient republic north of the Ganga."
+          ]
+        },
+        {
+          "name": "Haryana",
+          "duration": "5N, 6D",
+          "price": "30000",
+          "countries": [
+            "India"
+          ],
+          "places": [
+            "Gurugram",
+            "Faridabad (Surajkund)",
+            "Kurukshetra",
+            "Panipat",
+            "Pinjore",
+            "Morni Hills"
+          ],
+          "description": "6 days trip built around Gurugram, Faridabad (Surajkund), Kurukshetra, Panipat, Pinjore, Morni Hills at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "highlights": [
+            "Gurugram: Base yourself in the modern city of malls, cafes and the nearby Sultanpur bird sanctuary.",
+            "Faridabad (Surajkund): Visit the Surajkund area, known for its crafts mela held in February.",
+            "Kurukshetra: Visit Brahma Sarovar and Jyotisar, linked to the Mahabharata and the Bhagavad Gita.",
+            "Panipat: See the historic battlefield town known for three decisive battles.",
+            "Pinjore: Stroll the Mughal-style Pinjore Gardens at the foot of the Shivaliks.",
+            "Morni Hills: Take a cool hill drive to Haryana's only hill station, with lakes and forest viewpoints."
+          ]
+        },
+        {
+          "name": "Delhi",
+          "duration": "5N, 6D",
+          "price": "28000",
+          "countries": [
+            "India"
+          ],
+          "places": [
+            "New Delhi",
+            "Old Delhi",
+            "South Delhi",
+            "Connaught Place"
+          ],
+          "description": "6 days trip built around New Delhi, Old Delhi, South Delhi, Connaught Place at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "highlights": [
+            "New Delhi: See India Gate, Kartavya Path and the Rashtrapati Bhavan area.",
+            "Old Delhi: Explore the Red Fort, Jama Masjid and the food and market lanes of Chandni Chowk.",
+            "South Delhi: Visit Humayun's Tomb, Qutub Minar and the Lotus Temple.",
+            "Connaught Place: Shop and dine around the colonial-era circle and nearby Dilli Haat."
           ]
         }
       ]
