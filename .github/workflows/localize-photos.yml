@@ -51,3 +51,4 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
 # re-run: localize photos for the Nov 2026 India batch
 # re-run: localize photos for the Dec 2026 India batch
+# re-run: localize photos for Digha and Mandarmani

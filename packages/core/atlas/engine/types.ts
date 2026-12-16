@@ -234,7 +234,7 @@ export const QuoteRequest = z.object({
    * the transport preference"; a flight is never ruled out because the trip is
    * domestic.
    */
-  entryMode: z.enum(["flight", "train", "bus"]).optional(),
+  entryMode: z.enum(["flight", "train", "bus", "car"]).optional(),
   /**
    * Which day each outing is planned on, keyed by cluster id. Lets a tour that
    * was planned (or that the traveller adds from "you could also add") be put on
@@ -610,7 +610,7 @@ export type PortOfEntryInfo = {
   serves: string[];
   /** How the traveller gets there from home, with every way on offer. */
   entry: {
-    mode: "flight" | "train" | "bus";
+    mode: "flight" | "train" | "bus" | "car";
     from: string;
     minutes: number;
     /** Round trip, per adult. */
@@ -622,10 +622,10 @@ export type PortOfEntryInfo = {
     /** The flight is a real listing for these dates (with its airline), not the modelled schedule. */
     live?: boolean;
     airline?: string;
-    options: { mode: "flight" | "train" | "bus"; hub: string; minutes: number; roundTripFareInr: number; arrivesAt: string; live?: boolean }[];
+    options: { mode: "flight" | "train" | "bus" | "car"; hub: string; minutes: number; roundTripFareInr: number; arrivesAt: string; live?: boolean }[];
   } | null;
   /** Set when the trip flies home from a different airport than it landed at: that airport and its one-way fare per adult. */
-  exit?: { code: string; name: string; kind: "airport" | "rail"; mode: "flight" | "train" | "bus"; fareInr: number; minutes: number };
+  exit?: { code: string; name: string; kind: "airport" | "rail"; mode: "flight" | "train" | "bus" | "car"; fareInr: number; minutes: number };
   /** The road from the port to the first stay, and from the last stay back to it. */
   firstStay: { place: string; km: number | null; minutes: number | null };
   lastStay: { place: string; km: number | null; minutes: number | null };

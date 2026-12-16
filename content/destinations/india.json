@@ -802,6 +802,7 @@
       "packageSlug": "west-bengal-paschimbanga",
       "places": [
         "Kolkata",
+        "Howrah",
         "Durgapur",
         "Bolpur",
         "Purulia",
@@ -822,7 +823,7 @@
         "Krishnanagar",
         "Chandannagore"
       ],
-      "tagline": "19 Nights, 20 Days · Kolkata, Durgapur, Bolpur, Purulia, Bankura, Siliguri, Bardhaman, Malda, Murshidabad, Haldia, Kharagpur, Darjeeling, Alipurduar, Midnapore, Bangaon, Cooch Behar, Sundarbans, Nabadwip, Krishnanagar, Chandannagore",
+      "tagline": "19 Nights, 20 Days · Kolkata, Howrah, Durgapur, Bolpur, Purulia, Bankura, Siliguri, Bardhaman, Malda, Murshidabad, Haldia, Kharagpur, Darjeeling, Alipurduar, Midnapore, Bangaon, Cooch Behar, Sundarbans, Nabadwip, Krishnanagar, Chandannagore",
       "offer": {
         "days": 20,
         "price_from_usd": 70000,
@@ -3174,6 +3175,27 @@
         "lng": 77.217,
         "type": "city",
         "country": "Delhi"
+      },
+      {
+        "name": "Howrah",
+        "lat": 22.596,
+        "lng": 88.264,
+        "type": "city",
+        "country": "West Bengal (Paschimbanga)"
+      },
+      {
+        "name": "Digha",
+        "lat": 21.628,
+        "lng": 87.509,
+        "type": "city",
+        "country": "West Bengal (Paschimbanga)"
+      },
+      {
+        "name": "Mandarmani",
+        "lat": 21.656,
+        "lng": 87.709,
+        "type": "city",
+        "country": "West Bengal (Paschimbanga)"
       }
     ]
   }

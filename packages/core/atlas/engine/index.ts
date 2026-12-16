@@ -40,7 +40,7 @@ import { haversineKm } from "./geo";
 import { airportDistanceKm, chooseAirport, type GatewayInfo } from "./gateway";
 import { buildDomesticPlanInput, buildRoutePlanInput, describeRoutePlan } from "./routeplan-engine";
 import { OBJECTIVE_HOUR_VALUE_INR } from "./routeplan";
-import { choosePortOfEntry, clock, entryOptions, isHillPlace, pickEntry, portOfStop, roadLeg, type Hub } from "./entry";
+import { choosePortOfEntry, clock, entryOptions, groundEntryOptions, GROUND_ONLY_KM, isHillPlace, pickEntry, portOfStop, roadLeg, type Hub } from "./entry";
 import { scaleNights, type LearnedGuidance } from "./learning";
 import { airportTransfer, intercityTransfer, excursionOf, hasDmcTours, isAdultZone, readableAreaName, tourClustersForTrip, resolveBasis, tourClusterId, tourClusters, tourForCluster, tourPricePp, tourSource } from "./dmc";
 
@@ -475,7 +475,9 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       .map((id) => ({ id, leg: roadLeg(core, port.airport, id) }))
       .filter((x) => x.leg.minutes != null)
       .sort((x, y) => x.leg.minutes! - y.leg.minutes!)[0];
-    const opts = entryOptions(homePointForEntry, port, {
+    // A traveller who lives next to the port never flies to it, so there is no late flight to spend a night over.
+    const homeIsAtPort = haversineKm(homePointForEntry, port.airport) < GROUND_ONLY_KM;
+    const opts = homeIsAtPort ? [] : entryOptions(homePointForEntry, port, {
       roadMinutes: near?.leg.minutes ?? null,
       hill: near ? isHillPlace(core, near.id) : false,
       offers: liveEntryFare?.offers,
@@ -653,13 +655,24 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   // they get there, and the road from the port to the first and last stay.
   let portInfo: PortOfEntryInfo | undefined;
   let entryForPricing: Parameters<typeof priceQuotation>[0]["entry"] = null;
+  let homeNearPortForPricing = false;
   let domesticGateways: Parameters<typeof planDays>[0]["gateways"] = null;
   if (port && stays.length) {
     const homeCity = (core.departureCities ?? []).find((c) => c.code === request.departureCity);
     const homePoint = homeCity?.lat != null && homeCity.lon != null ? { lat: homeCity.lat, lon: homeCity.lon } : null;
     const firstStay = stays[0];
     const lastStay = stays[stays.length - 1];
-    const options = homePoint
+    const stayPoint = (placeId: string) => {
+      const p = core.places.find((x) => x.id === placeId);
+      return p && p.lat != null && p.lon != null ? { id: placeId, name: p.name, lat: p.lat, lon: p.lon } : null;
+    };
+    // Home is next to the port airport (Kolkata to Digha, Delhi to Agra): the way there is a drive, a train or a coach
+    // to the first stay itself, never a flight.
+    const homeNearPort = Boolean(homePoint && haversineKm(homePoint, port.airport) < GROUND_ONLY_KM);
+    const firstPoint = stayPoint(firstStay.placeId);
+    const options = homePoint && homeNearPort
+      ? (firstPoint ? groundEntryOptions(homePoint, firstPoint, { hill: isHillPlace(core, firstStay.placeId), airport: port.airport }) : [])
+      : homePoint
       ? entryOptions(homePoint, port, {
           roadMinutes: roadLeg(core, port.airport, firstStay.placeId).minutes,
           hill: isHillPlace(core, firstStay.placeId),
@@ -669,16 +682,20 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       : [];
     const chosen = pickEntry(options, request.transportPreference, request.entryMode);
     const hub: Hub = chosen?.hub ?? port.airport;
-    const inbound = roadLeg(core, hub, firstStay.placeId);
+    // A train or coach that ends at the stay's own door has no road transfer behind it.
+    const inbound = chosen?.door ? { km: chosen.km, minutes: 0 as number | null, via: undefined as string | undefined } : roadLeg(core, hub, firstStay.placeId);
     // Flying home from a different airport than the one landed at: the exit has its own hub, in the same mode where
     // that port offers it, and its own road to the last stay.
-    const openJaw = Boolean(exitPort && exitPort.airport.code !== port.airport.code);
+    const openJaw = !homeNearPort && Boolean(exitPort && exitPort.airport.code !== port.airport.code);
     const exitOptions = openJaw && homePoint
       ? entryOptions(homePoint, exitPort!, { roadMinutes: roadLeg(core, exitPort!.airport, lastStay.placeId).minutes, hill: isHillPlace(core, lastStay.placeId) })
       : [];
     const exitChosen = openJaw ? (exitOptions.find((o) => o.mode === chosen?.mode) ?? exitOptions.find((o) => o.mode === "flight") ?? exitOptions[0] ?? null) : null;
-    const exitHub: Hub = exitChosen?.hub ?? (openJaw ? exitPort!.airport : hub);
-    const outbound = roadLeg(core, exitHub, lastStay.placeId);
+    const lastPoint = stayPoint(lastStay.placeId);
+    const exitHub: Hub = chosen?.door && lastPoint
+      ? { code: lastPoint.id.replace(/[^a-z0-9]/gi, "").slice(0, 8).toUpperCase(), kind: "rail", name: lastPoint.name, lat: lastPoint.lat, lon: lastPoint.lon }
+      : exitChosen?.hub ?? (openJaw ? exitPort!.airport : hub);
+    const outbound = chosen?.door ? { km: null as number | null, minutes: 0 as number | null, via: undefined as string | undefined } : roadLeg(core, exitHub, lastStay.placeId);
     const homeLabel = homeCity ? `${homeCity.label} (${homeCity.code})` : request.departureCity;
     domesticGateways = {
       arrival: { iata: hub.code, name: hub.name, kind: hub.kind },
@@ -690,7 +707,8 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       arrivalClockMin: chosen?.arrivesAtMin ?? null,
       daysEnRoute: chosen?.daysEnRoute ?? 0,
     };
-    if (chosen) {
+    homeNearPortForPricing = homeNearPort;
+    if (chosen && chosen.mode !== "car") {
       entryForPricing = {
         mode: chosen.mode, homeLabel: homeCity?.label ?? request.departureCity, hubName: hub.name, hubCode: hub.code,
         minutes: chosen.minutes, oneWayFareInr: chosen.fareInr,
@@ -713,14 +731,14 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
         ? {
             mode: chosen.mode,
             from: homeLabel,
-            minutes: chosen.minutes,
+            minutes: chosen.mode === "car" ? chosen.minutes + (inbound.minutes ?? 0) : chosen.minutes,
             fareInr: chosen.fareInr * 2,
             arrivesAt: clock(chosen.arrivesAtMin),
             daysEnRoute: chosen.daysEnRoute,
             userChosen: Boolean(request.entryMode && request.entryMode === chosen.mode),
             ...(chosen.live ? { live: true, ...(chosen.airline ? { airline: chosen.airline } : {}) } : {}),
             options: options.map((o) => ({
-              mode: o.mode, hub: o.hub.name, minutes: o.minutes, roundTripFareInr: o.fareInr * 2, arrivesAt: clock(o.arrivesAtMin), ...(o.live ? { live: true } : {}),
+              mode: o.mode, hub: o.hub.name, minutes: o.mode === "car" ? o.minutes + (inbound.minutes ?? 0) : o.minutes, roundTripFareInr: o.fareInr * 2, arrivesAt: clock(o.arrivesAtMin), ...(o.live ? { live: true } : {}),
             })),
           }
         : null,
@@ -976,6 +994,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     referencePackageId: referencePackage?.id ?? null,
     gateways: arrivalGateway && departureGateway ? { arrival: arrivalGateway, departure: departureGateway } : null,
     entry: entryForPricing,
+    homeNearPort: homeNearPortForPricing,
     serviceBasis: basis,
     learned: data.learned ?? null,
   });

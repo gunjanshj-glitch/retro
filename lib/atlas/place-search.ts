@@ -52,6 +52,24 @@ export function normalise(text: string): string {
     .trim();
 }
 
+/**
+ * Other spellings people type for a place whose catalogue name is spelt one way (the agency's master says
+ * "Bangaon"; the town is as often written "Bongaon"). Keyed by place id; each spelling finds the place
+ * as if it were its own name.
+ */
+const ALT_SPELLINGS: Record<string, string[]> = {
+  bangaon: ["Bongaon"],
+  "faridabad-surajkund": ["Surajkund"],
+  "udaipur-tripura-sundari-temple": ["Tripura Sundari", "Matabari"],
+  "neermahal-melaghar": ["Neermahal", "Nirmahal", "Melaghar"],
+  "bodh-gaya": ["Bodhgaya"],
+  "morni-hills": ["Morni"],
+  howrah: ["Haora"],
+  bolpur: ["Santiniketan", "Shantiniketan"],
+  chandannagore: ["Chandannagar", "Chandernagore"],
+  mandarmani: ["Mandarani", "Mandermani", "Mandarmoni"],
+};
+
 export function buildSearchIndex(core: CoreBundle): SearchIndex {
   const containers = containerPlaceIds(core);
   const country = new Map(core.countries.map((c) => [c.id, c]));
@@ -90,6 +108,7 @@ export function buildSearchIndex(core: CoreBundle): SearchIndex {
       terms: [
         [normalise(name), 1],
         [normalise(p.slug.replace(/-/g, " ")), 1],
+        ...(ALT_SPELLINGS[p.id] ?? []).map((alt) => [normalise(alt), 0.95] as [string, number]),
         // "Kashmir" finds Srinagar and Gulmarg; "Thailand" lists its towns under the country itself.
         ...(st ? [[normalise(st.name), 0.6] as [string, number]] : []),
         ...(c.isCluster ? [] : [[normalise(countryName), 0.45] as [string, number]]),

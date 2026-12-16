@@ -417,11 +417,13 @@ export type PricingInput = {
   learned?: LearnedGuidance | null;
   /** Shared (SIC) or private (PVT) land services; see `resolveBasis` in dmc.ts. */
   serviceBasis?: TransferBasis;
-  entry?: { mode: "flight" | "train" | "bus"; homeLabel: string; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number; live?: boolean; airline?: string;
+  /** Home is next to the port: no flight is priced, whatever the fare table says. */
+  homeNearPort?: boolean;
+  entry?: { mode: "flight" | "train" | "bus" | "car"; homeLabel: string; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number; live?: boolean; airline?: string;
     /** The fare is the Travelpayouts monthly minimum (Google Flights unavailable), on the modelled schedule. */
     fallbackFare?: boolean;
     /** Flying home from a different hub than the one landed at: two one-way tickets instead of a return. */
-    exit?: { mode: "flight" | "train" | "bus"; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number } } | null;
+    exit?: { mode: "flight" | "train" | "bus" | "car"; hubName: string; hubCode: string; minutes: number; oneWayFareInr: number } } | null;
 };
 
 function index<T extends { placeId: string }>(rows: T[]): Map<string, T[]> {
@@ -889,6 +891,8 @@ export function priceQuotation(input: PricingInput): {
         inboundCountry,
         flying ? "flight" : "intercity-transport",
       );
+    } else if (input.homeNearPort && inboundCountry === outboundCountry) {
+      /* home is at the port: the road transfers price the way in and out, nothing to fly */
     } else if (inboundBand && inboundCountry === outboundCountry) {
       const resolved = fareOf(inboundBand, inboundCountry);
       const g = input.gateways;

@@ -18,12 +18,14 @@ import { haversineKm, HILL_ROAD, MODE_PROFILES, type GeoPoint } from "./geo";
 
 export type HubKind = "airport" | "rail";
 export type Hub = { code: string; kind: HubKind; name: string; lat: number; lon: number };
-export type EntryMode = "flight" | "train" | "bus";
+export type EntryMode = "flight" | "train" | "bus" | "car";
 
 type Patch = {
   hubs: Record<string, { kind: HubKind; name: string; lat: number; lon: number }>;
   portSubstitutes: Record<string, string>;
   railheads: Record<string, string>;
+  /** Main station for a port-of-entry airport, used when no place-level railhead is known. */
+  airportRailheads?: Record<string, string>;
   hillStates: string[];
   /** `via` names the mode when it is not a road (a helicopter to Minicoy, a ferry to Havelock). */
   roadHops: { hub: string; place: string; km: number; minutes: number; via?: string }[];
@@ -90,7 +92,8 @@ export function choosePortOfEntry(core: CoreBundle, placeIds: string[]): PortOfE
     const r = PATCH.railheads[id];
     if (r) tally.set(r, (tally.get(r) ?? 0) + 1);
   }
-  const railCode = [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+  const railCode =
+    [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? PATCH.airportRailheads?.[best.hub.code];
   const rail = railCode ? hubByCode(railCode) : null;
 
   const servesPlaceIds = [...placeIds].sort((a, b) => distTo(core, a, best.hub) - distTo(core, b, best.hub));
@@ -152,7 +155,7 @@ export function roadLeg(
  */
 const DOMESTIC_FARE = {
   flight: { fixedInr: 2200, perKmInr: 2.6 },
-  train: { fixedInr: 250, perKmInr: 2.1 },
+  train: { fixedInr: 200, perKmInr: 1.3 },
   bus: { fixedInr: 150, perKmInr: 1.2 },
 } as const;
 
@@ -190,6 +193,18 @@ export function reachesHotelInTime(arrivesAtHubMin: number, roadMinutes: number 
   return arrivesAtHubMin + roadMinutes <= limit;
 }
 
+/**
+ * When an overland service leaves. Day services leave at `usual`; one that would land in the small hours is
+ * an overnight service, which in practice is timed to arrive in the morning, so it is scheduled to land at 06:30.
+ */
+function overlandSchedule(usual: number, minutes: number): { departs: number; arrivesAtMin: number; daysEnRoute: number } {
+  let departs = usual;
+  const arrival = (usual + minutes) % 1440;
+  if (arrival < 5 * 60 || arrival >= 23 * 60) departs = (((6 * 60 + 30 - minutes) % 1440) + 1440) % 1440;
+  const total = departs + minutes;
+  return { departs, arrivesAtMin: total % 1440, daysEnRoute: Math.floor(total / 1440) };
+}
+
 export type EntryContext = {
   /** Road minutes from the port to the first stay. */
   roadMinutes: number | null;
@@ -223,28 +238,73 @@ export type EntryOption = {
   /** The fare is the Travelpayouts monthly minimum (Google Flights unavailable); the schedule is modelled. */
   fallbackFare?: boolean;
   airline?: string;
+  /**
+   * The journey ends at the first stay's own door, not at a port: a trip that starts near home (Kolkata to Digha)
+   * is a drive, a train or a coach to the stay itself, and there is no road transfer on top of it.
+   */
+  door?: boolean;
 };
+
+/** A trip whose home city is this close to the port airport is reached on the ground, never by air. */
+export const GROUND_ONLY_KM = 150;
+
+/** Closer than this to home, the first stay is the same city: nothing to book. */
+const SAME_CITY_KM = 60;
+
+/**
+ * Getting from home to the first stay when home is near the port (Kolkata to Digha, Delhi to Agra, Mumbai to
+ * Pune). A flight is never an answer at this distance. Offers a private car (priced through the road
+ * transfers, so it carries no ticket here), a train and a coach, to the stay itself.
+ */
+export function groundEntryOptions(
+  home: GeoPoint,
+  stay: { id: string; name: string; lat: number; lon: number },
+  ctx: { hill: boolean; airport: Hub },
+): EntryOption[] {
+  const km = Math.round(haversineKm(home, stay));
+  if (km < SAME_CITY_KM) return [];
+  const door: Hub = { code: stay.id.replace(/[^a-z0-9]/gi, "").slice(0, 8).toUpperCase(), kind: "rail", name: stay.name, lat: stay.lat, lon: stay.lon };
+  const out: EntryOption[] = [];
+  // A short journey leaves in the morning; only a long one is an overnight.
+  const push = (mode: EntryMode, hub: Hub, minutes: number, fareInr: number, usual: number, isDoor: boolean) => {
+    const s = overlandSchedule(usual, minutes);
+    out.push({
+      mode, hub, km, minutes, fareInr: Math.round(fareInr), arrivesAtMin: s.arrivesAtMin, daysEnRoute: s.daysEnRoute,
+      inTime: reachesHotelInTime(s.arrivesAtMin, 0, ctx.hill), ...(isDoor ? { door: true } : {}),
+    });
+  };
+  // The car is the road transfer from the airport city, which is where home is: it keeps that transfer's price.
+  // Home is the airport city, so the drive is the road transfer from the airport: here only the hop to the airport.
+  push("car", ctx.airport, 30, 0, 8 * 60, false);
+  if (km >= 80) {
+    const t = MODE_PROFILES.train;
+    push("train", door, Math.round(t.overheadMin + ((km * t.detour) / t.kmh) * 60), DOMESTIC_FARE.train.fixedInr + km * DOMESTIC_FARE.train.perKmInr, 8 * 60, true);
+  }
+  const b = MODE_PROFILES.bus;
+  push("bus", door, Math.round(b.overheadMin + ((km * b.detour) / (ctx.hill ? HILL_ROAD.kmh : b.kmh)) * 60), DOMESTIC_FARE.bus.fixedInr + km * DOMESTIC_FARE.bus.perKmInr, 8 * 60, true);
+  return out;
+}
 
 export function entryOptions(home: GeoPoint, port: PortOfEntry, ctx: EntryContext = { roadMinutes: null, hill: false }): EntryOption[] {
   const out: EntryOption[] = [];
   // Home is already at the port (a Delhi traveller on a Delhi trip): nothing to book.
   if (haversineKm(home, port.airport) < 150) return out;
-  const build = (mode: EntryMode, hub: Hub) => {
+  const build = (mode: Exclude<EntryMode, "car">, hub: Hub) => {
     const km = Math.round(haversineKm(home, hub));
     const profile = MODE_PROFILES[mode];
     const minutes = Math.round(profile.overheadMin + ((km * profile.detour) / profile.kmh) * 60);
-    const departs = mode === "flight" ? FLIGHT_DEPARTS_MIN : mode === "bus" ? BUS_DEPARTS_MIN : TRAIN_DEPARTS_MIN;
+    const usual = mode === "flight" ? FLIGHT_DEPARTS_MIN : mode === "bus" ? BUS_DEPARTS_MIN : TRAIN_DEPARTS_MIN;
     const fare = DOMESTIC_FARE[mode];
-    const total = departs + minutes;
+    const sched = mode === "flight" ? (() => { const t = usual + minutes; return { arrivesAtMin: t % 1440, daysEnRoute: Math.floor(t / 1440) }; })() : overlandSchedule(usual, minutes);
     out.push({
       mode,
       hub,
       km,
       minutes,
       fareInr: Math.round(fare.fixedInr + km * fare.perKmInr),
-      arrivesAtMin: total % 1440,
-      daysEnRoute: Math.floor(total / 1440),
-      inTime: reachesHotelInTime(total % 1440, ctx.roadMinutes, ctx.hill),
+      arrivesAtMin: sched.arrivesAtMin,
+      daysEnRoute: sched.daysEnRoute,
+      inTime: reachesHotelInTime(sched.arrivesAtMin, ctx.roadMinutes, ctx.hill),
     });
   };
   const km = Math.round(haversineKm(home, port.airport));

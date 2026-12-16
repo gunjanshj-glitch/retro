@@ -145,7 +145,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "cannes",
     ],
     good: [
-      "kalpeni", "diglipur",
+      "kalpeni", "diglipur", "digha", "mandarmani",
       "panaji", "port-blair", "minicoy", "pattaya", "penang", "cebu", "bohol", "puerto-princesa", "nathrang",
       "danang", "port-louis", "nadi", "sigatoka", "crete-heraklion", "tenerife", "gran-canaria", "malaga", "marbella",
       "monaco", "sicily", "sorrento", "cinque-terre", "faro", "cascais", "funchal", "ras-al-khaimah", "sur", "sydney",
@@ -296,7 +296,7 @@ const SHORTLISTS: Record<ThemeId, Tiers> = {
       "madurai", "mysuru", "bhubaneswar", "gwalior", "bikaner", "chittorgarh",
     ],
     good: [
-      "nalanda", "rajgir", "bodh-gaya", "patna", "kurukshetra", "panipat", "old-delhi", "new-delhi", "agartala", "unakoti", "kohima", "khonoma", "longwa", "mon", "imphal", "aizawl", "moirang", "chandannagore", "nabadwip", "mokokchung", "bishnupur",
+      "howrah", "nalanda", "rajgir", "bodh-gaya", "patna", "kurukshetra", "panipat", "old-delhi", "new-delhi", "agartala", "unakoti", "kohima", "khonoma", "longwa", "mon", "imphal", "aizawl", "moirang", "chandannagore", "nabadwip", "mokokchung", "bishnupur",
       "lucknow", "hyderabad", "amritsar", "ajmer-and-pushkar", "mandu", "sanchi", "mumbai", "kolkata", "ahmedabad",
       "kutna-hora", "cesky-krumlov", "budapest", "lisbon", "porto", "toledo", "siena", "pisa", "naples", "bologna",
       "verona", "heidelberg", "dresden", "bruges", "ghent", "edinburg", "oxford", "cambridge", "bath", "york",
