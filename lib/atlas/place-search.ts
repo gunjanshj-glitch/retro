@@ -62,9 +62,12 @@ const ALT_SPELLINGS: Record<string, string[]> = {
   "faridabad-surajkund": ["Surajkund"],
   "udaipur-tripura-sundari-temple": ["Tripura Sundari", "Matabari"],
   "neermahal-melaghar": ["Neermahal", "Nirmahal", "Melaghar"],
-  mandarmani: ["Mandarani", "Mandermani"],
   "bodh-gaya": ["Bodhgaya"],
   "morni-hills": ["Morni"],
+  howrah: ["Haora"],
+  bolpur: ["Santiniketan", "Shantiniketan"],
+  chandannagore: ["Chandannagar", "Chandernagore"],
+  mandarmani: ["Mandarani", "Mandermani", "Mandarmoni"],
 };
 
 export function buildSearchIndex(core: CoreBundle): SearchIndex {

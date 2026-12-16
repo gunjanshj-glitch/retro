@@ -22,7 +22,7 @@ timezone: Indian Standard Time (IST)
 
 short_description:
 
-Mandarmani is a West Bengal (Paschimbanga) stop Main stops: Mandarmani beach, Red crab beach walks, Sunrise and sunset on the beach.
+Quiet beach resort stretch on the Bay of Bengal, about 170 km from Kolkata: a long beach lined with resorts, red crabs, sunrise over the sea, and Tajpur and Shankarpur nearby.
 
 travel_agent_summary:
 
@@ -61,7 +61,7 @@ Plan Mandarmani as part of a wider West Bengal (Paschimbanga) routing. October t
 
 * MANDARMANI_BEACH
 * RED_CRAB_BEACH_WALKS
-* SUNRISE_AND_SUNSET_ON_THE_BEACH
+* SUNRISE_ON_THE_BEACH
 
 ---
 
@@ -114,7 +114,7 @@ maximum_recommended_nights_for_first_visit:
 | March | 82 | 76 | 78 | 80 | Good: comfortable overall, with some chance of showers, heat or haze. |
 | April | 54 | 90 | 90 | 56 | Shoulder: workable, but weather can disrupt outings; keep a buffer day. |
 | May | 44 | 90 | 90 | 42 | Poor: extreme heat or cold, or seasonal closures; confirm roads and services before selling. |
-| June | 38 | 90 | 90 | 40 | Poor: monsoon rain, landslide and road-closure risk across West Bengal (Paschimbanga); only for travellers who accept delays. |
+| June | 38 | 90 | 90 | 40 | Poor: monsoon rain, rough sea and red-flag days on the coast; only for travellers who accept delays. |
 | July | 54 | 90 | 90 | 52 | Shoulder: workable, but weather can disrupt outings; keep a buffer day. |
 | August | 50 | 90 | 90 | 52 | Shoulder: workable, but weather can disrupt outings; keep a buffer day. |
 | September | 54 | 90 | 90 | 52 | Shoulder: workable, but weather can disrupt outings; keep a buffer day. |
@@ -137,7 +137,7 @@ LOW → MEDIUM
 Primary airport:
 
 Gateway:
-Netaji Subhash Chandra Bose International Airport, Kolkata (IATA: CCU) is the air gateway, about 170 km away. The road from Kolkata takes 4 to 5 hours; the nearest large junction is Kharagpur and the coast is reached through Contai. Check the current rail and bus options before quoting.
+Netaji Subhash Chandra Bose International Airport, Kolkata (IATA: CCU) is the air gateway, about 170 km away. The road from Kolkata takes 4 to 5 hours; the nearest stations are Contai (Kanthi) and Digha, both about 15 to 20 km away, with a road transfer from there. Check the current rail and bus options before quoting.
 
 Season status:
 October to March is the comfortable season. June to September is monsoon with rough sea. This file was drafted from general knowledge, not from the agency; check conditions before quoting.
@@ -168,7 +168,7 @@ best_for:
 
 * MANDARMANI_BEACH
 * RED_CRAB_BEACH_WALKS
-* SUNRISE_AND_SUNSET_ON_THE_BEACH
+* SUNRISE_ON_THE_BEACH
 
 price_level:
 
@@ -200,7 +200,7 @@ MANDARMANI_A_MANDARMANI_BEACH
 
 MANDARMANI_A_RED_CRAB_BEACH_WALKS
 
-MANDARMANI_A_SUNRISE_AND_SUNSET_ON_THE_BEACH
+MANDARMANI_A_SUNRISE_ON_THE_BEACH
 
 MANDARMANI_A_TAJPUR_BEACH_EXTENSION
 
@@ -217,7 +217,7 @@ Priority 90–100:
 
 Priority 75–89:
 
-* Sunrise and sunset on the beach
+* Sunrise on the beach
 
 Optional based on interests:
 
@@ -230,26 +230,27 @@ Optional based on interests:
 
 ## Family
 
-* Mandarmani beach — Long beach that is known for being drivable at low tide, with resorts along the shore
+* Mandarmani beach — Long beach lined with resorts. It was once known for driving on the sand at low tide; the local administration
 * Red crab beach walks — Red crabs on the sand at the quieter ends of the beach
-* Sunrise and sunset on the beach — The main reason to stay
+* Sunrise on the beach — The beach faces south-east, so sunrise over the sea is the draw rather than sunset
 * Tajpur beach (extension) — Quieter beach a short drive away
 
 ## Honeymoon
 
-* Mandarmani beach — Long beach that is known for being drivable at low tide, with resorts along the shore
+* Mandarmani beach — Long beach lined with resorts. It was once known for driving on the sand at low tide; the local administration
 * Red crab beach walks — Red crabs on the sand at the quieter ends of the beach
-* Sunrise and sunset on the beach — The main reason to stay
+* Sunrise on the beach — The beach faces south-east, so sunrise over the sea is the draw rather than sunset
 * Tajpur beach (extension) — Quieter beach a short drive away
 
 ## Budget
 
+* Mandarmani beach — Long beach lined with resorts. It was once known for driving on the sand at low tide; the local administration
 * Red crab beach walks — Red crabs on the sand at the quieter ends of the beach
 
 ## Luxury
 
-* Mandarmani beach — Long beach that is known for being drivable at low tide, with resorts along the shore
-* Sunrise and sunset on the beach — The main reason to stay
+* Mandarmani beach — Long beach lined with resorts. It was once known for driving on the sand at low tide; the local administration
+* Sunrise on the beach — The beach faces south-east, so sunrise over the sea is the draw rather than sunset
 
 ---
 
@@ -269,8 +270,8 @@ FULL DAY
 
 attractions:
 
-* Sunrise and sunset on the beach
 * Red crab beach walks
+* Sunrise on the beach
 * Mandarmani beach
 
 recommended_duration:
@@ -281,7 +282,7 @@ walking_intensity:
 
 LOW
 
-Effort: Easy walking on sand. Rule: Do not drive on the beach at high tide.
+Effort: Easy walking on sand. Rule: Do not promise driving on the sand; confirm local rules and tide times.
 
 ---
 
@@ -411,7 +412,7 @@ Cyclone warnings close the beach and the coastal road.
 
 # 36. DATA QUALITY
 
-DRAFT, NOT AGENCY DATA. The agency's files and master did not include this place; it was added after testers could not find it on the website. The text below was written from general public knowledge (no sources were checked, no agency rates exist). The agency should review and replace it with its own destination file.
+DRAFT, NOT AGENCY DATA. The agency's files and master did not include this place; it was added after testers could not find it on the website. The text below was written from general public knowledge (no sources were checked, no agency rates exist). The agency should review it and replace it with its own destination file.
 - DRAFTED from general knowledge: arrival, airport transfers, attractions, clusters, food, agent insights and decision rules. Distances and journey times are approximate.
 - DERIVED by the importer, not stated by the agency: suitability scores (section 2), best-for / not-ideal-for / purposes (3-5), nights (6), monthly scores (8: regional climate pattern overlaid with the season note), areas (14), destination type, and the activities-by-purpose list (17).
 - NOT PROVIDED: cluster prices. Outings are quoted at the country's typical paid attraction and marked estimated until the agency supplies rates.
@@ -420,9 +421,9 @@ DRAFT, NOT AGENCY DATA. The agency's files and master did not include this place
 
 # 37. ATTRACTION NOTES (PLANNING INTERPRETATION)
 
-* Mandarmani beach: Long beach that is known for being drivable at low tide, with resorts along the shore.
+* Mandarmani beach: Long beach lined with resorts. It was once known for driving on the sand at low tide; the local administration has restricted this, so confirm before promising it.
 * Red crab beach walks: Red crabs on the sand at the quieter ends of the beach.
-* Sunrise and sunset on the beach: The main reason to stay.
+* Sunrise on the beach: The beach faces south-east, so sunrise over the sea is the draw rather than sunset.
 * Tajpur beach (extension): Quieter beach a short drive away.
 * Shankarpur beach and fishing harbour (extension): Fishing harbour and beach, further along the coast.
 

@@ -10,7 +10,7 @@ continent: Asia
 region: South Asia
 
 destination_type:
-* LAKE_DESTINATION
+* CULTURAL_DESTINATION
 * BEACH_DESTINATION
 
 currency: Indian Rupee (INR)
@@ -23,7 +23,7 @@ timezone: Indian Standard Time (IST)
 
 short_description:
 
-Digha is a West Bengal (Paschimbanga) stop Main stops: New Digha beach, Old Digha beach, Udaipur beach, Marine Aquarium and Research Centre.
+Beach resort town on the Bay of Bengal, about 185 km from Kolkata: wide beaches, a small aquarium and science centre, the new Jagannath Dham temple, and Odisha's Talsari beach and Chandaneswar temple a short drive away.
 
 travel_agent_summary:
 
@@ -42,14 +42,14 @@ Plan Digha as part of a wider West Bengal (Paschimbanga) routing. October to Mar
 | Luxury | 30 | Limited fit for luxury in Digha (derived). |
 | Budget | 70 | Good fit for budget in Digha (derived). |
 | Adventure | 38 | Limited fit for adventure in Digha (derived). |
-| Culture | 61 | Fair fit for culture in Digha (derived). |
+| Culture | 68 | Good fit for culture in Digha (derived). |
 | History | 32 | Limited fit for history in Digha (derived). |
 | Food | 52 | Fair fit for food in Digha (derived). |
 | Shopping | 40 | Limited fit for shopping in Digha (derived). |
 | Nightlife | 28 | Limited fit for nightlife in Digha (derived). |
 | Relaxation | 77 | Good fit for relaxation in Digha (derived). |
 | Nature | 63 | Fair fit for nature in Digha (derived). |
-| Photography | 70 | Good fit for photography in Digha (derived). |
+| Photography | 72 | Good fit for photography in Digha (derived). |
 | Solo travel | 58 | Fair fit for solo travel in Digha (derived). |
 | Senior travelers | 66 | Good fit for senior travelers in Digha (derived). |
 | First-time travelers | 74 | Good fit for first-time travelers in Digha (derived). |
@@ -60,6 +60,7 @@ Plan Digha as part of a wider West Bengal (Paschimbanga) routing. October to Mar
 
 # 3. BEST FOR
 
+* CULTURE_SEEKERS
 * PHOTOGRAPHY
 * NEW_DIGHA_BEACH
 * OLD_DIGHA_BEACH
@@ -83,9 +84,9 @@ primary_purposes:
 
 secondary_purposes:
 
+* CULTURE
 * HONEYMOON
 * NATURE
-* CULTURE
 * PHOTOGRAPHY
 
 ---
@@ -115,7 +116,7 @@ maximum_recommended_nights_for_first_visit:
 | March | 82 | 76 | 78 | 80 | Good: comfortable overall, with some chance of showers, heat or haze. |
 | April | 54 | 90 | 90 | 56 | Shoulder: workable, but weather can disrupt outings; keep a buffer day. |
 | May | 44 | 90 | 90 | 42 | Poor: extreme heat or cold, or seasonal closures; confirm roads and services before selling. |
-| June | 38 | 90 | 90 | 40 | Poor: monsoon rain, landslide and road-closure risk across West Bengal (Paschimbanga); only for travellers who accept delays. |
+| June | 38 | 90 | 90 | 40 | Poor: monsoon rain, rough sea and red-flag days on the coast; only for travellers who accept delays. |
 | July | 54 | 90 | 90 | 52 | Shoulder: workable, but weather can disrupt outings; keep a buffer day. |
 | August | 50 | 90 | 90 | 52 | Shoulder: workable, but weather can disrupt outings; keep a buffer day. |
 | September | 54 | 90 | 90 | 52 | Shoulder: workable, but weather can disrupt outings; keep a buffer day. |
@@ -138,7 +139,7 @@ LOW → MEDIUM
 Primary airport:
 
 Gateway:
-Netaji Subhash Chandra Bose International Airport, Kolkata (IATA: CCU) is the air gateway, about 185 km away. Digha has its own railway station on the Tamluk to Digha line and Kharagpur is the main junction on the way. The road from Kolkata takes 4 to 5 hours.
+Netaji Subhash Chandra Bose International Airport, Kolkata (IATA: CCU) is the air gateway, about 185 km away. Digha has its own railway station (DGHA) at the end of the Tamluk to Digha line, reached by train from Howrah. By road the route runs via Kolaghat and Contai and takes 4 to 5 hours.
 
 Season status:
 October to March is the comfortable season. June to September is monsoon, with rough sea and red-flag days. This file was drafted from general knowledge, not from the agency; check timings and conditions before quoting.
@@ -166,9 +167,9 @@ Primary modes:
 
 best_for:
 
+* CULTURE_SEEKERS
 * PHOTOGRAPHY
 * NEW_DIGHA_BEACH
-* OLD_DIGHA_BEACH
 
 price_level:
 
@@ -208,9 +209,15 @@ DIGHA_A_DIGHA_SCIENCE_CENTRE
 
 DIGHA_A_AMARABATI_PARK
 
+DIGHA_A_DIGHA_JAGANNATH_DHAM
+
+DIGHA_A_MOHANA_FISHING_HARBOUR
+
 DIGHA_A_CHANDANESWAR_TEMPLE_EXTENSION
 
 DIGHA_A_TALSARI_BEACH_EXTENSION
+
+DIGHA_A_SHANKARPUR_AND_TAJPUR_EXTENSION
 
 ---
 
@@ -230,8 +237,11 @@ Priority 75–89:
 Optional based on interests:
 
 * Amarabati Park
+* Digha Jagannath Dham
+* Mohana fishing harbour
 * Chandaneswar Temple (extension)
 * Talsari beach (extension)
+* Shankarpur and Tajpur (extension)
 
 ---
 
@@ -254,6 +264,7 @@ Optional based on interests:
 ## Culture
 
 * Old Digha beach — Older, quieter stretch with the main market behind it
+* Digha Jagannath Dham — Large Jagannath temple opened in 2025 and now a major draw; confirm visiting hours
 * Chandaneswar Temple (extension) — Shiva temple just across the Odisha border, about 8 km away
 
 ## Adventure
@@ -312,7 +323,9 @@ HALF DAY
 attractions:
 
 * Marine Aquarium and Research Centre
+* Mohana fishing harbour
 * Digha Science Centre
+* Digha Jagannath Dham
 * Amarabati Park
 
 recommended_duration:
@@ -335,6 +348,7 @@ HALF DAY
 
 attractions:
 
+* Shankarpur and Tajpur (extension)
 * Chandaneswar Temple (extension)
 * Talsari beach (extension)
 
@@ -352,7 +366,7 @@ Effort: Short drive and easy walks. Rule: Carry photo ID for the state border.
 
 # 32. TRAVEL AGENT INSIGHTS
 
-Digha is a short beach break from Kolkata, not a long holiday on its own. Weekends and Bengali holidays are crowded and prices rise; midweek is calmer. Pair with Mandarmani or Kharagpur for a longer coast trip.
+Digha is a short beach break from Kolkata, not a long holiday on its own. Weekends and Bengali holidays are crowded and prices rise; midweek is calmer. Pair with Mandarmani or Tajpur for a longer coast trip, or end the trip in Kolkata.
 
 ---
 
@@ -386,7 +400,7 @@ IF:
 `trip_length >= 5 nights`
 
 THEN:
-keep two or three nights here and combine it with Kolkata or Kharagpur rather than staying all five nights on the beach.
+keep two or three nights here and combine it with Kolkata or Mandarmani rather than staying all five nights on the beach.
 
 Reason:
 A beach town of this size runs out of things to do after a few days.
@@ -453,7 +467,7 @@ Cyclone warnings close the beach and the coastal road.
 
 # 36. DATA QUALITY
 
-DRAFT, NOT AGENCY DATA. The agency's files and master did not include this place; it was added after testers could not find it on the website. The text below was written from general public knowledge (no sources were checked, no agency rates exist). The agency should review and replace it with its own destination file.
+DRAFT, NOT AGENCY DATA. The agency's files and master did not include this place; it was added after testers could not find it on the website. The text below was written from general public knowledge (no sources were checked, no agency rates exist). The agency should review it and replace it with its own destination file.
 - DRAFTED from general knowledge: arrival, airport transfers, attractions, clusters, food, agent insights and decision rules. Distances and journey times are approximate.
 - DERIVED by the importer, not stated by the agency: suitability scores (section 2), best-for / not-ideal-for / purposes (3-5), nights (6), monthly scores (8: regional climate pattern overlaid with the season note), areas (14), destination type, and the activities-by-purpose list (17).
 - NOT PROVIDED: cluster prices. Outings are quoted at the country's typical paid attraction and marked estimated until the agency supplies rates.
@@ -468,8 +482,11 @@ DRAFT, NOT AGENCY DATA. The agency's files and master did not include this place
 * Marine Aquarium and Research Centre: Small aquarium and research centre near the beach.
 * Digha Science Centre: Science centre and planetarium, good for families.
 * Amarabati Park: Landscaped park with a lake and boating.
+* Digha Jagannath Dham: Large Jagannath temple opened in 2025 and now a major draw; confirm visiting hours.
+* Mohana fishing harbour: Small fishing harbour where the morning catch comes in.
 * Chandaneswar Temple (extension): Shiva temple just across the Odisha border, about 8 km away.
 * Talsari beach (extension): Quiet beach in Odisha, about 7 km away.
+* Shankarpur and Tajpur (extension): Quieter beaches and a fishing harbour along the coast towards Mandarmani.
 
 ---
 

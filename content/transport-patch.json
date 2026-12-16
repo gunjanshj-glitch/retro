@@ -103,12 +103,6 @@
       "lat": 20.2672,
       "lon": 85.8436
     },
-    "CDG": {
-      "kind": "rail",
-      "name": "Chandigarh Railway Station",
-      "lat": 30.6989,
-      "lon": 76.8227
-    },
     "ERS": {
       "kind": "rail",
       "name": "Ernakulam Junction",
@@ -307,12 +301,6 @@
       "lat": 11.8755,
       "lon": 75.378
     },
-    "LKO": {
-      "kind": "rail",
-      "name": "Lucknow Charbagh",
-      "lat": 26.8318,
-      "lon": 80.923
-    },
     "CNB": {
       "kind": "rail",
       "name": "Kanpur Central",
@@ -385,17 +373,29 @@
       "lat": 22.3054,
       "lon": 70.786
     },
-    "GWL": {
-      "kind": "rail",
-      "name": "Gwalior Junction",
-      "lat": 26.2175,
-      "lon": 78.1854
-    },
     "JAT": {
       "kind": "rail",
       "name": "Jammu Tawi Railway Station",
       "lat": 32.7119,
       "lon": 74.8718
+    },
+    "LKO-R": {
+      "kind": "rail",
+      "name": "Lucknow Charbagh",
+      "lat": 26.8318,
+      "lon": 80.923
+    },
+    "GWL-R": {
+      "kind": "rail",
+      "name": "Gwalior Junction",
+      "lat": 26.2175,
+      "lon": 78.1854
+    },
+    "CDG-R": {
+      "kind": "rail",
+      "name": "Chandigarh Railway Station",
+      "lat": 30.6989,
+      "lon": 76.8227
     }
   },
   "portSubstitutes": {
@@ -1149,7 +1149,7 @@
     "CCU": "HWH",
     "DEL": "NDLS",
     "BBI": "BBS",
-    "IXC": "CDG",
+    "IXC": "CDG-R",
     "COK": "ERS",
     "HYD": "SC",
     "DED": "DDN",
@@ -1184,7 +1184,7 @@
     "CJB": "CBE",
     "MYQ": "MYS",
     "CNN": "CAN",
-    "LKO": "LKO",
+    "LKO": "LKO-R",
     "KNU": "CNB",
     "VNS": "BSB",
     "AYJ": "AYC",
@@ -1197,7 +1197,7 @@
     "STV": "ST",
     "BDQ": "BRC",
     "HSR": "RJT",
-    "GWL": "GWL",
+    "GWL": "GWL-R",
     "IXB": "NJP",
     "GAU": "GHY",
     "PGH": "KGM",
