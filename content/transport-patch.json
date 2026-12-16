@@ -78,6 +78,324 @@
       "name": "Shri Mata Vaishno Devi Katra Railway Station",
       "lat": 32.9919,
       "lon": 74.9544
+    },
+    "DMV": {
+      "kind": "rail",
+      "name": "Dimapur Railway Station",
+      "lat": 25.8995,
+      "lon": 93.727
+    },
+    "HWH": {
+      "kind": "rail",
+      "name": "Howrah Junction",
+      "lat": 22.5839,
+      "lon": 88.3426
+    },
+    "NDLS": {
+      "kind": "rail",
+      "name": "New Delhi Railway Station",
+      "lat": 28.6429,
+      "lon": 77.2191
+    },
+    "BBS": {
+      "kind": "rail",
+      "name": "Bhubaneswar Railway Station",
+      "lat": 20.2672,
+      "lon": 85.8436
+    },
+    "CDG": {
+      "kind": "rail",
+      "name": "Chandigarh Railway Station",
+      "lat": 30.6989,
+      "lon": 76.8227
+    },
+    "ERS": {
+      "kind": "rail",
+      "name": "Ernakulam Junction",
+      "lat": 9.9686,
+      "lon": 76.2905
+    },
+    "SC": {
+      "kind": "rail",
+      "name": "Secunderabad Junction",
+      "lat": 17.4338,
+      "lon": 78.5014
+    },
+    "DDN": {
+      "kind": "rail",
+      "name": "Dehradun Railway Station",
+      "lat": 30.3183,
+      "lon": 78.0338
+    },
+    "INDB": {
+      "kind": "rail",
+      "name": "Indore Junction",
+      "lat": 22.7183,
+      "lon": 75.87
+    },
+    "AGTL": {
+      "kind": "rail",
+      "name": "Agartala Railway Station",
+      "lat": 23.8153,
+      "lon": 91.2764
+    },
+    "PNBE": {
+      "kind": "rail",
+      "name": "Patna Junction",
+      "lat": 25.6031,
+      "lon": 85.1383
+    },
+    "MDU": {
+      "kind": "rail",
+      "name": "Madurai Junction",
+      "lat": 9.9195,
+      "lon": 78.1131
+    },
+    "NGP": {
+      "kind": "rail",
+      "name": "Nagpur Junction",
+      "lat": 21.1527,
+      "lon": 79.0874
+    },
+    "JP": {
+      "kind": "rail",
+      "name": "Jaipur Junction",
+      "lat": 26.9197,
+      "lon": 75.7871
+    },
+    "JU": {
+      "kind": "rail",
+      "name": "Jodhpur Junction",
+      "lat": 26.2838,
+      "lon": 73.0133
+    },
+    "UDZ": {
+      "kind": "rail",
+      "name": "Udaipur City Railway Station",
+      "lat": 24.5823,
+      "lon": 73.7004
+    },
+    "BPL": {
+      "kind": "rail",
+      "name": "Bhopal Junction",
+      "lat": 23.2674,
+      "lon": 77.4129
+    },
+    "BSP": {
+      "kind": "rail",
+      "name": "Bilaspur Junction",
+      "lat": 22.0895,
+      "lon": 82.15
+    },
+    "RNC": {
+      "kind": "rail",
+      "name": "Ranchi Junction",
+      "lat": 23.3433,
+      "lon": 85.3216
+    },
+    "MAO": {
+      "kind": "rail",
+      "name": "Madgaon Junction",
+      "lat": 15.2707,
+      "lon": 73.9573
+    },
+    "BZA": {
+      "kind": "rail",
+      "name": "Vijayawada Junction",
+      "lat": 16.5186,
+      "lon": 80.6195
+    },
+    "SBC": {
+      "kind": "rail",
+      "name": "KSR Bengaluru City Junction",
+      "lat": 12.9783,
+      "lon": 77.5696
+    },
+    "DBRG": {
+      "kind": "rail",
+      "name": "Dibrugarh Railway Station",
+      "lat": 27.475,
+      "lon": 94.906
+    },
+    "JTTN": {
+      "kind": "rail",
+      "name": "Jorhat Town Railway Station",
+      "lat": 26.7467,
+      "lon": 94.218
+    },
+    "ADI": {
+      "kind": "rail",
+      "name": "Ahmedabad Junction",
+      "lat": 23.0262,
+      "lon": 72.601
+    },
+    "BHUJ": {
+      "kind": "rail",
+      "name": "Bhuj Railway Station",
+      "lat": 23.2515,
+      "lon": 69.6697
+    },
+    "JBP": {
+      "kind": "rail",
+      "name": "Jabalpur Junction",
+      "lat": 23.1605,
+      "lon": 79.9529
+    },
+    "R": {
+      "kind": "rail",
+      "name": "Raipur Junction",
+      "lat": 21.2549,
+      "lon": 81.624
+    },
+    "JSG": {
+      "kind": "rail",
+      "name": "Jharsuguda Junction",
+      "lat": 21.8586,
+      "lon": 84.031
+    },
+    "DGR": {
+      "kind": "rail",
+      "name": "Durgapur Railway Station",
+      "lat": 23.4832,
+      "lon": 87.3215
+    },
+    "GAYA": {
+      "kind": "rail",
+      "name": "Gaya Junction",
+      "lat": 24.8029,
+      "lon": 84.9989
+    },
+    "TVC": {
+      "kind": "rail",
+      "name": "Thiruvananthapuram Central",
+      "lat": 8.4875,
+      "lon": 76.9525
+    },
+    "VSKP": {
+      "kind": "rail",
+      "name": "Visakhapatnam Junction",
+      "lat": 17.7229,
+      "lon": 83.2899
+    },
+    "TPTY": {
+      "kind": "rail",
+      "name": "Tirupati Railway Station",
+      "lat": 13.631,
+      "lon": 79.4201
+    },
+    "KRNT": {
+      "kind": "rail",
+      "name": "Kurnool City Railway Station",
+      "lat": 15.823,
+      "lon": 78.0348
+    },
+    "CBE": {
+      "kind": "rail",
+      "name": "Coimbatore Junction",
+      "lat": 10.9976,
+      "lon": 76.9667
+    },
+    "MYS": {
+      "kind": "rail",
+      "name": "Mysuru Junction",
+      "lat": 12.3115,
+      "lon": 76.6446
+    },
+    "CAN": {
+      "kind": "rail",
+      "name": "Kannur Railway Station",
+      "lat": 11.8755,
+      "lon": 75.378
+    },
+    "LKO": {
+      "kind": "rail",
+      "name": "Lucknow Charbagh",
+      "lat": 26.8318,
+      "lon": 80.923
+    },
+    "CNB": {
+      "kind": "rail",
+      "name": "Kanpur Central",
+      "lat": 26.4535,
+      "lon": 80.351
+    },
+    "BSB": {
+      "kind": "rail",
+      "name": "Varanasi Junction",
+      "lat": 25.3272,
+      "lon": 82.9868
+    },
+    "AYC": {
+      "kind": "rail",
+      "name": "Ayodhya Dham Junction",
+      "lat": 26.7977,
+      "lon": 82.1956
+    },
+    "CSMT": {
+      "kind": "rail",
+      "name": "Mumbai CSMT",
+      "lat": 18.9398,
+      "lon": 72.8355
+    },
+    "PUNE": {
+      "kind": "rail",
+      "name": "Pune Junction",
+      "lat": 18.5286,
+      "lon": 73.8746
+    },
+    "NK": {
+      "kind": "rail",
+      "name": "Nashik Road",
+      "lat": 19.9473,
+      "lon": 73.8383
+    },
+    "AWB": {
+      "kind": "rail",
+      "name": "Chhatrapati Sambhajinagar Railway Station",
+      "lat": 19.8696,
+      "lon": 75.324
+    },
+    "KOP": {
+      "kind": "rail",
+      "name": "Kolhapur Chhatrapati Shahu Maharaj Terminus",
+      "lat": 16.7004,
+      "lon": 74.2353
+    },
+    "ASR": {
+      "kind": "rail",
+      "name": "Amritsar Junction",
+      "lat": 31.634,
+      "lon": 74.8737
+    },
+    "ST": {
+      "kind": "rail",
+      "name": "Surat Railway Station",
+      "lat": 21.2053,
+      "lon": 72.8408
+    },
+    "BRC": {
+      "kind": "rail",
+      "name": "Vadodara Junction",
+      "lat": 22.3105,
+      "lon": 73.1807
+    },
+    "RJT": {
+      "kind": "rail",
+      "name": "Rajkot Junction",
+      "lat": 22.3054,
+      "lon": 70.786
+    },
+    "GWL": {
+      "kind": "rail",
+      "name": "Gwalior Junction",
+      "lat": 26.2175,
+      "lon": 78.1854
+    },
+    "JAT": {
+      "kind": "rail",
+      "name": "Jammu Tawi Railway Station",
+      "lat": 32.7119,
+      "lon": 74.8718
     }
   },
   "portSubstitutes": {
@@ -825,5 +1143,65 @@
         "https://vargiskhan.com/log/common-srinagar-to-ladakh-itinerary/"
       ]
     }
-  ]
+  ],
+  "airportRailheads": {
+    "DMU": "DMV",
+    "CCU": "HWH",
+    "DEL": "NDLS",
+    "BBI": "BBS",
+    "IXC": "CDG",
+    "COK": "ERS",
+    "HYD": "SC",
+    "DED": "DDN",
+    "IDR": "INDB",
+    "IXA": "AGTL",
+    "PAT": "PNBE",
+    "IXM": "MDU",
+    "NAG": "NGP",
+    "JAI": "JP",
+    "JDH": "JU",
+    "UDR": "UDZ",
+    "BHO": "BPL",
+    "PAB": "BSP",
+    "IXR": "RNC",
+    "GOI": "MAO",
+    "VGA": "BZA",
+    "BLR": "SBC",
+    "DHM": "PTK",
+    "DIB": "DBRG",
+    "JRH": "JTTN",
+    "AMD": "ADI",
+    "BHJ": "BHUJ",
+    "JLR": "JBP",
+    "RPR": "R",
+    "JRG": "JSG",
+    "RDP": "DGR",
+    "GAY": "GAYA",
+    "TRV": "TVC",
+    "VTZ": "VSKP",
+    "TIR": "TPTY",
+    "KJB": "KRNT",
+    "CJB": "CBE",
+    "MYQ": "MYS",
+    "CNN": "CAN",
+    "LKO": "LKO",
+    "KNU": "CNB",
+    "VNS": "BSB",
+    "AYJ": "AYC",
+    "BOM": "CSMT",
+    "PNQ": "PUNE",
+    "ISK": "NK",
+    "IXU": "AWB",
+    "KLH": "KOP",
+    "ATQ": "ASR",
+    "STV": "ST",
+    "BDQ": "BRC",
+    "HSR": "RJT",
+    "GWL": "GWL",
+    "IXB": "NJP",
+    "GAU": "GHY",
+    "PGH": "KGM",
+    "IXJ": "JAT"
+  },
+  "_airportRailheads": "Fallback railhead for a trip whose port-of-entry airport has no place-level railhead above: the city's main station, so an India trip offers a train (and a coach on regional distances) next to the flight. Coordinates are approximate (station area, a few km). Airports with no rail link are left out on purpose: Imphal, Srinagar, Leh, Port Blair, Aizawl, Agatti, Kullu, Khajuraho."
 }

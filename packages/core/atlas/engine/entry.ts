@@ -24,6 +24,8 @@ type Patch = {
   hubs: Record<string, { kind: HubKind; name: string; lat: number; lon: number }>;
   portSubstitutes: Record<string, string>;
   railheads: Record<string, string>;
+  /** Main station for a port-of-entry airport, used when no place-level railhead is known. */
+  airportRailheads?: Record<string, string>;
   hillStates: string[];
   /** `via` names the mode when it is not a road (a helicopter to Minicoy, a ferry to Havelock). */
   roadHops: { hub: string; place: string; km: number; minutes: number; via?: string }[];
@@ -90,7 +92,8 @@ export function choosePortOfEntry(core: CoreBundle, placeIds: string[]): PortOfE
     const r = PATCH.railheads[id];
     if (r) tally.set(r, (tally.get(r) ?? 0) + 1);
   }
-  const railCode = [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+  const railCode =
+    [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? PATCH.airportRailheads?.[best.hub.code];
   const rail = railCode ? hubByCode(railCode) : null;
 
   const servesPlaceIds = [...placeIds].sort((a, b) => distTo(core, a, best.hub) - distTo(core, b, best.hub));
