@@ -136,3 +136,31 @@ describe("flights chosen so the traveller can reach the hotel", () => {
     expect(q.portOfEntry?.entry?.live).toBeUndefined();
   });
 });
+
+describe("a trip that starts next to home is never flown", () => {
+  const air = (q: ReturnType<typeof quote>) => q.lineItems.filter((i) => /airfare|flight/i.test(i.label) || i.component === "flight");
+
+  it.each([
+    ["CCU", ["digha"]],
+    ["CCU", ["digha", "mandarmani"]],
+    ["DEL", ["agra"]],
+  ])("%s to %j offers car, train and coach and prices no flight", (dep, ids) => {
+    const q = quote(ids, 4, { departureCity: dep });
+    expect(q.portOfEntry?.entry?.options.map((o) => o.mode)).toEqual(["car", "train", "bus"]);
+    expect(air(q)).toHaveLength(0);
+  });
+
+  it("prices a train or a coach to the stay itself when the traveller picks one", () => {
+    const train = quote(["digha"], 4, { departureCity: "CCU", entryMode: "train" });
+    expect(train.lineItems.some((i) => /Return train fare — Kolkata to Digha/.test(i.label))).toBe(true);
+    const bus = quote(["digha"], 4, { departureCity: "CCU", entryMode: "bus" });
+    expect(bus.lineItems.some((i) => /Return coach fare — Kolkata to Digha/.test(i.label))).toBe(true);
+    expect(air(train)).toHaveLength(0);
+    expect(train.portOfEntry?.firstStay.minutes).toBe(0);
+  });
+
+  it("still flies a long trip", () => {
+    const q = quote(["tawang", "dirang"], 6);
+    expect(q.portOfEntry?.entry?.options.map((o) => o.mode)).toContain("flight");
+  });
+});

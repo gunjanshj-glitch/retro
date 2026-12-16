@@ -511,14 +511,14 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                         className={chipClass}
                         style={chipStyle(active)}
                       >
-                        {o.mode === "flight" ? (o.live ? "Flight (live)" : "Flight") : o.mode === "bus" ? "Bus" : "Train"} · {formatDuration(o.minutes)} · {quote.portOfEntry!.exit ? `${formatInr(o.roundTripFareInr / 2)} pp one way` : `${formatInr(o.roundTripFareInr)} pp return`} · reach {o.arrivesAt}
+                        {o.mode === "flight" ? (o.live ? "Flight (live)" : "Flight") : o.mode === "bus" ? "Bus" : o.mode === "car" ? "Car" : "Train"} · {formatDuration(o.minutes)} · {o.mode === "car" ? "priced in the transfers" : quote.portOfEntry!.exit ? `${formatInr(o.roundTripFareInr / 2)} pp one way` : `${formatInr(o.roundTripFareInr)} pp return`} · reach {o.arrivesAt}
                       </button>
                     );
                   })}
                 </div>
                 {quote.portOfEntry.entry.daysEnRoute > 0 && (
                   <p className="text-xs" style={{ color: "var(--muted)" }}>
-                    The {quote.portOfEntry.entry.mode === "bus" ? "coach" : "train"} leaves the evening before day 1.
+                    The {quote.portOfEntry.entry.mode === "bus" ? "coach" : "train"} runs overnight and gets in the morning of day 1.
                   </p>
                 )}
               </div>
