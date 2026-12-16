@@ -682,12 +682,6 @@
    "hub": "port-blair",
    "tourMatch": "ross island"
   },
-  "howrah": {
-   "hub": "kolkata",
-   "tourMatch": null,
-   "cluster": "kolkata:cluster:north-kolkata-howrah-bridge-flower-market-kumartuli-college-street-jorasanko-marble-palace-mother-house-heritage-culture",
-   "note": "Howrah is across the Hooghly from Kolkata, so it is planned from your Kolkata hotel, with Howrah Bridge on the north Kolkata outing"
-  },
   "thane-and-navi-mumbai": {
    "hub": "mumbai",
    "tourMatch": null,

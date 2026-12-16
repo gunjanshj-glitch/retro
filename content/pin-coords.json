@@ -87,7 +87,10 @@
     "New Delhi": { "lat": 28.6139, "lng": 77.209, "note": "Well-known town or site position, Dec 2026 import" },
     "Old Delhi": { "lat": 28.6562, "lng": 77.241, "note": "Well-known town or site position, Dec 2026 import" },
     "South Delhi": { "lat": 28.5494, "lng": 77.2001, "note": "Approximate (within ~10 km); area or small site, Dec 2026 import" },
-    "Connaught Place": { "lat": 28.6315, "lng": 77.2167, "note": "Well-known town or site position, Dec 2026 import" }
+    "Connaught Place": { "lat": 28.6315, "lng": 77.2167, "note": "Well-known town or site position, Dec 2026 import" },
+    "Howrah": { "lat": 22.5958, "lng": 88.2636, "note": "Howrah city centre, across the Hooghly from Kolkata; well-known position, Dec 2026" },
+    "Digha": { "lat": 21.6275, "lng": 87.5093, "note": "Digha town and beach; well-known position, Dec 2026" },
+    "Mandarmani": { "lat": 21.6561, "lng": 87.7090, "note": "Approximate (within ~5 km); beach resort stretch, Dec 2026" }
   },
   "_sameAs": "Two master spellings of one place. The second name's pin stands for both, so the map never shows two pins on one valley; the engine plans the first as the second (content/dmc/transfers.json excursionPlaces).",
   "sameAs": {
