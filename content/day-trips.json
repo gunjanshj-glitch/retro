@@ -1,6 +1,5 @@
 {
   "_about": "Day trips: when a nearby place may be offered as a day out from a stop, and how long the drive really is. Maintained by the agency. A pair entry wins over everything else. Use it to confirm a drive time ({ \"from\": \"munnar\", \"to\": \"thekkady\", \"minutes\": 180 }) or to stop a pair ever being offered ({ \"from\": \"patna\", \"to\": \"gaya\", \"deny\": true }). Order does not matter: a pair works both ways. Hill country is never offered on an estimated drive time, only on a time confirmed here or in the rate workbook, because straight-line estimates there are hours out (Leh to Hunder crosses Khardung La). These hill lists are for day trips only and do not change transfer or arrival times elsewhere in the quote.",
-
   "hillStates": [
     "india-india-arunachal-pradesh",
     "india-india-sikkim",
@@ -10,7 +9,10 @@
     "india-india-meghalaya",
     "india-india-kashmir"
   ],
-  "hillCountries": ["south-asia-nepal", "south-asia-bhutan"],
+  "hillCountries": [
+    "south-asia-nepal",
+    "south-asia-bhutan"
+  ],
   "hillPlaces": [
     "munnar",
     "thekkady",
@@ -24,6 +26,18 @@
     "cameron-highlands",
     "sapa"
   ],
-
-  "pairs": []
+  "pairs": [
+    {
+      "from": "patna",
+      "to": "vaishali",
+      "minutes": 120,
+      "note": "Web research 2026-12, agency to confirm: 55-68 km; 1h15 to 2h by car depending on the Ganga bridge traffic (Uber intercity average 2h). https://www.uber.com/in/en/r/intercity/patna-bihar-to-vaishali-bihar ; https://distancebetween2.com/patna/vaishali"
+    },
+    {
+      "from": "patna",
+      "to": "bodh-gaya",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: about 110 km; 2h10 to 3h10 by road (bus 3h10). Over the 150-minute limit, so offered on a packed pace only. Patna's own file calls it a long add-on. https://distancebetween2.com/patna/bodh_gaya ; https://www.goibibo.com/bus/bodhgaya-to-patna-bus-tickets"
+    }
+  ]
 }

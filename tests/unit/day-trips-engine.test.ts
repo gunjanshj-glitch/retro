@@ -85,9 +85,13 @@ describe("day trips from a single stop", () => {
     expect(dayTripTo(quote(["panaji", "north-goa"], 6, GOA), "north-goa")).toBeUndefined();
   });
 
-  it("does not offer a place the stop's own outings already go to", () => {
-    // Patna's own "Nalanda and Rajgir" and "Extensions" outings already visit them.
-    const q = quote(["patna"], 5, ["vaishali", "nalanda", "rajgir"]);
-    expect(q.suggestions.some((s) => s.dayTrip)).toBe(false);
+  it("does not offer a place the stop's own outings already go to, but still reaches the ones beyond", () => {
+    // Patna's own "Nalanda and Rajgir" outing already visits both; Vaishali and Bodh Gaya are further out.
+    const loaded = ["vaishali", "nalanda", "rajgir", "bodh-gaya"];
+    const balanced = quote(["patna"], 5, loaded).suggestions.filter((s) => s.dayTrip).map((s) => s.dayTrip!.placeId);
+    expect(balanced).toEqual(["vaishali"]);
+    // Bodh Gaya is three hours each way: only on a packed pace.
+    const packed = quote(["patna"], 5, loaded, { pace: "packed" }).suggestions.filter((s) => s.dayTrip).map((s) => s.dayTrip!.placeId);
+    expect(packed).toEqual(["vaishali", "bodh-gaya"]);
   });
 });

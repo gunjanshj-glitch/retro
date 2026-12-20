@@ -87,10 +87,10 @@ describe("day-trip drive times", () => {
     }
   });
 
-  it("names the nearby places a caller must load, at most three a stop and never a stop itself", () => {
+  it("names the nearby places a caller must load, a few a stop and never a stop itself", () => {
     const panaji = dayTripPlaceIds(core, routes, { pace: "balanced", childAges: [] }, ["panaji"]);
     expect(panaji).toEqual(expect.arrayContaining(["north-goa", "south-goa"]));
-    expect(panaji.length).toBeLessThanOrEqual(3);
+    expect(panaji.length).toBeLessThanOrEqual(6);
     expect(dayTripPlaceIds(core, routes, { pace: "balanced", childAges: [] }, ["panaji", "north-goa"])).not.toContain("north-goa");
     // Hill country offers nothing until the agency confirms a drive time.
     expect(dayTripPlaceIds(core, routes, { pace: "balanced", childAges: [] }, ["munnar"])).toEqual([]);

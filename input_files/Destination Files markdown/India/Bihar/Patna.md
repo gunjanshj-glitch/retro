@@ -448,29 +448,6 @@ Effort: Road trip of about three hours each way plus site walking. Rule: Go earl
 
 ---
 
-## CLUSTER 4 — EXTENSIONS
-
-type:
-
-FULL DAY
-
-attractions:
-
-* Kesariya Stupa (extension)
-* Bodh Gaya (extension)
-* Vaishali (extension)
-
-recommended_duration:
-
-Full day
-
-walking_intensity:
-
-LOW_MEDIUM
-
-Effort: Long road trips. Rule: Do not add to a 6-day base.
-
----
 
 # 28. SAMPLE ITINERARY PATTERNS
 
@@ -841,6 +818,7 @@ Fog slows roads, trains and flights.
 This file was converted from the agency's narrative destination file (Nov 2026 batch).
 - CARRIED OVER as written (source tags removed): arrival, airport transfers, major attractions, clusters, food, shopping, nightlife, itineraries, agent insights and decision rules.
 - DERIVED by the importer, not stated by the agency: suitability scores (section 2), best-for / not-ideal-for / purposes (3-5), nights (6), monthly scores (8: regional climate pattern overlaid with the season note), areas (14), destination type, and the activities-by-purpose list (17).
+- CHANGED 2026-12: the "Extensions" outing (Kesariya, Bodh Gaya and Vaishali in one day) was removed. The three are about 2, 3 and 3 hours' drive from Patna in different directions, so no one day covers them. Vaishali (about 2 hours each way) and Bodh Gaya (about 3 hours, packed pace only) are now offered as day trips from Patna, using drive times in content/day-trips.json. Kesariya is not a catalogue destination and is left as a note: about 2.5 to 3 hours each way by road.
 - NOT PROVIDED: cluster prices. Outings are quoted at the country's typical paid attraction and marked estimated until the agency supplies rates.
 
 ---

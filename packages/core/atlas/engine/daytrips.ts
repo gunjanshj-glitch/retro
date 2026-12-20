@@ -114,6 +114,12 @@ export function withinDayTripReach(
 
 /** At most this many day trips are offered from one stop. */
 export const DAY_TRIPS_PER_STOP = 3;
+/**
+ * Nearby places looked at per stop, before dropping those the stop's own outings already visit. Wider than what
+ * is offered, so a stop whose closest neighbours are its own outings (Patna: Nalanda, Rajgir) still reaches the
+ * next ones (Vaishali, Bodh Gaya).
+ */
+export const DAY_TRIP_CANDIDATES_PER_STOP = 6;
 
 /** Lower-case letters only, for "does this outing already go there?". */
 const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/[^a-z]+/g, " ").trim();
@@ -139,7 +145,7 @@ export function dayTripNeighbours(
   }
   return out
     .sort((a, b) => a.drive.minutes - b.drive.minutes || a.place.name.localeCompare(b.place.name))
-    .slice(0, opts.limit ?? DAY_TRIPS_PER_STOP);
+    .slice(0, opts.limit ?? DAY_TRIP_CANDIDATES_PER_STOP);
 }
 
 /** Outings that are themselves "go somewhere else" lists make no sense as the reason to drive there. */
@@ -191,7 +197,7 @@ export function dayTripClusters(
       },
     });
   }
-  return out;
+  return out.slice(0, DAY_TRIPS_PER_STOP);
 }
 
 const workbookCache = new WeakMap<Route[], Map<string, number>>();
