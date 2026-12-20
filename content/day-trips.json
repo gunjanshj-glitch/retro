@@ -1,0 +1,29 @@
+{
+  "_about": "Day trips: when a nearby place may be offered as a day out from a stop, and how long the drive really is. Maintained by the agency. A pair entry wins over everything else. Use it to confirm a drive time ({ \"from\": \"munnar\", \"to\": \"thekkady\", \"minutes\": 180 }) or to stop a pair ever being offered ({ \"from\": \"patna\", \"to\": \"gaya\", \"deny\": true }). Order does not matter: a pair works both ways. Hill country is never offered on an estimated drive time, only on a time confirmed here or in the rate workbook, because straight-line estimates there are hours out (Leh to Hunder crosses Khardung La). These hill lists are for day trips only and do not change transfer or arrival times elsewhere in the quote.",
+
+  "hillStates": [
+    "india-india-arunachal-pradesh",
+    "india-india-sikkim",
+    "india-india-himachal-pradesh",
+    "india-india-uttarakhand",
+    "india-india-ladakh",
+    "india-india-meghalaya",
+    "india-india-kashmir"
+  ],
+  "hillCountries": ["south-asia-nepal", "south-asia-bhutan"],
+  "hillPlaces": [
+    "munnar",
+    "thekkady",
+    "ooty",
+    "kodaikanal",
+    "darjeeling",
+    "mount-abu",
+    "coorg",
+    "pachmarhi",
+    "kandy",
+    "cameron-highlands",
+    "sapa"
+  ],
+
+  "pairs": []
+}

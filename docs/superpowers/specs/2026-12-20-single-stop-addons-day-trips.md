@@ -1,7 +1,7 @@
 # Add-ons for single-stop trips: day trips and filling free days — Design Spec
 
 **Date:** 2026-12-20
-**Status:** Awaiting product owner review. Nothing here is built yet.
+**Status:** Decisions accepted 2026-12-20 (Q2 and Q5 revised after measuring). Step 1 built.
 **Bug it answers:** "When a single destination is chosen, the add-on tours / activities do not appear."
 
 ---
@@ -86,7 +86,7 @@ A neighbour **N** is offered from host **H** when all of these hold:
 | N has a destination file with at least one outing | Something to do when you get there |
 | N is not already a stop on this trip | They will see it anyway |
 | H's own outings don't already name N (Patna's "EXTENSIONS" includes "Vaishali (extension)") | No duplicate offer |
-| One-way drive ≤ **150 min** (90 min with children under 6 or a relaxed pace; 180 min on a packed pace) | Under 5 h on the road there and back |
+| One-way drive ≤ **150 min** confirmed / **105 min** estimated (90 / 63 with children under 6 or a relaxed pace; 180 / 126 on a packed pace) | Under 5 h on the road there and back, with a margin where the time is only an estimate |
 | 2 × drive + the outing's hours ≤ 10 h | The existing daily sightseeing cap |
 
 At most **3 day trips per stop**, closest first. Ties go to places in our packages.
@@ -97,19 +97,28 @@ way `planDays` already shortens visits. The card says "short visit".
 
 ### 4.2 Drive time a day trip can trust (build first)
 
-In order of trust:
-1. **A road route in `routes.json`** between H and N: use its duration.
-2. **No route, and either place is hill country**: use the hill profile (detour 1.7, 38 km/h). Munnar →
-   Kodaikanal becomes about 4 h and drops out.
-   *Today's hill detection is not enough.* `isHillState` (`entry.ts`) works per state, and
-   `content/transport-patch.json → hillStates` lists only Arunachal, Sikkim, Himachal, Uttarakhand, Ladakh and
-   Meghalaya. Hill stations in other states (Munnar, Thekkady, Ooty, Kodaikanal, Darjeeling, Mount Abu, Coorg) get
-   plains speeds. The `destination_type: HILL_STATION` tag in the destination files can't be used either: Patna
-   carries it. Add a place-level `hillPlaces` list next to `hillStates` in `transport-patch.json`, and have
-   `isHillPlace` check both.
-3. **Otherwise** `driveMinutesFor`.
-4. **An agency override list** (`content/day-trips.json`: allow / deny / minutes per pair), applied last. This lets
-   the agency fix any pair without a release.
+*Revised after review (step 1 built: `packages/core/atlas/engine/daytrips.ts`, `content/day-trips.json`).*
+
+Measuring showed the drive estimate is unsafe on its own. 968 of the 1,136 road times in `routes.json` are
+straight-line estimates, not the agency's (`durationSource: "estimated"`). They run fast on plains roads and are hours
+out in the hills: Leh → Hunder reads 149 min; it crosses Khardung La. So, in order of trust:
+
+1. **The agency's word** (`content/day-trips.json → pairs`): a confirmed time, or `deny` to never offer the pair.
+2. **A road time from the rate workbook** (`durationSource: "workbook"`). It exists for only 16 candidate pairs.
+3. **Hill country with neither of the above: not offered.** The hill profile was tried and still passes
+   Munnar → Kodaikanal (about 148 min estimated) and Leh → Hunder (about 129 min), so no estimate is trusted there.
+   Hill country means a place, state or country listed in `content/day-trips.json`. The existing `hillStates` in
+   `transport-patch.json` misses Kerala and Tamil Nadu hill stations, Darjeeling and Kashmir. The
+   `HILL_STATION` tag in the destination files is unusable (Patna carries it).
+4. **Otherwise the straight-line estimate, held to 70% of the limit** (`ESTIMATE_SAFETY`): 105 min at a
+   balanced pace rather than 150.
+
+These lists apply **to day trips only**. The global road model and `isHillPlace` are deliberately left alone,
+because they set transfer and arrival times in every existing quote. Making those more accurate is a separate
+change that needs its own review.
+
+Coverage under these rules (measured): 376 places have at least one day trip (479 under the first draft); 60
+hill-country places have none until the agency confirms times.
 
 Acceptance: a fixed test table of real pairs: Patna–Vaishali ✓, Patna–Nalanda ✓, Rajgir–Nalanda ✓,
 North Goa–Panaji ✓, Dubai–Sharjah ✓, Munnar–Kodaikanal ✗, Leh–Hunder ✗, Munnar–Cochin ✗ (about 4 h).
@@ -253,7 +262,7 @@ smaller than a stop's pin. That makes clear it is not an overnight stop.
 
 | Step | What | Size |
 | --- | --- | --- |
-| 1 | Trustworthy drive times: `hillPlaces` list, `content/day-trips.json` overrides, pair table tests | S |
+| 1 | Trustworthy drive times: `content/day-trips.json` (hill lists + pair overrides), pair table tests: **done** | S |
 | 2 | Day-trip candidates and pricing in the engine; `planDays` placement; suggestion `kind` | M |
 | 3 | Load neighbour bundles in the browser (reuse `extraSlugs`) | S |
 | 4 | UI: tile, grouped sheet, free-day button, day-strip status | M |
@@ -276,10 +285,10 @@ by how often they are sold, so the agency writes the most valuable ones first.
 
 ## 10. Open questions for the product owner
 
-| # | Question | Recommendation |
+| # | Question | Decision |
 | --- | --- | --- |
-| Q1 | Should free days be **filled automatically** with the top day trip, or only offered? | **Offer only.** Adding money to a quote without asking erodes trust. The one-tap button does most of the work. |
-| Q2 | Longest one-way drive for a day trip? | **150 min** default, 90 with small children or a relaxed pace, 180 when packed. |
-| Q3 | Show the car inside the day-trip price, or as a separate line on the card? | **Inside** ("car included") on the card; split in the breakdown. |
-| Q4 | Offer day trips on multi-stop trips too? | **Yes**, under the same rules; they only appear when a stop has full days. |
-| Q5 | Who maintains `content/day-trips.json` overrides? | The agency, the same way as `place-aliases.json`. |
+| Q1 | Should free days be **filled automatically** with the top day trip, or only offered? | **Decided:** offer only. Adding money to a quote without asking erodes trust. The one-tap button does most of the work. |
+| Q2 | Longest one-way drive for a day trip? | **Decided, revised:** 150 min on a confirmed time (90 relaxed or small children, 180 packed); 70% of that on an estimate (105 / 63 / 126). Hill country only on a confirmed time. |
+| Q3 | Show the car inside the day-trip price, or as a separate line on the card? | **Decided:** inside ("car included") on the card; split in the breakdown. |
+| Q4 | Offer day trips on multi-stop trips too? | **Decided:** yes, under the same rules; they only appear when a stop has full days. |
+| Q5 | Who maintains `content/day-trips.json`? | **Decided, revised:** the agency. No longer optional: hill-country day trips (60 places) only appear once the agency confirms their drive times there. |
