@@ -549,7 +549,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
   const routePart = (
     <>
       {/* ---- route: the order of the stops, draggable ---- */}
-      <RouteBoard quote={quote} request={request} onChange={onChange} />
+      <RouteBoard quote={quote} request={request} onChange={onChange} onAddStop={onAddStop} />
     </>
   );
 
@@ -1670,16 +1670,23 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
             ].filter(Boolean).join(" · ")}
             onClick={() => setSheet("outings")}
           />
-        ) : (
+        ) : totalFreeDays > 0 && dayTripsReady && onAddStop ? (
           // Free days and nothing to fill them: say so, and offer the way out, rather than leave a gap.
-          totalFreeDays > 0 && dayTripsReady && onAddStop && (
-            <TuneTile
-              icon={<SparkIcon />}
-              title={`Nothing more to add${quote.stays.length === 1 ? ` in ${quote.stays[0].placeName}` : ""}`}
-              sub="Add a nearby stop instead"
-              onClick={onAddStop}
-            />
-          )
+          <TuneTile
+            icon={<SparkIcon />}
+            title={`Nothing more to add${quote.stays.length === 1 ? ` in ${quote.stays[0].placeName}` : ""}`}
+            sub="Add a nearby stop instead"
+            onClick={onAddStop}
+          />
+        ) : (
+          // Every outing already fits (the usual one-stop trip): the tile stays, and leads to them, so a single-place
+          // quotation can be shaped as fully as a multi-place one.
+          <TuneTile
+            icon={<SparkIcon />}
+            title="Your outings"
+            sub={`${tourCount} planned · switch any off or move it to another day`}
+            onClick={() => { setDayFocus(null); setSheet("days"); }}
+          />
         )}
         {(quote.portOfEntry || quote.gateways) && (
           <TuneTile

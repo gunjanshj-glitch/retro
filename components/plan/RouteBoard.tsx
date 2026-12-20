@@ -25,6 +25,8 @@ type Props = {
   quote: Quotation;
   request: QuoteRequest;
   onChange: (next: QuoteRequest) => void;
+  /** Back to the map to add a stop; offered on a trip with nothing to reorder. */
+  onAddStop?: () => void;
 };
 
 const OBJECTIVES = [
@@ -33,11 +35,31 @@ const OBJECTIVES = [
   ["fastest", "Fastest"],
 ] as const;
 
+/** Cheapest, balanced or fastest: also how the traveller reaches the first stop (flight or train), so it applies to one stop too. */
+function ObjectiveChips({ request, onChange }: { request: QuoteRequest; onChange: (next: QuoteRequest) => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Plan the route for">
+      {OBJECTIVES.map(([key, label]) => (
+        <button
+          key={key}
+          type="button"
+          onClick={() => onChange({ ...request, transportPreference: key, legModes: {} })}
+          aria-pressed={request.transportPreference === key}
+          className={`${chipClass} hover:border-[var(--ink-2)]`}
+          style={chipStyle(request.transportPreference === key)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 const PLANE = "M0,-9 L2.4,-2.5 L10,1.5 L10,4 L2.4,2 L1.6,7 L4,8.6 L4,10.4 L0,9.4 L-4,10.4 L-4,8.6 L-1.6,7 L-2.4,2 L-10,4 L-10,1.5 L-2.4,-2.5 Z";
 
 const clip = (s: string, n = 15) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
-export function RouteBoard({ quote, request, onChange }: Props) {
+export function RouteBoard({ quote, request, onChange, onAddStop }: Props) {
   const plan = quote.routePlan;
   const svgRef = useRef<SVGSVGElement | null>(null);
   const titleId = useId();
@@ -54,7 +76,8 @@ export function RouteBoard({ quote, request, onChange }: Props) {
   const compare = plan?.suggestion ? compareToSuggestion(quote.totals.total, plan.suggestion.totalInr) : null;
   const moreRoutes = plan ? plan.candidates.filter((c) => c.id !== plan.currentId && c.order.length === order.length) : [];
 
-  if (!plan || !current || order.length < 2) return null;
+  // One stop, or a trip the planner did not rank: the same board, drawn from the stays, with nothing to reorder.
+  if (!plan || !current || order.length < 2) return <FixedRoute quote={quote} request={request} onChange={onChange} onAddStop={onAddStop} />;
 
   const home = quote.gateways?.home.code ?? request.departureCity;
   const slots = order.length + (returnVia ? 1 : 0);
@@ -117,20 +140,7 @@ export function RouteBoard({ quote, request, onChange }: Props) {
     <section className="flex flex-col gap-3" aria-labelledby={titleId} data-testid="route-board">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h3 id={titleId} className="font-display text-2xl md:text-[28px]">Your route</h3>
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Plan the route for">
-          {OBJECTIVES.map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => onChange({ ...request, transportPreference: key, legModes: {} })}
-              aria-pressed={request.transportPreference === key}
-              className={`${chipClass} hover:border-[var(--ink-2)]`}
-              style={chipStyle(request.transportPreference === key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <ObjectiveChips request={request} onChange={onChange} />
       </div>
       <p className="text-sm" style={{ color: "var(--muted)" }}>
         {custom
@@ -337,5 +347,114 @@ function Hop({ from, to, y, dashed = false }: { from: number; to: number; y: num
       <path d={`M${a},${y} L${b},${y}`} stroke="var(--sun-deep)" strokeWidth={2.5} strokeLinecap="round" strokeDasharray="7 5" opacity={dashed ? 0.55 : 0.9} />
       <path d="M-5,-4.5 L5,0 L-5,4.5 Z" fill="var(--sun-deep)" transform={`translate(${mid}, ${y}) scale(${dir}, 1)`} />
     </g>
+  );
+}
+
+/**
+ * "Your route" for a trip with nothing to reorder: one stop (Jaipur for six nights), or stops the planner did not
+ * rank. Drawn like the full board (home, the way in, each stop with its nights, the way home) so a single-place
+ * quotation reads the same as a multi-place one; in place of the reorder controls it offers to add a stop.
+ */
+function FixedRoute({ quote, request, onChange, onAddStop }: Props) {
+  const titleId = useId();
+  const stays = quote.stays.filter((s, i, all) => i === 0 || s.placeId !== all[i - 1].placeId);
+  if (!stays.length) return null;
+  const home = quote.gateways?.home.code ?? request.departureCity;
+  const port = quote.portOfEntry;
+  const rail = (kind: string | undefined) => kind === "rail";
+  const entry = quote.gateways
+    ? { label: "Land", code: quote.gateways.arrival.iata }
+    : port
+      ? { label: rail(port.kind) ? "Arrive" : "Land", code: port.code }
+      : { label: "Arrive", code: "" };
+  const exit = quote.gateways
+    ? { label: "Fly home", code: quote.gateways.departure.iata }
+    : port?.exit
+      ? { label: rail(port.exit.kind) ? "Home by train" : "Fly home", code: port.exit.code }
+      : port
+        ? { label: rail(port.kind) ? "Home by train" : "Fly home", code: port.code }
+        : { label: "Home", code: "" };
+  const slots = stays.length;
+  const width = boardWidth(slots);
+  const y = BOARD.y;
+  const lastX = slotX(slots - 1);
+  const nightsOf = (id: string) => quote.stays.filter((s) => s.placeId === id).reduce((a, s) => a + s.nights, 0);
+  const same = entry.code && entry.code === exit.code;
+  const ground = quote.days.reduce((m, d) => m + (d.isTransferDay ? d.transfer?.durationMinutes ?? 0 : 0), 0);
+
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby={titleId} data-testid="route-board">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h3 id={titleId} className="font-display text-2xl md:text-[28px]">Your route</h3>
+        <ObjectiveChips request={request} onChange={onChange} />
+      </div>
+      <p className="text-sm" style={{ color: "var(--muted)" }}>
+        {stays.length === 1
+          ? `${stays[0].placeName} for all ${nightsOf(stays[0].placeId)} nights. Choose how to balance price and travel time getting there; add another stop to turn it into a route.`
+          : "Your stops in the order you chose. Choose how to balance price and travel time between them."}
+      </p>
+      <div className={`${cardClass} flex flex-col gap-4 p-4 sm:p-5`}>
+        <div className="overflow-x-auto" data-testid="route-board-scroll">
+          <svg
+            viewBox={`0 0 ${width} ${BOARD.height}`}
+            style={{ width: "100%", minWidth: Math.round(width * 0.78), height: "auto" }}
+            role="img"
+            aria-label={`Route: ${[home, ...stays.map((s) => s.placeName), home].join(" to ")}`}
+            data-testid="route-board-svg"
+          >
+            {[
+              { x1: BOARD.edge, x2: slotX(0), ...entry },
+              { x1: lastX, x2: width - BOARD.edge, ...exit },
+            ].map((f) => {
+              const mx = (f.x1 + f.x2) / 2;
+              return (
+                <g key={f.label + f.x1} aria-hidden="true">
+                  <path d={`M${f.x1 + 20},${y - 6} Q${mx},${y - 78} ${f.x2 - 20},${y - 6}`} fill="none" stroke="var(--ink-2)" strokeWidth={2} strokeDasharray="6 5" strokeLinecap="round" opacity={0.7} />
+                  <g transform={`translate(${mx}, ${y - 42})`}>
+                    <circle r={13} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.2} />
+                    <path d={PLANE} fill="var(--ink)" transform="rotate(90) scale(0.8)" />
+                  </g>
+                  <text x={mx} y={y - 62} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--ink)">{f.code ? `${f.label} · ${f.code}` : f.label}</text>
+                </g>
+              );
+            })}
+            {stays.slice(0, -1).map((s, i) => <Hop key={`${s.placeId}-${i}`} from={slotX(i)} to={slotX(i + 1)} y={y} />)}
+            {[BOARD.edge, width - BOARD.edge].map((x, i) => (
+              <g key={i} aria-hidden="true">
+                <circle cx={x} cy={y} r={17} fill="var(--ink)" />
+                <text x={x} y={y + 4} textAnchor="middle" fontSize={10} fontWeight={800} fill="#fff">{home}</text>
+                <text x={x} y={y + 36} textAnchor="middle" fontSize={10} fill="var(--muted)">{i === 0 ? "Home" : "Back home"}</text>
+              </g>
+            ))}
+            {stays.map((s, i) => (
+              <g key={`${s.placeId}-${i}`} transform={`translate(${slotX(i)}, ${y})`} data-testid={`route-stop-${s.placeId}`}>
+                <title>{s.placeName}</title>
+                <circle r={22} fill="var(--sun)" fillOpacity={0.92} stroke="var(--sun-deep)" strokeWidth={1.6} />
+                <text y={6} textAnchor="middle" fontSize={16} fontWeight={800} fill="var(--on-sun)">{i + 1}</text>
+                <text y={42} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--ink)">{clip(s.placeName)}</text>
+                <text y={57} textAnchor="middle" fontSize={10} fill="var(--muted)">{s.nights} night{s.nights === 1 ? "" : "s"}</text>
+              </g>
+            ))}
+          </svg>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {onAddStop && (
+            <button type="button" className={btnSmall} onClick={onAddStop} data-testid="route-add-stop">
+              + Add another stop
+            </button>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs" data-testid="route-board-summary">
+          {entry.code && (
+            <span className="rounded-full border px-2.5 py-1 font-semibold" style={same ? toneStyle.success : toneStyle.warning}>
+              {same ? `In and out of ${entry.code}` : `In at ${entry.code}, home from ${exit.code}`}
+            </span>
+          )}
+          <span className="rounded-full border px-2.5 py-1 font-semibold" style={toneStyle.neutral}>
+            {stays.length === 1 ? "No travel between stops" : `${formatDuration(ground)} between stops`}
+          </span>
+        </div>
+      </div>
+    </section>
   );
 }
