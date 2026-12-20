@@ -58,6 +58,32 @@ jobs:
       - name: Validate both Worker configs
         run: npm run cf:check
 
+      # The B2B API is its own Worker (b2b/); bundle it the same way.
+      - name: Validate the B2B API Worker
+        run: npm run b2b:check
+
+  # The phone app is not part of the website's npm install (React versions differ), so it gets its own job. Its
+  # request and engine-parity tests run in the main suite (tests/unit/mobile-*.test.ts).
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
+      - run: npm ci
+        working-directory: .
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx expo config --type public > /dev/null
+
   # Continuous deployment: only for pushes to main, and only after the tests
   # and the Worker dry-run pass, so a red build never ships.
   # Repository secrets needed: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
