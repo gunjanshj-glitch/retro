@@ -1124,6 +1124,300 @@
       "to": "kasol",
       "minutes": 450,
       "note": "Web research 2026-12, agency to confirm: Rome2rio says 4h57m. Dharamshala, 10 km below, to Kasol is 6.5-7.5h per CabBazar. Used the higher, conservative figure. https://www.rome2rio.com/s/McLeod-Ganj/Kasol ; https://cabbazar.com/taxi/dharamshala-to-kasol"
+    },
+    {
+      "from": "pahalgam",
+      "to": "gurez-valley",
+      "minutes": 570,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of two legs via Srinagar hub: Srinagar-Pahalgam 2.5h (Wikivoyage Pahalgam; trivenicabs 2.5h) + Srinagar-Gurez 5-7h (vargiskhan; 420 used). Far beyond a day trip. Seasonal: Razdan Pass (Bandipora-Gurez road) closed by snow roughly 6 months a year (winter); open approx. May/June-Nov. https://en.wikivoyage.org/wiki/Pahalgam ; https://www.trivenicabs.in/blog/pahalgam-travel-guide-valleys-betaab-aru-chandanwari ; https://vargiskhan.com/log/srinagar-to-gurez-valley"
+    },
+    {
+      "from": "pahalgam",
+      "to": "kargil",
+      "minutes": 690,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of legs via Srinagar and Sonamarg: Srinagar-Pahalgam 2.5h (Wikivoyage Pahalgam; trivenicabs 2.5h) + Srinagar-Sonamarg 2.5-3h (vargiskhan; 180 used) + Sonamarg-Kargil 4-5h to 5-6h (vargiskhan; 360 used). Far beyond a day trip. Seasonal: Zojila closed in winter (approx. Dec-Apr); one-way traffic regime in spring. https://en.wikivoyage.org/wiki/Pahalgam ; https://vargiskhan.com/log/?p=35675 ; https://vargiskhan.com/log/sonamarg-to-kargil-srinagar-to-sonamarg-to-kargil/"
+    },
+    {
+      "from": "gulmarg",
+      "to": "yusmarg",
+      "minutes": 270,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No direct source. Sum via Srinagar: Srinagar-Gulmarg 1.5h (Wikivoyage Gulmarg; 90 used) + Srinagar-Yusmarg about 3h (vargiskhan); other guides 2-2.5h (180 used). A route via Magam-Budgam skips central Srinagar, so the real drive is probably somewhat shorter; this is a conservative upper figure. https://en.wikivoyage.org/wiki/Gulmarg ; https://vargiskhan.com/log/srinagar-to-yusmarg/"
+    },
+    {
+      "from": "sonmarg",
+      "to": "gurez-valley",
+      "minutes": 600,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Srinagar hub: Srinagar-Sonamarg 2.5-3h (vargiskhan; 180 used) + Srinagar-Gurez 5-7h (vargiskhan; 420 used). A Ganderbal-Sumbal-Bandipora cut-off may save some time; far beyond a day trip either way. Seasonal: Razdan Pass (Bandipora-Gurez road) closed by snow roughly 6 months a year (winter); open approx. May/June-Nov. https://vargiskhan.com/log/?p=35675 ; https://vargiskhan.com/log/srinagar-to-gurez-valley"
+    },
+    {
+      "from": "gulmarg",
+      "to": "aharbal",
+      "minutes": 270,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No direct source. Sum via Srinagar: Srinagar-Gulmarg 1.5h (Wikivoyage Gulmarg; 90 used) + Srinagar-Aharbal via Shopian 2-3h (vargiskhan; 180 used), via Kulgam 3-4h. Real route (Magam-Budgam-Pulwama-Shopian) may be shorter; conservative figure. https://en.wikivoyage.org/wiki/Gulmarg ; https://vargiskhan.com/log/?p=12681 ; https://vargiskhan.com/log/?p=38298"
+    },
+    {
+      "from": "yusmarg",
+      "to": "lolab-valley",
+      "minutes": 420,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Srinagar: Srinagar-Yusmarg about 3h (vargiskhan); other guides 2-2.5h (180 used) + Srinagar-Kupwara 3-4h, Lolab gate 2-3 km beyond Kupwara (vargiskhan; 240 used); curlytales headline also 4h. Budgam-Sopore roads may bypass central Srinagar; conservative. https://vargiskhan.com/log/srinagar-to-yusmarg/ ; https://vargiskhan.com/log/?p=4216 ; https://curlytales.com/drive-4-hrs-from-srinagar-to-lolab-kashmirs-lush-green-valley-slowly-becoming-a-tourist-hub/amp/"
+    },
+    {
+      "from": "gulmarg",
+      "to": "gurez-valley",
+      "minutes": 510,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Srinagar: Srinagar-Gulmarg 1.5h (Wikivoyage Gulmarg; 90 used) + Srinagar-Gurez 5-7h (vargiskhan; 420 used). Far beyond a day trip. Seasonal: Razdan Pass (Bandipora-Gurez road) closed by snow roughly 6 months a year (winter); open approx. May/June-Nov. https://en.wikivoyage.org/wiki/Gulmarg ; https://vargiskhan.com/log/srinagar-to-gurez-valley"
+    },
+    {
+      "from": "sonmarg",
+      "to": "daksum",
+      "minutes": 420,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Srinagar hub (Sonamarg road enters via Ganderbal/Srinagar): Srinagar-Sonamarg 2.5-3h (vargiskhan; 180 used) + Srinagar-Daksum 3h (vargiskhan) to 3-4h (chalbanjare); 240 used. https://vargiskhan.com/log/?p=35675 ; https://vargiskhan.com/log/?p=2660 ; https://chalbanjare.com/jammu-and-kashmir/tourist-attraction/daksum"
+    },
+    {
+      "from": "sonmarg",
+      "to": "yusmarg",
+      "minutes": 360,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Srinagar hub: Srinagar-Sonamarg 2.5-3h (vargiskhan; 180 used) + Srinagar-Yusmarg about 3h (vargiskhan); other guides 2-2.5h (180 used). https://vargiskhan.com/log/?p=35675 ; https://vargiskhan.com/log/srinagar-to-yusmarg/"
+    },
+    {
+      "from": "sonmarg",
+      "to": "lolab-valley",
+      "minutes": 420,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Srinagar hub: Srinagar-Sonamarg 2.5-3h (vargiskhan; 180 used) + Srinagar-Kupwara 3-4h, Lolab gate 2-3 km beyond Kupwara (vargiskhan; 240 used); curlytales headline also 4h. A Ganderbal-Sumbal-Sopore cut-off may be a little shorter. https://vargiskhan.com/log/?p=35675 ; https://vargiskhan.com/log/?p=4216"
+    },
+    {
+      "from": "sonmarg",
+      "to": "aharbal",
+      "minutes": 360,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Srinagar hub: Srinagar-Sonamarg 2.5-3h (vargiskhan; 180 used) + Srinagar-Aharbal via Shopian 2-3h (vargiskhan; 180 used), via Kulgam 3-4h. https://vargiskhan.com/log/?p=35675 ; https://vargiskhan.com/log/?p=12681 ; https://vargiskhan.com/log/?p=38298"
+    },
+    {
+      "from": "yusmarg",
+      "to": "gurez-valley",
+      "minutes": 600,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Srinagar hub: Srinagar-Yusmarg about 3h (vargiskhan); other guides 2-2.5h (180 used) + Srinagar-Gurez 5-7h (vargiskhan; 420 used). Seasonal: Razdan Pass (Bandipora-Gurez road) closed by snow roughly 6 months a year (winter); open approx. May/June-Nov. https://vargiskhan.com/log/srinagar-to-yusmarg/ ; https://vargiskhan.com/log/srinagar-to-gurez-valley"
+    },
+    {
+      "from": "chandratal",
+      "to": "losar",
+      "minutes": 180,
+      "note": "Web research 2026-12 (second pass), agency to confirm: travelcoffee Losar guide: Chandratal Lake ~49 km via Kunzum Pass, \"2 to 3 hours one way depending on road\" (higher figure used). Unpaved beyond Losar. Seasonal: Kunzum La / Chandratal road open roughly mid-June to early/mid-October (snow-dependent, BRO clearance). https://travelcoffee.in/places-to-visit/losar-village ; https://www.justwravel.com/blog/kunzum-pass/?noamp=mobile"
+    },
+    {
+      "from": "tabo",
+      "to": "hurling",
+      "minutes": 120,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No source for Tabo-Hurling itself. Hurling lies on NH-505 between Sumdo and Tabo; Nako-Tabo (which contains this stretch) is \"about 2 hours\" for 60-65 km (vargiskhan, travelcoffee). Used as conservative upper bound; real time is shorter. https://vargiskhan.com/log/?p=24400 ; https://travelcoffee.in/india-tour-packages/himachal/nako"
+    },
+    {
+      "from": "shimla",
+      "to": "morni-hills",
+      "minutes": 310,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Chandigarh/Panchkula: Shimla-Chandigarh \"a good four-hour drive\" (Wikivoyage Shimla) / 3-3.5h to 4h10m (savaari; 250 used) + Chandigarh/Panchkula-Morni about 1 hour (Wikivoyage Morni; traveltriangle). Panchkula is reached slightly before Chandigarh, so slightly conservative. https://en.wikivoyage.org/wiki/Shimla ; https://www.savaari.com/blog/chandigarh/chandigarh-to-shimla/ ; https://en.wikivoyage.org/wiki/Morni ; https://traveltriangle.com/punjab-tourism/chandigarh/places-to-visit/morni-hills/how-to-reach"
+    },
+    {
+      "from": "hurling",
+      "to": "kaza",
+      "minutes": 240,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No source for Hurling-Kaza. Hurling is on the Nako-Tabo-Kaza road; vargiskhan says Nako to Kaza \"was only 3-4 hours\" of driving (an itinerary in search results said 4-5h, not opened). 240 used as an upper bound for the shorter Hurling-Kaza stretch. https://vargiskhan.com/log/?p=24400"
+    },
+    {
+      "from": "losar",
+      "to": "jispa",
+      "minutes": 420,
+      "note": "Web research 2026-12 (second pass), agency to confirm: travelcoffee Losar guide: Jispa ~130 km, \"6-7 hr via Kunzum\" (higher figure used). Keylong 5-6h on the same road. Seasonal: Via Kunzum La and Batal; open roughly mid-June to mid-October (snow-dependent). https://travelcoffee.in/places-to-visit/losar-village"
+    },
+    {
+      "from": "hunder",
+      "to": "sumur",
+      "minutes": 120,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No direct figure. vargiskhan: \"The distance between Hunder and Panamik is about 65 kilometers and can take up to 2 hours\", via Diskit-Khalsar; Sumur is on the same road 20 km before Panamik. 120 used as upper bound; real Hunder-Sumur is shorter. https://vargiskhan.com/log/?p=2834"
+    },
+    {
+      "from": "gyalshing",
+      "to": "pelling",
+      "minutes": 30,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Wikivoyage: \"taxis to Pelling (30 min)\" from Geyzing (Gyalshing), and \"30 min share jeep from Geyzing\" on the Pelling page. https://en.wikivoyage.org/wiki/Geyzing ; https://en.wikivoyage.org/wiki/Pelling"
+    },
+    {
+      "from": "namchi",
+      "to": "gyalshing",
+      "minutes": 180,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum via Jorethang: Namchi-Jorethang \"another 1 hour drive (24kms)\" (darjeeling-tourism Namchi route page) + Jorethang-Pelling \"about 2 hours\" (darjeeling-tourism road routes). Gyalshing lies on that road ~10 km (30 min) before Pelling, so 180 is a slight upper bound. https://www.darjeeling-tourism.com/darj_000189.htm ; https://darjeeling-tourism.com/darj_000119.htm"
+    },
+    {
+      "from": "gyalshing",
+      "to": "lachen-and-lachung",
+      "minutes": 420,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No direct Gyalshing figure. Pelling-Lachung is about 7h (Indian Holiday ~158 km ~7h; CabBazar 6.7h), and Gyalshing (Geyzing) lies on that road about 30 min before Pelling (Wikivoyage Geyzing). Used the Pelling figure, slightly conservative. Going via Gangtok (where North Sikkim permits are issued) the sourced legs add up to far more: Gangtok-Gyalshing 4-5h + Gangtok-Lachung 6h = 10-11h. Lachen is about 1h less than Lachung from Gangtok (5h vs 6h, darjeeling-tourism). Never a day trip. Seasonal: North Sikkim restricted area: permit needed (normally issued via Gangtok tour operators); tourist vehicles must cross Toong check post by 4 pm (traffic order); landslide closures common in monsoon. https://www.indianholiday.com/sikkim/lachung/how-to-reach.html ; https://cabbazar.com/taxi/cab/pelling-to-lachung ; https://en.wikivoyage.org/wiki/Geyzing ; https://www.darjeeling-tourism.com/darj_000202.htm"
+    },
+    {
+      "from": "rangpo",
+      "to": "lachen-and-lachung",
+      "minutes": 425,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Gangtok: Rangpo-Gangtok ~1h05 (MakeMyTrip; calculators ~40 min) + Gangtok-Lachung ~6h (darjeeling-tourism 5.5-6h; Gangtok-Lachen 5h). The Singtam-Dikchu-Mangan road can skip Gangtok and may be a little shorter. Never a day trip. Seasonal: North Sikkim restricted area: permit needed (normally issued via Gangtok tour operators); tourist vehicles must cross Toong check post by 4 pm (traffic order); landslide closures common in monsoon. https://www.makemytrip.com/car-rental/suv-cabs-from-gangtok-to-rangpo.html ; https://www.darjeeling-tourism.com/darj_000202.htm ; https://darjeeling-tourism.com/darj_000119.htm"
+    },
+    {
+      "from": "gyalshing",
+      "to": "singtam",
+      "minutes": 240,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No source states this pair. Derived: Gangtok-Gyalshing is 4-5h by shared jeep (Wikivoyage Geyzing) on the road that runs Gangtok-Singtam-Ravangla-Legship-Geyzing (TrekGo: Gangtok-Pelling via Singtam, Ravangla, Legship 4.5-5h); Gangtok-Singtam is ~1h (TrekGo). So Singtam-Gyalshing is about 3-4h; used 4h (upper). Derived by subtraction, not stated directly: low confidence. https://en.wikivoyage.org/wiki/Geyzing ; https://trekgo.in/blog/how-to-reach-pelling-from-gangtok-and-bagdogra"
+    },
+    {
+      "from": "namchi",
+      "to": "lachen-and-lachung",
+      "minutes": 540,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Gangtok: Namchi-Gangtok 2.5-3h (CabBazar 2.5h, MakeMyTrip 2h22, East Himalaya ~3h; used 3h) + Gangtok-Lachung ~6h (darjeeling-tourism). A route via Singtam-Dikchu-Mangan may be somewhat shorter. Never a day trip. Seasonal: North Sikkim restricted area: permit needed (normally issued via Gangtok tour operators); tourist vehicles must cross Toong check post by 4 pm (traffic order); landslide closures common in monsoon. https://cabbazar.com/taxi/gangtok-to-namchi ; https://www.makemytrip.com/car-rental/suv-cabs-from-gangtok-to-namchi.html ; https://www.east-himalaya.com/namchi.php ; https://www.darjeeling-tourism.com/darj_000202.htm"
+    },
+    {
+      "from": "darjeeling",
+      "to": "gyalshing",
+      "minutes": 270,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Darjeeling-Pelling via Jorethang and Geyzing is 4-5h (darjeeling-tourism: 4h on one page, 4.5-5h on another); Geyzing-Pelling is ~30 min (Wikivoyage Geyzing), so Darjeeling-Gyalshing is about 3.5-4.5h. Used 4.5h. Derived from the Pelling figure. https://darjeeling-tourism.com/darj_000119.htm ; https://www.darjeeling-tourism.com/darj_00008d.htm ; https://en.wikivoyage.org/wiki/Geyzing"
+    },
+    {
+      "from": "gangtok",
+      "to": "gyalshing",
+      "minutes": 300,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Wikivoyage Geyzing: shared jeep to Gangtok 4-5h. Consistent with Gangtok-Pelling 4.5-5h (darjeeling-tourism, TrekGo) with Pelling ~30 min beyond Geyzing. District site 2h10 and Rome2Rio 1h39 are map/algorithmic figures and ignored. Used 5h (upper of 4-5h). https://en.wikivoyage.org/wiki/Geyzing ; https://darjeeling-tourism.com/darj_000119.htm ; https://trekgo.in/blog/how-to-reach-pelling-from-gangtok-and-bagdogra"
+    },
+    {
+      "from": "gyalshing",
+      "to": "rangpo",
+      "minutes": 285,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No source states this pair. Derived: Singtam-Gyalshing ~3-4h (Gangtok-Gyalshing 4-5h per Wikivoyage minus Gangtok-Singtam ~1h per TrekGo) + Rangpo-Singtam ~45 min (TrekGo). Used 4h45. An alternative route via Jorethang-Melli exists; no time found. Low confidence. https://en.wikivoyage.org/wiki/Geyzing ; https://trekgo.in/blog/how-to-reach-pelling-from-gangtok-and-bagdogra ; https://trekgo.in/blog/how-to-reach-gangtok-from-siliguri-and-bagdogra-airport"
+    },
+    {
+      "from": "gyalshing",
+      "to": "mangan",
+      "minutes": 465,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Gangtok: Gyalshing-Gangtok 4-5h (Wikivoyage Geyzing; used 5h) + Gangtok-Mangan ~2h45 (darjeeling-tourism; CabBazar 2.5h). A route via Singtam-Dikchu may save some time. Never a day trip. https://en.wikivoyage.org/wiki/Geyzing ; https://www.darjeeling-tourism.com/darj_000236.htm ; https://cabbazar.com/taxi/cab/gangtok-to-mangan"
+    },
+    {
+      "from": "mangan",
+      "to": "pelling",
+      "minutes": 465,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Gangtok: Mangan-Gangtok ~2h45 (darjeeling-tourism) + Gangtok-Pelling 4.5-5h (darjeeling-tourism, TrekGo; used 5h). A route via Dikchu-Singtam may save some time. Never a day trip. https://www.darjeeling-tourism.com/darj_000236.htm ; https://darjeeling-tourism.com/darj_000119.htm ; https://trekgo.in/blog/how-to-reach-pelling-from-gangtok-and-bagdogra"
+    },
+    {
+      "from": "mangan",
+      "to": "singtam",
+      "minutes": 225,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Gangtok: Mangan-Gangtok ~2h45 (darjeeling-tourism; CabBazar 2.5h) + Gangtok-Singtam ~1h (TrekGo). The direct Singtam-Dikchu-Mangan road (Wikivoyage Mangan) is probably somewhat shorter; no time found for it, so this is an upper figure. https://www.darjeeling-tourism.com/darj_000236.htm ; https://cabbazar.com/taxi/cab/gangtok-to-mangan ; https://trekgo.in/blog/how-to-reach-pelling-from-gangtok-and-bagdogra ; https://en.wikivoyage.org/wiki/Mangan"
+    },
+    {
+      "from": "mangan",
+      "to": "rangpo",
+      "minutes": 230,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Gangtok: Mangan-Gangtok ~2h45 (darjeeling-tourism) + Gangtok-Rangpo ~1h05 (MakeMyTrip). The direct Rangpo-Singtam-Dikchu-Mangan road (Wikivoyage Mangan) may be somewhat shorter; no time found for it. https://www.darjeeling-tourism.com/darj_000236.htm ; https://www.makemytrip.com/car-rental/suv-cabs-from-gangtok-to-rangpo.html ; https://en.wikivoyage.org/wiki/Mangan"
+    },
+    {
+      "from": "namchi",
+      "to": "mangan",
+      "minutes": 345,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Gangtok: Namchi-Gangtok 2.5-3h (CabBazar, MakeMyTrip, East Himalaya; used 3h) + Gangtok-Mangan ~2h45 (darjeeling-tourism). A route via Singtam-Dikchu may be somewhat shorter. https://cabbazar.com/taxi/gangtok-to-namchi ; https://www.east-himalaya.com/namchi.php ; https://www.darjeeling-tourism.com/darj_000236.htm"
+    },
+    {
+      "from": "siliguri",
+      "to": "gyalshing",
+      "minutes": 285,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No direct figure. Siliguri-Pelling 4h43 via NH10 to 5h28 via Hill Cart Road (TravelTriangle), and Gyalshing is on that road ~30 min before Pelling (Wikivoyage Geyzing), so about 4h15-5h. Used 4h45 (the Pelling NH10 figure), slightly conservative. Rome2Rio 1h45 ignored. https://traveltriangle.com:443/sikkim-tourism/pelling/how-to-reach-from-siliguri ; https://en.wikivoyage.org/wiki/Geyzing"
+    },
+    {
+      "from": "darjeeling",
+      "to": "mangan",
+      "minutes": 435,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Gangtok: Darjeeling-Gangtok ~4-4.5h (darjeeling-tourism; used 4.5h) + Gangtok-Mangan ~2h45 (darjeeling-tourism). Via Singtam-Dikchu may be somewhat shorter. Never a day trip. https://darjeeling-tourism.com/darj_000119.htm ; https://www.darjeeling-tourism.com/darj_000100.htm ; https://www.darjeeling-tourism.com/darj_000236.htm"
+    },
+    {
+      "from": "cherrapunji",
+      "to": "mawsynram",
+      "minutes": 360,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No source states a time for this pair (straight line ~15 km, road ~81 km per Trawell/distancebetween2; distancebetween2's 1h31m is crow-fly based). Both places are reached from the Shillong side: Shillong-Cherrapunji 2-3h and Shillong-Mawsynram 2-2.5h (up to 3h) per guides; sum 4-6h. The roads part near Mylliem/Upper Shillong rather than in Shillong town, so the real drive is probably shorter than this sum. Upper figure; low confidence. https://prod.incredibleindia.gov.in/content/incredible-india-v2/en/itineraries/road-trips/through-mist-and-clouds.html ; https://wanderon.in/blogs/how-to-reach-cherrapunji-meghalaya ; https://cabbazar.com/taxi/cab/shillong-to-mawsynram ; https://www.trawell.in/meghalaya/mawsynram/how-to-reach ; https://distancebetween2.com/cherrapunji/mawsynram"
+    },
+    {
+      "from": "dirang",
+      "to": "shergaon",
+      "minutes": 225,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Bomdila: Dirang-Bomdila 1-2h (East Himalaya 1.5-2h; used 2h) + Bomdila-Shergaon ~1h45 (villageinfo ~1.7h, Chalbanjare 1-1.5h). Shergaon is reached from Bomdila via Rupa, so Bomdila is on the road. Seasonal: Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. https://east-himalaya.com/dirang.php ; https://villageinfo.in/arunachal-pradesh/west-kameng/shergaon-circle/shergaon/ ; https://chalbanjare.com/arunachal-pradesh/tourist-attraction/shergaon-heritage-village-shergaon"
+    },
+    {
+      "from": "tawang",
+      "to": "mago",
+      "minutes": 210,
+      "note": "Web research 2026-12 (second pass), agency to confirm: TravelTriangle: 'roughly 3 and half hours' from Tawang. Distance 85 km (Wikipedia) via Jang, New Maling and Thingbu on a newly built blacktopped BRO road (setmytrip). A 2014 blog said the last stretch to Thingbu was by pony; the new road appears to have replaced that. Only one source for the time: low confidence. Seasonal: Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required; border area near the LAC, extra army/district clearance may apply. https://traveltriangle.com/blog/places-to-visit-in-tawang/ ; https://www.setmytrip.in/?p=8418"
+    },
+    {
+      "from": "bhalukpong",
+      "to": "shergaon",
+      "minutes": 195,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of legs: Bhalukpong-Rupa about 2h (Outlook Traveller Guwahati-Tawang road-trip guide) + Rupa-Shergaon ~40 km, 1-1.25h (villageinfo; OK North East gives 20-25 km). The Rupa-Shergaon figure is a directory estimate: moderate confidence. Incredible India confirms the Balukpong-Rupa-Shergaon route. Seasonal: Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. https://www.outlookindia.com/traveller/destinations/road_trip_guwahati_tawang/ ; https://villageinfo.in/arunachal-pradesh/west-kameng/shergaon-circle/shergaon/ ; https://incredibleindia.gov.in/en/rural-tourism/shergaon"
+    },
+    {
+      "from": "munnar",
+      "to": "kodaikanal",
+      "minutes": 360,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Public route via Pooppara-Bodimettu-Bodi/Theni-Periyakulam, ~145-170 km. Sree's Tours: 168 km, about 6h non-stop; a travel itinerary 5-6h; a cab site ~4h (no route named). The direct Kodaikanal-Munnar (escape) road is not open to normal traffic. Used 6h. https://www.sreestours.com/blog/best-routes-to-travel-munnar-to-kodaikanal-19 ; https://www.makemytrip.com/routeplanner/munnar-kodaikanal.html ; https://en.wikivoyage.org/wiki/Munnar"
+    },
+    {
+      "from": "cherrapunji",
+      "to": "jowai",
+      "minutes": 360,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No direct source (road ~102 km per Trawell; Rome2Rio 1h34m ignored). Sum of sourced legs via Shillong: Shillong-Cherrapunji 2-3h + Shillong-Jowai 2-2.5h (up to 3h) = 4-6h. The Cherrapunji road joins near Upper Shillong/Mawjrong, so the real drive may be a little shorter. Used the upper sum. https://prod.incredibleindia.gov.in/content/incredible-india-v2/en/itineraries/road-trips/through-mist-and-clouds.html ; https://wanderon.in/blogs/how-to-reach-cherrapunji-meghalaya ; https://cabbazar.com/taxi/cab/shillong-to-jowai ; https://thenortheastindia.com/?p=5426"
+    },
+    {
+      "from": "jang",
+      "to": "shergaon",
+      "minutes": 465,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs: Jang-Dirang 3-4h over Sela (dangerousroads.org; used 4h) + Dirang-Bomdila 1-2h (East Himalaya) + Bomdila-Shergaon ~1h45 (villageinfo). Never a day trip. Seasonal: Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required; Sela Pass (or Sela Tunnel) can be snowbound in winter. https://www.dangerousroads.org/asia/india/3753-sela-pass.html ; https://east-himalaya.com/dirang.php ; https://villageinfo.in/arunachal-pradesh/west-kameng/shergaon-circle/shergaon/"
+    },
+    {
+      "from": "munnar",
+      "to": "thekkady",
+      "minutes": 240,
+      "note": "Web research 2026-12 (second pass), agency to confirm: About 90-110 km of ghat road via Devikulam, Pooppara, Udumbanchola/Ramakkalmedu or SH19. Guides give 3-4h without stops (EaseMyTrip, TravelTriangle, Breathedreamgo); Iris Holidays ~2h45 on one route; Rome2Rio 1h25-1h32 ignored. Used 4h. https://traveltriangle.com/blog/thekkady-to-munnar-road-trip/ ; https://www.easemytrip.com/blog/kerala-itinerary ; https://breathedreamgo.com/four-day-munnar-thekkady-road-trip-itinerary/ ; https://irisholidays.com/keralatourism/munnar-to-thekkady/"
+    },
+    {
+      "from": "mawsynram",
+      "to": "jowai",
+      "minutes": 360,
+      "note": "Web research 2026-12 (second pass), agency to confirm: No direct source (~114 km via Shillong per Trawell). Sum of sourced legs via Shillong: Shillong-Mawsynram 2-2.5h (up to 3h) + Shillong-Jowai 2-2.5h (up to 3h) = 4-6h. Used the upper sum. https://cabbazar.com/taxi/cab/shillong-to-mawsynram ; https://www.trawell.in/meghalaya/mawsynram/how-to-reach ; https://cabbazar.com/taxi/cab/shillong-to-jowai ; https://thenortheastindia.com/?p=5426"
+    },
+    {
+      "from": "tawang",
+      "to": "shergaon",
+      "minutes": 585,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Bomdila: Tawang-Bomdila 5-8h (operators 5-5.5h, traveller logs 7-8h, Outlook Traveller 8-11h in bad weather; used 8h) + Bomdila-Shergaon ~1h45 (villageinfo). Never a day trip. Seasonal: Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required; Sela Pass (or Sela Tunnel) can be snowbound in winter. https://www.outlookindia.com/traveller/destinations/road_trip_guwahati_tawang/ ; https://www.tripoto.com/arunachal-pradesh/trips/a-road-trip-to-tawang-5d48511ebfda0 ; https://villageinfo.in/arunachal-pradesh/west-kameng/shergaon-circle/shergaon/"
+    },
+    {
+      "from": "kaziranga",
+      "to": "bhalukpong",
+      "minutes": 210,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Tezpur: Kaziranga-Tezpur 1-2h (Incredible India 'two-hour drive'; CabBazar 1-1.5h) + Tezpur-Bhalukpong ~1.5h (CabBazar, Indian Holiday 1h16, trekgo 1.5h). Rome2Rio 2h01 for ~131 km ignored. Used 3.5h. Seasonal: Arunachal Inner Line Permit checkpoint at Bhalukpong (needed to go beyond it). https://www.incredibleindia.gov.in/en/assam/tezpur/kaziranga-national-park ; https://cabbazar.com/taxi/cab/tezpur-to-kaziranga ; https://cabbazar.com/taxi/cab/tezpur-to-bhalukpong ; https://trekgo.in/blog/how-to-reach-tawang-from-guwahati-and-tezpur-shared-sumo"
+    },
+    {
+      "from": "tezpur",
+      "to": "shergaon",
+      "minutes": 285,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of legs: Tezpur-Bhalukpong ~1.5h (CabBazar, trekgo) + Bhalukpong-Rupa ~2h (Outlook Traveller) + Rupa-Shergaon 1-1.25h (villageinfo directory estimate). About 4.5-4.75h. Moderate confidence. Seasonal: Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. https://cabbazar.com/taxi/cab/tezpur-to-bhalukpong ; https://www.outlookindia.com/traveller/destinations/road_trip_guwahati_tawang/ ; https://villageinfo.in/arunachal-pradesh/west-kameng/shergaon-circle/shergaon/"
+    },
+    {
+      "from": "thekkady",
+      "to": "kodaikanal",
+      "minutes": 240,
+      "note": "Web research 2026-12 (second pass), agency to confirm: About 150-155 km via Kumily-Cumbum-Theni-Periyakulam/Batlagundu. MakeMyTrip route planner ~4h by cab; Wanderlog 3h48; Theni-Kodaikanal alone 2-2.5h (TourismTN). Rome2Rio 2h29 ignored. Used 4h; only planner-type sources. https://makemytrip.com/routeplanner/thekkady-kodaikanal.html ; https://wanderlog.com/list/distance/176404/distance-from-kodaikanal-to-thekkady ; https://tourismtn.com/theni-to-kodaikanal-via-adukkam"
+    },
+    {
+      "from": "alleppey",
+      "to": "thekkady",
+      "minutes": 300,
+      "note": "Web research 2026-12 (second pass), agency to confirm: About 138-142 km via NH183 (Kottayam/Mundakayam). Guides: ~4h (several), 3h45 (cab site), 4-5h (TravelTriangle), 4-6h (Club Mahindra); Rome2Rio 2h11 ignored. Used 5h, the higher typical figure. https://traveltriangle.com/kerala-tourism/thekkady/how-to-reach-from-alleppey ; https://www.clubmahindra.com/blog/travel-guide/how-to-reach-alleppey-from-thekkady-best-ways-to-travel ; https://cabbazar.com/taxi/cab/alleppey-to-thekkady"
+    },
+    {
+      "from": "kullu",
+      "to": "losar",
+      "minutes": 600,
+      "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Manali: Kullu-Manali ~1h (Thomas Cook, Rome2Rio ~40 min) + Manali-Losar 7-9h via Atal Tunnel, Batal, Kunzum La (TrekGo). Used 10h. Rome2Rio has no Losar (India) page. Seasonal: Jun-mid Oct (Atal Tunnel side open, but Gramphu-Batal-Kunzum La-Losar closed to vehicles roughly Dec-May). https://www.thomascook.in/blog/india-holidays/kullu-to-manali-distance-best-route-train-timings-road-trip-guide/ ; https://trekgo.in/blog/manali-to-kaza-spiti-road-trip-guide"
     }
   ]
 }

@@ -44,3 +44,24 @@ LOW_MEDIUM
 Bassi is about 25 km (40 minutes) from Chittorgarh; entry and jeep arrangement through the forest office at Bassi, best October-March and early morning for antelope, chinkara and birds. Web research 2026-12, agency to confirm. Sources: https://en.wikipedia.org/wiki/Bassi_Wildlife_Sanctuary
 
 ---
+
+## CLUSTER 3 — FORT GATES, TULJA BHAVANI AND JAIMAL-KALLA CHHATRIS
+
+attractions:
+
+* The seven gates on the fort road (Padan Pol to Ram Pol)
+* Chhatris of Jaimal and Kalla
+* Tulja Bhavani Temple
+* Topkhana (old cannon foundry)
+
+recommended_duration:
+
+Half day
+
+walking_intensity:
+
+MEDIUM
+
+The same fort ticket covers these lesser monuments on the western side; best early morning or late afternoon in the heat; check current ASI hours. Web research 2026-12 (second pass), agency to confirm. Sources: https://en.wikivoyage.org/wiki/Chittorgarh
+
+---

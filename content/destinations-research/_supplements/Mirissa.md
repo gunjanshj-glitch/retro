@@ -60,3 +60,45 @@ LOW
 Weligama is 10 minutes west and Koggala about 30; the stilt fishermen are best seen early or late in the day, and some now pose for tips; Koggala Lake boat trips visit mangrove islands. Web research 2026-12, agency to confirm. Sources: https://en.wikipedia.org/wiki/Weligama ; https://en.wikipedia.org/wiki/Koggala ; https://en.wikipedia.org/wiki/Koggala_Lake
 
 ---
+
+## CLUSTER 4 — GALLE FORT
+
+attractions:
+
+* Galle Fort ramparts walk
+* Galle Lighthouse
+* Dutch Reformed Church
+* National Maritime Museum (old VOC warehouse)
+* Japanese Peace Pagoda, Rumassala
+
+recommended_duration:
+
+Half day
+
+walking_intensity:
+
+MEDIUM
+
+About 45-60 minutes' drive west; the ramparts are best walked late afternoon for sunset; museum hours vary (check current hours); the supplement file may already sell Galle, so check before adding. Web research 2026-12 (second pass), agency to confirm. Sources: https://en.wikivoyage.org/wiki/Galle ; https://en.wikipedia.org/wiki/Galle_Fort ; https://en.wikipedia.org/wiki/Unawatuna
+
+---
+
+## CLUSTER 5 — TURTLE BAY AND POLHENA SNORKELLING
+
+attractions:
+
+* Turtle Bay, Mirissa (snorkelling)
+* Polhena Beach reef, Matara
+* Weherahena Temple, Matara
+
+recommended_duration:
+
+Half day
+
+walking_intensity:
+
+LOW
+
+Snorkelling is best in the calm season (roughly November to April); rent gear locally; the coral at Turtle Bay is damaged but fish and the odd turtle are common; dress modestly for the temple. Web research 2026-12 (second pass), agency to confirm. Sources: https://en.wikivoyage.org/wiki/Mirissa ; https://en.wikivoyage.org/wiki/Matara ; https://en.wikipedia.org/wiki/Matara,_Sri_Lanka
+
+---
