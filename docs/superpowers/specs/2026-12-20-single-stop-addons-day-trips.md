@@ -341,6 +341,34 @@ own. The map line (§5.4) is step 5.
   named Patna; Patna offers no day trips (its own outings already cover the neighbours), so Panaji stands in.
   Checked that it fails when it should.
 
+### After the build: research, Patna, phones
+
+- **Phones** now take `content/day-trips.json` with the catalogue sync (`runtime-policy.ts`,
+  `build-catalogue-manifest.ts`), so the agency's corrections no longer wait for an app release.
+- **Patna:** the "Extensions" outing (Kesariya, Bodh Gaya and Vaishali in one day) is gone. Vaishali (about 2h each
+  way) and Bodh Gaya (about 3h, packed pace only) are day trips, and a researched "Old Patna and the Ganga" outing
+  (supplement) covers the city sights no outing had. This exposed a bug: the closest neighbours were capped before
+  dropping those the stop's own outings visit, so Patna's Nalanda and Rajgir crowded out Bodh Gaya. Six candidates
+  are now looked at, three offered.
+- **Researched drive times:** 181 of 269 hill pairs now have a sourced time (164) or "no road" (17) in
+  `content/day-trips.json`, every one marked "web research 2026-12, agency to confirm". The top of each sourced range
+  was used; route planners (Rome2Rio) ran 30-60% fast in the hills. 88 pairs found no source and stay unset (never
+  offered).
+- **Researched outings:** 158 outings for 77 of the 115 sold places with free days, as supplement files in
+  `content/destinations-research/_supplements/` (the agency's own files are untouched; deleting a supplement undoes
+  it). Six outings that were really a trip to another catalogue destination were dropped: day trips handle those.
+  38 places came back empty, most because there is genuinely nothing more within an hour. One batch had no web
+  search and rests on Wikipedia and district sites; its notes say so.
+- **Effect** (single-stop, 4 nights, free days and nothing to add): 374 at the start, 194 after day trips, 179 with
+  the drive times, **128** with the outings. Package prices barely moved: `npm run calibrate` median unchanged at
+  -14.7%; Ireland, Trans Siberian and South Korea moved 1-3 points closer to their published price.
+
+**Found, not fixed: outing durations.** 710 of 3,149 outings are read as the 4-hour default because
+`durationToHours` (`scripts/etl/parse-destinations.ts`) does not understand "Full-day" (hyphen) or days ("1 day",
+"1-2 days"). A fix was written and measured, then held back: free days barely moved (179 to 178) and package prices
+moved further from the published ones (median -14.7% to -16.6%), because full-day outings then take a whole day and
+fewer are billed. It needs a pricing decision (re-calibrate, or not) before it ships.
+
 ## 9. Separate data track (not code)
 
 About 200 places will still have nothing nearby (Jaipur, Bangkok, Bali have no catalogue neighbour within a day's
