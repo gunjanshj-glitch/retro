@@ -266,7 +266,7 @@ smaller than a stop's pin. That makes clear it is not an overnight stop.
 | 2 | Day-trip candidates and pricing in the engine; `planDays` placement; `PlannedActivity.dayTrip`: **done** | M |
 | 3 | Load neighbour bundles in the browser (reuse `extraSlugs`) and on the phone: **done** | S |
 | 4 | UI: tile, grouped sheet, free-day button, day-strip status: **done** | M |
-| 5 | Map dashed line; free-day warning wording | S |
+| 5 | Map dashed line; free-day warning wording: **done** | S |
 | 6 | Coverage script and E2E | S |
 
 Steps 1–3 can ship behind the existing behaviour: with no UI change, day trips simply appear in the current
@@ -317,6 +317,17 @@ Built as in §5.1–5.3 and checked in a browser (desktop and iPhone 13), with t
 
 A day trip's photo is the photo of the outing it is built on (Fort Aguada for North Goa), or else the place's
 own. The map line (§5.4) is step 5.
+
+### Step 5 notes
+
+- The map draws each added day trip as a dashed loop out from its stop and back, with a small pin and "Day trip ·
+  North Goa"; the screen-reader label and the reduced-motion caption name it too. It is not part of the animated
+  route, which is unchanged.
+- **Not to scale.** At true scale 454 of 567 day-trip pins (80%) would sit under their stop's own pin (North Goa is
+  15 km from Panaji; the map never zooms in closer than a few hundred km). Each pin keeps its real direction but is
+  pushed out to a readable distance, and turned aside if another day trip from the same stop points the same way.
+  It can land slightly off the coast (North Goa does). The drive time on the card is the real measure.
+- The free-day warning counts properly ("1 free day", "3 free days") and says "fill it" or "fill them".
 
 ## 9. Separate data track (not code)
 

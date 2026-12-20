@@ -100,9 +100,21 @@ export function JourneyMap({ quote, request }: { quote: Quotation; request: Quot
     }
     if (home) legs.push({ from: stops[stops.length - 1].xy, to: home.xy, kind: "flight", arc: 0.22, home: true, caption: `Fly home to ${home.name}` });
 
+    // Day trips the traveller added: a day out from a stop and back, not a stop of their own.
+    const dayTrips: { name: string; host: [number, number]; at: [number, number] }[] = [];
+    for (const day of quote.days) {
+      for (const a of day.activities) {
+        const trip = a.dayTrip;
+        const hostStop = stops.find((st) => st.id === day.placeId);
+        const p = trip ? placeById.get(trip.placeId) : undefined;
+        if (!trip || !hostStop || !p || p.lat == null || p.lon == null || dayTrips.some((d) => d.name === trip.placeName)) continue;
+        dayTrips.push({ name: trip.placeName, host: hostStop.xy, at: project(p.lon, p.lat) });
+      }
+    }
+
     // Frame the stops; bring home into the frame only when it is near enough not to shrink them to a dot.
-    const xs = stops.map((s) => s.xy[0]);
-    const ys = stops.map((s) => s.xy[1]);
+    const xs = [...stops.map((s) => s.xy[0]), ...dayTrips.map((d) => d.at[0])];
+    const ys = [...stops.map((s) => s.xy[1]), ...dayTrips.map((d) => d.at[1])];
     let [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     if (home) {
       const span = Math.max(x1 - x0, y1 - y0, 12);
@@ -133,7 +145,23 @@ export function JourneyMap({ quote, request }: { quote: Quotation; request: Quot
       if (l.from === home!.xy) l.from = homeShown;
       if (l.to === home!.xy) l.to = homeShown;
     }
-    return { stops, home: home && homeShown ? { ...home, shown: homeShown, offFrame } : null, legs, view };
+    // Most day trips are shorter than a stop's pin is wide at this zoom (North Goa is 15 km from Panaji), so a true
+    // position would hide the day trip under the stop. Each keeps its real direction but sits at least a readable
+    // distance out, turned aside if another day trip from the same stop already points that way.
+    const unit = w / 100;
+    const placed: { host: [number, number]; angle: number }[] = [];
+    const outings = dayTrips.map((d) => {
+      const dx = d.at[0] - d.host[0];
+      const dy = d.at[1] - d.host[1];
+      let angle = Math.hypot(dx, dy) > 1e-6 ? Math.atan2(dy, dx) : -Math.PI / 4;
+      for (let k = 0; k < 6 && placed.some((o) => o.host === d.host && Math.abs(Math.atan2(Math.sin(o.angle - angle), Math.cos(o.angle - angle))) < 0.6); k++) {
+        angle += (k % 2 ? -1 : 1) * 0.6 * (k + 1);
+      }
+      placed.push({ host: d.host, angle });
+      const r = Math.max(Math.hypot(dx, dy), unit * 10);
+      return { name: d.name, host: d.host, angle, xy: [d.host[0] + Math.cos(angle) * r, d.host[1] + Math.sin(angle) * r] as [number, number] };
+    });
+    return { stops, home: home && homeShown ? { ...home, shown: homeShown, offFrame } : null, legs, view, outings };
     // land: the outline arriving swaps in its own projection, so the stops are placed again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [core, quote, request.departureCity, land]);
@@ -175,12 +203,14 @@ export function JourneyMap({ quote, request }: { quote: Quotation; request: Quot
     return <div className="aspect-[16/10] w-full animate-pulse rounded-2xl" style={{ background: "var(--sea)" }} aria-hidden="true" />;
   }
 
-  const { view, legs, stops, home } = scene;
+  const { view, legs, stops, home, outings } = scene;
   const u = view.w / 100; // one hundredth of the frame, so strokes and labels hold their size at any zoom
   const active = legs[pos.leg];
   const activeCurve = active ? curve(active.from, active.to, active.arc) : null;
   const vehicle = activeCurve?.at(pos.t);
-  const summary = `${home ? `From ${home.name}: ` : ""}${stops.map((s) => `${s.name} (${s.nights} night${s.nights === 1 ? "" : "s"})`).join(", then ")}.`;
+  const summary =
+    `${home ? `From ${home.name}: ` : ""}${stops.map((s) => `${s.name} (${s.nights} night${s.nights === 1 ? "" : "s"})`).join(", then ")}.` +
+    (outings.length ? ` Day trip${outings.length > 1 ? "s" : ""} to ${outings.map((o) => o.name).join(" and ")}.` : "");
 
   return (
     <figure className="relative overflow-hidden rounded-2xl border" style={{ borderColor: "var(--line)", background: "var(--sea)" }} data-testid="journey-map">
@@ -215,6 +245,31 @@ export function JourneyMap({ quote, request }: { quote: Quotation; request: Quot
                 strokeDashoffset={done ? 0 : i === pos.leg ? 1 - pos.t : 1}
               />
               {reduce && <VehicleIcon kind={l.kind} {...c.at(0.5)} size={u * 4.2} />}
+            </g>
+          );
+        })}
+
+        {/* Day trips: a thin dashed loop out from the stop and back, and a small pin, drawn under the stops. */}
+        {outings.map((o) => {
+          const out = curve(o.host, o.xy, 0.28);
+          const back = curve(o.xy, o.host, 0.28);
+          return (
+            <g key={`trip-${o.name}`} data-testid="map-day-trip">
+              <path d={`${out.d} ${back.d}`} fill="none" stroke="var(--accent)" strokeOpacity={0.85} strokeWidth={u * 0.4} strokeDasharray={`${u * 0.9} ${u * 0.8}`} strokeLinecap="round" />
+              <circle cx={o.xy[0]} cy={o.xy[1]} r={u * 1.2} fill="var(--card)" stroke="var(--accent)" strokeWidth={u * 0.45} />
+              {(() => {
+                // The label goes on the far side of the pin, away from the stop and its own name.
+                const cos = Math.cos(o.angle);
+                const sin = Math.sin(o.angle);
+                const anchor = cos > 0.35 ? "start" : cos < -0.35 ? "end" : "middle";
+                const x = o.xy[0] + (anchor === "start" ? u * 2 : anchor === "end" ? -u * 2 : 0);
+                const y = o.xy[1] + (sin < -0.35 ? -u * 2.2 : sin > 0.35 ? u * 3.8 : u * 0.8);
+                return (
+                  <text x={x} y={y} textAnchor={anchor} fontSize={u * 2.2} fontWeight={600} fill="var(--ink-2)" paintOrder="stroke" stroke="#fff" strokeWidth={u * 0.7}>
+                    Day trip · {o.name}
+                  </text>
+                );
+              })()}
             </g>
           );
         })}

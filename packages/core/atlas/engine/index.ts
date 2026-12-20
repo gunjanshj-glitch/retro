@@ -918,10 +918,10 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       level: "warning",
       audience: "traveller",
       message:
-        `${freeDays.length} free day(s) at leisure (${placeList}) — the trip is booked with more nights ` +
+        `${freeDays.length} free day${freeDays.length === 1 ? "" : "s"} at leisure (${placeList}) — the trip is booked with more nights ` +
         "than there is planned to fill at this pace. " +
         (hasDayTrips
-          ? "Fill it with a day trip to somewhere nearby, or shorten the stay."
+          ? `Fill ${freeDays.length === 1 ? "it" : "them"} with a day trip to somewhere nearby, or shorten the stay.`
           : hasSuggestions
           ? "Add one of the suggested extras below, or shorten the stay."
           : "Shorten the stay, or pick a more packed pace, to make use of the time."),
