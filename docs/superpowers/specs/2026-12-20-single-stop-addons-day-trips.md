@@ -1,0 +1,285 @@
+# Add-ons for single-stop trips: day trips and filling free days — Design Spec
+
+**Date:** 2026-12-20
+**Status:** Awaiting product owner review. Nothing here is built yet.
+**Bug it answers:** "When a single destination is chosen, the add-on tours / activities do not appear."
+
+---
+
+## 1. What is actually wrong
+
+The UI does not hide add-ons on single-stop trips. The engine makes none.
+
+`planDays` (`packages/core/atlas/engine/dayplan.ts`) offers as add-ons only the outings that **did not fit** into
+the days. Most places have only 2–4 outings in their destination file, so on a single-stop trip every one of them
+fits and the list is empty. The "Add an outing" tile (`QuotationView.tsx`, `fineTune`) only shows when that list
+is non-empty, so it disappears. On a multi-stop trip each stop gets fewer days, outings are left over, and add-ons
+appear. That is why it looks like a single-destination bug.
+
+Measured across all 677 places, single-stop trip, couple, balanced pace:
+
+| Nights | Trips with **no** add-ons | …of which also have **free days** | Free days in those trips |
+| --- | --- | --- | --- |
+| 3 | 461 (68%) | 149 | 149 |
+| 4 | 540 (80%) | 374 | 523 |
+| 5 | 566 (84%) | 479 | 1,002 |
+
+**The add-on list being empty is the smaller problem.** At 4 nights and up, most of these trips have empty days
+and nothing to fill them with. Today the traveller sees "Free day at leisure" and a warning saying "shorten the
+stay or pick a more packed pace". The quote tells the customer to buy less.
+
+### Where more add-ons could come from
+
+| Source | Covers | Verdict |
+| --- | --- | --- |
+| Leftover outings at the stop (today) | Only when the stop is short of days | Keep. It is the reason this bug exists. |
+| DMC tours (`content/dmc/tours`) | 48 of 677 places (9 of 271 in India) | Already counted as outings where they exist. Too thin to fix this. |
+| **Day trips to nearby catalogue places**, using *their* outings | 426 places with a neighbour within a 2 h drive; 479 within 2 h 30 | **Proposed.** It is how an agent sells a long stay: Patna → Vaishali, Nalanda, Rajgir. |
+| More outings written into each destination file | Everything, eventually | The right long-term fix, but it is data work across hundreds of files. Runs in parallel (§9). |
+| "Add a stop" (`companionsFor`, already in the map picker) | Everywhere | Reuse it as the fallback when nothing above exists. |
+
+### A risk found while measuring: drive times in hills
+
+Drive time from straight-line distance (`driveMinutesFor`) is badly wrong in mountains. It puts Munnar →
+Kodaikanal at 86 min and Leh → Hunder at 83 min; by road both are roughly 4–5 h. Day trips must not use it
+unadjusted, or we will sell day trips that cannot be done. §4.2 deals with this, and it is the first thing to build.
+
+---
+
+## 2. Goals and non-goals
+
+**Goals**
+1. A single-stop trip with spare time always gets something to add, when the catalogue has something real nearby.
+2. A free day shows the traveller how to fill it, in one tap, right where they see the empty day.
+3. Every day trip offered can actually be done in a day: drive both ways plus sightseeing stays within the 10 h
+   daily cap (`dayPlanning.maxSightseeingHoursPerDay`).
+4. Price is shown before adding, car included, and the quote stays deterministic.
+
+**Non-goals**
+- Auto-adding paid outings without the traveller choosing them (see open question Q1).
+- Crossing borders, or day trips by flight or ferry.
+- Writing new outings for destinations. That is the data track in §9.
+
+---
+
+## 3. User stories
+
+1. *Traveller, Patna 4 nights:* "My plan has a free day. Show me what I can do with it." → The free day card offers
+   "Day trip to Vaishali · 1 h 20 m each way · +₹X pp". One tap puts it on that day.
+2. *Traveller, all days already full:* "What else is there?" → The "Add an outing" sheet lists day trips. Picking
+   one on a full day says "no room on day 3: add a night or pick another day", as add-ons already do today.
+3. *Agent in admin:* "Why is Vaishali priced like that?" → The breakdown shows the outing fee and the day's car
+   separately, both marked estimated until the agency gives rates.
+4. *Traveller in Munnar:* is **not** offered Kodaikanal as a day trip.
+
+---
+
+## 4. Feature design
+
+### 4.1 Which places count as a day trip from a stop ("host")
+
+A neighbour **N** is offered from host **H** when all of these hold:
+
+| Rule | Why |
+| --- | --- |
+| Same country, and the same island (or both on the mainland) | No borders, no ferries |
+| N has a destination file with at least one outing | Something to do when you get there |
+| N is not already a stop on this trip | They will see it anyway |
+| H's own outings don't already name N (Patna's "EXTENSIONS" includes "Vaishali (extension)") | No duplicate offer |
+| One-way drive ≤ **150 min** (90 min with children under 6 or a relaxed pace; 180 min on a packed pace) | Under 5 h on the road there and back |
+| 2 × drive + the outing's hours ≤ 10 h | The existing daily sightseeing cap |
+
+At most **3 day trips per stop**, closest first. Ties go to places in our packages.
+
+The outing used at N is the best one that fits the time left: N's highest-ranked outing whose hours are
+≤ 10 − 2 × drive. If only a full-day outing exists and it doesn't fit, a shortened half-day visit is used, the same
+way `planDays` already shortens visits. The card says "short visit".
+
+### 4.2 Drive time a day trip can trust (build first)
+
+In order of trust:
+1. **A road route in `routes.json`** between H and N: use its duration.
+2. **No route, and either place is hill country**: use the hill profile (detour 1.7, 38 km/h). Munnar →
+   Kodaikanal becomes about 4 h and drops out.
+   *Today's hill detection is not enough.* `isHillState` (`entry.ts`) works per state, and
+   `content/transport-patch.json → hillStates` lists only Arunachal, Sikkim, Himachal, Uttarakhand, Ladakh and
+   Meghalaya. Hill stations in other states (Munnar, Thekkady, Ooty, Kodaikanal, Darjeeling, Mount Abu, Coorg) get
+   plains speeds. The `destination_type: HILL_STATION` tag in the destination files can't be used either: Patna
+   carries it. Add a place-level `hillPlaces` list next to `hillStates` in `transport-patch.json`, and have
+   `isHillPlace` check both.
+3. **Otherwise** `driveMinutesFor`.
+4. **An agency override list** (`content/day-trips.json`: allow / deny / minutes per pair), applied last. This lets
+   the agency fix any pair without a release.
+
+Acceptance: a fixed test table of real pairs: Patna–Vaishali ✓, Patna–Nalanda ✓, Rajgir–Nalanda ✓,
+North Goa–Panaji ✓, Dubai–Sharjah ✓, Munnar–Kodaikanal ✗, Leh–Hunder ✗, Munnar–Cochin ✗ (about 4 h).
+
+### 4.3 Price
+
+`outing price at N` (the existing per-person activity rate, `priceLookup` for N rather than H)
+\+ `car for the day` = `estimateCarTrip` for the round-trip road distance, one driving day, split per person.
+
+- If the trip already has a day-rate car (`roadFirst`), charge only the extra distance, not a second car.
+- Both lines are flagged `source: "estimated"` until the agency rates them, the same as other estimated rates. They
+  then show in `npm run gaps` and the rate review workbook.
+- On the card: one figure, "+₹X pp incl. car". Breakdown sheet: two lines, "Vaishali day trip: sightseeing" and
+  "Vaishali day trip: car & driver".
+
+### 4.4 Engine changes
+
+- **IDs.** A day trip is a cluster with id `daytrip:{hostId}:{neighbourClusterId}`. It reuses the existing
+  `pinnedClusterIds` and `clusterDays` request fields, so no request schema change is needed and saved quotes keep
+  working.
+- **`index.ts`** builds the day-trip candidates for each stay from `core` (coordinates, routes) and the neighbour
+  bundles, and passes them to `planDays` as each stay's `notChosen` list. They are **never auto-planned**. They
+  only go on a day when pinned, so they appear in `suggestions` exactly like leftovers. The UI already knows how
+  to show these and pin them to a day.
+- **`planDays`.** A pinned day trip may only go on a full day (not arrival, departure or transfer days). It takes
+  the whole day (`2 × drive + outing ≤ cap`) and adds a note: "Day trip to Vaishali: about 1 h 20 m each way, back
+  in Patna for the night." The hotel stays at the host.
+- **New `Suggestion.kind`:** `"outing" | "day-trip"`, plus `dayTrip: { placeId, placeName, driveMinutes }`, so the
+  UI can group and label them.
+- **Free-day warning.** When day trips exist: "1 free day in Patna. Fill it with a day trip below, or shorten the
+  stay."
+- Still pure and deterministic: the same request and data give the same quote.
+
+### 4.5 Loading neighbour data in the browser
+
+`use-quotation.ts` already loads extra bundles after the first quote (`extraSlugs`). Day trips reuse that pattern:
+work out candidate neighbours from `core` (cheap, no fetch), then load **at most 3 bundles per stop**. Median
+bundle is 15 KB (90th percentile 48 KB), so a single-stop trip costs about 45–150 KB more, loaded after the first
+quote is already on screen. The first quote shows without day trips and they appear a moment later. The tile must
+not flicker: show it once the load finishes.
+
+---
+
+## 5. UI / UX
+
+### 5.1 Fine-tune tile: "Add an outing"
+
+- Shown when there are leftovers **or** day trips. Subtitle names what is inside:
+  "2 day trips from Patna · 1 more outing".
+- With nothing to add and free days in the plan, the tile is **not** hidden. It reads "Nothing more to add in Patna"
+  with the subtitle "Add a nearby stop instead" and opens the existing "add a stop" suggestions (`companionsFor`).
+- With nothing to add and no free days, it stays hidden, as today.
+
+### 5.2 The "Add an outing" sheet, in groups
+
+```
+Add an outing
+Pick a day for any of these and the plan makes room if it can
+─────────────────────────────────────────────────────────────
+MORE IN PATNA                                   (leftovers, as today)
+┌───────────────────────────────────────────────────────────┐
+│ [photo]  Ancient Patna                      +₹189 pp      │
+│          4h · Kumhrar · Agam Kuan · Buddha Smriti Park     │
+│          [Add to day… ▾]                                  │
+└───────────────────────────────────────────────────────────┘
+
+DAY TRIPS FROM PATNA                            (new)
+┌───────────────────────────────────────────────────────────┐
+│ [photo]  Vaishali                           +₹2,140 pp    │
+│          Day trip · 1h 20m each way · car included        │
+│          Ashokan Pillar · Buddha Relic Stupa · Museum…     │
+│          [Day 3 · free ▾]  ← free days listed first       │
+│          ✓ Fills your free day 3                          │
+└───────────────────────────────────────────────────────────┘
+```
+
+- Day picker: only full days at that stop. Free days first, marked "· free". Arrival and departure days are not
+  listed.
+- The badge "Fills your free day N" shows only when a free day exists. It is the main reason to tap.
+- After adding: the card shows "On day 3 · Remove" in place of the picker. The price bar updates, as it does today.
+
+### 5.3 Day by day
+
+- **Free day card** (today it is red: "Free day"): add a secondary button "Fill with a day trip". It opens the
+  sheet scrolled to the day-trip group with that day already chosen. If the stop has no day trips, the button
+  reads "Add a nearby stop".
+- **Day strip tile** (`daysPreview`): a placed day trip shows the status "Day trip · Vaishali".
+- **Open plan, day row:** a day trip shows like any outing, titled "Day trip to Vaishali", with its note (drive
+  each way, back for the night) and the full list of sights. It can be switched off like other outings.
+
+### 5.4 Map
+
+The journey map draws a placed day trip as a thin dashed line out and back from the host, with N's pin shown
+smaller than a stop's pin. That makes clear it is not an overnight stop.
+
+### 5.5 Copy rules
+
+- Always "day trip", never "excursion" or "extension". Always state the drive time each way. Always say
+  "back in {host} for the night".
+- Prices are per person and say "car included".
+
+### 5.6 Accessibility
+
+- Groups are headings (`h4`). The badge is text, not colour only.
+- The "Fill with a day trip" button names its day: `aria-label="Fill day 3 with a day trip"`.
+
+---
+
+## 6. Edge cases
+
+| Case | Behaviour |
+| --- | --- |
+| A trip with no free days | Day trips still listed. Adding one to a full day gives the existing "no room yet" message. |
+| A neighbour that is a later stop on the trip | Not offered. |
+| The same neighbour near two stops | Offered once, from the stop with the shorter drive. |
+| Island stops (Andaman, Bali) | Same-island neighbours only. |
+| Packed pace | Max drive 180 min, so more offers. |
+| Children under 6 or a relaxed pace | Max drive 90 min. |
+| Night arrival on day 1, departure on the last day | Neither day is offered. |
+| Neighbour's only outing is out of season | Not offered (existing `inSeason` check). |
+| Request saved before this release | Loads unchanged. Day-trip IDs are just unused. |
+
+---
+
+## 7. Testing
+
+- **Unit, drive times (§4.2):** the fixed pair table, as acceptance.
+- **Unit, eligibility (§4.1):** same-country, island, duplicate-of-own-outing, already-a-stop, and cap cases.
+- **Unit, planDays:** a pinned day trip lands on a full day, never on arrival or departure. It takes the whole day.
+  The note names the drive. The hotel stays at the host.
+- **Unit, pricing:** outing plus car; only the extra distance with `roadFirst`; both lines estimated.
+- **Coverage script** (like `npm run rule-coverage`): re-run the table in §1. Target: free days on single-stop
+  trips with nothing to add fall from 374 to under 120 at 4 nights.
+- **Component:** sheet groups, the free-day button opening the sheet with the day chosen, and the tile empty state.
+- **E2E (Playwright):** Patna 4 nights → fill the free day with Vaishali → the price rises and day 3 reads "Day trip
+  · Vaishali".
+
+---
+
+## 8. Build order
+
+| Step | What | Size |
+| --- | --- | --- |
+| 1 | Trustworthy drive times: `hillPlaces` list, `content/day-trips.json` overrides, pair table tests | S |
+| 2 | Day-trip candidates and pricing in the engine; `planDays` placement; suggestion `kind` | M |
+| 3 | Load neighbour bundles in the browser (reuse `extraSlugs`) | S |
+| 4 | UI: tile, grouped sheet, free-day button, day-strip status | M |
+| 5 | Map dashed line; free-day warning wording | S |
+| 6 | Coverage script and E2E | S |
+
+Steps 1–3 can ship behind the existing behaviour: with no UI change, day trips simply appear in the current
+add-on sheet. That is a usable first release on its own.
+
+---
+
+## 9. Separate data track (not code)
+
+About 200 places will still have nothing nearby (Jaipur, Bangkok, Bali have no catalogue neighbour within a day's
+drive). Only more outings fix those. That means more `GEOGRAPHICAL CLUSTERS` in their destination files, or DMC
+tours in `content/dmc/tours`. The coverage script in §7 can list the places with free days and no add-ons, ranked
+by how often they are sold, so the agency writes the most valuable ones first.
+
+---
+
+## 10. Open questions for the product owner
+
+| # | Question | Recommendation |
+| --- | --- | --- |
+| Q1 | Should free days be **filled automatically** with the top day trip, or only offered? | **Offer only.** Adding money to a quote without asking erodes trust. The one-tap button does most of the work. |
+| Q2 | Longest one-way drive for a day trip? | **150 min** default, 90 with small children or a relaxed pace, 180 when packed. |
+| Q3 | Show the car inside the day-trip price, or as a separate line on the card? | **Inside** ("car included") on the card; split in the breakdown. |
+| Q4 | Offer day trips on multi-stop trips too? | **Yes**, under the same rules; they only appear when a stop has full days. |
+| Q5 | Who maintains `content/day-trips.json` overrides? | The agency, the same way as `place-aliases.json`. |
