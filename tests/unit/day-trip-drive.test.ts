@@ -11,6 +11,7 @@ import {
   workbookRoadMinutes,
 } from "@retro/core/atlas/engine/daytrips";
 import config from "../../content/day-trips.json";
+import { applyRuntimePolicy } from "@retro/core/atlas/engine/runtime-policy";
 
 /**
  * A day trip is only offered when it can be done in a day. These pairs are the acceptance table from the
@@ -93,5 +94,20 @@ describe("day-trip drive times", () => {
     expect(dayTripPlaceIds(core, routes, { pace: "balanced", childAges: [] }, ["panaji", "north-goa"])).not.toContain("north-goa");
     // Hill country offers nothing until the agency confirms a drive time.
     expect(dayTripPlaceIds(core, routes, { pace: "balanced", childAges: [] }, ["munnar"])).toEqual([]);
+  });
+
+  it("takes the agency's corrections from the synced catalogue, without an app release", () => {
+    const original = structuredClone(config) as unknown as Record<string, unknown>;
+    const ask = () => dayTripPlaceIds(core, routes, { pace: "balanced", childAges: [] }, ["panaji"]);
+    expect(ask()).toContain("north-goa");
+    try {
+      // What an installed app does with the catalogue's copy of content/day-trips.json.
+      applyRuntimePolicy({ dayTrips: { ...original, pairs: [{ from: "panaji", to: "north-goa", deny: true }], hillPlaces: [...config.hillPlaces, "south-goa"] } });
+      expect(ask()).not.toContain("north-goa");
+      expect(ask()).not.toContain("south-goa");
+    } finally {
+      applyRuntimePolicy({ dayTrips: original });
+    }
+    expect(ask()).toEqual(expect.arrayContaining(["north-goa", "south-goa"]));
   });
 });

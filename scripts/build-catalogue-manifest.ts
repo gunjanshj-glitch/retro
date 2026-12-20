@@ -2,9 +2,9 @@
  * Writes `public/atlas/manifest.json`: the revision stamp the mobile app checks at launch.
  *
  * Runs last in the prebuild chain, after the atlas, maps and package cards exist. It also copies the
- * engine's two hand-edited commercial files (`quote-policy.json`, `pricing-calibration.json`) next to
- * the data, so a price-policy change reaches installed apps through the same revision check instead of
- * waiting for an app release.
+ * engine's hand-edited files (`quote-policy.json`, `pricing-calibration.json`, and the agency's day-trip
+ * drive times in `day-trips.json`) next to the data, so a change reaches installed apps through the same
+ * revision check instead of waiting for an app release.
  */
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -26,7 +26,7 @@ function walk(rel: string): string[] {
 
 function main() {
   mkdirSync(path.join(PUBLIC, "atlas", "engine"), { recursive: true });
-  for (const name of ["quote-policy.json", "pricing-calibration.json"]) {
+  for (const name of ["quote-policy.json", "pricing-calibration.json", "day-trips.json"]) {
     copyFileSync(path.join(ROOT, "content", name), path.join(PUBLIC, "atlas", "engine", name));
   }
 

@@ -24,11 +24,9 @@ type Place = CoreBundle["places"][number];
 
 type PairRule = { from: string; to: string; minutes?: number; deny?: boolean; note?: string };
 type DayTripConfig = { hillStates: string[]; hillCountries: string[]; hillPlaces: string[]; pairs: PairRule[] };
+// Read on every use, never copied at load: an installed app replaces these values in place with the synced
+// copy (runtime-policy.ts), arrays included, so a copy taken here would go stale.
 const CONFIG = config as DayTripConfig;
-
-const HILL_STATES = new Set(CONFIG.hillStates);
-const HILL_COUNTRIES = new Set(CONFIG.hillCountries);
-const HILL_PLACES = new Set(CONFIG.hillPlaces);
 const ROAD_MODES = new Set(["private_vehicle", "shared_vehicle", "bus"]);
 
 /** Longest drive each way, in minutes, on a confirmed time. */
@@ -45,7 +43,11 @@ export type DayTripDrive = { minutes: number; source: DayTripDriveSource };
 
 /** Hill country for day-trip purposes: by place, by state or by whole country. */
 export function isDayTripHill(place: Pick<Place, "id" | "stateId" | "countryId">): boolean {
-  return HILL_PLACES.has(place.id) || (!!place.stateId && HILL_STATES.has(place.stateId)) || HILL_COUNTRIES.has(place.countryId);
+  return (
+    CONFIG.hillPlaces.includes(place.id) ||
+    (!!place.stateId && CONFIG.hillStates.includes(place.stateId)) ||
+    CONFIG.hillCountries.includes(place.countryId)
+  );
 }
 
 function pairRule(a: string, b: string): PairRule | undefined {

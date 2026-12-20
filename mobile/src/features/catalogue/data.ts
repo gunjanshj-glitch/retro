@@ -56,7 +56,9 @@ function loadEngine(local: Local) {
   const { applyRuntimePolicy } = require("@retro/core/atlas/engine/runtime-policy") as typeof import("@retro/core/atlas/engine/runtime-policy");
   const policy = exists(local, "atlas/engine/quote-policy.json") ? readJson<unknown>(local, "atlas/engine/quote-policy.json") : undefined;
   const calibration = exists(local, "atlas/engine/pricing-calibration.json") ? readJson<unknown>(local, "atlas/engine/pricing-calibration.json") : undefined;
-  applyRuntimePolicy({ policy, calibration });
+  // The agency's confirmed day-trip drive times; a catalogue from before they were synced simply has none.
+  const dayTrips = exists(local, "atlas/engine/day-trips.json") ? readJson<unknown>(local, "atlas/engine/day-trips.json") : undefined;
+  applyRuntimePolicy({ policy, calibration, dayTrips });
   return require("@retro/core/atlas/engine") as typeof import("@retro/core/atlas/engine");
 }
 let engineRevision = "";
