@@ -147,10 +147,16 @@ describe("RouteBoard", () => {
     expect(screen.getByTestId("route-board-return")).toBeInTheDocument();
   });
 
-  it("renders nothing for a trip with a single stop", () => {
+  it("shows a single-stop trip as a route too, with nothing to reorder and a way to add a stop", () => {
+    // A one-place quotation used to drop this section, leaving the map beside an empty column.
     const { quote, request } = build(["paris"], 4);
-    const { container } = render(<RouteBoard quote={quote} request={request} onChange={vi.fn()} />);
-    expect(container).toBeEmptyDOMElement();
+    const onAddStop = vi.fn();
+    render(<RouteBoard quote={quote} request={request} onChange={vi.fn()} onAddStop={onAddStop} />);
+    expect(screen.getByRole("heading", { name: "Your route" })).toBeTruthy();
+    expect(screen.getByText("4 nights")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Shuffle" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "+ Add another stop" }));
+    expect(onAddStop).toHaveBeenCalled();
   });
 
   it("reverses the route", () => {

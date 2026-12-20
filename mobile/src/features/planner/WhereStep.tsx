@@ -2,6 +2,7 @@ import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, TextInput, View } from "react-native";
 import { evaluatePlaceSelectability } from "@retro/core/atlas/engine/bounds";
+import { buildSearchIndex, searchPlacesDetailed } from "@retro/core/place-search";
 import { openCatalogue } from "@/features/catalogue/data";
 import { useCatalogueState } from "@/features/catalogue/CatalogueProvider";
 import { Button, Card, Chip, Text } from "@/ui";
@@ -22,14 +23,27 @@ export function WhereStep({ onNext }: { onNext: () => void }) {
   const countryRegion = useMemo(() => new Map(core?.countries.map((x) => [x.id, x.regionId]) ?? []), [core]);
   const selectability = useMemo(() => (core ? evaluatePlaceSelectability(core, request.placeIds) : new Map()), [core, request.placeIds]);
 
+  // The website's search: case, accents, spaces, old names (Bangalore) and typos (Kerela) all find the place, and a
+  // state or country finds its places.
+  const index = useMemo(() => (core ? buildSearchIndex(core) : null), [core]);
+  const search = useMemo(() => (index && query.trim() ? searchPlacesDetailed(index, query, 40) : null), [index, query]);
   const rows = useMemo(() => {
     if (!core) return [];
-    const q = query.trim().toLowerCase();
+    const inRegion = (p: (typeof core.places)[number]) => !region || countryRegion.get(p.countryId) === region;
+    if (search) {
+      const ids = new Set<string>();
+      for (const h of search.hits) {
+        if (h.kind === "place") ids.add(h.placeId);
+        else for (const p of core.places) if (p.countryId === h.countryId) ids.add(p.id);
+      }
+      // In the order the search ranked them, so the best match is first.
+      return [...ids].map((id) => core.places.find((p) => p.id === id)!).filter((p) => p && inRegion(p)).slice(0, 80);
+    }
     return core.places
-      .filter((p) => (!region || countryRegion.get(p.countryId) === region) && (!q || p.name.toLowerCase().includes(q) || (countryName.get(p.countryId) ?? "").toLowerCase().includes(q)))
+      .filter(inRegion)
       .sort((a, b) => Number(request.placeIds.includes(b.id)) - Number(request.placeIds.includes(a.id)) || a.name.localeCompare(b.name))
       .slice(0, 80);
-  }, [core, query, region, countryRegion, countryName, request.placeIds]);
+  }, [core, search, region, countryRegion, request.placeIds]);
 
   if (!core || !catalogue) return null;
   const selectedNames = request.placeIds.map((id) => core.places.find((p) => p.id === id)?.name).filter(Boolean) as string[];
@@ -50,6 +64,7 @@ export function WhereStep({ onNext }: { onNext: () => void }) {
               autoCorrect={false} clearButtonMode="while-editing" accessibilityLabel="Search places"
               style={{ borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, color: c.text, borderRadius: radius.md, paddingHorizontal: space.lg, height: 48, fontSize: 16 }}
             />
+            {search?.approximate && rows.length ? <Text variant="label" dim>Did you mean</Text> : null}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.sm }}>
               <Chip label="All" selected={!region} onPress={() => setRegion(null)} />
               {core.regions.map((r) => <Chip key={r.id} label={r.name} selected={region === r.id} onPress={() => setRegion(region === r.id ? null : r.id)} />)}
