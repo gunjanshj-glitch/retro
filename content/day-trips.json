@@ -38,6 +38,1092 @@
       "to": "bodh-gaya",
       "minutes": 180,
       "note": "Web research 2026-12, agency to confirm: about 110 km; 2h10 to 3h10 by road (bus 3h10). Over the 150-minute limit, so offered on a packed pace only. Patna's own file calls it a long add-on. https://distancebetween2.com/patna/bodh_gaya ; https://www.goibibo.com/bus/bodhgaya-to-patna-bus-tickets"
+    },
+    {
+      "from": "pahalgam",
+      "to": "panjtarni",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Panjtarni is a camp on the Amarnath Yatra trek route, 6 km from the cave; road ends at Chandanwari (or Baltal). Reached only on foot/pony or by helicopter from Chandanwari. No motorable road. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "sonmarg",
+      "to": "pahalgam",
+      "minutes": 300,
+      "note": "Web research 2026-12, agency to confirm: no direct road; via Srinagar and Anantnag, about 168-183 km. Holidify 4h44m (4-5h), cab sites about 4.7h (3.9-4.8h), one guide 5-6h. Used 5h. https://holidify.com/places/sonamarg/how-to-reach/pahalgam-to-sonamarg-2210.html ; https://cabbazar.com/taxi/cab/sonamarg-to-pahalgam"
+    },
+    {
+      "from": "srinagar",
+      "to": "pahalgam",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: about 90-95 km via NH44 and Anantnag. Trivenicabs 2-3h, Holidify 2h20m, Rome2rio 1h24m (optimistic). Used 2.5h. Set to 180, the top of the sourced range, per the conservative rule (was 150). https://www.trivenicabs.in/travel-by-car/srinagar-to-pahalgam ; https://www.holidify.com/places/pahalgam/how-to-reach/srinagar-to-pahalgam-2113.html ; https://www.rome2rio.com/s/Srinagar/Pahalgam"
+    },
+    {
+      "from": "gulmarg",
+      "to": "pahalgam",
+      "minutes": 255,
+      "note": "Web research 2026-12, agency to confirm: about 138-148 km via Srinagar and Anantnag. Rome2rio 2h14m and Wanderlog 2h11m (optimistic), Holidify 3h30m, Indianholiday 3h32m, Native Planet 4h15m, others 4-5h. Used 4h15m. https://holidify.com/places/pahalgam/how-to-reach/gulmarg-to-pahalgam-2126.html ; https://www.nativeplanet.com/travel-guide/pahalgam-to-gulmarg-paradise-for-nature-lovers-004430.html ; https://www.rome2rio.com/s/Gulmarg/Pahalgam"
+    },
+    {
+      "from": "sonmarg",
+      "to": "panjtarni",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Panjtarni is a camp on the Amarnath Yatra trek route, 6 km from the cave; road ends at Chandanwari (or Baltal). Reached only on foot/pony or by helicopter from Chandanwari. No motorable road. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "srinagar",
+      "to": "yusmarg",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: about 47-50 km via Charar-e-Sharief on narrow single-lane roads. Guides say about 2h (India Guide), 2-3h; vargiskhan says still around 3h; Rome2rio 1h13m (optimistic). Used 2.5h. Snow can affect road Nov-Mar. Set to 180, the top of the sourced range, per the conservative rule (was 150). https://vargiskhan.com/log/srinagar-to-yusmarg/ ; https://india-guide.in/travel/srinagar-to-yusmarg ; https://www.rome2rio.com/s/Srinagar/Yusmarg"
+    },
+    {
+      "from": "gulmarg",
+      "to": "amarnath",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Amarnath cave has no motorable road: road ends at Baltal (13-14 km trek) or Chandanwari (about 43 km trek via Panjtarni); helicopters go only to Panjtarni. Planned NH501 tunnel road targeted 2029. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "amarnath",
+      "to": "yusmarg",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Amarnath cave has no motorable road: road ends at Baltal (13-14 km trek) or Chandanwari (about 43 km trek via Panjtarni); helicopters go only to Panjtarni. Planned NH501 tunnel road targeted 2029. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "srinagar",
+      "to": "gulmarg",
+      "minutes": 90,
+      "note": "Web research 2026-12, agency to confirm: about 48-51 km via Tangmarg. Rome2rio 53m, Wanderlog 59m, Savaari 1h24m, vargiskhan about 90 min (1.5-2h in some guides). Used 1.5h. https://www.savaari.com/blog/srinagar/srinagar-to-gulmarg/ ; https://vargiskhan.com/log/?p=37203 ; https://www.rome2rio.com/s/Srinagar/Gulmarg"
+    },
+    {
+      "from": "srinagar",
+      "to": "aharbal",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: about 65-75 km via Pulwama and Shopian, 2-3h per guides (some 2h15m). Via Kulgam about 100 km, 3-4h. Winter snow can push it to 5h. Used 2.5h. Set to 180, the top of the sourced range, per the conservative rule (was 150). https://vargiskhan.com/log/?p=13126 ; https://vargiskhan.com/log/?p=12681"
+    },
+    {
+      "from": "srinagar",
+      "to": "sonmarg",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: about 80 km on NH1. Holidify 2h15m, trekgo 2-2.5h, MakeMyTrip 150 min, Kiomoi 2.5-3h; TravelTriangle 1.5h (low end). Used 2.5h. Year-round access now via Z-Morh tunnel, but snow can still disrupt. Set to 180, the top of the sourced range, per the conservative rule (was 150). https://holidify.com/places/sonamarg/how-to-reach/srinagar-to-sonamarg-2114.html ; https://www.makemytrip.com/car-rental/srinagar-sonamarg-cab-services.html ; https://www.kiomoi.com/places/sonamarg/how-to-reach-190"
+    },
+    {
+      "from": "amarnath",
+      "to": "aharbal",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Amarnath cave has no motorable road: road ends at Baltal (13-14 km trek) or Chandanwari (about 43 km trek via Panjtarni); helicopters go only to Panjtarni. Planned NH501 tunnel road targeted 2029. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "srinagar",
+      "to": "gurez-valley",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: about 123-142 km via Bandipora and Razdan Pass, 5-7h including checkpoints (some say 7-8h; one traveller 4-5h). Used 7h. Seasonal: about May-Oct (Razdan Pass; sources say open roughly Apr/May to Oct/Nov, closed about 6 months; dates vary by year). https://vargiskhan.com/log/srinagar-to-gurez-valley ; https://trekgo.in/blog/how-to-reach-gurez-valley-from-srinagar-razdan-pass ; https://risingkashmir.com/zojila-razdan-passes-reopenedwill-facilitate-essential-supply-to-ladakh-gurez-valley-dgbr-lt-general-rajiv-chowdhary"
+    },
+    {
+      "from": "srinagar",
+      "to": "amarnath",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Amarnath cave has no motorable road: road ends at Baltal (13-14 km trek) or Chandanwari (about 43 km trek via Panjtarni); helicopters go only to Panjtarni. Planned NH501 tunnel road targeted 2029. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "srinagar",
+      "to": "lolab-valley",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: about 90-114 km via Sopore and Kupwara on single-lane road. Wikipedia 2h30m by bus, Thrillophilia 2h40m, vargiskhan 3-4h (author took nearly 4h), Chalbanjare 4-5h. Used 4h. https://vargiskhan.com/log/srinagar-to-lolab-valley/ ; https://en.wikipedia.org/wiki/Lolab_Valley ; https://chalbanjare.com/jammu-and-kashmir/tourist-attraction/lolab-valley"
+    },
+    {
+      "from": "panjtarni",
+      "to": "daksum",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Panjtarni is a camp on the Amarnath Yatra trek route, 6 km from the cave; road ends at Chandanwari (or Baltal). Reached only on foot/pony or by helicopter from Chandanwari. No motorable road. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "srinagar",
+      "to": "panjtarni",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Panjtarni is a camp on the Amarnath Yatra trek route, 6 km from the cave; road ends at Chandanwari (or Baltal). Reached only on foot/pony or by helicopter from Chandanwari. No motorable road. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "amarnath",
+      "to": "bangus-valley",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Amarnath cave has no motorable road: road ends at Baltal (13-14 km trek) or Chandanwari (about 43 km trek via Panjtarni); helicopters go only to Panjtarni. Planned NH501 tunnel road targeted 2029. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "panjtarni",
+      "to": "kargil",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Panjtarni is a camp on the Amarnath Yatra trek route, 6 km from the cave; road ends at Chandanwari (or Baltal). Reached only on foot/pony or by helicopter from Chandanwari. No motorable road. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "srinagar",
+      "to": "bangus-valley",
+      "minutes": 300,
+      "note": "Web research 2026-12, agency to confirm: about 100-130 km. Via Handwara/Reshwari 2.5-4h (cliffhangers 3.5h, evendo 3-4h); via Kupwara/Chowkibal 4-5h (tripmore). Some guides say 6-8h incl. about 2h walking, and vargiskhan says too long for a day trip. Last stretch to the meadow may need SUV, pony or a walk. Used 5h; treat as unsure. Seasonal: about May-Sep (sources give Apr/May/Jun to Sep; winter largely inaccessible). https://tripmore.in/?p=43973 ; https://cliffhangersindia.com/?p=24004 ; https://kashmirtravels.com/bangus-valley.html"
+    },
+    {
+      "from": "srinagar",
+      "to": "daksum",
+      "minutes": 210,
+      "note": "Web research 2026-12, agency to confirm: about 85-100 km via Anantnag and Kokernag. Travel guides about 3h, Chalbanjare 3-4h; Rome2rio 1h26m (optimistic). Used 3.5h. https://chalbanjare.com/jammu-and-kashmir/tourist-attraction/daksum ; https://www.outlooktraveller.com/explore/city-breaks/visit-daksum-a-trekkers-paradise-and-trout-heaven ; https://www.rome2rio.com/s/Srinagar/Daksum"
+    },
+    {
+      "from": "panjtarni",
+      "to": "gurez-valley",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Panjtarni is a camp on the Amarnath Yatra trek route, 6 km from the cave; road ends at Chandanwari (or Baltal). Reached only on foot/pony or by helicopter from Chandanwari. No motorable road. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "amarnath",
+      "to": "lolab-valley",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Amarnath cave has no motorable road: road ends at Baltal (13-14 km trek) or Chandanwari (about 43 km trek via Panjtarni); helicopters go only to Panjtarni. Planned NH501 tunnel road targeted 2029. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "sonmarg",
+      "to": "kargil",
+      "minutes": 330,
+      "note": "Web research 2026-12, agency to confirm: about 123 km over Zojila. vargiskhan 5-6h; Sonamarg-Zojila about 1h in ideal conditions. Used 5.5h. Timed one-way convoys can add waiting. Seasonal: about May-Nov (Zojila; sources say closed roughly Dec to mid-Apr/May, dates vary; one-way traffic slots in early season). https://vargiskhan.com/log/sonamarg-to-kargil-srinagar-to-sonamarg-to-kargil/"
+    },
+    {
+      "from": "sonmarg",
+      "to": "gulmarg",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: about 120-125 km via Srinagar. Distance calculator 2h17m, a guide 3h17m, cab site 3.5h, Holidify 4-5h. Used 4h. https://holidify.com/places/sonamarg/how-to-reach/gulmarg-to-sonamarg-2148.html ; https://cabbazar.com/taxi/cab/sonmarg-to-gulmarg ; https://distancecalculator.himmera.com/distance-gulmarg-sonamarg-13661.html"
+    },
+    {
+      "from": "panjtarni",
+      "to": "yusmarg",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Panjtarni is a camp on the Amarnath Yatra trek route, 6 km from the cave; road ends at Chandanwari (or Baltal). Reached only on foot/pony or by helicopter from Chandanwari. No motorable road. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "panjtarni",
+      "to": "aharbal",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Panjtarni is a camp on the Amarnath Yatra trek route, 6 km from the cave; road ends at Chandanwari (or Baltal). Reached only on foot/pony or by helicopter from Chandanwari. No motorable road. https://en.wikipedia.org/wiki/Amarnath_cave"
+    },
+    {
+      "from": "manali",
+      "to": "kasol",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: ~75 km via Bhuntar on NH3; 2.5-3h per cab operator/guides, Zingbus 1h31m (shorter distance, optimistic). Took upper. https://www.trivenicabs.in/travel-by-car/kasol-to-manali ; https://indiatourismpackage.com/blog/?p=838 ; https://www.zingbus.com/distance/distance-from-kasol-to-manali"
+    },
+    {
+      "from": "manali",
+      "to": "kullu",
+      "minutes": 60,
+      "note": "Web research 2026-12, agency to confirm: ~40 km NH3; Rome2Rio ~37-41 min, Thomas Cook says Google ~45 min but allow ~1h for roadworks/traffic. https://www.thomascook.in/blog/india-holidays/kullu-to-manali-distance-best-route-train-timings-road-trip-guide/ ; https://www.mapsofindia.com/manali/travel/kullu.html ; https://www.rome2rio.com/s/Manali/Kullu"
+    },
+    {
+      "from": "manali",
+      "to": "jispa",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~93-100 km via Atal Tunnel, Sissu, Tandi, Keylong; 3-4h in normal conditions. Atal Tunnel is all-weather but the Lahaul side can be snowbound/restricted in heavy winter snow. https://travelcoffee.in/blog/manali-to-jispa-road-trip ; https://discoverwithdheeraj.com/jispa-village-the-most-complete-travel-guide/"
+    },
+    {
+      "from": "manali",
+      "to": "chandratal",
+      "minutes": 480,
+      "note": "Web research 2026-12, agency to confirm: ~110-140 km via Atal Tunnel, Gramphu, Batal; sources give 5-6h and 6-8h (rough Gramphu-Batal-Chandratal stretch, water crossings). Took upper. Seasonal: mid-Jun to early Oct (Batal-Chandratal road and Kunzum La). https://travelcoffee.in/blog/how-to-plan-chandratal-trip-from-manali ; https://discoverwithdheeraj.com/chandratal-lake-spiti-travel-guide/ ; https://trekgo.in/blog/how-to-reach-chandratal-lake-from-manali-and-kaza"
+    },
+    {
+      "from": "manali",
+      "to": "losar",
+      "minutes": 540,
+      "note": "Web research 2026-12, agency to confirm: ~145 km via Atal Tunnel, Gramphu, Batal, Kunzum La; 7-9h one way per guide, ~6-7h by leg breakdown. Took upper. Road closed Dec-May. Seasonal: Jun-Oct (Kunzum La; sources: mid-June to mid-Oct, sometimes late May). https://trekgo.in/blog/manali-to-kaza-spiti-road-trip-guide ; https://travelcoffee.in/places-to-visit/losar-village ; https://discoverwithdheeraj.com/spiti-manali-kaza-road-status/"
+    },
+    {
+      "from": "manali",
+      "to": "dharamshala",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: ~230-235 km via Mandi, Baijnath, Palampur; 6-7h per cab operator, Wanderlog 5h15m, Rome2Rio ~4.5h (optimistic). Took upper. https://www.trivenicabs.in/travel-by-car/manali-to-dharamshala ; https://www.trivenicabs.in/distance/manali-to-dharamshala ; https://wanderlog.com/drive/between/313/405"
+    },
+    {
+      "from": "manali",
+      "to": "mcleod-ganj",
+      "minutes": 480,
+      "note": "Web research 2026-12, agency to confirm: ~228-236 km; Holidify 6h36m, CabBazar ~8h (7-10h with traffic). Took 8h. https://holidify.com/places/mcleodganj/how-to-reach/manali-to-mcleodganj-1155.html ; https://cabbazar.com/taxi/cab/manali-to-mcleodganj"
+    },
+    {
+      "from": "manali",
+      "to": "kaza",
+      "minutes": 600,
+      "note": "Web research 2026-12, agency to confirm: ~182 km via Atal Tunnel, Batal, Kunzum La; sources 7-10h, 8-10h, 8-11h. Took 10h. Gramphu-Losar closed from 1 Dec by order. Seasonal: Jun-Oct (Kunzum La; sources: mid-June to mid-Oct, sometimes late May). https://traveltriangle.com/blog/manali-to-kaza/ ; https://wanderon.in/blogs/manali-to-kaza ; https://discoverwithdheeraj.com/spiti-valley-via-manali-how-to-plan-your-journey/ ; https://discoverwithdheeraj.com/spiti-manali-kaza-road-status/"
+    },
+    {
+      "from": "dharamshala",
+      "to": "mcleod-ganj",
+      "minutes": 30,
+      "note": "Web research 2026-12, agency to confirm: ~5 km via NH503 ~22 min, alternate 7.6 km via Forsyth Ganj ~28 min; up to 9 km by other routes. Took 30 min. https://renokadventures.com/whats-the-distance-between-dharamshala-and-mcleodganj ; https://www.trawell.in/himachal/mcleod-ganj/how-to-reach"
+    },
+    {
+      "from": "sangla",
+      "to": "kinnaur-and-kalpa",
+      "minutes": 150,
+      "note": "Web research 2026-12, agency to confirm: ~51 km via Karcham and Reckong Peo; ~2.5h per Kinnaur itinerary, Sangla-Reckong Peo ~2h by bus. Took 2.5h. https://travelcoffee.in/blog/kalpa-sangla-chitkul-itinerary ; https://discoverwithdheeraj.com/kinnaur-valley-most-common-itinerary/ ; https://trekgo.in/blog/3-day-kinnaur-sangla-kalpa-itinerary"
+    },
+    {
+      "from": "kullu",
+      "to": "kasol",
+      "minutes": 90,
+      "note": "Web research 2026-12, agency to confirm: ~39-46 km via Bhuntar and Jari; Rome2Rio 1h17m, bus ~1h15m, Bhuntar-Kasol ~50 min on narrow road. Took 1.5h. https://www.rome2rio.com/s/Kasol/Kullu ; https://www.thrillophilia.com/tours/bhuntar-to-kasol-transfers"
+    },
+    {
+      "from": "shimla",
+      "to": "narkanda",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: ~65 km on NH5; 2-2.5h per one guide, ~3h per another; bus 4-5h (HP govt site). Took 3h. https://travelcoffee.in/places-to-visit/narkanda ; https://discoverwithdheeraj.com/narkanda-travel-guide/amp/ ; https://hpshimla.nic.in/tourist-place/narkanda/"
+    },
+    {
+      "from": "tabo",
+      "to": "kaza",
+      "minutes": 120,
+      "note": "Web research 2026-12, agency to confirm: ~46-48 km on NH505; stated as ~2h (48 km) in Tabo guides and ~2h (40 km) in a Kalpa-Kaza itinerary. https://wanderon.in/blogs/tabo-village ; https://thrillophilia.com/attractions/tabo"
+    },
+    {
+      "from": "kaza",
+      "to": "losar",
+      "minutes": 120,
+      "note": "Web research 2026-12, agency to confirm: ~56-58 km along Spiti river, mostly smooth; distance site 1h07m, road-trip blog ~2h. Took 2h. Usually open much of the year on the Spiti side, snow permitting. https://distancebetween2.com/kaza/losar ; https://indian-roadie.blogspot.com/search/label/Losar"
+    },
+    {
+      "from": "shimla",
+      "to": "pinjore",
+      "minutes": 195,
+      "note": "Web research 2026-12, agency to confirm: ~87-93 km via Solan and Kalka; cab operator legs Shimla-Solan 1.5h + Solan-Kalka 1.5h + Kalka-Pinjore 15 min = 3h15m; Rome2Rio 1h15m and distancebetween2 1h41m look optimistic. Took the operator figure. https://www.trivenicabs.in/travel-by-car/shimla-to-chandigarh ; https://www.rome2rio.com/s/Shimla/Pinjore ; https://distancebetween2.com/pinjore/shimla"
+    },
+    {
+      "from": "narkanda",
+      "to": "sarahan",
+      "minutes": 300,
+      "note": "Web research 2026-12, agency to confirm: ~100-105 km via Rampur and Jeori; only bus figures found: 4-5h (ixigo), 4h40m (AbhiBus). Car may be somewhat faster. Took 5h. https://www.ixigo.com/buses/sarahan-narkanda-sts ; https://www.abhibus.com/buses/643318/Sarahan-Narkanda ; https://discoverwithdheeraj.com/sarahan-detailed-travel-guide/"
+    },
+    {
+      "from": "chandratal",
+      "to": "jispa",
+      "minutes": 540,
+      "note": "Web research 2026-12, agency to confirm: Route via Batal, Gramphu, Koksar, Tandi, Keylong (~140 km). One operator says 5-6h; another guide says Keylong-Chandratal is 8-9h (Jispa ~20 km beyond Keylong); Chandratal-Manali 6-8h. Took the conservative 9h. Unsure. Seasonal: mid-Jun to early Oct (Batal-Chandratal road and Kunzum La). https://www.holidify.com/tour-package/lahaul--spiti-expedition-from-chandigarh-29832.html ; https://vargiskhan.com/log/?p=7297"
+    },
+    {
+      "from": "sangla",
+      "to": "sarahan",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~80 km via Karcham and Jeori; itinerary states ~4h; distancebetween2 1h30m is crow-fly based. Took 4h. https://trekgo.in/blog/sangla-valley-kalpa-itinerary ; https://distancebetween2.com/sarahan/sangla"
+    },
+    {
+      "from": "kaza",
+      "to": "chandratal",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: ~80-115 km via Losar and Kunzum La; Lonely Planet ~5h, TrekGo 4.5-6h, Vargis Khan 5-6h, others 3-4h. Took 6h. Seasonal: mid-Jun to early Oct (Batal-Chandratal road and Kunzum La). https://www.lonelyplanet.com/articles/guide-to-chandra-taal-moon-lake-india ; https://vargiskhan.com/log/?p=7297 ; https://travelcoffee.in/blog/how-to-plan-chandratal-trip-from-chandigarh"
+    },
+    {
+      "from": "kinnaur-and-kalpa",
+      "to": "sarahan",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~85 km; \"3 to 4 hours\" per Sarahan guide. Took 4h. https://vargiskhan.com/log/sarahan/"
+    },
+    {
+      "from": "shimla",
+      "to": "chandigarh",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~113-115 km via Solan/Kalka (NH5); cab operator 3-4h, Holidify 3h32m, MakeMyTrip 2h40m-3h10m, some guides 4h+. Took 4h. https://www.trivenicabs.in/travel-by-car/shimla-to-chandigarh ; https://holidify.com/places/chandigarh/how-to-reach/shimla-to-chandigarh-313.html ; https://makemytrip.com/routeplanner/shimla-chandigarh.html"
+    },
+    {
+      "from": "kinnaur-and-kalpa",
+      "to": "tabo",
+      "minutes": 600,
+      "note": "Web research 2026-12, agency to confirm: ~150-170 km via Khab and Nako on NH5; itinerary 6h, travellers 8-10h and 10-11h incl. stops; another itinerary 4-5h. Took 10h. https://mybanzaarapan.blogspot.com/2018/03/tabo-via-nako-himachal-pradesh.html ; https://wanderon.in/india-trips/spiti/how-to-reach-spiti-from-shimla ; https://www.tripoto.com/trip/the-middle-land-ii-57bb3a5b2ec7e"
+    },
+    {
+      "from": "losar",
+      "to": "kasol",
+      "minutes": 720,
+      "note": "Web research 2026-12, agency to confirm: No direct source. Composite of sourced legs via Manali: Losar-Manali 7-9h + Manali-Kasol 2.5-3h = ~10-12h. Took 12h. Seasonal: Jun-Oct (Kunzum La; sources: mid-June to mid-Oct, sometimes late May). https://trekgo.in/blog/manali-to-kaza-spiti-road-trip-guide ; https://www.trivenicabs.in/travel-by-car/kasol-to-manali"
+    },
+    {
+      "from": "chandratal",
+      "to": "kasol",
+      "minutes": 660,
+      "note": "Web research 2026-12, agency to confirm: No direct source. Composite of sourced legs via Manali: Chandratal-Manali 6-8h + Manali-Kasol 2.5-3h = ~8.5-11h. Took 11h. Seasonal: mid-Jun to early Oct (Batal-Chandratal road and Kunzum La). https://vargiskhan.com/log/?p=7297 ; https://travelcoffee.in/blog/how-to-plan-chandratal-trip-from-manali ; https://www.trivenicabs.in/travel-by-car/kasol-to-manali"
+    },
+    {
+      "from": "shimla",
+      "to": "anandpur-sahib",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~135-153 km; MakeMyTrip ~3h43m-4h10m (cab ~4h), fromto.travel 2h18m. Took 4h. https://www.makemytrip.com/routeplanner/shimla-anandpur-sahib.html ; https://fromto.travel/en/india/hip-shimla/anandpur-sahib"
+    },
+    {
+      "from": "tabo",
+      "to": "losar",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: No direct source. Composite of sourced legs via Kaza: Tabo-Kaza ~2h + Kaza-Losar ~1-2h = ~3-4h. Took 4h. https://wanderon.in/blogs/tabo-village ; https://distancebetween2.com/kaza/losar"
+    },
+    {
+      "from": "kasol",
+      "to": "jispa",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: Rome2Rio 3h08m for ~166 km (optimistic for hill road). Sourced legs via Manali: Kasol-Manali 2.5-3h + Manali-Jispa 3-4h = 5.5-7h. Took 7h. https://www.rome2rio.com/s/Kasol/Jispa ; https://www.trivenicabs.in/travel-by-car/kasol-to-manali ; https://travelcoffee.in/blog/manali-to-jispa-road-trip"
+    },
+    {
+      "from": "sarahan",
+      "to": "kasol",
+      "minutes": 286,
+      "note": "Web research 2026-12, agency to confirm: Single source: Rome2Rio 4h46m for ~210 km (routing-engine figure, likely optimistic on these roads). Unsure. https://www.rome2rio.com/s/Sarahan/Kasol"
+    },
+    {
+      "from": "narkanda",
+      "to": "pinjore",
+      "minutes": 375,
+      "note": "Web research 2026-12, agency to confirm: Rome2Rio 2h28m (optimistic). Sourced legs via Shimla: Narkanda-Shimla 2-3h + Shimla-Pinjore ~3h15m (cab operator legs) = ~5-6h; Narkanda-Chandigarh 5-6h per cab operator. Took 6h15m. https://www.rome2rio.com/s/Narkanda/Pinjore ; https://www.trivenicabs.in/travel-by-car/chandigarh-to-narkanda ; https://www.trivenicabs.in/travel-by-car/shimla-to-chandigarh"
+    },
+    {
+      "from": "shimla",
+      "to": "sarahan",
+      "minutes": 480,
+      "note": "Web research 2026-12, agency to confirm: ~165-170 km via Narkanda, Rampur; 5-6h (Discover with Dheeraj), 6-8h (Vargis Khan). Took 8h. https://discoverwithdheeraj.com/sarahan-detailed-travel-guide/ ; https://vargiskhan.com/log/sarahan/"
+    },
+    {
+      "from": "adi-kailash",
+      "to": "om-parvat",
+      "minutes": 300,
+      "note": "Web research 2026-12, agency to confirm: No direct figure; both reached via Gunji fork. Jolingkong-Gunji 2-3h (adikailash-yatra) + Gunji-Nabhidhang 1-2h (namasteindiatrip) = 3-5h; 4x4 + ILP only. Usually done on separate days from Gunji. Seasonal: May to mid-Oct (route snowbound Nov-Apr per source). https://adikailash-yatra.com/dharchula-to-adi-kailash-distance ; https://www.namasteindiatrip.com/travel-guide/om-parvat"
+    },
+    {
+      "from": "ranikhet",
+      "to": "almora",
+      "minutes": 120,
+      "note": "Web research 2026-12, agency to confirm: ~46 km via NH109; 1.5-2h (cabbazar), reverse 1.7-2.7h, travanya 1h32 https://cabbazar.com/taxi/ranikhet-to-almora ; https://travanya.com/tourism/india/uttarakhand/hill-stations/ranikhet/distance/from-almora"
+    },
+    {
+      "from": "kausani",
+      "to": "nainital",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~115 km; travanya 3h56; 3-4h https://www.travanya.com/tourism/india/uttarakhand/hill-stations/nainital/distance/from-kausani ; https://www.travanya.com/tourism/india/uttarakhand/hill-stations/kausani/distance/from-nainital"
+    },
+    {
+      "from": "valley-of-flowers",
+      "to": "auli",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Valley of Flowers has no motorable road: road ends at Govindghat, then ~13-14 km trek to Ghangaria + 4 km to valley (5-6h drive+trek). Not a day trip by car. https://www.manchalamushafir.com/valley-of-flowers-distance-chart ; https://uttarakhandtourism.gov.in/sites/default/files/trek-doc/2021-02/Itinerary_Valley%20of%20Flowers.pdf"
+    },
+    {
+      "from": "almora",
+      "to": "binsar",
+      "minutes": 90,
+      "note": "Web research 2026-12, agency to confirm: ~24-33 km; 1-1.5h (Incredible India, Tripoto 1.5h) https://incredibleindia.gov.in/en/trips/trip-listing/almora-serenity-expedition ; https://www.tripoto.com/uttarakhand/trips/a-special-birthday-in-beautiful-binsar-5b7d7246c5359"
+    },
+    {
+      "from": "ranikhet",
+      "to": "binsar",
+      "minutes": 150,
+      "note": "Web research 2026-12, agency to confirm: ~57 km; travanya 2-3h, MakeMyTrip 2h https://www.travanya.com/tourism/india/uttarakhand/wildlife/binsar/distance/from-ranikhet ; https://www.makemytrip.com/car-rental/dzire-cabs-from-ranikhet-to-binsar.html"
+    },
+    {
+      "from": "ranikhet",
+      "to": "kausani",
+      "minutes": 150,
+      "note": "Web research 2026-12, agency to confirm: ~59-60 km via Dwarahat; cabbazar ~2h (1.5-2.5h), another 2h30 https://cabbazar.com/taxi/cab/ranikhet-to-kausani ; https://www.tourtravelworld.com/distance-between/distance-from-kausani-to-ranikhet.htm"
+    },
+    {
+      "from": "chopta-valley",
+      "to": "auli",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: ~130-141 km via Ukhimath/Chamoli; 5-6h (one guide), 4-5h (another); Chopta-Joshimath alone 3-4h Seasonal: Joshimath-Auli road can close late Dec to mid-Mar for snow; Chopta road also shut after snow (Jan 2026). https://www.manchalamushafir.com/chopta-distance-chart ; https://www.euttaranchal.com/tourism/how-to-reach-auli.php ; https://discoverwithdheeraj.com/garhwal-distance-drive-time-chart-2026/"
+    },
+    {
+      "from": "ranikhet",
+      "to": "nainital",
+      "minutes": 120,
+      "note": "Web research 2026-12, agency to confirm: ~57 km; cabbazar ~2h (1.7-2.3h), travanya 1h55, Tripoto 2h https://cabbazar.com/taxi/cab/ranikhet-to-nainital ; https://www.travanya.com/tourism/india/uttarakhand/hill-stations/nainital/distance/from-ranikhet/"
+    },
+    {
+      "from": "almora",
+      "to": "kausani",
+      "minutes": 150,
+      "note": "Web research 2026-12, agency to confirm: ~52 km; travanya 1h57, guide 1.5-2h, cabbazar 2-3h https://cabbazar.com/taxi/almora-to-kausani ; https://travanya.com/tourism/india/uttarakhand/hill-stations/kausani/distance/from-almora"
+    },
+    {
+      "from": "dharchula",
+      "to": "munsiyari",
+      "minutes": 390,
+      "note": "Web research 2026-12, agency to confirm: 93-96 km via Jauljibi/Madkote; logged drive ~6.5h incl. 1h break (Dec 2014); high-clearance advised, monsoon risk https://discoverwithdheeraj.com/kumaon-distance-drive-time-chart-2026/ ; https://discoverwithdheeraj.com/munsiyari-dharchula-chaukori-itinerary-road-conditions-updates/"
+    },
+    {
+      "from": "pithoragarh",
+      "to": "dharchula",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~90 km; 3-4h https://www.namasteindiatrip.com/travel-guide/om-parvat"
+    },
+    {
+      "from": "valley-of-flowers",
+      "to": "chopta-valley",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Valley of Flowers is trek-only beyond Govindghat road head (~13-14 km trek to Ghangaria + 4 km). Not reachable by car. https://www.manchalamushafir.com/valley-of-flowers-distance-chart"
+    },
+    {
+      "from": "almora",
+      "to": "nainital",
+      "minutes": 150,
+      "note": "Web research 2026-12, agency to confirm: ~65 km via NH109; MakeMyTrip ~2h, travanya 2h17, cabbazar 2-3h https://cabbazar.com/taxi/almora-to-nainital ; https://www.travanya.com/tourism/india/uttarakhand/hill-stations/nainital/distance/from-almora"
+    },
+    {
+      "from": "binsar",
+      "to": "kausani",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: 50-85 km; travanya 2-3h, guides 2h, traveller blog 3h https://travanya.com/tourism/india/uttarakhand/wildlife/binsar/distance/from-kausani ; https://www.tripoto.com/uttarakhand/trips/binsar-a-trip-to-the-jungle-5d04b9646c808"
+    },
+    {
+      "from": "binsar",
+      "to": "pithoragarh",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: No direct source; sum of sourced legs Binsar-Almora 1-1.5h + Almora-Pithoragarh 3.7-5h (~116 km) = ~5-6h. Unsure. https://incredibleindia.gov.in/en/trips/trip-listing/almora-serenity-expedition ; https://cabbazar.com/taxi/cab/almora-to-pithoragarh ; https://rishikeshdaytour.com/blog/?p=19747"
+    },
+    {
+      "from": "dharchula",
+      "to": "om-parvat",
+      "minutes": 600,
+      "note": "Web research 2026-12, agency to confirm: ~80-110 km; Dharchula-Gunji 6-8h (other source 5-6h) + Gunji-Nabhidhang 1-2h = 7-10h; 4x4 + Inner Line Permit only Seasonal: May to mid-Oct (route snowbound Nov-Apr per source). https://www.namasteindiatrip.com/travel-guide/om-parvat ; https://adikailash-yatra.com/dharchula-to-adi-kailash-distance"
+    },
+    {
+      "from": "leh",
+      "to": "hunder",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: ~120-130 km via Khardung La; 5-6h per guides (calculator 3h16 excludes stops); pass can close after snowfall https://wanderon.in/india-trips/ladakh/how-to-reach-nubra-valley-from-leh ; https://discoverwithdheeraj.com/most-common-itinerary-for-leh-ladakh/"
+    },
+    {
+      "from": "leh",
+      "to": "sumur",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: ~140-160 km via Khardung La; 5-6h (Tripoto) to 6.5-7h; some say 7-8h https://tripoto.com/trip/nubra-valley-ladakh-road-trip-233093 ; https://www.meer.com/en/19835-india-on-the-road"
+    },
+    {
+      "from": "dharchula",
+      "to": "adi-kailash",
+      "minutes": 660,
+      "note": "Web research 2026-12, agency to confirm: ~130 km; Dharchula-Gunji 5-8h + Gunji-Jolingkong 2-3h = 7-11h; 4x4 + ILP only Seasonal: May to mid-Oct (route snowbound Nov-Apr per source). https://adikailash-yatra.com/dharchula-to-adi-kailash-distance ; https://www.namasteindiatrip.com/travel-guide/om-parvat"
+    },
+    {
+      "from": "binsar",
+      "to": "nainital",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: 95-99 km; ~3h per Kumaon drive-time chart https://discoverwithdheeraj.com/kumaon-distance-drive-time-chart-2026/"
+    },
+    {
+      "from": "munsiyari",
+      "to": "adi-kailash",
+      "minutes": 1050,
+      "note": "Web research 2026-12, agency to confirm: Sum of legs via Dharchula: Munsiyari-Dharchula ~6.5h + Dharchula-Jolingkong 7-11h. Multi-day. Seasonal: May to mid-Oct (route snowbound Nov-Apr per source). https://discoverwithdheeraj.com/kumaon-distance-drive-time-chart-2026/ ; https://adikailash-yatra.com/dharchula-to-adi-kailash-distance ; https://www.namasteindiatrip.com/travel-guide/om-parvat"
+    },
+    {
+      "from": "munsiyari",
+      "to": "om-parvat",
+      "minutes": 990,
+      "note": "Web research 2026-12, agency to confirm: Sum of legs via Dharchula: ~6.5h + 7-10h. Multi-day. Seasonal: May to mid-Oct (route snowbound Nov-Apr per source). https://discoverwithdheeraj.com/kumaon-distance-drive-time-chart-2026/ ; https://www.namasteindiatrip.com/travel-guide/om-parvat"
+    },
+    {
+      "from": "hanle",
+      "to": "tso-moriri",
+      "minutes": 600,
+      "note": "Web research 2026-12, agency to confirm: ~145-161 km via Mahe or Chumur; 9-10h typical, up to 9-12h; permits required https://travelcoffee.in/blog/leh-to-hanle-to-tso-moriri-route-guide ; https://vargiskhan.com/log/?p=30338"
+    },
+    {
+      "from": "pithoragarh",
+      "to": "munsiyari",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: ~128 km; travanya 4h10, cab 4-5h, guide 5-6h https://www.travanya.com/tourism/india/uttarakhand/hill-stations/munsiyari/distance/from-pithoragarh ; https://discoverwithdheeraj.com/munsiyari-a-complete-travel-guide/"
+    },
+    {
+      "from": "corbett",
+      "to": "ranikhet",
+      "minutes": 210,
+      "note": "Web research 2026-12, agency to confirm: Ramnagar-Ranikhet ~89-102 km; cabbazar 3.5h (3-4.3h), Wanderlog 2h19 https://cabbazar.com/taxi/cab/ramnagar-to-ranikhet ; https://Wanderlog.com/drive/between/1635/2731/jim-corbett-national-park-to-ranikhet-drive"
+    },
+    {
+      "from": "corbett",
+      "to": "almora",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: Ramnagar-Almora ~128-130 km; cabbazar 3.9h (3.4-4.4h), MakeMyTrip 3h54 https://cabbazar.com/taxi/cab/ramnagar-to-almora ; https://www.makemytrip.com/car-rental/hatchback-cabs-from-ramnagar-to-almora.html"
+    },
+    {
+      "from": "binsar",
+      "to": "munsiyari",
+      "minutes": 540,
+      "note": "Web research 2026-12, agency to confirm: 195-208 km; ~9h per Kumaon chart https://discoverwithdheeraj.com/kumaon-distance-drive-time-chart-2026/"
+    },
+    {
+      "from": "corbett",
+      "to": "nainital",
+      "minutes": 120,
+      "note": "Web research 2026-12, agency to confirm: Ramnagar-Nainital ~62-67 km; travanya 1h45, cabbazar 1.7-2.3h, ~2h https://cabbazar.com/taxi/cab/ramnagar-to-nainital ; https://www.travanya.com/tourism/india/uttarakhand/hill-stations/nainital/distance/from-ramnagar"
+    },
+    {
+      "from": "corbett",
+      "to": "kausani",
+      "minutes": 390,
+      "note": "Web research 2026-12, agency to confirm: Rome2Rio gives 3h01 for 154 km (optimistic model). Conservative: sum of sourced legs Ramnagar-Almora ~3.9h + Almora-Kausani 2-2.5h = ~6.5h. Unsure. https://www.rome2rio.com/s/R%C4%81mnagar-India/Kausani ; https://cabbazar.com/taxi/cab/ramnagar-to-almora ; https://cabbazar.com/taxi/almora-to-kausani"
+    },
+    {
+      "from": "kausani",
+      "to": "pithoragarh",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: Rome2Rio 2h50 for 161 km (implausibly fast for Kumaon roads). Conservative: sum of legs Kausani-Almora 2-2.5h + Almora-Pithoragarh 3.7-5h. Unsure. https://www.rome2rio.com/s/Kausani/Pithor%C4%81garh ; https://cabbazar.com/taxi/almora-to-kausani ; https://cabbazar.com/taxi/cab/almora-to-pithoragarh"
+    },
+    {
+      "from": "ranikhet",
+      "to": "pithoragarh",
+      "minutes": 390,
+      "note": "Web research 2026-12, agency to confirm: Rome2Rio 2h40 for 156 km (implausibly fast). Conservative: sum of legs via Almora: Ranikhet-Almora ~2h + Almora-Pithoragarh 3.7-5h. Unsure. https://www.rome2rio.com/s/R%C4%81nikhet/Pithor%C4%81garh ; https://cabbazar.com/taxi/ranikhet-to-almora ; https://cabbazar.com/taxi/cab/almora-to-pithoragarh"
+    },
+    {
+      "from": "almora",
+      "to": "pithoragarh",
+      "minutes": 270,
+      "note": "Web research 2026-12, agency to confirm: ~115-116 km; cabbazar 3.7h, travanya 3h42, guide 4-5h https://cabbazar.com/taxi/cab/almora-to-pithoragarh ; https://rishikeshdaytour.com/blog/?p=19747 ; https://www.travanya.com/tourism/india/uttarakhand/hill-stations/pithoragarh/distance/from-almora"
+    },
+    {
+      "from": "binsar",
+      "to": "dharchula",
+      "minutes": 600,
+      "note": "Web research 2026-12, agency to confirm: No direct source; sum of legs Binsar-Almora-Pithoragarh (~5-6h) + Pithoragarh-Dharchula 3-4h. Multi-day territory. https://cabbazar.com/taxi/cab/almora-to-pithoragarh ; https://www.namasteindiatrip.com/travel-guide/om-parvat"
+    },
+    {
+      "from": "munsiyari",
+      "to": "auli",
+      "minutes": 361,
+      "note": "Web research 2026-12, agency to confirm: Only source Rome2Rio: 319 km, 6h01 - routing model, likely optimistic for these roads; treat as lower bound. https://www.rome2rio.com/s/Munsiyari/Auli"
+    },
+    {
+      "from": "pithoragarh",
+      "to": "nainital",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: ~175 km; travanya 5h52 https://www.travanya.com/tourism/india/uttarakhand/hill-stations/pithoragarh/distance/from-nainital"
+    },
+    {
+      "from": "almora",
+      "to": "chopta-valley",
+      "minutes": 222,
+      "note": "Web research 2026-12, agency to confirm: Only source Rome2Rio: 196 km, 3h42 - routing model, almost certainly optimistic for this Kumaon-Garhwal hill route; treat as lower bound. Unsure. https://www.rome2rio.com/s/Almora/Chopta"
+    },
+    {
+      "from": "munsiyari",
+      "to": "valley-of-flowers",
+      "deny": true,
+      "note": "Web research 2026-12, agency to confirm: Valley of Flowers is trek-only beyond Govindghat road head (~13-14 km trek to Ghangaria + 4 km). https://www.manchalamushafir.com/valley-of-flowers-distance-chart"
+    },
+    {
+      "from": "almora",
+      "to": "munsiyari",
+      "minutes": 435,
+      "note": "Web research 2026-12, agency to confirm: ~198 km; travanya 7h12 https://www.travanya.com/tourism/india/uttarakhand/hill-stations/munsiyari/distance/from-almora"
+    },
+    {
+      "from": "pithoragarh",
+      "to": "om-parvat",
+      "minutes": 840,
+      "note": "Web research 2026-12, agency to confirm: Pithoragarh-Dharchula 3-4h + Dharchula-Nabhidhang 7-10h = 10-14h. Multi-day. Seasonal: May to mid-Oct (route snowbound Nov-Apr per source). https://www.namasteindiatrip.com/travel-guide/om-parvat"
+    },
+    {
+      "from": "corbett",
+      "to": "haridwar",
+      "minutes": 270,
+      "note": "Web research 2026-12, agency to confirm: Ramnagar-Haridwar 167-188 km; cabbazar 3.7h, another 207 min, travanya 4-5h https://cabbazar.com/taxi/cab/ramnagar-to-haridwar ; https://www.travanya.com/tourism/india/uttarakhand/temples/haridwar/distance/from-ramnagar/"
+    },
+    {
+      "from": "almora",
+      "to": "auli",
+      "minutes": 282,
+      "note": "Web research 2026-12, agency to confirm: Only source Rome2Rio: 247 km, 4h42 - routing model, likely optimistic; treat as lower bound. Auli road may close late Dec-mid Mar. https://www.rome2rio.com/s/Almora/Auli"
+    },
+    {
+      "from": "ranikhet",
+      "to": "munsiyari",
+      "minutes": 555,
+      "note": "Web research 2026-12, agency to confirm: No direct source; sum of legs via Almora: Ranikhet-Almora ~2h + Almora-Munsiyari 7h12 (travanya). https://cabbazar.com/taxi/ranikhet-to-almora ; https://www.travanya.com/tourism/india/uttarakhand/hill-stations/munsiyari/distance/from-almora"
+    },
+    {
+      "from": "binsar",
+      "to": "auli",
+      "minutes": 372,
+      "note": "Web research 2026-12, agency to confirm: No direct source; Binsar-Almora 1-1.5h + Almora-Auli 4h42 (Rome2Rio, likely optimistic). Lower bound. https://incredibleindia.gov.in/en/trips/trip-listing/almora-serenity-expedition ; https://www.rome2rio.com/s/Almora/Auli"
+    },
+    {
+      "from": "pithoragarh",
+      "to": "adi-kailash",
+      "minutes": 900,
+      "note": "Web research 2026-12, agency to confirm: Pithoragarh-Dharchula 3-4h + Dharchula-Jolingkong 7-11h. Multi-day. Seasonal: May to mid-Oct (route snowbound Nov-Apr per source). https://www.namasteindiatrip.com/travel-guide/om-parvat ; https://adikailash-yatra.com/dharchula-to-adi-kailash-distance"
+    },
+    {
+      "from": "corbett",
+      "to": "binsar",
+      "minutes": 330,
+      "note": "Web research 2026-12, agency to confirm: No reliable direct source (distance tool gives crow-fly-based 3h). Sum of legs Ramnagar-Almora ~3.9h + Almora-Binsar 1-1.5h. https://cabbazar.com/taxi/cab/ramnagar-to-almora ; https://incredibleindia.gov.in/en/trips/trip-listing/almora-serenity-expedition"
+    },
+    {
+      "from": "kathmandu",
+      "to": "syabrubesi",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: private jeep 5-7h, shared 7-8h, 6-9h overall per guides (rome2rio 2h05 ignored as unrealistic); rough partly unpaved road, slower after rain https://himalayanlocalguide.com/kathmandu-to-syabrubesi ; https://lokalee.app/en/tours/private-jeep-service-kathmandu-to-syabrubesi-or-dhunche ; https://www.kimkim.com/ab/kathmandu-to-syabrubesi"
+    },
+    {
+      "from": "birgunj",
+      "to": "kathmandu",
+      "minutes": 330,
+      "note": "Web research 2026-12, agency to confirm: about 5-5.5h by road per Holidify; other calculators 3h40; fast track status unconfirmed https://holidify.com/places/kathmandu/how-to-reach/birgunj-to-kathmandu-1920.html ; https://distancecalculator.himmera.com/distance-kathmandu-birgunj-12300.html"
+    },
+    {
+      "from": "chitwan",
+      "to": "kathmandu",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: Sauraha-Kathmandu private car 5-6h; road works/traffic on Prithvi Hwy can add hours https://asocialnomad.com/nepal/kathmandu-to-chitwan/ ; https://kimkim.com/ab/kathmandu-to-chitwan-national-park ; https://bookaway.com/routes/nepal/sauraha-to-kathmandu"
+    },
+    {
+      "from": "singtam",
+      "to": "rangpo",
+      "minutes": 45,
+      "note": "Web research 2026-12, agency to confirm: single source: TrekGo lists Rangpo to Singtam 20 km / 45 min; darjeeling-tourism gives 11 km (no time). Low confidence https://trekgo.in/blog/how-to-reach-gangtok-from-siliguri-and-bagdogra-airport ; https://www.darjeeling-tourism.com/darj_000100.htm"
+    },
+    {
+      "from": "gangtok",
+      "to": "singtam",
+      "minutes": 60,
+      "note": "Web research 2026-12, agency to confirm: single source: TrekGo ~28 km / about 1h via NH10 and Ranipool. Low confidence https://trekgo.in/blog/how-to-reach-pelling-from-gangtok-and-bagdogra"
+    },
+    {
+      "from": "darjeeling",
+      "to": "namchi",
+      "minutes": 150,
+      "note": "Web research 2026-12, agency to confirm: about 2.5h by car per darjeeling-tourism (road rough in patches); trip report 2h07; 2-2.5h range https://www.darjeeling-tourism.com/darj_000189.htm ; https://www.tripoto.com/india/trips/exploring-namchi-gorkhaland-on-motorbike-163487"
+    },
+    {
+      "from": "gangtok",
+      "to": "lachen-and-lachung",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: Gangtok-Lachung 4h (Windhorse) to 5.5-6h (darjeeling-tourism), traveller accounts 6-7h; Gangtok-Lachen ~4.5h (Windhorse). Used 6h Seasonal: North Sikkim: permit (PAP/ILP) required; tourist vehicles must cross Toong check post by 4 pm (order reported Sep 2026); road often hit by landslides/snow. https://darjeeling-tourism.com/darj_000119.htm ; https://windhorsetours.com/sikkim-darjeeling/distance-and-approx-driving-time ; https://www.newkerala.com/news/a/sikkim-lachen-reopens-tourists-restricted-vehicular-movement-timings-842.htm"
+    },
+    {
+      "from": "namchi",
+      "to": "pelling",
+      "minutes": 120,
+      "note": "Web research 2026-12, agency to confirm: CabBazar ~53 km, 2h typical (1.5-2.5h); rome2rio 56 min. darjeeling-tourism legs (Namchi-Jorethang 1h + Jorethang-Pelling 2h) suggest up to ~3h. Moderate confidence https://cabbazar.com/taxi/cab/namchi-to-pelling ; https://www.rome2rio.com/s/Namchi/Pelling ; https://www.darjeeling-tourism.com/darj_000189.htm"
+    },
+    {
+      "from": "gangtok",
+      "to": "rangpo",
+      "minutes": 65,
+      "note": "Web research 2026-12, agency to confirm: about 38 km, ~1h05 per MakeMyTrip; distance calculators ~40 min https://www.makemytrip.com/car-rental/suv-cabs-from-gangtok-to-rangpo.html ; https://www.darjeeling-tourism.com/darj_000100.htm"
+    },
+    {
+      "from": "pokhara",
+      "to": "ghandruk",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: jeep all the way to Ghandruk 3-4h (MusafirCab, Actual Adventure); some say 1.5-2h or 2.5-5h; last stretch rough, 4WD advised https://musafircab.com/page/pokhara-to-ghandruk-jeep-taxi-cab-fare ; https://www.actual-adventure.com/blog/how-to-get-to-ghandruk-from-pokhara ; https://www.alpineadventureclub.com/blog/ghandruk-village-nepal"
+    },
+    {
+      "from": "mangan",
+      "to": "lachen-and-lachung",
+      "minutes": 140,
+      "note": "Web research 2026-12, agency to confirm: Mangan-Lachung 51-53 km, 1.5h-1h56; Mangan-Lachen 57-59 km, 1h09-2h20. Used higher (Lachen 2h20) Seasonal: North Sikkim: permit (PAP/ILP) required; tourist vehicles must cross Toong check post by 4 pm (order reported Sep 2026); road often hit by landslides/snow. https://www.thrillophilia.com/attractions/lachen ; https://villageinfo.in/sikkim/mangan/chungthang/lachung/ ; https://www.indianholiday.com/sikkim/lachung/how-to-reach.html"
+    },
+    {
+      "from": "darjeeling",
+      "to": "pelling",
+      "minutes": 300,
+      "note": "Web research 2026-12, agency to confirm: 4.5-5h via Jorethang and Geyzing (darjeeling-tourism); Windhorse 4-5h to Pemayangtse; rome2rio 1h09 ignored https://darjeeling-tourism.com/darj_000119.htm ; https://windhorsetours.com/sikkim-darjeeling/distance-and-approx-driving-time"
+    },
+    {
+      "from": "gangtok",
+      "to": "namchi",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: MakeMyTrip 2h22, CabBazar 2.5h, East Himalaya ~3h; district site 1h33 (map-style); Travelsetu 4-5.5h incl. stops. Used 3h https://www.makemytrip.com/car-rental/suv-cabs-from-gangtok-to-namchi.html ; https://cabbazar.com/taxi/gangtok-to-namchi ; https://www.east-himalaya.com/namchi.php ; https://gangtokdistrict.nic.in/travelaccess/"
+    },
+    {
+      "from": "lachen-and-lachung",
+      "to": "pelling",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: Lachung-Pelling ~158-175 km: Indian Holiday ~7h, CabBazar 6.7h; rome2rio 2h54 ignored Seasonal: North Sikkim: permit (PAP/ILP) required; tourist vehicles must cross Toong check post by 4 pm (order reported Sep 2026); road often hit by landslides/snow. https://www.indianholiday.com/sikkim/lachung/how-to-reach.html ; https://cabbazar.com/taxi/cab/pelling-to-lachung"
+    },
+    {
+      "from": "gangtok",
+      "to": "pelling",
+      "minutes": 300,
+      "note": "Web research 2026-12, agency to confirm: 4-5h: Indian Holiday 4h, CabBazar 4.5h, TrekGo 4.5-5h, darjeeling-tourism 4.5-5h, Windhorse 4.5h; rome2rio 1h45 ignored https://darjeeling-tourism.com/darj_000119.htm ; https://windhorsetours.com/sikkim-darjeeling/distance-and-approx-driving-time ; https://trekgo.in/blog/how-to-reach-pelling-from-gangtok-and-bagdogra ; https://cabbazar.com/taxi/gangtok-to-pelling"
+    },
+    {
+      "from": "siliguri",
+      "to": "darjeeling",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: about 3h via Kurseong (Uber, darjeeling-tourism, Windhorse; MakeMyTrip 146 min); Rohini road 3.5h, via Mirik 4-4.5h https://www.uber.com/in/en/r/intercity/siliguri-west-bengal-to-darjeeling-west-bengal ; https://darjeeling-tourism.com/darj_000119.htm ; https://windhorsetours.com/sikkim-darjeeling/distance-and-approx-driving-time"
+    },
+    {
+      "from": "gangtok",
+      "to": "mangan",
+      "minutes": 165,
+      "note": "Web research 2026-12, agency to confirm: 51-66 km: district site 1h36, Holidify/other ~2h, CabBazar 2.5h, Indian Holiday 2h45, trip report ~3h. Used 2h45. North Sikkim permit needed for foreigners/onward travel https://gangtokdistrict.nic.in/travelaccess/ ; https://cabbazar.com/taxi/cab/gangtok-to-mangan ; https://www.indianholiday.com/sikkim/lachung/how-to-reach.html"
+    },
+    {
+      "from": "darjeeling",
+      "to": "gangtok",
+      "minutes": 270,
+      "note": "Web research 2026-12, agency to confirm: 3.5-4.5h: darjeeling-tourism 4-4.5h, Windhorse 4.5h, Holidify/Savaari ~4h https://darjeeling-tourism.com/darj_000119.htm ; https://windhorsetours.com/sikkim-darjeeling/distance-and-approx-driving-time ; https://www.darjeeling-tourism.com/darj_000100.htm"
+    },
+    {
+      "from": "siliguri",
+      "to": "namchi",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: CabBazar 3h (2.5-3.5h), 1map 3h; darjeeling-tourism ~4h from NJP/Bagdogra; SNT bus 4h. Used 4h https://cabbazar.com/taxi/cab/namchi-to-siliguri ; https://www.darjeeling-tourism.com/darj_000189.htm"
+    },
+    {
+      "from": "siliguri",
+      "to": "rangpo",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: 72-77 km on NH10: MakeMyTrip 2h30, CabBazar 2.8-3.5h; NH10 landslide-prone in monsoon https://cabbazar.com/taxi/cab/siliguri-to-rangpo ; https://www.makemytrip.com/car-rental/sedan-cabs-from-rangpo-to-siliguri.html"
+    },
+    {
+      "from": "darjeeling",
+      "to": "lachen-and-lachung",
+      "minutes": 450,
+      "note": "Web research 2026-12, agency to confirm: Darjeeling-Lachung 167-190 km: Indian Holiday ~6.5h, MakeMyTrip 444 min (~7.5h) Seasonal: North Sikkim: permit (PAP/ILP) required; tourist vehicles must cross Toong check post by 4 pm (order reported Sep 2026); road often hit by landslides/snow. https://www.makemytrip.com/car-rental/darjeeling-lachung-cab-services.html ; https://cabbazar.com/taxi/cab/darjeeling-to-lachung"
+    },
+    {
+      "from": "siliguri",
+      "to": "singtam",
+      "minutes": 210,
+      "note": "Web research 2026-12, agency to confirm: about 81 km on NH10: CabBazar 3.3h (3-3.5h), SNT bus timetable 3.5h https://cabbazar.com/taxi/cab/singtam-to-siliguri ; https://webcf.waybackmachine.org/web/20210413184600/https://www.sntd.in/PDF/DailyBusScheduleSiliguri.pdf"
+    },
+    {
+      "from": "siliguri",
+      "to": "pelling",
+      "minutes": 285,
+      "note": "Web research 2026-12, agency to confirm: TravelTriangle 4h43 via NH10 (5h28 via Hill Cart Rd); bus ~5h10; rome2rio car 1h51 ignored https://traveltriangle.com:443/sikkim-tourism/pelling/how-to-reach-from-siliguri ; https://www.rome2rio.com/s/Siliguri/Pelling"
+    },
+    {
+      "from": "siliguri",
+      "to": "gangtok",
+      "minutes": 270,
+      "note": "Web research 2026-12, agency to confirm: 3-4.5h on NH10: Savaari 3h-4h10, Windhorse 4h, darjeeling-tourism ~4.5h from NJP; landslides/jams can push to 7h https://www.savaari.com/blog/siliguri/siliguri-to-gangtok/ ; https://windhorsetours.com/sikkim-darjeeling/distance-and-approx-driving-time ; https://www.darjeeling-tourism.com/darj_000100.htm"
+    },
+    {
+      "from": "birgunj",
+      "to": "chitwan",
+      "minutes": 208,
+      "note": "Web research 2026-12, agency to confirm: single route-planner source: 156.6 km, about 3h28 to Chitwan National Park (Sauraha); border/traffic can add time. Low confidence https://fromto.travel/en/nepal/birgunj/chitwan-national-park"
+    },
+    {
+      "from": "chitwan",
+      "to": "pokhara",
+      "minutes": 300,
+      "note": "Web research 2026-12, agency to confirm: Sauraha-Pokhara private car 4-5h (MusafirCab, Pelago, Expedia); KimKim 5h+; Mugling road works cause delays https://www.musafircab.com/blog-details/pokhara-to-chitwan-travel-guide-distance-routes-travel-options-tips ; https://www.kimkim.com/ab/pokhara-to-chitwan-national-park ; https://www.pelago.com/en/activity/prg6tfc67-pokhara-to-chitwan-sauraha-by-private-vehicle-pokhara"
+    },
+    {
+      "from": "siliguri",
+      "to": "lachen-and-lachung",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: Siliguri-Lachung 185-195 km: CabBazar 6.7h (6.3-8.5h), Indian Holiday ~7h Seasonal: North Sikkim: permit (PAP/ILP) required; tourist vehicles must cross Toong check post by 4 pm (order reported Sep 2026); road often hit by landslides/snow. https://cabbazar.com/taxi/cab/siliguri-to-lachung ; https://www.indianholiday.com/sikkim/lachung/how-to-reach.html"
+    },
+    {
+      "from": "guwahati",
+      "to": "shillong",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: ~99-100 km via NH6. Shared taxi ~3h (Wikivoyage); MakeMyTrip cab ~2h19m-3h; Rome2Rio 1h25m (algorithmic). Used 3h conservative. https://en.wikivoyage.org/wiki/Shillong ; https://www.makemytrip.com/routeplanner/guwahati-shillong.html ; https://www.rome2rio.com/s/Guwahati/Shillong"
+    },
+    {
+      "from": "guwahati",
+      "to": "jowai",
+      "minutes": 270,
+      "note": "Web research 2026-12, agency to confirm: ~155-160 km via Shillong bypass/NH6. CabBazar ~4.3h (3.7-5h), WanderOn 4-4.5h, NativePlanet 4h+, Kiomoi 5-6h; Rome2Rio 2h15m (algorithmic, optimistic). Used 4.5h. https://cabbazar.com/taxi/cab/guwahati-to-jowai ; https://wanderon.in/india-trips/meghalaya/how-to-reach-meghalaya-from-guwahati ; https://kiomoi.com/places/jowai/how-to-reach-173 ; https://www.rome2rio.com/s/Guwahati/Jowai"
+    },
+    {
+      "from": "bhopal",
+      "to": "pachmarhi",
+      "minutes": 330,
+      "note": "Web research 2026-12, agency to confirm: ~200-210 km via NH46/Pipariya. Savaari 4-5h (alt route 6h), CabBazar 5-6h. Used 5.5h conservative. https://www.savaari.com/blog/bhopal/bhopal-to-pachmarhi/ ; https://cabbazar.com/blog/bhopal-to-pachmarhi-distance-route-time-and-places-to-visit/"
+    },
+    {
+      "from": "tawang",
+      "to": "jang",
+      "minutes": 90,
+      "note": "Web research 2026-12, agency to confirm: ~35-40 km on NH13. Jang-Tawang 35 km 1.5h (Tripoto road-trip log); Nuranang Falls (2 km from Jang) ~40 km / ~1h from Tawang (Incredible India). Used 1.5h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. https://www.tripoto.com/india/trips/road-trip-to-tawang-5774f269d38ca ; https://www.incredibleindia.gov.in/en/arunachal-pradesh/tawang/nuranang-falls"
+    },
+    {
+      "from": "dirang",
+      "to": "bomdila",
+      "minutes": 120,
+      "note": "Web research 2026-12, agency to confirm: ~38-43 km on NH13. 1-2h per sources (East Himalaya 1.5-2h; BRO says upgraded road cut time to 1h15m). Used 2h conservative. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. https://east-himalaya.com/dirang.php ; https://arunachaltimes.in/?p=22285 ; https://www.indianholiday.com/arunachal-pradesh/dirang/how-to-reach.html"
+    },
+    {
+      "from": "bomdila",
+      "to": "shergaon",
+      "minutes": 105,
+      "note": "Web research 2026-12, agency to confirm: ~40-60 km (sources disagree). villageinfo ~1.7h, Chalbanjare 1-1.5h, Rome2Rio 40 min. Used 1.75h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. https://villageinfo.in/arunachal-pradesh/west-kameng/shergaon-circle/shergaon/ ; https://chalbanjare.com/arunachal-pradesh/tourist-attraction/shergaon-heritage-village-shergaon ; https://www.rome2rio.com/s/Bomdila/Shergaon"
+    },
+    {
+      "from": "shillong",
+      "to": "jowai",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: ~60-65 km on NH6. CabBazar ~2h, WanderOn ~2h, thenortheastindia ~2.5h; distancebetween2 1h16m is straight-line based. Used 2.5h. Set to 180, the top of the sourced range, per the conservative rule (was 150). https://cabbazar.com/taxi/cab/shillong-to-jowai ; https://wanderon.in/india-trips/meghalaya/jowai-tour-packages ; https://thenortheastindia.com/?p=5426"
+    },
+    {
+      "from": "dirang",
+      "to": "jang",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~100-105 km over Sela Pass (or Sela Tunnel). 3-4h in clear weather (dangerousroads.org); trekgo 2.5h Dirang-Sela + 1.5h Sela-Jang. Tunnel may save ~1h. Used 4h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. Seasonal: Sela Pass: heavy snowfall, mostly in winter, can strand travellers (Wikivoyage); Sela Tunnel (2024) now gives all-weather bypass (dangerousroads.org). https://www.dangerousroads.org/asia/india/3753-sela-pass.html ; https://trekgo.in/blog/guwahati-to-tawang-road-trip-guide ; https://en.wikivoyage.org/wiki/Tawang"
+    },
+    {
+      "from": "bhalukpong",
+      "to": "bomdila",
+      "minutes": 300,
+      "note": "Web research 2026-12, agency to confirm: ~100-109 km via Tenga/Rupa. West Kameng district site: ~4h; East Himalaya 4-5h; Incredible India itinerary ~6h. Used 5h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required (checked at Bhalukpong). https://westkameng.nic.in/how-to-reach/ ; https://incredibleindia.gov.in/en/trips/trip-listing/the-land-of-rising-sun ; https://en.wikivoyage.org/wiki/Tawang"
+    },
+    {
+      "from": "shillong",
+      "to": "cherrapunji",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: ~50-55 km. Incredible India itinerary 2h; trekgo 1.5-2h; other guides 2-3h; Wanderlog 49 min (algorithmic). Used 2.5h conservative; up to 3h in rain/fog. Set to 180, the top of the sourced range, per the conservative rule (was 150). https://prod.incredibleindia.gov.in/content/incredible-india-v2/en/itineraries/road-trips/through-mist-and-clouds.html ; https://wanderon.in/blogs/how-to-reach-cherrapunji-meghalaya ; https://www.indianholiday.com/meghalaya/cherrapunji/how-to-reach.html"
+    },
+    {
+      "from": "kandy",
+      "to": "nuwaraeliya",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: ~75 km via A5 hill road. Holidify ~2h; bus 2.5-3h (Wikivoyage); Rome2Rio 1h22m (algorithmic). Used 2.5h. Set to 180, the top of the sourced range, per the conservative rule (was 150). https://www.holidify.com/places/nuwara-eliya/how-to-reach.html ; https://en.wikivoyage.org/wiki/Nuwara_Eliya ; https://www.rome2rio.com/s/Kandy/Nuwara-Eliya"
+    },
+    {
+      "from": "shillong",
+      "to": "mawsynram",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: ~56-61 km. Most sources 2-2.5h; cab operator 1.7-2.7h; one guide 2.5-3h; distancebetween2 1h10m is straight-line based. Used 2.5h. Set to 180, the top of the sourced range, per the conservative rule (was 150). https://cabbazar.com/taxi/cab/shillong-to-mawsynram ; https://wanderon.in/india-trips/meghalaya/how-to-reach-meghalaya-from-guwahati ; https://www.trawell.in/meghalaya/mawsynram/how-to-reach"
+    },
+    {
+      "from": "tezpur",
+      "to": "bhalukpong",
+      "minutes": 90,
+      "note": "Web research 2026-12, agency to confirm: ~58-60 km. CabBazar ~1.3h (0.7-1.5h), Indian Holiday 1h16m, trekgo 1.5h; bus ~2h. Used 1.5h. Arunachal ILP checkpoint at Bhalukpong. https://cabbazar.com/taxi/cab/tezpur-to-bhalukpong ; https://www.indianholiday.com/arunachal-pradesh/bhalukpong/how-to-reach.html ; https://trekgo.in/blog/how-to-reach-tawang-from-guwahati-and-tezpur-shared-sumo"
+    },
+    {
+      "from": "dirang",
+      "to": "tawang",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: ~130-140 km over Sela. 5-6h (Bharat Ranbhoomi Darshan govt itinerary), 5.5-6.5h (trekgo), ~6h (traveller blogs); 3-4h non-stop (dangerousroads). Sela Tunnel said to save ~1h. Used 6h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. Seasonal: Sela Pass: heavy snowfall, mostly in winter, can strand travellers (Wikivoyage); Sela Tunnel (2024) now gives all-weather bypass (dangerousroads.org). https://bharatrannbhoomidarshan.gov.in/uploads/common/itinerary/7917396944f2495f29bf9d21deeaf516.pdf ; https://trekgo.in/blog/guwahati-to-tawang-road-trip-guide ; https://www.wikipedia.com/wiki/Sela_Tunnel"
+    },
+    {
+      "from": "sanchi",
+      "to": "pachmarhi",
+      "minutes": 214,
+      "note": "Web research 2026-12, agency to confirm: Only source is Rome2Rio: 3h34m over ~192 km (algorithmic; elsewhere in this batch Rome2Rio is consistently optimistic, so treat as a lower bound). Distance given as 133-241 km by other guides. Not day-trippable either way. https://www.rome2rio.com/s/Sanchi/Pachmarhi"
+    },
+    {
+      "from": "bhalukpong",
+      "to": "dirang",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: ~139 km via Bomdila. redBus avg 5h45m; itineraries 5-6h. Used 6h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. https://www.redbus.in/bus-tickets/bhalukpong-to-dirang ; https://incredibleindia.gov.in/en/trips/trip-listing/heavens-of-northeast"
+    },
+    {
+      "from": "bomdila",
+      "to": "jang",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: No direct source; sum of sourced legs on the same NH13 road: Bomdila-Dirang 1-2h + Dirang-Jang 3-4h = 4-6h. Used 6h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. Seasonal: Sela Pass: heavy snowfall, mostly in winter, can strand travellers (Wikivoyage); Sela Tunnel (2024) now gives all-weather bypass (dangerousroads.org). https://east-himalaya.com/dirang.php ; https://www.dangerousroads.org/asia/india/3753-sela-pass.html"
+    },
+    {
+      "from": "dambulla",
+      "to": "kandy",
+      "minutes": 120,
+      "note": "Web research 2026-12, agency to confirm: ~72-73 km via A9. Holidify 1h54m; A/C minibus ~2h, non-A/C bus ~3h (Wikivoyage); Rome2Rio 1h15m. Used 2h. https://www.holidify.com/places/kandy/how-to-reach.html ; https://en.wikivoyage.org/wiki/Dambulla ; https://en.wikivoyage.org/wiki/Kandy"
+    },
+    {
+      "from": "tawang",
+      "to": "bomdila",
+      "minutes": 480,
+      "note": "Web research 2026-12, agency to confirm: ~176-180 km. Sources: tour operator ~5h, cab site 5.5h, traveller logs 7-8h, Outlook Traveller 8-11h depending on weather. Used 8h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. Seasonal: Sela Pass: heavy snowfall, mostly in winter, can strand travellers (Wikivoyage); Sela Tunnel (2024) now gives all-weather bypass (dangerousroads.org). https://www.outlookindia.com/traveller/destinations/road_trip_guwahati_tawang/ ; https://www.tripoto.com/arunachal-pradesh/trips/a-road-trip-to-tawang-5d48511ebfda0 ; https://www.onthegotours.com/India/Bomdila-Tawang-Dirang-Monasteries-6-days"
+    },
+    {
+      "from": "kodaikanal",
+      "to": "madurai",
+      "minutes": 210,
+      "note": "Web research 2026-12, agency to confirm: ~115-120 km via Batlagundu/Laws Ghat. Savaari 3h05m (alt route 3.5h+), Wikivoyage ~3.5h by taxi; Rome2Rio 2h24m. Used 3.5h. https://www.savaari.com/blog/madurai/madurai-to-kodaikanal/ ; https://en.wikivoyage.org/wiki/Kodaikanal ; https://www.rome2rio.com/s/Kodaikanal/Madurai"
+    },
+    {
+      "from": "tezpur",
+      "to": "bomdila",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: ~154-160 km. West Kameng district site 6h; travel guide 6-7h; one operator ~4h; bus 7-8h. Used 7h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. https://westkameng.nic.in/how-to-reach/ ; https://www.meer.com/en/21724-india-on-the-road ; https://www.onthegotours.com/India/Bomdila-Tawang-Dirang-Monasteries-6-days"
+    },
+    {
+      "from": "cochin",
+      "to": "munnar",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~127-134 km via NH85. Savaari 3h50m (4h20m alt), Wikivoyage 3.5h, Holidify 3h38m; Rome2Rio 2h03m. Used 4h. https://www.savaari.com/blog/kochi/kochi-to-munnar/ ; https://en.wikivoyage.org/wiki/Munnar ; https://www.holidify.com/places/munnar/how-to-reach.html"
+    },
+    {
+      "from": "bhalukpong",
+      "to": "jang",
+      "minutes": 600,
+      "note": "Web research 2026-12, agency to confirm: No direct source; sum of sourced legs on NH13: Bhalukpong-Dirang 5-6h + Dirang-Jang 3-4h = 8-10h. Used 10h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. Seasonal: Sela Pass: heavy snowfall, mostly in winter, can strand travellers (Wikivoyage); Sela Tunnel (2024) now gives all-weather bypass (dangerousroads.org). https://www.redbus.in/bus-tickets/bhalukpong-to-dirang ; https://www.dangerousroads.org/asia/india/3753-sela-pass.html"
+    },
+    {
+      "from": "kandy",
+      "to": "colombo",
+      "minutes": 240,
+      "note": "Web research 2026-12, agency to confirm: ~115-125 km. Holidify 4h, Wikivoyage taxi ~3h ('long slow slog in traffic'), public bus ~3h15m; Rome2Rio 1h55m (using part Central Expressway). Used 4h conservative. https://www.holidify.com/places/kandy/how-to-reach.html ; https://en.wikivoyage.org/wiki/Kandy ; https://www.rome2rio.com/s/Kandy/Colombo"
+    },
+    {
+      "from": "tezpur",
+      "to": "dirang",
+      "minutes": 480,
+      "note": "Web research 2026-12, agency to confirm: ~188-200 km via Bhalukpong and Bomdila. East Himalaya 7-8h; Indian Holiday 4h40m; traveller reports up to 14h. Used 8h. Arunachal Pradesh: Inner Line Permit (Indians) / Protected Area Permit (foreigners) required. https://east-himalaya.com/dirang.php ; https://www.indianholiday.com/arunachal-pradesh/dirang/how-to-reach.html"
+    },
+    {
+      "from": "ooty",
+      "to": "mysuru",
+      "minutes": 180,
+      "note": "Web research 2026-12, agency to confirm: ~125-128 km via Gudalur/Bandipur (or Kalhatti ghat). Savaari 3h; Rome2Rio 2h26m. Used 3h. Night closure on the forest stretch. Seasonal: Wikivoyage: the shorter route through Mudumalai is closed at night (night traffic ban through Mudumalai/Bandipur). https://www.savaari.com/blog/mysore/mysore-to-ooty/ ; https://en.wikivoyage.org/wiki/Ooty ; https://www.rome2rio.com/s/Ooty/Mysore"
+    },
+    {
+      "from": "kaza",
+      "to": "kasol",
+      "minutes": 521,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 8h41m (about 261 km via Kunzum La and the Atal tunnel). Only one source. Seasonal: Jun-mid Oct (Kunzum La; closed to vehicles Nov-May per source). https://www.rome2rio.com/s/Kaza/Kasol ; https://raachotrekkers.com/ufaqs/how-to-reach-spiti-valley-from-manali-via-atal-tunnel/"
+    },
+    {
+      "from": "kullu",
+      "to": "chandratal",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: Manali to Chandratal takes 5-7h (Raacho 5h; Lonely Planet 7h each way); Kullu is about 40 km further south. Rome2rio says 4h11m from Kullu, which looks optimistic. Used the higher Manali figure; the real time from Kullu is likely a little more. Seasonal: Jun-mid Oct (Kunzum La; closed to vehicles Nov-May per source). https://raachotrekkers.com/ufaqs/how-to-reach-spiti-valley-from-manali-via-atal-tunnel/ ; https://www.lonelyplanet.com/articles/guide-to-chandra-taal-moon-lake-india ; https://www.rome2rio.com/s/Kullu/Chandratal"
+    },
+    {
+      "from": "kullu",
+      "to": "jispa",
+      "minutes": 253,
+      "note": "Web research 2026-12, agency to confirm: distancesfrom gives 136 km, 4h13m. Rome2rio says 1h55m, which is optimistic. Used the higher figure. Route goes via Manali and the Atal tunnel. https://www.distancesfrom.com/travel-time-from-Kullu-to-Jispa/TravelTimeHistory/47109810.aspx ; https://www.rome2rio.com/s/Kullu/Jispa"
+    },
+    {
+      "from": "sangla",
+      "to": "tabo",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: About 205 km. A Tabo hotel manager quoted in a travel blog said at least 6h. The legs on thegrandindianroute add up to about 7h (Sangla-Kalpa 1h35, Peo-Nako 3h29, Nako-Tabo 1h49). Range 6-7h; used 7h. https://www.tripoto.com/himachal-pradesh/trips/spiti-expedition-sangla-to-tabo-205-kms-cloud9miles-indian-travel-and-fashion-blog-5957e36ba4c8a ; https://www.thegrandindianroute.com/delhi-to-kaza-road-trip/"
+    },
+    {
+      "from": "narkanda",
+      "to": "sangla",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: About 160 km via Rampur and Karcham. Zingbus says 4h29m, an operator 5h, Tusktravel 6h by its legs (2h+3h+1h). Used the higher figure. https://www.zingbus.com/distance/distance-from-narkanda-to-sangla ; https://www.indiatourismpackage.com/sangla-valley-tour-with-narkanda ; https://www.tusktravel.com/blog/?p=54771"
+    },
+    {
+      "from": "dharamshala",
+      "to": "kullu",
+      "minutes": 440,
+      "note": "Web research 2026-12, agency to confirm: CabBazar: 182 km via NH154, estimate 7.3h, 6.5-8h with traffic. Used 7.3h. Rome2rio Kullu-McLeod Ganj says 4h02m, which is optimistic. https://cabbazar.com/taxi/cab/dharamshala-to-kullu"
+    },
+    {
+      "from": "kullu",
+      "to": "mcleod-ganj",
+      "minutes": 440,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 4h02m (about 180 km). Dharamshala, 10 km below McLeod Ganj, to Kullu is 6.5-8h per CabBazar (estimate 7.3h). Used the higher, conservative figure. https://www.rome2rio.com/s/Kullu/McLeod-Ganj ; https://cabbazar.com/taxi/cab/dharamshala-to-kullu"
+    },
+    {
+      "from": "kinnaur-and-kalpa",
+      "to": "kaza",
+      "minutes": 540,
+      "note": "Web research 2026-12, agency to confirm: About 200-220 km via Nako and Tabo. Operators give 8-9h; one road guide gives Kalpa-Nako 4h plus Nako-Kaza 4-5h. A distance site gives about 4h, which is unrealistic. Used 9h. https://trekgo.in/blog/shimla-to-kaza-road-trip-itinerary ; https://www.thegrandindianroute.com/delhi-to-kaza-road-trip/ ; https://www.rome2rio.com/s/Kalpa/K%C4%81za"
+    },
+    {
+      "from": "kullu",
+      "to": "sarahan",
+      "minutes": 237,
+      "note": "Web research 2026-12, agency to confirm: Only direct car figure: Rome2rio, 3h57m (about 190 km). Likely optimistic: Kullu to Narkanda via Jalori alone is 5h40m-6h (MakeMyTrip, travelsntourism), and the HRTC bus takes about 12.5h (redbus). Low confidence. Seasonal: Jalori Pass route closed about late Nov-Mar per source. https://www.rome2rio.com/s/Kullu/Sarahan ; https://www.makemytrip.com/car-rental/kullu-narkanda-cab-services.html ; https://www.redbus.in/bus-tickets/kullu-to-sarahan"
+    },
+    {
+      "from": "kullu",
+      "to": "narkanda",
+      "minutes": 360,
+      "note": "Web research 2026-12, agency to confirm: Via Jalori Pass and Banjar: 167 km, 6h (travelsntourism); MakeMyTrip cab 164 km, 340 min. Used 6h. Seasonal: Jalori Pass route closed about late Nov-Mar per source. https://travelsntourism.com/via/destinations/india/himachal-pradesh/narkanda ; https://www.makemytrip.com/car-rental/kullu-narkanda-cab-services.html"
+    },
+    {
+      "from": "narkanda",
+      "to": "kasol",
+      "minutes": 282,
+      "note": "Web research 2026-12, agency to confirm: india.com says 4h42m; Rome2rio 3h30m (about 160 km). Used the higher figure. Both look optimistic next to Kullu-Narkanda at 5.5-6h. Low confidence. https://www.india.com/travel/articles/here-are-8-places-around-kasol-that-you-could-make-a-pit-stop-at-3238765/ ; https://www.rome2rio.com/s/Narkanda/Kasol"
+    },
+    {
+      "from": "tabo",
+      "to": "chandratal",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 4h42m. Summing sourced legs gives up to about 7h: Tabo-Kaza 1h (thegrandindianroute) plus Kaza-Chandratal 4-6h (Raacho 4h, other guides up to 6h). Used the higher figure. Seasonal: Jun-mid Oct (Kunzum La; closed to vehicles Nov-May per source). https://www.rome2rio.com/s/Tabo/Chandratal ; https://www.thegrandindianroute.com/delhi-to-kaza-road-trip/ ; https://raachotrekkers.com/spiti-valley-tour-package/ ; https://trekgo.in/blog/kaza-to-chandratal-lake-road-trip-guide"
+    },
+    {
+      "from": "kaza",
+      "to": "sarahan",
+      "minutes": 510,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 4h41m, which is unrealistic for the Kinnaur road. Summing sourced legs gives about 8.5h: Kaza-Tabo 1h, Tabo-Nako 1h49, Nako-Reckong Peo 3h29 (thegrandindianroute), Kalpa-Sarahan 2h02 (Rome2rio). Used the leg sum. https://www.rome2rio.com/s/Kaza/Sarahan ; https://www.thegrandindianroute.com/delhi-to-kaza-road-trip/ ; https://www.rome2rio.com/s/Kalpa/Sarahan"
+    },
+    {
+      "from": "tabo",
+      "to": "sarahan",
+      "minutes": 480,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 4h02m, which is unrealistic. Kalpa-Tabo is about 6h per a road-trip itinerary, and thegrandindianroute legs give 5h26m; Kalpa-Sarahan is 2h02 (Rome2rio). Total about 7.5-8h; used 8h. https://www.rome2rio.com/s/Tabo/Sarahan ; https://www.thegrandindianroute.com/delhi-to-kaza-road-trip/ ; https://www.rome2rio.com/s/Kalpa/Sarahan"
+    },
+    {
+      "from": "narkanda",
+      "to": "chandigarh",
+      "minutes": 420,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 2h52m. A tour operator gives Chandigarh-Shimla-Narkanda as 175 km, 6-7h. Used the higher figure. https://raachotrekkers.com/spiti-valley-tour-package/ ; https://www.rome2rio.com/s/Narkanda/Chandigarh"
+    },
+    {
+      "from": "narkanda",
+      "to": "anandpur-sahib",
+      "minutes": 196,
+      "note": "Web research 2026-12, agency to confirm: Only source: Rome2rio, 3h16m (about 180 km). Rome2rio underestimates the nearby Narkanda-Chandigarh drive (2h52 against 6-7h from an operator), so this is likely optimistic. Low confidence. https://www.rome2rio.com/s/Narkanda/Anandpur-Sahib"
+    },
+    {
+      "from": "narkanda",
+      "to": "kinnaur-and-kalpa",
+      "minutes": 362,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 3h41m. Summing sourced legs via Sarahan gives about 6h: Narkanda-Sarahan 4h (operator; 2h44 per thegrandindianroute) plus Sarahan-Kalpa 2h02 (Rome2rio). Narkanda-Sangla, a similar distance, is 4.5-6h. Used the higher figure. https://www.rome2rio.com/s/Narkanda/Kalpa ; https://raachotrekkers.com/spiti-valley-tour-package/ ; https://www.rome2rio.com/s/Kalpa/Sarahan"
+    },
+    {
+      "from": "sangla",
+      "to": "kaza",
+      "minutes": 630,
+      "note": "Web research 2026-12, agency to confirm: No direct figure. Sangla-Kalpa is 1h35 (thegrandindianroute) and Kalpa-Kaza 8-9h (operators); Chitkul-Kaza is 7-10h per a blog. Total about 8-10.5h; used 10.5h. https://www.thegrandindianroute.com/delhi-to-kaza-road-trip/ ; https://trekgo.in/blog/shimla-to-kaza-road-trip-itinerary"
+    },
+    {
+      "from": "mcleod-ganj",
+      "to": "jispa",
+      "minutes": 690,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 5h59m (about 310 km), which is unrealistic. Summing sourced legs gives about 11.5h: Dharamshala-Kullu 7.3h (CabBazar) plus Kullu-Jispa 4h13m (distancesfrom). Used the leg sum. The route goes through the Atal tunnel, open all year except for snow closures. https://www.rome2rio.com/s/McLeod-Ganj/Jispa ; https://cabbazar.com/taxi/cab/dharamshala-to-kullu ; https://www.distancesfrom.com/travel-time-from-Kullu-to-Jispa/TravelTimeHistory/47109810.aspx"
+    },
+    {
+      "from": "dharamshala",
+      "to": "jispa",
+      "minutes": 690,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 5h56m, which is unrealistic. Summing sourced legs gives about 11.5h: Dharamshala-Kullu 7.3h (CabBazar) plus Kullu-Jispa 4h13m (distancesfrom). Used the leg sum. https://www.rome2rio.com/s/Dharamshala/Jispa ; https://cabbazar.com/taxi/cab/dharamshala-to-kullu ; https://www.distancesfrom.com/travel-time-from-Kullu-to-Jispa/TravelTimeHistory/47109810.aspx"
+    },
+    {
+      "from": "shimla",
+      "to": "kullu",
+      "minutes": 480,
+      "note": "Web research 2026-12, agency to confirm: Savaari: about 207 km via NH205/NH3, about 6h (alternate route 7.5-8h). Kupi: 7-8h. Rome2rio: 3h19m, which is optimistic. Used the higher typical figure, 8h. https://www.savaari.com/blog/?p=28454 ; https://kupi.com/en/explore/india/kullu/getting-there ; https://www.rome2rio.com/s/Shimla/Kullu"
+    },
+    {
+      "from": "kullu",
+      "to": "kaza",
+      "minutes": 660,
+      "note": "Web research 2026-12, agency to confirm: Kullu-Kaza HRTC bus: 224 km, 10-11h (Raacho). Manali-Kaza 6-7h (Raacho) to 8-11h (trekgo), and Kullu is about 40 km further. Used 11h. Seasonal: Jun-mid Oct (Kunzum La; closed to vehicles Nov-May per source). https://raachotrekkers.com/ufaqs/how-to-reach-spiti-valley-from-manali-via-atal-tunnel/ ; https://trekgo.in/blog/how-to-reach-kaza-spiti-from-manali-kunzum-la-route"
+    },
+    {
+      "from": "kaza",
+      "to": "jispa",
+      "minutes": 431,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 7h11m (about 208 km via Kunzum La, Batal and Gramphu). Only one source. Seasonal: Jun-mid Oct (Kunzum La; closed to vehicles Nov-May per source). https://www.rome2rio.com/s/Kaza/Jispa"
+    },
+    {
+      "from": "dharamshala",
+      "to": "kasol",
+      "minutes": 450,
+      "note": "Web research 2026-12, agency to confirm: CabBazar: 196 km via NH154, 6.5-7.5h. Used 7.5h. https://cabbazar.com/taxi/dharamshala-to-kasol"
+    },
+    {
+      "from": "mcleod-ganj",
+      "to": "kasol",
+      "minutes": 450,
+      "note": "Web research 2026-12, agency to confirm: Rome2rio says 4h57m. Dharamshala, 10 km below, to Kasol is 6.5-7.5h per CabBazar. Used the higher, conservative figure. https://www.rome2rio.com/s/McLeod-Ganj/Kasol ; https://cabbazar.com/taxi/dharamshala-to-kasol"
     }
   ]
 }
