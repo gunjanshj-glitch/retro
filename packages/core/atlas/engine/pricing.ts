@@ -392,6 +392,9 @@ export function fareFactorForAge(age: number, domestic: boolean): number {
 // Pricing
 // ---------------------------------------------------------------------------
 
+/** The car a day trip brings when the trip has no car and driver by the day: round trip, one day. */
+export type DayTripCar = { vehicles: number; perVehicleInr: number; className: string };
+
 export type PricingInput = {
   request: QuoteRequest;
   pax: PaxBreakdown;
@@ -403,7 +406,7 @@ export type PricingInput = {
   /** Live overrides keyed `${component}:${key}`. */
   liveRates: Map<string, LiveRate>;
   /** Per-person activity price by cluster id, from the day planner. */
-  activityPrices: Map<string, { code: string | null; price: number; source: RateSource }>;
+  activityPrices: Map<string, { code: string | null; price: number; source: RateSource; car?: DayTripCar }>;
   /** Scopes the calibration factors to the matched package. */
   referencePackageId?: string | null;
   /** The airports the trip lands at and leaves from, named on the airfare and airport transfer lines. */
@@ -1103,6 +1106,22 @@ export function priceQuotation(input: PricingInput): {
       if (!activity.clusterId) continue;
       if (onCruise(day.placeId) || coveredByCruise(day.placeId, activity.title)) continue; // in the cruise programme
       const priced = activityPrices.get(activity.clusterId);
+      const trip = activity.dayTrip;
+      if (trip && priced) {
+        // A day out: what is seen there, and the car that takes them, as two lines so the agent sees each.
+        const drive = `about ${formatDuration(trip.driveMinutes)} each way`;
+        if (priced.price > 0) {
+          push("sightseeing", `${activity.title} — sightseeing`,
+            `Day ${day.dayNumber}, ${trip.outingHours}h at ${trip.placeName}${trip.shortVisit ? " (short visit)" : ""}`,
+            pax.activityHeads, "person", priced.price, false, priced.source, day.placeId);
+        }
+        if (priced.car) {
+          push("intercity-transport", `${activity.title} — car & driver`,
+            `Day ${day.dayNumber}, ${priced.car.className}, ${day.placeName} to ${trip.placeName} and back, ${drive}`,
+            priced.car.vehicles, "vehicle", priced.car.perVehicleInr, false, "estimated", day.placeId);
+        }
+        continue;
+      }
       if (!priced || priced.price <= 0) continue;
       // A DMC tour price is the real net rate; only the old card's activity prices carry calibration.
       const tour = tourForCluster(activity.clusterId);

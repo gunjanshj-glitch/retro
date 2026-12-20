@@ -36,6 +36,9 @@ import { applyLiveFx, type FxAdjustment, type FxRates } from "./fx";
 import { airfareCost, indiaGroundApplies, indiaRoadFirst, isDomesticTrip, priceQuotation, resolvePax, type LiveRate } from "./pricing";
 import { normaliseKey, formatDuration } from "./text";
 import { filterRealisticSelection } from "./bounds";
+import { dayTripClusters, dayTripNeighbours, workbookRoadMinutes } from "./daytrips";
+import { estimateCarTrip } from "./roadcar";
+import { dailyVehicle, type DayTripCar } from "./pricing";
 import { haversineKm } from "./geo";
 import { airportDistanceKm, chooseAirport, type GatewayInfo } from "./gateway";
 import { buildDomesticPlanInput, buildRoutePlanInput, describeRoutePlan } from "./routeplan-engine";
@@ -591,7 +594,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
 
   // --- 3. plan the days ----------------------------------------------------
   const pricer = buildActivityPricer(bundles);
-  const activityPrices = new Map<string, { code: string | null; price: number; source: RateSource }>();
+  const activityPrices = new Map<string, { code: string | null; price: number; source: RateSource; car?: DayTripCar }>();
 
   // Evaluate each destination's own decision rules against this trip. Only the
   // rules that decisively apply fire; the rest are either not applicable or
@@ -764,7 +767,39 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   const roadMinutes = (g: GatewayInfo | null) =>
     g?.distanceKm != null ? Math.max(45, Math.round(((g.distanceKm * 1.3) / 50) * 60)) : null;
 
+  // --- day trips -------------------------------------------------------------
+  // Nearby places worth a day out from each stop, offered as add-ons (see daytrips.ts). A place near two stops
+  // is offered once, from the stop with the shorter drive. Only places whose file the caller loaded can be
+  // offered, since the outing comes from there.
+  const dayTripsByStay = new Map<string, Cluster[]>();
+  {
+    const workbook = workbookRoadMinutes(data.routes);
+    const tripPlaceIds = new Set(stays.map((s) => s.placeId));
+    const youngChildren = request.childAges.some((age) => age < 6);
+    const best = new Map<string, Cluster>();
+    for (const placeId of tripPlaceIds) {
+      const host = core.places.find((p) => p.id === placeId);
+      if (!host) continue;
+      const neighbours = dayTripNeighbours(core, workbook, host, { pace: request.pace, youngChildren, tripPlaceIds });
+      const clusters = dayTripClusters(host, bundles.get(placeId)?.clusters ?? [], neighbours, bundles, {
+        dayHours: policy.dayPlanning.maxSightseeingHoursPerDay,
+        minVisitHours: policy.dayPlanning.minPartialVisitHours,
+      });
+      for (const c of clusters) {
+        const cur = best.get(c.dayTrip!.placeId);
+        if (!cur || c.dayTrip!.driveMinutes < cur.dayTrip!.driveMinutes) best.set(c.dayTrip!.placeId, c);
+      }
+    }
+    for (const c of best.values()) dayTripsByStay.set(c.placeId, [...(dayTripsByStay.get(c.placeId) ?? []), c]);
+  }
+  // A trip with the agency's car and driver by the day already pays for the drive; anywhere else the day trip
+  // brings its own car, priced for the round trip.
+  const dayCar = dailyVehicle(core, stays.map((s) => s.placeId), paxTotal);
+  const regionOfPlace = (placeId: string) =>
+    core.countries.find((c) => c.id === core.places.find((p) => p.id === placeId)?.countryId)?.regionId ?? "";
+
   const plan = planDays({
+    dayTripsFor: (placeId) => dayTripsByStay.get(placeId) ?? [],
     clusterDays: clusterDaysAll,
     gateways:
       domesticGateways ??
@@ -792,6 +827,18 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     roadFirst: indiaGroundApplies(core, stays.map((s) => s.placeId)) ? indiaRoadFirst() : null,
     clusterBiasFor: (placeId) => clusterBias(firedByPlace.get(placeId) ?? []),
     priceLookup: (placeId, cluster) => {
+      const trip = cluster.dayTrip;
+      if (trip) {
+        const at = bundles.get(trip.placeId)?.clusters.find((c) => c.id === trip.outingClusterId);
+        const seen = at ? pricer(trip.placeId, at) : { code: null, price: 0, source: "estimated" as RateSource };
+        const car = dayCar ? null : estimateCarTrip(trip.distanceKm * 2, paxTotal, regionOfPlace(placeId));
+        activityPrices.set(cluster.id, {
+          ...seen,
+          ...(car ? { car: { vehicles: car.vehicles, perVehicleInr: car.perVehicleInr, className: car.className } } : {}),
+        });
+        const carPerPersonInr = car ? car.perPersonInr : 0;
+        return { code: seen.code, price: seen.price + carPerPersonInr, carPerPersonInr, carIncluded: !car };
+      }
       const outing = outingById.get(cluster.id);
       if (outing) {
         const priced = { code: cluster.id, price: outing.pricePerPersonInr, source: "manual" as RateSource };
@@ -865,13 +912,16 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     for (const d of freeDays) byPlace.set(d.placeName, (byPlace.get(d.placeName) ?? 0) + 1);
     const placeList = [...byPlace.entries()].map(([name, count]) => `${count} in ${name}`).join(", ");
     const hasSuggestions = plan.suggestions.length > 0;
+    const hasDayTrips = plan.suggestions.some((s) => s.dayTrip);
     warnings.push({
       level: "warning",
       audience: "traveller",
       message:
         `${freeDays.length} free day(s) at leisure (${placeList}) — the trip is booked with more nights ` +
         "than there is planned to fill at this pace. " +
-        (hasSuggestions
+        (hasDayTrips
+          ? "Fill it with a day trip to somewhere nearby, or shorten the stay."
+          : hasSuggestions
           ? "Add one of the suggested extras below, or shorten the stay."
           : "Shorten the stay, or pick a more packed pace, to make use of the time."),
     });
@@ -901,6 +951,8 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       message:
         u.reason === "wrong-place"
           ? `${u.title} cannot go on day ${u.day}: you are not at its destination that day.`
+          : u.reason === "not-a-full-day"
+          ? `${u.title} needs a whole day, and day ${u.day} is spent arriving, travelling or leaving. Pick another day.`
           : `${u.title} did not fit on day ${u.day} without going over the ${policy.dayPlanning.maxSightseeingHoursPerDay}-hour daily sightseeing limit.`,
     });
   }
@@ -1142,9 +1194,15 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   }
 
   // --- 6. suggestions -------------------------------------------------------
-  const suggestions: PlannedActivity[] = plan.suggestions
-    .sort((a, b) => b.attractions.length - a.attractions.length)
-    .slice(0, 8);
+  // Leftover outings, fullest first and at most eight; then the day trips, closest first, which are few by design
+  // and would otherwise be crowded out by a long leftover list.
+  const suggestions: PlannedActivity[] = [
+    ...plan.suggestions
+      .filter((s) => !s.dayTrip)
+      .sort((a, b) => b.attractions.length - a.attractions.length)
+      .slice(0, 8),
+    ...plan.suggestions.filter((s) => s.dayTrip).sort((a, b) => a.dayTrip!.driveMinutes - b.dayTrip!.driveMinutes),
+  ];
 
   if (!lineItems.some((i) => i.component === "flight") && request.includeFlight) {
     warnings.push({ level: "warning", audience: "traveller", message: "No airfare band for this destination; flights quoted separately." });

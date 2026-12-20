@@ -147,8 +147,11 @@ export function isLeisureStop(bundle: DestinationBundle | undefined): boolean {
   return /BEACH|ISLAND|BACKWATER|LAGOON|ATOLL/i.test(types) && relaxation >= 70;
 }
 
-function toActivity(cluster: Cluster, priceLookup: (cluster: Cluster) => { code: string | null; price: number }): PlannedActivity {
-  const { code, price } = priceLookup(cluster);
+function toActivity(
+  cluster: Cluster,
+  priceLookup: (cluster: Cluster) => { code: string | null; price: number; carPerPersonInr?: number; carIncluded?: boolean },
+): PlannedActivity {
+  const { code, price, carPerPersonInr = 0, carIncluded = false } = priceLookup(cluster);
   return {
     clusterId: cluster.id,
     code,
@@ -158,6 +161,7 @@ function toActivity(cluster: Cluster, priceLookup: (cluster: Cluster) => { code:
     walkingIntensity: cluster.walkingIntensity,
     locked: false,
     pricePerPersonInr: price,
+    ...(cluster.dayTrip ? { dayTrip: { ...cluster.dayTrip, carPerPersonInr, carIncluded } } : {}),
   };
 }
 
@@ -194,8 +198,16 @@ export type DayPlanInput = {
    * whose drive is at most `maxMinutes` (unless the traveller wants the fastest).
    */
   roadFirst?: { maxMinutes: number } | null;
-  /** Resolves a cluster to its priced activity code and per-person price. */
-  priceLookup: (placeId: string, cluster: Cluster) => { code: string | null; price: number };
+  /**
+   * Resolves a cluster to its priced activity code and per-person price. A day trip's price includes the car;
+   * `carPerPersonInr` says how much of it that is, `carIncluded` that the trip's daily car covers it.
+   */
+  priceLookup: (placeId: string, cluster: Cluster) => { code: string | null; price: number; carPerPersonInr?: number; carIncluded?: boolean };
+  /**
+   * Day trips from each stop to nearby places (daytrips.ts). Offered as add-ons only: one is planned when the
+   * traveller pins it, on a full day of its own, never an arrival, transfer or departure day.
+   */
+  dayTripsFor?: (placeId: string) => Cluster[];
   /**
    * Ranking nudges from the destination's own decision rules that fired for
    * this trip, keyed by place. Optional: with none supplied the planner ranks
@@ -281,7 +293,7 @@ export type DayPlanResult = {
    * Outings the traveller put on a day that could not take them: a day at a
    * different destination, or one the daily sightseeing cap left no room on.
    */
-  unplacedDayChoices: { clusterId: string; title: string; day: number; reason: "wrong-place" | "no-room" }[];
+  unplacedDayChoices: { clusterId: string; title: string; day: number; reason: "wrong-place" | "no-room" | "not-a-full-day" }[];
 };
 
 export type TransitOverflow = {
@@ -308,6 +320,8 @@ export function planDays(input: DayPlanInput): DayPlanResult {
   const options: SightseeingOption[] = [];
   const transitOverflows: TransitOverflow[] = [];
   const unplacedDayChoices: DayPlanResult["unplacedDayChoices"] = [];
+  /** Days with no arrival, transfer or departure in them: the only days a day trip can take. */
+  const fullDays = new Set<number>();
   const dayChoice = input.clusterDays ?? {};
   const sightseeingCap = policy.dayPlanning.maxSightseeingHoursPerDay;
 
@@ -337,9 +351,10 @@ export function planDays(input: DayPlanInput): DayPlanResult {
     // to their priced activities so the days are neither empty nor free.
     let state = planned.get(stay.placeId);
     if (!state) {
-      const available = bundle?.clusters.length
+      const own = bundle?.clusters.length
         ? bundle.clusters
         : syntheticClusters(bundle, stay.placeId);
+      const available = [...own, ...(input.dayTripsFor?.(stay.placeId) ?? [])];
       // Switched-off outings are still planned, so they hold their slot and the
       // traveller can tick them again; they are split out of the billed list
       // once the day is packed.
@@ -347,7 +362,8 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       // In manual mode the admin's ticked list is the itinerary: only pinned
       // clusters are planned and the rest wait as add-ons instead of backfilling.
       // A splurge (balloon, helicopter, seaplane) waits as an add-on unless it was ticked.
-      const splurge = (c: Cluster) => SPLURGE.test(c.name) && !pinnedClusterIds.has(c.id);
+      // So does a day trip to a nearby place: it is never chosen for the traveller.
+      const splurge = (c: Cluster) => (SPLURGE.test(c.name) || !!c.dayTrip) && !pinnedClusterIds.has(c.id);
       // A seasonal tour (whale watching) is dropped outright outside its months: it does not run.
       const inSeason = (c: Cluster) => { const m = tourForCluster(c.id)?.months ?? SEASONAL[c.id]; return !m || m.includes(tripMonth); };
       const seasonal = candidates.filter(inSeason);
@@ -537,6 +553,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
             : "transfer"
           : "full";
 
+      if (kind === "full") fullDays.add(dayNumber);
       let budget = dayBudget(pace, group, kind);
       // The road to the airport is part of the last day.
       if (isDepartureDay && gateways?.departureMinutes) {
@@ -578,6 +595,8 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       // sightseeing cap (not the day's budget: they asked for it).
       for (const cluster of queue.filter((c) => dayChoice[c.id] === dayNumber)) {
         if (used + cluster.durationHours > sightseeingCap + 1e-9) continue;
+        if (cluster.dayTrip && (kind !== "full" || placed.length)) continue;
+        if (placed.some((a) => a.dayTrip)) continue;
         queue.splice(queue.indexOf(cluster), 1);
         placed.push({ ...toActivity(cluster, (c) => priceLookup(stay.placeId, c)), slot: placed.length });
         used += cluster.durationHours;
@@ -598,6 +617,10 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       const isEvening = (c: Cluster) => !!c.tags?.includes("evening");
       const tourDaytimeMax = pace === "packed" ? 2 : 1;
       const tourFits = (c: Cluster) => {
+        // A day trip is the whole of a full day: nothing else goes with it, and it goes nowhere else. It may run to
+        // the daily sightseeing cap, the drive included, since the traveller asked for it.
+        if (placed.some((a) => a.dayTrip)) return false;
+        if (c.dayTrip) return kind === "full" && !placed.length && c.durationHours <= sightseeingCap + 1e-9;
         if (!isTour(c)) return used + c.durationHours <= allowanceFor(c);
         if (c.rank! >= 900) return false; // add-on only, never planned on its own
         if (kind === "departure") return false; // the last morning is check-out and the airport
@@ -633,7 +656,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       // A full-day cluster never fits a relaxed day with young children, but
       // dropping it entirely would leave the traveller with an empty itinerary.
       // Shorten the visit instead, which is what an agent actually does.
-      const partialIndex = queue.findIndex((c) => !reservedForAnotherDay(c, dayNumber) && !isTour(c));
+      const partialIndex = queue.findIndex((c) => !reservedForAnotherDay(c, dayNumber) && !isTour(c) && !c.dayTrip);
       if (!placed.length && partialIndex >= 0 && budget >= DAY.minPartialVisitHours) {
         const [cluster] = queue.splice(partialIndex, 1);
         const hours = Math.min(cluster.durationHours, Math.max(DAY.minPartialVisitHours, allowanceFor(cluster)));
@@ -649,6 +672,13 @@ export function planDays(input: DayPlanInput): DayPlanResult {
       used = activities.reduce((sum, a) => sum + a.hours, 0);
 
       const notes: string[] = [];
+      const dayTrip = activities.find((a) => a.dayTrip)?.dayTrip;
+      if (dayTrip) {
+        notes.push(
+          `Day trip to ${dayTrip.placeName}: about ${formatDuration(dayTrip.driveMinutes)} each way, back in ${stay.placeName} for the night` +
+            (dayTrip.shortVisit ? ` (a short visit, to fit the day around the drive)` : ""),
+        );
+      }
       if (isArrivalDay && isFirst) {
         const verb = gateways?.arrival.kind === "rail" ? "Arrive at" : "Land at";
         notes.push(
@@ -762,15 +792,15 @@ export function planDays(input: DayPlanInput): DayPlanResult {
   for (const d of days) idsOnDay.set(d.dayNumber, new Set(d.activities.concat(d.excludedActivities).map((a) => a.clusterId)));
   const stayDays = new Map<string, number[]>();
   for (const d of days) stayDays.set(d.placeId, [...(stayDays.get(d.placeId) ?? []), d.dayNumber]);
-  const everyCluster = new Map<string, { placeId: string; title: string }>();
-  for (const [placeId, st] of planned) for (const c of st.available) everyCluster.set(c.id, { placeId, title: c.name });
+  const everyCluster = new Map<string, { placeId: string; title: string; dayTrip: boolean }>();
+  for (const [placeId, st] of planned) for (const c of st.available) everyCluster.set(c.id, { placeId, title: c.name, dayTrip: !!c.dayTrip });
   for (const [clusterId, day] of Object.entries(dayChoice)) {
     const c = everyCluster.get(clusterId);
     if (!c) continue;
     if (!(stayDays.get(c.placeId) ?? []).includes(day)) {
       unplacedDayChoices.push({ clusterId, title: c.title, day, reason: "wrong-place" });
     } else if (!idsOnDay.get(day)?.has(clusterId)) {
-      unplacedDayChoices.push({ clusterId, title: c.title, day, reason: "no-room" });
+      unplacedDayChoices.push({ clusterId, title: c.title, day, reason: c.dayTrip && !fullDays.has(day) ? "not-a-full-day" : "no-room" });
     }
   }
 

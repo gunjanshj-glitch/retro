@@ -378,7 +378,26 @@ export const Cluster = z.object({
   rank: z.number().optional(),
   /** DMC tours only: family, beach, culture, adventure, evening, romantic, shopping... */
   tags: z.array(z.string()).optional(),
+  /** Set when this outing is a day out to a nearby place (engine/daytrips.ts), never in a destination file. */
+  dayTrip: z.lazy(() => DayTripInfo).optional(),
 });
+
+/** A day out from a stop to a nearby place: where, how far, and what is seen there. */
+export const DayTripInfo = z.object({
+  placeId: z.string(),
+  placeName: z.string(),
+  /** One way, in minutes. */
+  driveMinutes: z.number().nonnegative(),
+  driveSource: z.enum(["agency", "workbook", "estimate"]),
+  /** Straight-line distance one way, for pricing the car. */
+  distanceKm: z.number().nonnegative(),
+  /** The outing at the nearby place this day trip is built on. */
+  outingClusterId: z.string(),
+  outingHours: z.number().positive(),
+  /** True when the place's outing was cut down to fit the day around the drive. */
+  shortVisit: z.boolean(),
+});
+export type DayTripInfo = z.infer<typeof DayTripInfo>;
 
 // ---------------------------------------------------------------------------
 // Rate card

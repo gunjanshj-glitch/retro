@@ -12,6 +12,7 @@ import {
 import type { GatewayInfo } from "./gateway";
 import type { PlanningNote } from "./advisories";
 import type { CarEstimate } from "./roadcar";
+import type { DayTripInfo } from "../schema";
 
 /**
  * Engine inputs and outputs.
@@ -274,6 +275,11 @@ export type PlannedActivity = {
   pricePerPersonInr: number;
   /** Position within its day, so a switched-off outing can be shown in place. */
   slot?: number;
+  /**
+   * Set for a day out to a nearby place. `carPerPersonInr` is the car's share per person, already inside
+   * `pricePerPersonInr`; 0 when the trip's daily car and driver covers it.
+   */
+  dayTrip?: DayTripInfo & { carPerPersonInr: number; carIncluded: boolean };
 };
 
 /** One selectable way of making a leg, as offered to the traveller. */

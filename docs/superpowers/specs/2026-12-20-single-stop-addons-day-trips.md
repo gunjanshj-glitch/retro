@@ -263,7 +263,7 @@ smaller than a stop's pin. That makes clear it is not an overnight stop.
 | Step | What | Size |
 | --- | --- | --- |
 | 1 | Trustworthy drive times: `content/day-trips.json` (hill lists + pair overrides), pair table tests: **done** | S |
-| 2 | Day-trip candidates and pricing in the engine; `planDays` placement; suggestion `kind` | M |
+| 2 | Day-trip candidates and pricing in the engine; `planDays` placement; `PlannedActivity.dayTrip`: **done** | M |
 | 3 | Load neighbour bundles in the browser (reuse `extraSlugs`) | S |
 | 4 | UI: tile, grouped sheet, free-day button, day-strip status | M |
 | 5 | Map dashed line; free-day warning wording | S |
@@ -273,6 +273,27 @@ Steps 1–3 can ship behind the existing behaviour: with no UI change, day trips
 add-on sheet. That is a usable first release on its own.
 
 ---
+
+### Measured after step 2
+
+Single-stop trips, couple, balanced pace, every neighbour's file loaded:
+
+| Nights | No add-ons at all: before → after | Free days and nothing to add: before → after |
+| --- | --- | --- |
+| 3 | 461 → 252 | 149 → 60 |
+| 4 | 540 → 308 | 374 → **194** |
+| 5 | 566 → 324 | 479 → 268 |
+
+255 places now offer at least one day trip. The 4-night target in §7 (under 120) is **missed**. The stricter drive
+rules from the review (no hill country on estimates, 105 min cap) and the rule against duplicating a stop's own
+outings account for the gap. The fastest way to close it is the agency confirming hill-country drive times in
+`content/day-trips.json` (60 places) and the data track below. Published package prices are unchanged
+(`npm run calibrate` output identical), since a day trip is only ever planned when pinned.
+
+Bihar, the reported case: Patna, Rajgir and Vaishali offer no day trips because their own files already
+send the traveller to each other (Patna's "Nalanda and Rajgir", "Extensions"; Rajgir's "Nalanda day trip").
+Patna's "Extensions" outing puts Kesariya, Bodh Gaya and Vaishali in one 8-hour day, which can't be done. That
+outing should be split in the destination file.
 
 ## 9. Separate data track (not code)
 

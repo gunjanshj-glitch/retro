@@ -15,7 +15,8 @@
  * Deliberately local: the hill lists here do not change transfer or arrival times anywhere else.
  */
 import config from "../../../../content/day-trips.json";
-import type { CoreBundle, Route } from "../schema";
+import type { Cluster, CoreBundle, DestinationBundle, Route } from "../schema";
+import { containerPlaceIds } from "./bounds";
 import { haversineKm } from "./geo";
 import { driveMinutesFor } from "./roadcar";
 
@@ -107,4 +108,86 @@ export function withinDayTripReach(
   youngChildren = false,
 ): drive is DayTripDrive {
   return !!drive && drive.minutes <= dayTripDriveLimit(pace, drive.source, youngChildren);
+}
+
+/** At most this many day trips are offered from one stop. */
+export const DAY_TRIPS_PER_STOP = 3;
+
+/** Lower-case letters only, for "does this outing already go there?". */
+const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/[^a-z]+/g, " ").trim();
+
+/**
+ * The nearby places worth a day out from `host`, closest first: same country and island, with content of
+ * their own, not already a stop on the trip, within reach at this pace. Works from the catalogue alone, so a
+ * caller can fetch only these places' files before quoting.
+ */
+export function dayTripNeighbours(
+  core: CoreBundle,
+  workbook: Map<string, number>,
+  host: Place,
+  opts: { pace: keyof typeof DAY_TRIP_MAX_DRIVE; youngChildren: boolean; tripPlaceIds: ReadonlySet<string>; limit?: number },
+): { place: Place; drive: DayTripDrive }[] {
+  const out: { place: Place; drive: DayTripDrive }[] = [];
+  // A whole-region container ("Goa") is never a place to drive to.
+  const containers = containerPlaceIds(core);
+  for (const p of core.places) {
+    if (p.countryId !== host.countryId || !p.hasContent || opts.tripPlaceIds.has(p.id) || containers.has(p.id)) continue;
+    const drive = dayTripDrive(host, p, workbook);
+    if (withinDayTripReach(drive, opts.pace, opts.youngChildren)) out.push({ place: p, drive });
+  }
+  return out
+    .sort((a, b) => a.drive.minutes - b.drive.minutes || a.place.name.localeCompare(b.place.name))
+    .slice(0, opts.limit ?? DAY_TRIPS_PER_STOP);
+}
+
+/** Outings that are themselves "go somewhere else" lists make no sense as the reason to drive there. */
+const ONWARD = /\b(extension|extensions|day[- ]?trips?|excursions?)\b/i;
+
+/**
+ * One "Day trip to X" outing per neighbour, built on X's first outing that fits the day around the drive
+ * (destination files list their core outing first). If none fits, the first is cut short, never below
+ * `minVisitHours`. A neighbour the host's own outings already visit (Patna's "Nalanda and Rajgir") is
+ * skipped: it is already on offer.
+ */
+export function dayTripClusters(
+  host: Place,
+  hostClusters: Cluster[],
+  neighbours: { place: Place; drive: DayTripDrive }[],
+  bundles: Map<string, DestinationBundle>,
+  limits: { dayHours: number; minVisitHours: number },
+): Cluster[] {
+  const hostText = ` ${fold(hostClusters.map((c) => [c.name, ...c.attractions].join(" ")).join(" "))} `;
+  const out: Cluster[] = [];
+  for (const { place, drive } of neighbours) {
+    if (hostText.includes(` ${fold(place.name)} `)) continue;
+    const outings = (bundles.get(place.id)?.clusters ?? []).filter((c) => !ONWARD.test(c.name) && !c.dayTrip);
+    if (!outings.length) continue;
+    const roadHours = (2 * drive.minutes) / 60;
+    const room = Math.floor((limits.dayHours - roadHours) * 2) / 2;
+    if (room < limits.minVisitHours) continue;
+    const fits = outings.find((c) => c.durationHours <= room);
+    const outing = fits ?? outings[0];
+    const outingHours = fits ? outing.durationHours : room;
+    const km = haversineKm({ lat: host.lat ?? 0, lon: host.lon ?? 0 }, { lat: place.lat ?? 0, lon: place.lon ?? 0 });
+    out.push({
+      id: `daytrip:${host.id}:${outing.id}`,
+      placeId: host.id,
+      name: `Day trip to ${place.name}`,
+      attractions: outing.attractions,
+      recommendedDuration: "Full day",
+      durationHours: Math.round((roadHours + outingHours) * 2) / 2,
+      walkingIntensity: outing.walkingIntensity,
+      dayTrip: {
+        placeId: place.id,
+        placeName: place.name,
+        driveMinutes: drive.minutes,
+        driveSource: drive.source,
+        distanceKm: Math.round(km),
+        outingClusterId: outing.id,
+        outingHours,
+        shortVisit: !fits,
+      },
+    });
+  }
+  return out;
 }
