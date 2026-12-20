@@ -41,6 +41,7 @@ why it runs client-side and re-prices instantly.
 | See where the rate card is still estimated | `npm run gaps` |
 | Measure transport routing coverage | `npm run route-coverage` |
 | Measure destination-rule coverage | `npm run rule-coverage` |
+| See which stays still have free days and nothing to add, and which hill day trips need a confirmed drive time | `npm run daytrip-coverage` |
 | Inspect one package's quote | `npm run quote-probe -- "Kerala"` |
 | Every priced line of one package | `npm run quote-lines -- "Thailand"` |
 | Re-import the agency DMC rate sheet | `npm run import-dmc` (needs Python + openpyxl) |

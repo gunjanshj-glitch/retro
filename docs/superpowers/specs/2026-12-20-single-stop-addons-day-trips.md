@@ -267,7 +267,7 @@ smaller than a stop's pin. That makes clear it is not an overnight stop.
 | 3 | Load neighbour bundles in the browser (reuse `extraSlugs`) and on the phone: **done** | S |
 | 4 | UI: tile, grouped sheet, free-day button, day-strip status: **done** | M |
 | 5 | Map dashed line; free-day warning wording: **done** | S |
-| 6 | Coverage script and E2E | S |
+| 6 | Coverage script (`npm run daytrip-coverage`) and E2E (`tests/e2e/day-trips.spec.ts`): **done** | S |
 
 Steps 1–3 can ship behind the existing behaviour: with no UI change, day trips simply appear in the current
 add-on sheet. That is a usable first release on its own.
@@ -328,6 +328,18 @@ own. The map line (§5.4) is step 5.
   pushed out to a readable distance, and turned aside if another day trip from the same stop points the same way.
   It can land slightly off the coast (North Goa does). The drive time on the card is the real measure.
 - The free-day warning counts properly ("1 free day", "3 free days") and says "fill it" or "fill them".
+
+### Step 6 notes
+
+- `npm run daytrip-coverage` prints the before/after table above (it reproduces it exactly), the places still
+  left with free days and nothing to add at 4 nights (194), most-sold first, and the hill-country pairs that are
+  never offered until the agency confirms the drive (269), most-sold first, with the ids to put in
+  `content/day-trips.json`. Its map estimates are not drive times: the list includes Pahalgam - Panjtarni at "46
+  min", which is the Amarnath trek, not a road.
+- `tests/e2e/day-trips.spec.ts`: Panaji for six nights, fill a free day from the plan in one tap, then the day strip,
+  the price and the map follow; and Mysuru, free days with nothing near, says so and goes back to the map. The spec
+  named Patna; Patna offers no day trips (its own outings already cover the neighbours), so Panaji stands in.
+  Checked that it fails when it should.
 
 ## 9. Separate data track (not code)
 
