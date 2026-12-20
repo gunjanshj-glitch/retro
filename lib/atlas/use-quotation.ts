@@ -12,7 +12,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { loadCore, loadDestinations, loadFxRates, loadLearning, loadQuoteLiveRates, loadRoutes, loadVisaRules } from "./client";
 import { aggregateLearning, type LearnedGuidance, type StoredLearning } from "@retro/core/atlas/engine/learning";
-import { generateQuotation } from "@retro/core/atlas/engine";
+import { dayTripPlaceIds, generateQuotation } from "@retro/core/atlas/engine";
 import { excursionOf } from "@retro/core/atlas/engine/dmc";
 import type { FxRates } from "@retro/core/atlas/engine/fx";
 import type { LiveRate } from "@retro/core/atlas/engine/pricing";
@@ -35,6 +35,12 @@ export type QuotationEngine = {
    * its longest. Nights beyond it become free days. Null until the catalogue is in, or when not asked for.
    */
   capacity: { fillableNights: number; atNights: number } | null;
+  /**
+   * True once the files of every nearby place worth a day out have been fetched, so the quote's day trips are
+   * complete. They are fetched after the first quote, which never waits for them; until then `quote` may offer
+   * none, so a caller should not announce "nothing more to add" before this is true.
+   */
+  dayTripsReady: boolean;
 };
 
 export type QuotationOptions = {
@@ -157,14 +163,33 @@ export function useQuotation(request: QuoteRequest, enabled = true, options: Quo
 
   // The engine can add a stop the traveller did not pick: an overnight at the gateway before the flight home
   // (Manali -> a night in Chandigarh), or the hub an attraction is planned from. Load those too, so their days
-  // get outings instead of showing as free days. The loaded set only grows, so this settles after one pass.
+  // get outings instead of showing as free days. And load the nearby places worth a day out from each stop, so
+  // the quote can offer day trips (engine/daytrips.ts). Neither holds up the first quote; the trip re-prices
+  // when they arrive. The loaded set only grows, so this settles after one pass.
+  const stopIds = useMemo(() => (baseQuote ? [...new Set(baseQuote.stays.map((s) => s.placeId))] : []), [baseQuote]);
+  const stopKey = stopIds.join(",");
+  // The admin editor renders with a bare `{ placeIds: [] }` until its request loads.
+  const childAges = request.childAges ?? [];
+  const childKey = childAges.join(",");
+  const dayTripSlugs = useMemo(
+    () =>
+      core && routes && stopIds.length
+        ? dayTripPlaceIds(core, routes, { pace: request.pace ?? "balanced", childAges }, stopIds)
+            .map((id) => core.places.find((p) => p.id === id)?.slug)
+            .filter((slug): slug is string => Boolean(slug))
+        : [],
+    // stopKey stands for stopIds; only the stops, the pace and young children change which places are in reach.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [core, routes, stopKey, request.pace, childKey],
+  );
+  const dayTripsReady = Boolean(baseQuote) && dayTripSlugs.every((slug) => loaded.slugs.has(slug));
   const extraSlugs = useMemo(
     () =>
       core && baseQuote
-        ? [...new Set(baseQuote.stays.map((s) => core.places.find((p) => p.id === s.placeId)?.slug))]
+        ? [...new Set([...stopIds.map((id) => core.places.find((p) => p.id === id)?.slug), ...dayTripSlugs])]
             .filter((slug): slug is string => Boolean(slug) && !loaded.slugs.has(slug!))
         : [],
-    [core, baseQuote, loaded.slugs],
+    [core, baseQuote, stopIds, dayTripSlugs, loaded.slugs],
   );
   const extraKey = extraSlugs.join(",");
   useEffect(() => {
@@ -244,5 +269,5 @@ export function useQuotation(request: QuoteRequest, enabled = true, options: Quo
   }, [enabled, capacityAt, core, routes, visaRules, bundlesReady, bundles, request.placeIds, request.pace, request.travellerType,
     request.tripStyle, request.excludedClusterIds, request.pinnedClusterIds, request.customOutings, request.placeOrder, request.childAges]);
 
-  return { core, quote, error, pending, capacity };
+  return { core, quote, error, pending, capacity, dayTripsReady };
 }

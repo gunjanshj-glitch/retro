@@ -264,7 +264,7 @@ smaller than a stop's pin. That makes clear it is not an overnight stop.
 | --- | --- | --- |
 | 1 | Trustworthy drive times: `content/day-trips.json` (hill lists + pair overrides), pair table tests: **done** | S |
 | 2 | Day-trip candidates and pricing in the engine; `planDays` placement; `PlannedActivity.dayTrip`: **done** | M |
-| 3 | Load neighbour bundles in the browser (reuse `extraSlugs`) | S |
+| 3 | Load neighbour bundles in the browser (reuse `extraSlugs`) and on the phone: **done** | S |
 | 4 | UI: tile, grouped sheet, free-day button, day-strip status | M |
 | 5 | Map dashed line; free-day warning wording | S |
 | 6 | Coverage script and E2E | S |
@@ -294,6 +294,17 @@ Bihar, the reported case: Patna, Rajgir and Vaishali offer no day trips because 
 send the traveller to each other (Patna's "Nalanda and Rajgir", "Extensions"; Rajgir's "Nalanda day trip").
 Patna's "Extensions" outing puts Kesariya, Bodh Gaya and Vaishali in one 8-hour day, which can't be done. That
 outing should be split in the destination file.
+
+### Step 3 notes
+
+- Website (`lib/atlas/use-quotation.ts`): the neighbours' files are fetched after the first quote, which never
+  waits for them; the trip re-prices when they arrive. `dayTripsReady` tells the UI when the list is complete, so
+  step 4 can avoid saying "nothing more to add" too early. Checked in a real browser: a 5-night Panaji trip fetches
+  North Goa and South Goa, offers both, and a day trip pinned to a free day fills it.
+- Phone (`mobile/src/features/planner/useQuote.ts`): neighbours are read from the on-device catalogue with the
+  stops. **Caveat:** `content/day-trips.json` is compiled into the app; it is not synced with the catalogue the way
+  `quote-policy.json` is. The agency's drive-time corrections reach phones only with an app release. Fix: add it to
+  the runtime-synced files (`runtime-policy.ts`).
 
 ## 9. Separate data track (not code)
 

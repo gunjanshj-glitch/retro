@@ -24,7 +24,11 @@ export function useQuote(request: QuoteRequest, enabled = true): QuoteState {
       try {
         const t0 = Date.now();
         const engine = getEngine(local);
-        const slugs = request.placeIds.map((p) => catalogue.core.places.find((x) => x.id === p)?.slug).filter((s): s is string => !!s);
+        // The stops, and the nearby places worth a day out from them, so the quote can offer day trips.
+        const nearby = engine.dayTripPlaceIds(catalogue.core, catalogue.routes, request, request.placeIds);
+        const slugs = [...new Set([...request.placeIds, ...nearby])]
+          .map((p) => catalogue.core.places.find((x) => x.id === p)?.slug)
+          .filter((s): s is string => !!s);
         const bundles = new Map<string, DestinationBundle>();
         for (const slug of slugs) {
           const b = catalogue.destination(slug);

@@ -36,7 +36,8 @@ import { applyLiveFx, type FxAdjustment, type FxRates } from "./fx";
 import { airfareCost, indiaGroundApplies, indiaRoadFirst, isDomesticTrip, priceQuotation, resolvePax, type LiveRate } from "./pricing";
 import { normaliseKey, formatDuration } from "./text";
 import { filterRealisticSelection } from "./bounds";
-import { dayTripClusters, dayTripNeighbours, workbookRoadMinutes } from "./daytrips";
+import { dayTripClusters, dayTripNeighbours, workbookRoadMinutesCached } from "./daytrips";
+export { dayTripPlaceIds } from "./daytrips";
 import { estimateCarTrip } from "./roadcar";
 import { dailyVehicle, type DayTripCar } from "./pricing";
 import { haversineKm } from "./geo";
@@ -773,7 +774,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   // offered, since the outing comes from there.
   const dayTripsByStay = new Map<string, Cluster[]>();
   {
-    const workbook = workbookRoadMinutes(data.routes);
+    const workbook = workbookRoadMinutesCached(data.routes);
     const tripPlaceIds = new Set(stays.map((s) => s.placeId));
     const youngChildren = request.childAges.some((age) => age < 6);
     const best = new Map<string, Cluster>();

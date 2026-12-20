@@ -191,3 +191,34 @@ export function dayTripClusters(
   }
   return out;
 }
+
+const workbookCache = new WeakMap<Route[], Map<string, number>>();
+/** `workbookRoadMinutes`, built once per routes table. */
+export function workbookRoadMinutesCached(routes: Route[]): Map<string, number> {
+  let hit = workbookCache.get(routes);
+  if (!hit) workbookCache.set(routes, (hit = workbookRoadMinutes(routes)));
+  return hit;
+}
+
+/**
+ * The places whose destination files a caller should load so the quote can offer day trips from `stopIds`
+ * (the stops as quoted, which can include one the engine added). Catalogue-only, so it runs before the
+ * neighbours' files exist; the engine then offers what it finds in them.
+ */
+export function dayTripPlaceIds(
+  core: CoreBundle,
+  routes: Route[],
+  request: { pace: keyof typeof DAY_TRIP_MAX_DRIVE; childAges: number[] },
+  stopIds: string[],
+): string[] {
+  const workbook = workbookRoadMinutesCached(routes);
+  const tripPlaceIds = new Set(stopIds);
+  const youngChildren = request.childAges.some((age) => age < 6);
+  const out = new Set<string>();
+  for (const id of tripPlaceIds) {
+    const host = core.places.find((p) => p.id === id);
+    if (!host) continue;
+    for (const n of dayTripNeighbours(core, workbook, host, { pace: request.pace, youngChildren, tripPlaceIds })) out.add(n.place.id);
+  }
+  return [...out];
+}
