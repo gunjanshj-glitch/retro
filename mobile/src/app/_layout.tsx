@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter } from "expo-router";
+import * as Notifications from "expo-notifications";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, type ReactNode } from "react";
-import { useColorScheme } from "react-native";
+import { Platform, useColorScheme } from "react-native";
 import * as Linking from "expo-linking";
 import { AuthProvider, useAuth } from "@/features/auth/AuthProvider";
 import { CatalogueGate } from "@/features/catalogue/CatalogueGate";
@@ -11,6 +12,7 @@ import { CatalogueProvider } from "@/features/catalogue/CatalogueProvider";
 import { PlannerProvider } from "@/features/planner/state";
 import { api, platform } from "@/lib/api";
 import { APP_VERSION } from "@/lib/env";
+import { routeForPush } from "@/lib/push-route";
 import { Button, Empty, Screen } from "@/ui";
 import { useTheme } from "@/theme";
 
@@ -27,14 +29,31 @@ function ConfigGate({ children }: { children: ReactNode }) {
   if (data?.updateRequired)
     return (
       <Screen>
-        <Empty title="Please update" body="This version of the app is no longer supported. Update to keep planning and paying securely." action={<Button label="Open the App Store" onPress={() => void Linking.openURL("https://apps.apple.com/app/retro-holidays")} />} />
+        <Empty title="Please update" body="This version of the app is no longer supported. Update to keep planning and paying securely." action={
+          <Button
+            label={Platform.OS === "android" ? "Open Google Play" : "Open the App Store"}
+            onPress={() => void Linking.openURL(Platform.OS === "android" ? "https://play.google.com/store/apps/details?id=in.retroholidays.app" : "https://apps.apple.com/app/retro-holidays")}
+          />
+        } />
       </Screen>
     );
   return <>{children}</>;
 }
 
+/** Opens the trip or request a tapped notification is about, whether the tap launched the app or arrived while open. */
+function usePushRouting(ready: boolean, isStaff: boolean) {
+  const router = useRouter();
+  const last = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    if (!ready || !last) return;
+    const to = routeForPush(last.notification.request.content.data, isStaff);
+    if (to) router.push(to as never);
+  }, [ready, last, isStaff, router]);
+}
+
 function Shell() {
-  const { ready } = useAuth();
+  const { ready, isStaff } = useAuth();
+  usePushRouting(ready, isStaff);
   const scheme = useColorScheme();
   const c = useTheme();
   useEffect(() => { if (ready) void SplashScreen.hideAsync(); }, [ready]);
