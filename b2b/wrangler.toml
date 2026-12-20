@@ -1,0 +1,46 @@
+# Retro Holidays B2B API Worker (atlas-b2b). A separate application from the consumer site: its own Worker, its own
+# D1 database and its own hostname. It reads the catalogue the site already serves (ATLAS_ORIGIN) and runs the same
+# quotation engine server-side. See b2b/docs/DESIGN.md and b2b/README.md.
+#
+# One-time:  npx wrangler d1 create atlas-b2b   (put the id below)
+#            npm run b2b:d1:migrate
+# Deploy:    npm run b2b:deploy
+
+name = "atlas-b2b"
+main = "src/worker.ts"
+compatibility_date = "2026-08-05"
+workers_dev = false
+
+routes = [{ pattern = "api.retroholidays.in", custom_domain = true }]
+
+[observability]
+enabled = true
+
+[limits]
+# Long multi-country routes try several orders through the engine; leave headroom on the paid plan.
+cpu_ms = 5000
+
+[vars]
+ENVIRONMENT = "production"
+ATLAS_ORIGIN = "https://retroholidays.in"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "atlas-b2b"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[env.sandbox]
+name = "atlas-b2b-sandbox"
+workers_dev = true
+routes = []
+
+[env.sandbox.vars]
+ENVIRONMENT = "sandbox"
+ATLAS_ORIGIN = "https://retroholidays.in"
+
+[[env.sandbox.d1_databases]]
+binding = "DB"
+database_name = "atlas-b2b-sandbox"
+database_id = "REPLACE_WITH_SANDBOX_D1_DATABASE_ID"
+migrations_dir = "migrations"

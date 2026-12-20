@@ -25,6 +25,7 @@ output — run both once before `dev` or the planner will have nothing to load.
 | [docs/PRD-quotation-engine.md](docs/PRD-quotation-engine.md) | Product requirements: the DMC pricing model, data, UX and acceptance criteria |
 | [docs/quotation-engine.md](docs/quotation-engine.md) | The data model, the ETL pipeline and the quotation algorithm |
 | [docs/deployment.md](docs/deployment.md) | The two Cloudflare Workers, D1, and the GitHub Actions deploy |
+| [b2b/README.md](b2b/README.md) | The separate B2B API for travel partners: places, maps and quotes over HTTPS ([design](b2b/docs/DESIGN.md), [OpenAPI](b2b/openapi.yaml)) |
 
 In short: `input_files/` (the agency's spreadsheets, JSON and destination
 markdown) is compiled by `scripts/etl/` into static JSON bundles, which the

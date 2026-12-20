@@ -1,0 +1,247 @@
+openapi: 3.1.0
+info:
+  title: Retro Holidays B2B API
+  version: "1.0.0"
+  summary: Destinations, maps and priced day-by-day quotations for travel partners.
+  description: |
+    Server-to-server API for travel agents, OTAs and corporate travel desks. Every amount is INR, integer rupees.
+    Errors are RFC 9457 problem documents (`application/problem+json`). Unknown response fields may appear in any
+    v1 release; ignore what you do not use. Design notes: b2b/docs/DESIGN.md.
+  contact: { name: Retro Holidays partner support, email: info@retroholidays.in }
+servers:
+  - url: https://api.retroholidays.in/v1
+    description: Live
+  - url: https://atlas-b2b-sandbox.workers.dev/v1
+    description: Sandbox (rh_test_ keys)
+security: [{ apiKey: [] }]
+
+paths:
+  /health:
+    get:
+      summary: Liveness and the catalogue version in use
+      security: []
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Health" } } } }
+        "503": { description: Catalogue unavailable }
+  /regions:
+    get:
+      summary: Regions and countries with how many quotable places each has
+      description: "Scope: catalogue:read."
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Regions" } } } }
+        default: { $ref: "#/components/responses/Problem" }
+  /places:
+    get:
+      summary: Quotable places, filtered and paged
+      description: "Scope: catalogue:read. Sorted by name. Use nextCursor until it is null."
+      parameters:
+        - { name: region, in: query, schema: { type: string }, example: india }
+        - { name: country, in: query, schema: { type: string }, example: india-india }
+        - { name: q, in: query, description: Name contains (case and accents ignored), schema: { type: string } }
+        - { name: hasContent, in: query, description: Only places with outings and guidance, schema: { type: boolean } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 500, default: 100 } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/PlacePage" } } } }
+        default: { $ref: "#/components/responses/Problem" }
+  /places.geojson:
+    get:
+      summary: The same places as a GeoJSON FeatureCollection, for a map
+      description: "Scope: catalogue:read. Same filters as /places, not paged."
+      parameters:
+        - { name: region, in: query, schema: { type: string } }
+        - { name: country, in: query, schema: { type: string } }
+      responses:
+        "200": { description: OK, content: { application/geo+json: { schema: { type: object } } } }
+        default: { $ref: "#/components/responses/Problem" }
+  /places/{id}:
+    get:
+      summary: One place in detail
+      description: "Scope: catalogue:read."
+      parameters: [{ name: id, in: path, required: true, schema: { type: string }, example: jaipur }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/PlaceDetail" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+  /packages:
+    get:
+      summary: Published packages
+      description: "Scope: catalogue:read."
+      parameters: [{ name: region, in: query, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object } } } }
+  /quotes:
+    post:
+      summary: Price a trip
+      description: |
+        Scope: quotes:write. Counts against the daily quote quota. Send an `Idempotency-Key` to make retries safe:
+        the same key within 24 hours returns the first response with `Idempotent-Replay: true`.
+      parameters: [{ name: Idempotency-Key, in: header, schema: { type: string, maxLength: 100 } }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/QuoteRequest" } } }
+      responses:
+        "201": { description: Priced and stored, content: { application/json: { schema: { $ref: "#/components/schemas/Quote" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /quotes/{id}:
+    get:
+      summary: A stored quote
+      description: "Scope: quotes:write. Only your own quotes."
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Quote" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+  /quotes/{id}/booking-requests:
+    post:
+      summary: Hand a quote to the Retro Holidays team
+      description: "Scope: bookings:write. The quote must still be valid (7 days)."
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [lead]
+              properties:
+                lead: { type: object, required: [name, email], properties: { name: { type: string }, email: { type: string, format: email } } }
+                note: { type: string, maxLength: 2000 }
+      responses:
+        "201": { description: Received, content: { application/json: { schema: { $ref: "#/components/schemas/BookingRequest" } } } }
+        "410": { $ref: "#/components/responses/Problem" }
+  /booking-requests/{id}:
+    get:
+      summary: A booking request's status
+      description: "Scope: bookings:write."
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/BookingRequest" } } } }
+
+components:
+  securitySchemes:
+    apiKey: { type: http, scheme: bearer, description: "rh_live_... or rh_test_... (sandbox)" }
+  responses:
+    Problem:
+      description: An RFC 9457 problem document
+      headers:
+        Retry-After: { schema: { type: integer }, description: On 429, seconds until the minute window resets }
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status, requestId]
+      properties:
+        type: { type: string, example: https://api.retroholidays.in/problems/unknown-places }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        errors: { type: array, items: { type: object, properties: { field: { type: string }, message: { type: string } } } }
+        requestId: { type: string }
+    Health:
+      type: object
+      properties: { ok: { type: boolean }, catalogueVersion: { type: string }, time: { type: string, format: date-time } }
+    Regions:
+      type: object
+      properties:
+        catalogueVersion: { type: string }
+        regions:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              name: { type: string }
+              countries: { type: array, items: { type: object, properties: { id: { type: string }, name: { type: string }, iso3: { type: string }, places: { type: integer } } } }
+    Place:
+      type: object
+      properties:
+        id: { type: string, example: jaipur }
+        name: { type: string }
+        country: { type: object, properties: { id: { type: string }, name: { type: string } } }
+        region: { type: string }
+        state: { type: [object, "null"] }
+        lat: { type: number }
+        lon: { type: number }
+        island: { type: [string, "null"] }
+        hasContent: { type: boolean }
+        nights: { type: [object, "null"], properties: { min: { type: integer }, ideal: { type: integer }, max: { type: integer } } }
+        packages: { type: array, items: { type: string } }
+    PlacePage:
+      type: object
+      properties:
+        places: { type: array, items: { $ref: "#/components/schemas/Place" } }
+        total: { type: integer }
+        nextCursor: { type: [string, "null"] }
+        catalogueVersion: { type: string }
+    PlaceDetail:
+      allOf:
+        - $ref: "#/components/schemas/Place"
+        - type: object
+          properties:
+            description: { type: [string, "null"] }
+            bestMonths: { type: array, items: { type: integer, minimum: 1, maximum: 12 } }
+            outings: { type: array, items: { type: object, properties: { id: { type: string }, name: { type: string }, hours: { type: number }, walking: { type: [string, "null"] }, sights: { type: array, items: { type: string } } } } }
+            dayTrips: { type: array, items: { type: object, properties: { placeId: { type: string }, name: { type: string }, driveMinutes: { type: integer }, driveSource: { type: string, enum: [agency, workbook, estimate] } } } }
+    QuoteRequest:
+      type: object
+      additionalProperties: false
+      required: [places, nights, startDate, travellers]
+      properties:
+        places: { type: array, minItems: 1, maxItems: 12, items: { type: string }, example: [jaipur, udaipur] }
+        nights: { type: integer, minimum: 1 }
+        startDate: { type: string, format: date }
+        travellers: { type: object, required: [adults], properties: { adults: { type: integer, minimum: 1, maximum: 20 }, childAges: { type: array, items: { type: integer, minimum: 0, maximum: 17 } } } }
+        hotel: { type: object, properties: { stars: { type: string, enum: ["3 Star", "4 Star", "5 Star", "Luxury 5 Star"] }, zone: { type: string, enum: [Central, Outskirts] } } }
+        travellerType: { type: string, enum: [family, couple, friends, stags, business, pilgrimage, solo], default: couple }
+        pace: { type: string, enum: [relaxed, balanced, packed], default: balanced }
+        mealPlan: { type: string, default: breakfast }
+        departureCity: { type: string, minLength: 3, maxLength: 3, default: DEL }
+        nationality: { type: string, minLength: 3, maxLength: 3, default: IND }
+        include: { type: object, properties: { flights: { type: boolean }, visa: { type: boolean }, insurance: { type: boolean } } }
+        transportPreference: { type: string, enum: [cheapest, balanced, fastest], default: balanced }
+        order: { type: array, items: { type: string }, description: Fix the route order; omit for the suggested route }
+        dayTrips: { type: array, items: { type: string }, description: Ids from an earlier quote's addOns.dayTrips to put on a day }
+        reference: { type: string, maxLength: 64, description: Your own id, echoed back }
+    Quote:
+      type: object
+      properties:
+        id: { type: string }
+        reference: { type: [string, "null"] }
+        createdAt: { type: string, format: date-time }
+        validUntil: { type: string, format: date-time }
+        ratesBasis: { type: string, enum: [catalogue] }
+        currency: { type: string, enum: [INR] }
+        price:
+          type: object
+          properties:
+            tradePrice: { type: integer, description: What you pay Retro Holidays, tax included }
+            suggestedRetail: { type: integer, description: What Retro Holidays would charge a traveller directly }
+            perPersonTrade: { type: integer }
+            travellers: { type: integer }
+        stays: { type: array, items: { type: object, properties: { placeId: { type: string }, name: { type: string }, nights: { type: integer } } } }
+        route: { type: object, properties: { order: { type: array, items: { type: string } }, entry: { type: [string, "null"] }, exit: { type: [string, "null"] } } }
+        days:
+          type: array
+          items:
+            type: object
+            properties:
+              day: { type: integer }
+              date: { type: string, format: date }
+              placeId: { type: string }
+              place: { type: string }
+              kind: { type: string, enum: [arrival, transfer, departure, full] }
+              free: { type: boolean }
+              notes: { type: array, items: { type: string } }
+              transfer: { type: [object, "null"] }
+              activities: { type: array, items: { type: object } }
+        lineItems: { type: array, items: { type: object, properties: { component: { type: string }, label: { type: string }, detail: { type: string }, quantity: { type: number }, unit: { type: string }, netInr: { type: integer }, rateSource: { type: string } } } }
+        addOns: { type: object, properties: { outings: { type: array, items: { type: object } }, dayTrips: { type: array, items: { type: object } } } }
+        notices: { type: array, items: { type: string } }
+    BookingRequest:
+      type: object
+      properties:
+        id: { type: string }
+        quoteId: { type: string }
+        status: { type: string, enum: [received, in_review, confirmed, declined] }
+        createdAt: { type: string, format: date-time }
