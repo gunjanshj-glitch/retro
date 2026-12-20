@@ -165,7 +165,7 @@ export function SightseeingPanel({ quote, request, onChange, disabled }: Props) 
                         </span>
                         {o.attractions.length > 0 && (
                           <span className="mt-0.5 block text-xs" style={{ color: "var(--muted)" }}>
-                            {o.attractions.slice(0, 4).join(" · ")}
+                            {o.attractions.join(" · ")}
                           </span>
                         )}
                         <span className="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold">

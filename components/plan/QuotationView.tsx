@@ -920,7 +920,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                           </div>
                           {a.attractions.length > 0 && (
                             <p className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>
-                              {a.attractions.slice(0, 4).join(" · ")}
+                              {a.attractions.join(" · ")}
                             </p>
                           )}
                           {a.clusterId && !a.locked && daysForCluster(a.clusterId).length > 1 && (
@@ -1009,7 +1009,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                     </span>
                   </div>
                   <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-                    {s.hours}h · {s.attractions.slice(0, 3).join(" · ")}
+                    {s.hours}h · {s.attractions.join(" · ")}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <select

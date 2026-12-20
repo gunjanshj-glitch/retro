@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { CoreBundle } from "@retro/core/atlas/schema";
 import { evaluatePlaceSelectability } from "@retro/core/atlas/engine/bounds";
-import { bestPackageFor, buildSearchIndex, companionsFor, searchPlaces } from "@/lib/atlas/place-search";
+import { bestPackageFor, buildSearchIndex, companionsFor, searchPlaces, searchPlacesDetailed } from "@/lib/atlas/place-search";
 import { PlaceSearch } from "@/components/plan/PlaceSearch";
 
 /**
@@ -38,6 +38,36 @@ describe("searching destinations", () => {
     // ...but searching for one finds the place it is a day out from.
     expect(searchPlaces(index, "universal studios")[0]).toMatchObject({ kind: "place", name: "Singapore", via: "Universal Studios" });
     expect(searchPlaces(index, "jungfrau")[0]).toMatchObject({ kind: "place", name: "Interlaken" });
+  });
+
+  it("ignores case and spaces, and knows the old names of renamed cities", () => {
+    const first = (q: string) => searchPlaces(index, q)[0];
+    for (const q of ["bengaluru", "BENGALURU", "  Bengaluru ", "bangalore", "Bangalore"])
+      expect(first(q)).toMatchObject({ kind: "place", name: "Bengaluru" });
+    expect(first("kochi")).toMatchObject({ kind: "place", name: "Cochin" });
+    expect(first("mysore")).toMatchObject({ kind: "place", name: "Mysuru" });
+    expect(first("bombay")).toMatchObject({ kind: "place", name: "Mumbai" });
+    expect(first("newdelhi")).toMatchObject({ kind: "place", name: "New Delhi" });
+    expect(first("portblair")).toMatchObject({ kind: "place", name: "Port Blair" });
+  });
+
+  it("offers the closest places when a name is misspelt, and says so", () => {
+    const names = (q: string) => searchPlaces(index, q).map((h) => h.name);
+    expect(names("munar")[0]).toBe("Munnar");
+    expect(names("thekkaddy")[0]).toBe("Thekkady");
+    expect(names("darjiling")[0]).toBe("Darjeeling");
+    expect(names("bankok")[0]).toBe("Bangkok");
+    expect(names("kasmir")).toContain("Gulmarg");
+    expect(searchPlacesDetailed(index, "munar").approximate).toBe(true);
+    // A correct search is never padded with guesses.
+    expect(searchPlacesDetailed(index, "munnar")).toMatchObject({ approximate: false, hits: [{ name: "Munnar" }] });
+  });
+
+  it("lists a state's places however the state is spelt", () => {
+    for (const q of ["kerala", "Kerala", "kerela", "kerla"]) {
+      const names = searchPlaces(index, q).map((h) => h.name);
+      for (const town of ["Cochin", "Munnar", "Thekkady", "Alleppey"]) expect(names).toContain(town);
+    }
   });
 
   it("never offers a whole-country place, which cannot be picked on its own", () => {

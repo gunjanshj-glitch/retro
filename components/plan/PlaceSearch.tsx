@@ -9,7 +9,7 @@
  */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { PlaceSelectability } from "@retro/core/atlas/engine/bounds";
-import { normalise, searchPlaces, type SearchHit, type SearchIndex } from "@/lib/atlas/place-search";
+import { normalise, searchPlacesDetailed, type SearchHit, type SearchIndex } from "@/lib/atlas/place-search";
 
 type Props = {
   index: SearchIndex;
@@ -27,7 +27,7 @@ export function PlaceSearch({ index, selected, selectability, onPickPlace, onPic
   const root = useRef<HTMLDivElement>(null);
   const listId = useId();
 
-  const hits = useMemo(() => searchPlaces(index, query, 8), [index, query]);
+  const { hits, approximate } = useMemo(() => searchPlacesDetailed(index, query, 8), [index, query]);
   const blocked = (h: SearchHit) =>
     h.kind === "place" && !selected.has(h.placeId) && selectability.get(h.placeId)?.allowed === false;
 
@@ -147,6 +147,11 @@ export function PlaceSearch({ index, selected, selectability, onPickPlace, onPic
           {!query.trim() && (
             <p className="px-5 pb-1 pt-3.5 text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: "var(--muted)" }}>
               Popular in our packages
+            </p>
+          )}
+          {query.trim() && approximate && hits.length > 0 && (
+            <p className="px-5 pb-1 pt-3.5 text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: "var(--muted)" }} role="status">
+              Did you mean
             </p>
           )}
           <ul id={listId} role="listbox" aria-label="Destinations" className="max-h-[min(420px,60vh)] overflow-y-auto p-2">

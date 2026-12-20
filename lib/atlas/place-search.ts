@@ -68,6 +68,38 @@ const ALT_SPELLINGS: Record<string, string[]> = {
   bolpur: ["Santiniketan", "Shantiniketan"],
   chandannagore: ["Chandannagar", "Chandernagore"],
   mandarmani: ["Mandarani", "Mandermani", "Mandarmoni"],
+  // Renamed cities and the old or local names people still type. A typo is caught by the fuzzy pass in
+  // searchPlaces; these are too far from the catalogue spelling for that ("Bangalore" -> "Bengaluru").
+  bengaluru: ["Bangalore", "Banglore"],
+  cochin: ["Kochi", "Ernakulam", "Fort Kochi"],
+  mysuru: ["Mysore"],
+  mumbai: ["Bombay"],
+  kolkata: ["Calcutta"],
+  shimla: ["Simla"],
+  trivandrum: ["Thiruvananthapuram", "Thiruvanantapuram"],
+  alleppey: ["Alappuzha"],
+  thekkady: ["Periyar", "Kumily"],
+  ooty: ["Udhagamandalam", "Ootacamund"],
+  varanasi: ["Banaras", "Benares", "Kashi"],
+  gurugram: ["Gurgaon"],
+  visakhapatnam: ["Vizag", "Vishakhapatnam"],
+  vadodara: ["Baroda"],
+  panaji: ["Panjim"],
+  coorg: ["Kodagu", "Madikeri"],
+  kanyakumari: ["Cape Comorin"],
+  "new-delhi": ["Delhi"],
+  hochiminh: ["Saigon"],
+  beijing: ["Peking"],
+};
+
+/** Other spellings of a state, keyed by its catalogue name: "Kerela" is how half the country writes Kerala. */
+const STATE_ALT_SPELLINGS: Record<string, string[]> = {
+  Kerala: ["Kerela"],
+  Odisha: ["Orissa"],
+  Puducherry: ["Pondicherry"],
+  Uttarakhand: ["Uttaranchal"],
+  Telangana: ["Telengana"],
+  Chhattisgarh: ["Chattisgarh"],
 };
 
 export function buildSearchIndex(core: CoreBundle): SearchIndex {
@@ -111,6 +143,7 @@ export function buildSearchIndex(core: CoreBundle): SearchIndex {
         ...(ALT_SPELLINGS[p.id] ?? []).map((alt) => [normalise(alt), 0.95] as [string, number]),
         // "Kashmir" finds Srinagar and Gulmarg; "Thailand" lists its towns under the country itself.
         ...(st ? [[normalise(st.name), 0.6] as [string, number]] : []),
+        ...(st ? (STATE_ALT_SPELLINGS[st.name] ?? []).map((alt) => [normalise(alt), 0.58] as [string, number]) : []),
         ...(c.isCluster ? [] : [[normalise(countryName), 0.45] as [string, number]]),
       ],
     });
@@ -152,25 +185,105 @@ export function buildSearchIndex(core: CoreBundle): SearchIndex {
   return { entries, popular };
 }
 
+/** How many typos a query of this length may carry and still find a place: none under four letters. */
+function typoAllowance(length: number): number {
+  return length < 4 ? 0 : length < 6 ? 1 : 2;
+}
+
 /**
- * Ranks every entry against what has been typed. A whole-name prefix beats a
- * word prefix beats a match anywhere; countries edge out places on a tie so
- * "thai" offers Thailand before Thai-something towns.
+ * Optimal-string-alignment distance (insertions, deletions, substitutions and swapped neighbours),
+ * giving up as soon as it is sure to exceed `max`.
  */
-export function searchPlaces(index: SearchIndex, query: string, limit = 8): SearchHit[] {
+function editDistance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      row.push(v);
+      rowMin = Math.min(rowMin, v);
+    }
+    if (rowMin > max) return max + 1;
+    prev2 = prev;
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+/** Spaces dropped: "newdelhi" and "new delhi", "port blair" and "portblair" are the same search. */
+const compact = (text: string) => text.replace(/ /g, "");
+
+/** An exact score: the typed text, spaces or not, is the name, starts it, starts a word of it, or sits inside it. */
+function exactScore(t: string, q: string): number {
+  const ct = compact(t);
+  const cq = compact(q);
+  if (t === q || ct === cq) return 100;
+  if (t.startsWith(q) || ct.startsWith(cq)) return 80 - Math.min(20, ct.length - cq.length) / 2;
+  if (t.split(" ").some((w) => w.startsWith(q))) return 65;
+  if (cq.length >= 3 && ct.includes(cq)) return 40;
+  return 0;
+}
+
+/**
+ * A misspelt score: the typed text is within a typo or two of the name, of one of its words, or of
+ * the start of either (the traveller may still be typing). Always below every exact score.
+ */
+function fuzzyScore(t: string, q: string): number {
+  const cq = compact(q);
+  const max = typoAllowance(cq.length);
+  if (!max) return 0;
+  const candidates = new Set<string>([compact(t), ...t.split(" ")]);
+  let best = max + 1;
+  for (const c of candidates) {
+    best = Math.min(best, editDistance(cq, c, max));
+    // Only as a prefix when the name is clearly longer than what was typed.
+    if (c.length > cq.length + 1) best = Math.min(best, editDistance(cq, c.slice(0, cq.length), max));
+    if (best === 1) break;
+  }
+  return best <= max ? 34 - 10 * best : 0;
+}
+
+export type SearchResult = {
+  hits: SearchHit[];
+  /** True when nothing matched as typed and these are the closest spellings instead. */
+  approximate: boolean;
+};
+
+/**
+ * Ranks every entry against what has been typed, ignoring case, accents and spaces. A whole-name
+ * prefix beats a word prefix beats a match anywhere; countries edge out places on a tie so "thai"
+ * offers Thailand before Thai-something towns. Only when nothing matches as typed does it look for
+ * near spellings ("Kerela", "Darjiling", "Munar"), so a correct search is never padded with guesses.
+ */
+export function searchPlacesDetailed(index: SearchIndex, query: string, limit = 8): SearchResult {
   const q = normalise(query);
-  if (!q) return index.popular.slice(0, limit);
+  if (!q) return { hits: index.popular.slice(0, limit), approximate: false };
+  const exact = rank(index, (t) => exactScore(t, q), (s, weight) => s * weight, limit);
+  if (exact.length) return { hits: exact, approximate: false };
+  // Among near spellings the fewest typos wins; whether it was a town's name or its state's only breaks ties.
+  const fuzzy = rank(index, (t) => fuzzyScore(t, q), (s, weight) => s * (0.8 + 0.2 * weight), limit);
+  return { hits: fuzzy, approximate: true };
+}
+
+export function searchPlaces(index: SearchIndex, query: string, limit = 8): SearchHit[] {
+  return searchPlacesDetailed(index, query, limit).hits;
+}
+
+function rank(
+  index: SearchIndex,
+  score: (term: string) => number,
+  weigh: (score: number, weight: number) => number,
+  limit: number,
+): SearchHit[] {
   const scored: { hit: SearchHit; score: number }[] = [];
   for (const { hit, terms } of index.entries) {
     let best = 0;
-    for (const [t, weight] of terms) {
-      let s = 0;
-      if (t === q) s = 100;
-      else if (t.startsWith(q)) s = 80 - Math.min(20, t.length - q.length) / 2;
-      else if (t.split(" ").some((w) => w.startsWith(q))) s = 65;
-      else if (q.length >= 3 && t.includes(q)) s = 40;
-      best = Math.max(best, s * weight);
-    }
+    for (const [t, weight] of terms) best = Math.max(best, weigh(score(t), weight));
     if (!best) continue;
     if (hit.kind === "country") best += 5;
     else if (hit.packages.length) best += 2;

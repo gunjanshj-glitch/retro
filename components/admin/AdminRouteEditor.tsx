@@ -225,7 +225,7 @@ export function AdminRouteEditor({ core, quote, request, onChange, history }: Pr
                         {a.hours}h{a.pricePerPersonInr > 0 && ` · ${formatInr(a.pricePerPersonInr)} pp`}
                       </span>
                     </div>
-                    {a.attractions.length > 0 && <p className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>{a.attractions.slice(0, 4).join(" · ")}</p>}
+                    {a.attractions.length > 0 && <p className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>{a.attractions.join(" · ")}</p>}
                     {movable && (
                       <div className="mt-1.5 flex flex-wrap items-center gap-2">
                         {sameStopDays.length > 1 && !off && (
