@@ -98,7 +98,7 @@ export function PlannerWizard() {
     () => (coreSeen && request.placeIds.length ? computeNightsBounds(coreSeen, request.placeIds, { travellerType: request.travellerType, tripStyle: request.tripStyle }).max : 0),
     [coreSeen, request.placeIds, request.travellerType, request.tripStyle],
   );
-  const { core: loadedCore, quote, error, pending, capacity } = useQuotation(request, step === "quote" || step === "options", {
+  const { core: loadedCore, quote, error, pending, capacity, dayTripsReady } = useQuotation(request, step === "quote" || step === "options", {
     live: step === "quote",
     capacityAt: step === "options" ? nightsMax : 0,
   });
@@ -337,6 +337,8 @@ export function PlannerWizard() {
             onBack={() => setStep("options")}
             destinationSummary={destinationSummary}
             pricing={pending}
+            dayTripsReady={dayTripsReady}
+            onAddStop={() => setStep("where")}
           />
         ) : (
           <div className="flex items-center gap-3 py-16" role="status" style={{ color: "var(--muted)" }}>

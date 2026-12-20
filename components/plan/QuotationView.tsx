@@ -35,6 +35,8 @@ const MODE_LABEL: Partial<Record<TransportMode, string>> = {
   private_vehicle: "Private car",
   shared_vehicle: "Shared cab",
 };
+/** Day trips to nearby places carry ids the engine gives them (engine/daytrips.ts). */
+const isDayTripId = (clusterId: string) => clusterId.startsWith("daytrip:");
 const modeLabel = (mode: string) => MODE_LABEL[mode as TransportMode] ?? mode.replace(/_/g, " ");
 
 /** The hard ceiling on sightseeing in any one day; shown so the traveller can
@@ -103,9 +105,16 @@ type Props = {
    * sent until they settle.
    */
   pricing?: boolean;
+  /**
+   * False while the nearby places worth a day out are still loading (useQuotation `dayTripsReady`). Until then the
+   * quote may offer no day trips yet, so the view does not say there is nothing more to add.
+   */
+  dayTripsReady?: boolean;
+  /** Back to the map to add another stop: offered when a stop has free days and nothing left to fill them. */
+  onAddStop?: () => void;
 };
 
-export function QuotationView({ quote, request, onChange, onBack, destinationSummary, mode = "traveller", pricing = false }: Props) {
+export function QuotationView({ quote, request, onChange, onBack, destinationSummary, mode = "traveller", pricing = false, dayTripsReady = true, onAddStop }: Props) {
   const grouped = useMemo(() => {
     const map = new Map<string, typeof quote.lineItems>();
     for (const item of quote.lineItems) {
@@ -203,7 +212,9 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
   /** Days spent at the destination an outing belongs to: the only days it can go on. */
   const daysForCluster = (clusterId: string) => {
     const placeId = quote.sightseeingOptions?.find((o) => o.clusterId === clusterId)?.placeId;
-    return placeId ? quote.days.filter((d) => d.placeId === placeId) : [];
+    const days = placeId ? quote.days.filter((d) => d.placeId === placeId) : [];
+    // A day trip is a whole day out: never a day spent arriving, travelling or leaving.
+    return isDayTripId(clusterId) ? days.filter((d) => (d.dayKind ?? "full") === "full") : days;
   };
 
   /**
@@ -290,7 +301,23 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
 
   // Photos of the stops and outings, for the itinerary and the suggestions. Attraction-places folded into a
   // hub keep their own photo file, so the traveller's own picks are loaded as well as the stays.
-  const photos = useTripPhotos([...quote.stays.map((s) => s.placeId), ...request.placeIds]);
+  const dayTripPlaces = [
+    ...quote.suggestions.flatMap((s) => (s.dayTrip ? [s.dayTrip.placeId] : [])),
+    ...quote.days.flatMap((d) => d.activities.flatMap((a) => (a.dayTrip ? [a.dayTrip.placeId] : []))),
+  ];
+  const photos = useTripPhotos([...quote.stays.map((s) => s.placeId), ...request.placeIds, ...dayTripPlaces]);
+  /** An outing's photo; a day trip shows the outing it is built on, or else the place it goes to. */
+  const photoFor = (a: { clusterId: string | null; dayTrip?: { outingClusterId: string; placeId: string } }) =>
+    a.dayTrip ? photos.forCluster(a.dayTrip.outingClusterId) ?? photos.forPlace(a.dayTrip.placeId) : photos.forCluster(a.clusterId);
+
+  /** The day the traveller asked to fill from a free day's "Fill with a day trip"; day-trip cards offer it first. */
+  const [fillDay, setFillDay] = useState<number | null>(null);
+  const outingIdeas = quote.suggestions.filter((s) => !s.dayTrip);
+  const dayTripIdeas = quote.suggestions.filter((s) => s.dayTrip);
+  /** The stop an add-on belongs to, by name. */
+  const stopNameOf = (clusterId: string | null) =>
+    (clusterId && quote.sightseeingOptions?.find((o) => o.clusterId === clusterId)?.placeName) || "";
+  const dayTripHosts = [...new Set(dayTripIdeas.map((s) => stopNameOf(s.clusterId)))];
 
   /** Free days at each stop: nights with nothing planned. */
   const freeDaysAt = useMemo(() => {
@@ -892,6 +919,28 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                   {day.notes.join(" · ")}
                 </p>
               )}
+              {day.isFreeDay && mode === "traveller" && (() => {
+                const here = dayTripIdeas.filter((s) => s.clusterId && daysForCluster(s.clusterId).some((d) => d.dayNumber === day.dayNumber));
+                if (here.length)
+                  return (
+                    <button
+                      type="button"
+                      className={`${btnGhost} mt-3 px-4 text-sm`}
+                      aria-label={`Fill day ${day.dayNumber} with a day trip`}
+                      onClick={() => { setFillDay(day.dayNumber); setSheet("outings"); }}
+                      data-testid={`fill-day-${day.dayNumber}`}
+                    >
+                      Fill with a day trip <span aria-hidden="true">→</span>
+                    </button>
+                  );
+                if (dayTripsReady && onAddStop)
+                  return (
+                    <button type="button" className={`${btnGhost} mt-3 px-4 text-sm`} onClick={onAddStop}>
+                      Add a nearby stop <span aria-hidden="true">→</span>
+                    </button>
+                  );
+                return null;
+              })()}
 
               {day.activities.length + day.excludedActivities.length > 0 && (
                 <ul className="mt-3 flex flex-col gap-2">
@@ -909,7 +958,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                           onChange={() => a.clusterId && toggleCluster(a.clusterId)}
                           aria-label={`Include ${a.title}`}
                         />
-                        <PhotoPeek photo={photos.forCluster(a.clusterId)} alt={a.title} size={mode === "admin" ? 40 : 56} />
+                        <PhotoPeek photo={photoFor(a)} alt={a.title} size={mode === "admin" ? 40 : 56} />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <span className={off ? "line-through opacity-50" : ""}>{a.title}</span>
@@ -955,6 +1004,77 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
     </>
   );
 
+  /** A day out to a nearby place: the drive, the car, and one tap to put it on a free day. */
+  const renderDayTrip = (s: (typeof quote.suggestions)[number]) => {
+    const trip = s.dayTrip!;
+    const id = s.clusterId!;
+    const pinned = request.pinnedClusterIds.includes(id);
+    const chosenDay = request.clusterDays[id];
+    // Free whole days first: those are what a day trip is for.
+    const days = [...daysForCluster(id)].sort((a, b) => Number(b.isFreeDay) - Number(a.isFreeDay) || a.dayNumber - b.dayNumber);
+    const freeDays = days.filter((d) => d.isFreeDay);
+    const target = freeDays.find((d) => d.dayNumber === fillDay) ?? freeDays[0];
+    return (
+      <div key={id} className="rounded-2xl border-[1.5px] p-4 text-left" style={optionCardStyle(pinned)} data-testid={`day-trip-${trip.placeId}`}>
+        <div className="flex items-start justify-between gap-3">
+          <span className="flex min-w-0 items-start gap-3">
+            <PhotoPeek photo={photoFor(s)} alt={trip.placeName} size={48} />
+            <span>
+              <span className="block font-semibold">{trip.placeName}</span>
+              <span className="block text-xs" style={{ color: "var(--ink-2)" }}>
+                Day trip · {formatDuration(trip.driveMinutes)} each way · {trip.carIncluded ? "in your car with driver" : "car & driver included"}
+              </span>
+            </span>
+          </span>
+          <span className="shrink-0 text-xs font-bold tabular-nums" style={{ color: "var(--accent)" }}>
+            +{formatInr(s.pricePerPersonInr)} pp
+          </span>
+        </div>
+        <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+          {s.attractions.join(" · ")}
+        </p>
+        {trip.shortVisit && (
+          <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>A short visit, to fit the day around the drive.</p>
+        )}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {target && !pinned && (
+            <button
+              type="button"
+              className={`${btnPrimary} px-4 text-sm`}
+              onClick={() => { setClusterDay(id, target.dayNumber, true); setFillDay(null); }}
+            >
+              Fill free day {target.dayNumber}
+            </button>
+          )}
+          <select
+            className="rounded-md border px-2 py-1 text-sm"
+            style={{ borderColor: "var(--line-strong)", background: "var(--surface)", color: "var(--ink)" }}
+            aria-label={`Add ${s.title} to a day`}
+            value={pinned && chosenDay ? chosenDay : ""}
+            onChange={(e) => e.target.value && setClusterDay(id, Number(e.target.value), true)}
+          >
+            <option value="">{target && !pinned ? "Another day…" : "Add to day…"}</option>
+            {days.map((d) => (
+              <option key={d.dayNumber} value={d.dayNumber}>
+                Day {d.dayNumber} · {d.date}{d.isFreeDay ? " · free" : ""}
+              </option>
+            ))}
+          </select>
+          {pinned && (
+            <button type="button" className="text-xs underline" onClick={() => removeRequest(id)}>
+              Remove
+            </button>
+          )}
+        </div>
+        {pinned && (
+          <p className="mt-1 text-xs font-semibold" style={{ color: "var(--warning)" }}>
+            {chosenDay ? `Requested for day ${chosenDay}: ` : "Requested: "}no whole day free for it yet. Add a night or pick another day.
+          </p>
+        )}
+      </div>
+    );
+  };
+
   const suggestionsPart = (
     <>
 {/* ---- suggestions ---- */}
@@ -988,8 +1108,15 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
               <p className="mt-2 text-xs" style={{ color: "var(--ink-2)" }}>{idea.detail}</p>
             </div>
           ))}
-          <div className="grid gap-3 md:grid-cols-2">
-            {quote.suggestions.map((s) => {
+          {outingIdeas.length > 0 && (
+            <>
+              {dayTripIdeas.length > 0 && (
+                <h4 className="text-xs font-bold uppercase tracking-[0.14em]" style={{ color: "var(--muted)" }}>
+                  {quote.stays.length === 1 || new Set(quote.stays.map((st) => st.placeId)).size === 1 ? `More in ${quote.stays[0].placeName}` : "More at your stops"}
+                </h4>
+              )}
+              <div className="grid gap-3 md:grid-cols-2">
+                {outingIdeas.map((s) => {
               const pinned = s.clusterId ? request.pinnedClusterIds.includes(s.clusterId) : false;
               const days = s.clusterId ? daysForCluster(s.clusterId) : [];
               const chosenDay = s.clusterId ? request.clusterDays[s.clusterId] : undefined;
@@ -1001,7 +1128,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="flex min-w-0 items-start gap-3">
-                      <PhotoPeek photo={photos.forCluster(s.clusterId)} alt={s.title} size={48} />
+                      <PhotoPeek photo={photoFor(s)} alt={s.title} size={48} />
                       <span className="font-semibold">{s.title}</span>
                     </span>
                     <span className="shrink-0 text-xs font-bold tabular-nums" style={{ color: "var(--accent)" }}>
@@ -1039,8 +1166,20 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
                   )}
                 </div>
               );
-            })}
-          </div>
+                })}
+              </div>
+            </>
+          )}
+          {dayTripHosts.map((host) => (
+            <div key={host} className="flex flex-col gap-3" data-testid="day-trip-ideas">
+              <h4 className="text-xs font-bold uppercase tracking-[0.14em]" style={{ color: "var(--muted)" }}>
+                Day trips from {host}
+              </h4>
+              <div className="grid gap-3 md:grid-cols-2">
+                {dayTripIdeas.filter((s) => stopNameOf(s.clusterId) === host).map((s) => renderDayTrip(s))}
+              </div>
+            </div>
+          ))}
           <p className="text-xs" style={{ color: "var(--muted)" }}>
             A day holds at most {maxSightseeingHours} hours of sightseeing, so adding one of these
             may need an extra night in that destination.
@@ -1517,8 +1656,30 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
         {transferLegs.length > 0 && (
           <TuneTile icon={<CarIcon />} title="Getting between stops" sub={`${transferLegs.length} leg${transferLegs.length !== 1 ? "s" : ""} · ${legModesUsed.slice(0, 2).join(", ")}`} onClick={() => setSheet("transport")} />
         )}
-        {quote.suggestions.length > 0 && (
-          <TuneTile icon={<SparkIcon />} title="Add an outing" sub={`${quote.suggestions.length} idea${quote.suggestions.length !== 1 ? "s" : ""} for your stops`} onClick={() => setSheet("outings")} />
+        {quote.suggestions.length > 0 ? (
+          <TuneTile
+            icon={<SparkIcon />}
+            title="Add an outing"
+            sub={[
+              dayTripIdeas.length
+                ? `${dayTripIdeas.length} day trip${dayTripIdeas.length !== 1 ? "s" : ""}${dayTripHosts.length === 1 ? ` from ${dayTripHosts[0]}` : ""}`
+                : null,
+              outingIdeas.length
+                ? `${outingIdeas.length} ${dayTripIdeas.length ? "more " : ""}outing${outingIdeas.length !== 1 ? "s" : ""}${dayTripIdeas.length ? "" : " for your stops"}`
+                : null,
+            ].filter(Boolean).join(" · ")}
+            onClick={() => setSheet("outings")}
+          />
+        ) : (
+          // Free days and nothing to fill them: say so, and offer the way out, rather than leave a gap.
+          totalFreeDays > 0 && dayTripsReady && onAddStop && (
+            <TuneTile
+              icon={<SparkIcon />}
+              title={`Nothing more to add${quote.stays.length === 1 ? ` in ${quote.stays[0].placeName}` : ""}`}
+              sub="Add a nearby stop instead"
+              onClick={onAddStop}
+            />
+          )
         )}
         {(quote.portOfEntry || quote.gateways) && (
           <TuneTile
@@ -1549,8 +1710,11 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
       <ol className="flex snap-x snap-proximity gap-2 overflow-x-auto pb-2">
         {quote.days.map((day) => {
           const outings = day.activities.filter((a) => a.clusterId).length;
+          const dayTrip = day.activities.find((a) => a.dayTrip)?.dayTrip;
           const status = day.isFreeDay
             ? "Free day"
+            : dayTrip
+            ? `Day trip · ${dayTrip.placeName}`
             : day.airport?.kind === "arrival"
               ? "Arrive"
               : day.airport?.kind === "departure"

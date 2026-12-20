@@ -373,6 +373,11 @@ export type PlannedDay = {
   /** True when no attraction fit this day's budget — an "over-nighted" signal
    *  the traveller should see as a warning, not a silent gap in the plan. */
   isFreeDay: boolean;
+  /**
+   * What the day is spent on: arriving at the first stop, travelling between stops (or still on the road),
+   * leaving, or a whole day at the stop. Only a "full" day can take a day trip.
+   */
+  dayKind?: "arrival" | "transfer" | "departure" | "full";
   transfer: TransferLeg | null;
   activities: PlannedActivity[];
   /**

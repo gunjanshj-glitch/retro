@@ -742,6 +742,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         // journey's fare is billed once, not once per day it spans.
         isTransferDay: isArrivalDay && !isFirst,
         isFreeDay,
+        dayKind: kind,
         transfer: isArrivalDay ? transfer : null,
         activities,
         excludedActivities,

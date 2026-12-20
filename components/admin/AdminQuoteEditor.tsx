@@ -152,7 +152,7 @@ export function AdminQuoteEditor({ detail, onSent, onSummary, actionsRef }: Prop
     setDirty(true);
   };
 
-  const { core, quote, error } = useQuotation(request ?? ({ placeIds: [] } as unknown as QuoteRequest), request != null);
+  const { core, quote, error, dayTripsReady } = useQuotation(request ?? ({ placeIds: [] } as unknown as QuoteRequest), request != null);
 
   // Re-pricing after a change (a new destination needs its content first) briefly has no quote.
   // The route editor keeps the last good one on screen rather than unmounting, so what the admin
@@ -327,7 +327,7 @@ export function AdminQuoteEditor({ detail, onSent, onSummary, actionsRef }: Prop
 
       <Section title="4 · Itinerary, inclusions & optional items" hint="Switch flights/visa/insurance, adjust nights and transport" open>
         {quote ? (
-          <QuotationView quote={quote} request={request} onChange={editRequest} destinationSummary={destinationSummary} mode="admin" />
+          <QuotationView quote={quote} request={request} onChange={editRequest} destinationSummary={destinationSummary} mode="admin" dayTripsReady={dayTripsReady} />
         ) : (
           <p style={{ color: "var(--muted)" }}>Pricing the itinerary…</p>
         )}
