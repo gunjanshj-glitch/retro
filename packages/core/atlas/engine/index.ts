@@ -1383,6 +1383,12 @@ export function generateQuotation(requested: QuoteRequest, data: EngineData): Qu
 
   const rate = OBJECTIVE_HOUR_VALUE_INR[request.transportPreference];
   const minutesOf = (q: Quotation, id: string | null) => q.routePlan?.candidates.find((c) => c.id === id)?.groundMinutes ?? 0;
+  // Routes compete like for like on sightseeing. One that fits fewer outings (one-night stops at the high lakes
+  // after a detour south) bills less sightseeing and would look cheaper for it, so each route is charged for the
+  // outings it leaves out, at the trip's average outing price, before the cheapest wins.
+  const outingsOf = (q: Quotation) => q.days.reduce((n, d) => n + d.activities.filter((a) => a.clusterId).length, 0);
+  const sightseeingOf = (q: Quotation) => q.lineItems.filter((l) => l.component === "sightseeing").reduce((a, l) => a + l.totalInr, 0);
+  const plans: Quotation[] = [base];
   const scoreOf = (q: Quotation) => q.totals.total + (minutesOf(q, q.routePlan?.currentId ?? null) / 60) * rate * q.pax.total;
 
   const priced = new Map<string, number>();
@@ -1399,7 +1405,14 @@ export function generateQuotation(requested: QuoteRequest, data: EngineData): Qu
     // The engine may have shaped the stays differently from the plan (a night it could not give); judge what it built.
     const built = q.routePlan?.currentId ?? cand.id;
     priced.set(built, q.totals.total);
-    const score = scoreOf(q);
+    plans.push(q);
+  }
+  const most = Math.max(...plans.map(outingsOf));
+  const perOuting = Math.max(...plans.map((q) => (outingsOf(q) ? sightseeingOf(q) / outingsOf(q) : 0)));
+  const fairScore = (q: Quotation) => scoreOf(q) + (most - outingsOf(q)) * perOuting;
+  bestScore = fairScore(base);
+  for (const q of plans.slice(1)) {
+    const score = fairScore(q);
     if (score < bestScore - 1) {
       best = q;
       bestScore = score;

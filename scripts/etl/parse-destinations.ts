@@ -269,23 +269,35 @@ const SUITABILITY_TO_STYLE: Record<string, TripStyle> = {
   adventure: "adventure",
 };
 
+// "Full-day" is as common as "Full day" in the files, so the space may be a hyphen.
 const DURATION_HOURS: [RegExp, number][] = [
-  [/full day\s*(?:to|-|–)\s*(?:multi|two)/i, 8],
-  [/half day\s*(?:to|-|–)\s*full day/i, 6],
-  [/full\s*day/i, 8],
-  [/half\s*day/i, 4],
+  [/full[\s-]*day\s*(?:to|-|–)\s*(?:multi|two)/i, 8],
+  [/half[\s-]*day\s*(?:to|-|–)\s*(?:full[\s-]*day|1\s*day)/i, 6],
+  [/full[\s-]*day/i, 8],
+  [/half[\s-]*day/i, 4],
   [/(\d+)\s*(?:to|-|–)\s*(\d+)\s*hours?/i, 0], // handled numerically below
   [/(\d+)\s*hours?/i, 0],
   [/evening|night/i, 3],
   [/short|quick/i, 2],
 ];
 
-function durationToHours(text: string | null): number {
+export function durationToHours(text: string | null): number {
   if (!text) return 4;
   const range = /(\d+)\s*(?:to|-|–)\s*(\d+)\s*hours?/i.exec(text);
   if (range) return (Number(range[1]) + Number(range[2])) / 2;
   const hours = /(\d+(?:\.\d+)?)\s*hours?/i.exec(text);
   if (hours) return Number(hours[1]);
+  // "Half day to 1 day" before the plain day counts below would read it as a whole day.
+  if (DURATION_HOURS[1][0].test(text)) return DURATION_HOURS[1][1];
+  // Days: "1 day", "1-2 days", "Multi-day (2 to 3 days)". An outing is planned within one day, so anything of a
+  // day or more is a full day of it; "0.5-1 day" is most of one, and "0.5 day" a half.
+  const days = /(\d+(?:\.\d+)?)\s*(?:(?:to|-|–)\s*\d+(?:\.\d+)?\s*\+?\s*)?days?\b/i.exec(text);
+  if (days) {
+    const low = Number(days[1]);
+    const ranged = /(?:to|-|–)/.test(days[0]);
+    if (low >= 1) return 8;
+    return ranged ? 6 : 4;
+  }
   for (const [re, h] of DURATION_HOURS) {
     if (h && re.test(text)) return h;
   }
