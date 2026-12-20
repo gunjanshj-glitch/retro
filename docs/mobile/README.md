@@ -61,7 +61,7 @@ Updated: 2026-12-21. **Done** = built, type-checked and covered by tests where l
 | App | Destination screens, region browsing | Pending | |
 | App | Staff S3: full quote editor, send revision | Pending | Largest staff item |
 | App | Biometric re-lock and screenshot block for staff | Pending | |
-| App | Sign in with Apple button | Pending | Backend ready; needs the Apple account |
+| App | Sign in with Apple button | Done in code | Apple's own button on iPhones, shown once the backend has `APPLE_BUNDLE_ID` (Gate A step 4); entitlement in app.config. iOS bundle exports; not run on an iPhone |
 | App | Push tap routing (open the right trip) | Done | `routeForPush`, tested; opens the trip (traveller) or request (staff) |
 | App | Analytics events (Phase 2) | Pending | |
 | App | Policies as native screens | Pending | Websites links for now |

@@ -1,8 +1,10 @@
+import * as AppleAuthentication from "expo-apple-authentication";
 import * as Crypto from "expo-crypto";
 import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useEffect, useState } from "react";
+import { Platform, useColorScheme } from "react-native";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { api } from "@/lib/api";
 import { API_URL } from "@/lib/env";
@@ -23,8 +25,17 @@ export default function AuthScreen() {
   const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [google, setGoogle] = useState(false);
+  const [apple, setApple] = useState(false);
+  const scheme = useColorScheme();
 
-  useEffect(() => { api.auth.providers().then((p) => setGoogle(Boolean(p.google))).catch(() => {}); }, []);
+  // Sign in with Apple is offered wherever Google is (App Store guideline 4.8): on iPhones that support it, once the
+  // backend has the app's bundle id (APPLE_BUNDLE_ID, set at Gate A).
+  useEffect(() => {
+    api.auth.providers().then((p) => {
+      setGoogle(Boolean(p.google));
+      if (Platform.OS === "ios" && p.apple) void AppleAuthentication.isAvailableAsync().then(setApple).catch(() => {});
+    }).catch(() => {});
+  }, []);
 
   async function run(fn: () => Promise<void>) {
     setBusy(true); setError(null); setNote(null);
@@ -41,6 +52,24 @@ export default function AuthScreen() {
     if (!email.includes("@")) throw new Error("Enter your email above first.");
     await api.auth.forgot(email.trim());
     setNote("If that address can sign in here, a reset link is on its way. Open it on this phone.");
+  });
+
+  /** Apple's own sheet; the identity token it returns is verified by the backend against Apple's keys. */
+  const withApple = () => run(async () => {
+    try {
+      const cred = await AppleAuthentication.signInAsync({
+        requestedScopes: [AppleAuthentication.AppleAuthenticationScope.FULL_NAME, AppleAuthentication.AppleAuthenticationScope.EMAIL],
+      });
+      if (!cred.identityToken) throw new Error("Apple did not return a sign-in token. Please try again.");
+      // Apple shares the name only on the first sign-in, so it is passed on now or never.
+      const name = [cred.fullName?.givenName, cred.fullName?.familyName].filter(Boolean).join(" ") || undefined;
+      const r = await api.auth.apple(cred.identityToken, name);
+      await acceptSession(r.token, r.user);
+      router.back();
+    } catch (e) {
+      if ((e as { code?: string }).code === "ERR_REQUEST_CANCELED") return;
+      throw e;
+    }
   });
 
   /** Google through the system browser. The code that comes back is useless without the verifier that never left this app. */
@@ -69,6 +98,15 @@ export default function AuthScreen() {
       {error ? <ErrorBox message={error} /> : null}
       {note ? <Text color="#5fbf8a">{note}</Text> : null}
       <Button label={mode === "in" ? "Sign in" : "Create account"} onPress={() => void submit()} busy={busy} />
+      {apple ? (
+        <AppleAuthentication.AppleAuthenticationButton
+          buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
+          buttonStyle={scheme === "light" ? AppleAuthentication.AppleAuthenticationButtonStyle.BLACK : AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
+          cornerRadius={12}
+          style={{ height: 48 }}
+          onPress={() => void withApple()}
+        />
+      ) : null}
       {google ? <Button label="Continue with Google" kind="secondary" onPress={() => void withGoogle()} disabled={busy} /> : null}
       {mode === "in" ? <Button label="Forgot password?" kind="secondary" onPress={() => void forgot()} disabled={busy} /> : null}
       <Button label={mode === "in" ? "New here? Create an account" : "Have an account? Sign in"} kind="secondary" onPress={() => { setMode(mode === "in" ? "up" : "in"); setError(null); }} />

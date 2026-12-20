@@ -111,11 +111,14 @@ not accepted for screenshots of store builds only because of the status bar; any
    `npx eas credentials` (Android, Push Notifications).
 3. Apple: App Store Connect app record (bundle `in.retroholidays.app`), then `npx eas credentials` creates the
    distribution certificate, provisioning profile and APNs key.
-4. Fill `submit.production` in `mobile/eas.json` (`ascAppId`, `appleTeamId`); put the Play service-account JSON at
+4. Turn on Sign in with Apple on the backend (guideline 4.8 requires it because Google sign-in is offered; the app
+   shows the button only once this is set): `npx wrangler secret put APPLE_BUNDLE_ID --config workers/api/wrangler.toml`
+   with `in.retroholidays.app`, and enable the Sign in with Apple capability on the App ID.
+5. Fill `submit.production` in `mobile/eas.json` (`ascAppId`, `appleTeamId`); put the Play service-account JSON at
    `mobile/secrets/play-service-account.json` (git-ignored).
-5. Build and submit: `npx eas build --profile production --platform all`, then
+6. Build and submit: `npx eas build --profile production --platform all`, then
    `npx eas submit --profile production --platform all`.
-6. iOS goes to TestFlight; Android to the Play internal track (draft). Personal Play accounts need 12 testers for 14
+7. iOS goes to TestFlight; Android to the Play internal track (draft). Personal Play accounts need 12 testers for 14
    days before production; a company account does not (doc 08).
 
 ## Checked here without accounts

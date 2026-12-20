@@ -31,6 +31,8 @@ const config: ExpoConfig = {
     bundleIdentifier: process.env.IOS_BUNDLE_ID ?? "in.retroholidays.app",
     // No encryption beyond HTTPS: answers the export-compliance question on every TestFlight upload.
     config: { usesNonExemptEncryption: false },
+    // The Sign in with Apple entitlement; the button only shows once the backend has APPLE_BUNDLE_ID (Gate A).
+    usesAppleSignIn: true,
   },
   android: {
     package: process.env.ANDROID_PACKAGE ?? "in.retroholidays.app",
@@ -53,6 +55,7 @@ const config: ExpoConfig = {
   plugins: [
     "expo-router",
     "expo-secure-store",
+    "expo-apple-authentication",
     ["expo-splash-screen", { backgroundColor: "#0e1411", image: "./assets/images/splash-icon.png", imageWidth: 120 }],
     ["expo-notifications", { color: "#c9a24a" }],
   ],
