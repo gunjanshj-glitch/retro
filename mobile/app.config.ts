@@ -34,6 +34,15 @@ const config: ExpoConfig = {
   },
   android: {
     package: process.env.ANDROID_PACKAGE ?? "in.retroholidays.app",
+    // Pulled in by libraries for features the app does not use; Play reviews "draw over other apps" closely, and the
+    // Data safety form (docs/mobile/10) declares notifications as the only permission.
+    blockedPermissions: [
+      "android.permission.SYSTEM_ALERT_WINDOW",
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "android.permission.USE_BIOMETRIC",
+      "android.permission.USE_FINGERPRINT",
+    ],
     adaptiveIcon: {
       backgroundColor: "#0e1411",
       foregroundImage: "./assets/images/android-icon-foreground.png",

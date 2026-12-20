@@ -19,7 +19,7 @@ Confidence tags used throughout: **[Certain]** verified in this repo, by a test 
 
 ## Implementation status
 
-Updated: 2026-11-04. **Done** = built, type-checked and covered by tests where logic exists. **Not verified on a device** is called out, because nothing here has run on a phone yet.
+Updated: 2026-12-21. **Done** = built, type-checked and covered by tests where logic exists. **Not verified on a device** is called out, because nothing here has run on a phone yet.
 
 | Area | Item | Status | Notes |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Updated: 2026-11-04. **Done** = built, type-checked and covered by tests where l
 | App | More: contact, policies, sign out, delete account | Done | Policies open the website |
 | App | Staff: queue, request detail, reply, private note, start review, leads | Done (S1, S2 reply) | Quote editor and "send quote" are S3, Pending |
 | App | Push registration | Done in code | Needs an Expo project id and a real phone |
-| App | Planner: where, when and who, style, live quote, send to Retro | Done in code | 4 steps with a live price bar; draft survives an app kill. Not run on a device. Live hotel rates (second pricing pass) and the explore questionnaire are Pending |
+| App | Planner: where, when and who, style, live quote, send to Retro | Done in code | 4 steps with a live price bar; draft survives an app kill. **Fixed 2026-12-21: no quote could be priced** (the starting request lacked fields the engine reads); requests now go through the engine schema, tested. Same forgiving search as the website; route card, day notes and day trips on the quote. Not run on a device. Live hotel rates (second pricing pass) and the explore questionnaire are Pending |
 | App | Map modal (pan, zoom, pins) | Done in code | Skia on one canvas, own hit-testing, 10 regions as chips. Not run on a device; the world-map zoom is replaced by region chips |
 | App | Launch data check: revision, download only what changed, waiting screen with a game, offline fallback | Done in code | Needs the website redeployed so `/atlas/manifest.json` exists. Price policy now comes from the backend too |
 | Both | Pricing fixes from the agency's Vietnam and Rajasthan test trips | Done in code, needs redeploy | One engine prices web and phone. India: one all-in vehicle per day (Sedan 4,500 / SUV 5,500 / Tempo 7,500 / Bus 9,000, long drives 2-3x) and meals at INR 650 a head at 3 Star. Vietnam: hotel 0.5x, visa 1.2x, air 1.9x (fitted to ONE retrieved itinerary), paid attractions now priced, Danang airport and island legs fixed. Nights slider no longer resets on unrelated clicks. 4/5 Star meal prices and the Vietnam air factor are agency-to-confirm |
@@ -62,16 +62,18 @@ Updated: 2026-11-04. **Done** = built, type-checked and covered by tests where l
 | App | Staff S3: full quote editor, send revision | Pending | Largest staff item |
 | App | Biometric re-lock and screenshot block for staff | Pending | |
 | App | Sign in with Apple button | Pending | Backend ready; needs the Apple account |
-| App | Push tap routing (open the right trip) | Pending | |
+| App | Push tap routing (open the right trip) | Done | `routeForPush`, tested; opens the trip (traveller) or request (staff) |
 | App | Analytics events (Phase 2) | Pending | |
 | App | Policies as native screens | Pending | Websites links for now |
 | Quality | Device spike (engine speed on Hermes, map fps, `@expo/ui` in Expo Go) | **Pending** | Needs your iPhone |
 | Quality | Golden-fixture engine parity (Node vs Hermes) | Pending | |
 | Quality | Maestro end-to-end flows, app unit tests | Pending | No app tests exist yet |
-| Quality | CI for the app | Pending | |
+| Quality | CI for the app | Done | `mobile` job in ci.yml: install, typecheck, Expo config |
 | Release | Gate A: Apple and Google accounts, signing, TestFlight, Play internal | Pending | Needs accounts |
-| Release | EAS project, `eas.json` build profiles | Pending | |
-| Release | Store assets, review notes, privacy declarations | Pending | |
+| Release | Android release build without accounts | **Done 2026-12-21** | Clean `expo prebuild` + `gradlew assembleRelease` (arm64): `app-release.apk`, 51.8 MB, debug-signed. Fixed on the way: the JS bundle could not resolve the shared engine's `zod` (Metro now resolves shared packages from the app's node_modules); five unused permissions blocked (draw-over-apps, storage, biometrics). Not run: no emulator here (no KVM) |
+| Release | iOS build | Blocked here | Needs macOS and Xcode, or EAS cloud build at Gate A. Config checked with `expo config` only |
+| Release | EAS project, `eas.json` build profiles | Done (profiles); project id at Gate A | development / preview (APK) / production (AAB); production build fails without `EAS_PROJECT_ID` |
+| Release | Store assets, review notes, privacy declarations | Done (text); screenshots need a device | doc 10: data audit, App Privacy, Data safety, listing, review notes, Gate A steps |
 | Ops | Deploy Worker with latest backend changes | Pending | Run `npx wrangler deploy` in `workers/api` |
 
 ## Your answers, and what they changed
