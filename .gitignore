@@ -80,3 +80,6 @@ data/raw-footage/
 /mobile/ios/
 /mobile/android/
 /mobile/expo-env.d.ts
+
+# Store credentials for EAS submit (never committed)
+/mobile/secrets/

@@ -3,6 +3,7 @@ import type { DestinationBundle } from "@retro/core/atlas/schema";
 import type { Quotation, QuoteRequest } from "@retro/core/atlas/engine/types";
 import { useCatalogueState } from "@/features/catalogue/CatalogueProvider";
 import { getEngine, openCatalogue, type Catalogue } from "@/features/catalogue/data";
+import { completeRequest } from "./request";
 
 export type QuoteState = { quote: Quotation | null; pending: boolean; error: string | null; catalogue: Catalogue | null; ms: number | null };
 
@@ -34,7 +35,8 @@ export function useQuote(request: QuoteRequest, enabled = true): QuoteState {
           const b = catalogue.destination(slug);
           if (b) bundles.set(b.place.id, b);
         }
-        const quote = engine.generateQuotation(request, { core: catalogue.core, routes: catalogue.routes, visaRules: catalogue.visaRules, bundles });
+        // Normalised at the last moment too, so a request patched by any screen always carries every field.
+        const quote = engine.generateQuotation(completeRequest(request), { core: catalogue.core, routes: catalogue.routes, visaRules: catalogue.visaRules, bundles });
         if (id === seq.current) setState({ quote, pending: false, error: null, catalogue, ms: Date.now() - t0 });
       } catch (e) {
         if (id === seq.current) setState((s) => ({ ...s, pending: false, error: e instanceof Error ? e.message : "Could not price this trip" }));

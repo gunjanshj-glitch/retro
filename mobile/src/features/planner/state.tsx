@@ -2,24 +2,12 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { QuoteRequest } from "@retro/core/atlas/engine/types";
+import { completeRequest, defaultRequest } from "./request";
+
+export { completeRequest, defaultRequest };
 
 export type Step = "where" | "trip" | "style" | "quote";
 const KEY = "plan-draft-v1";
-
-export function defaultRequest(): QuoteRequest {
-  const start = new Date();
-  start.setDate(start.getDate() + 45);
-  return {
-    placeIds: [], nights: 6, startDate: start.toISOString().slice(0, 10),
-    adults: 2, childAges: [], travellerType: "couple", tripStyle: "romantic",
-    nationality: "IND", departureCity: "DEL", hotelStar: "4 Star", hotelZone: "Central",
-    carrier: "FSC", cabin: "Economy", mealPlan: "breakfast", food: "no-preference", pace: "balanced",
-    includeVisa: true, includeInsurance: false, includeFlight: false,
-    interests: [], firstTimeVisitor: true, transportPreference: "balanced",
-    legModes: {}, excludedActivityCodes: [], excludedClusterIds: [], excludedLineKeys: [], lineOverrides: {}, marginPct: null, componentMarginPct: {}, customLines: [], sightseeingMode: "auto",
-    addedActivityCodes: [], pinnedClusterIds: [], nightOverrides: {},
-  } as QuoteRequest;
-}
 
 type Value = {
   request: QuoteRequest;
@@ -44,7 +32,10 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         if (!raw) return;
         const saved = JSON.parse(raw) as { request?: QuoteRequest; step?: Step };
         // A saved start date in the past would silently price a trip that cannot happen.
-        if (saved.request && saved.request.startDate >= new Date().toISOString().slice(0, 10)) setRequest({ ...defaultRequest(), ...saved.request });
+        if (saved.request && saved.request.startDate >= new Date().toISOString().slice(0, 10)) {
+          // A draft saved by an older version may lack fields added since; anything unreadable starts afresh.
+          try { setRequest(completeRequest({ ...defaultRequest(), ...saved.request })); } catch { /* keep the default */ }
+        }
         if (saved.step) setStep(saved.step);
       })
       .catch(() => {})

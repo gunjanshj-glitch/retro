@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { allocateMarkup, COMPONENT_LABEL } from "@retro/core/quote-pricing";
 import type { Quotation } from "@retro/core/atlas/engine/types";
+import { formatDuration } from "@retro/core/atlas/engine/text";
 import { inr, shortDate } from "@/lib/format";
 import { Card, Text } from "@/ui";
 import { radius, space, useTheme } from "@/theme";
@@ -26,6 +27,17 @@ export function QuoteView({ quote, pending }: { quote: Quotation; pending: boole
   const warnings = quote.warnings.filter((w) => w.audience === "traveller");
   const toggleActivity = (code: string) =>
     patch({ excludedActivityCodes: excluded.has(code) ? request.excludedActivityCodes.filter((x) => x !== code) : [...request.excludedActivityCodes, code] });
+  // An add-on is pinned by its outing id, which is what the engine plans from (a day trip has no rate code of its own).
+  const addSuggestion = (s: Quotation["suggestions"][number]) => {
+    if (s.clusterId) patch({ pinnedClusterIds: [...new Set([...request.pinnedClusterIds, s.clusterId])] });
+    else if (s.code) patch({ addedActivityCodes: [...request.addedActivityCodes, s.code] });
+  };
+  const outingIdeas = quote.suggestions.filter((s) => !s.dayTrip).slice(0, 5);
+  const dayTripIdeas = quote.suggestions.filter((s) => s.dayTrip);
+  // The route, the same for one stop or several: where the trip starts, each stop with its nights, where it ends.
+  const stops = quote.stays.filter((s, i, all) => i === 0 || s.placeId !== all[i - 1].placeId);
+  const way = (code: string | undefined, kind?: string) => (code ? `${kind === "rail" ? "Arrive by train" : "Arrive"} · ${code}` : null);
+  const entry = quote.gateways ? way(quote.gateways.arrival.iata) : quote.portOfEntry ? way(quote.portOfEntry.code, quote.portOfEntry.kind) : null;
 
   return (
     <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: 140, opacity: pending ? 0.55 : 1 }}>
@@ -39,6 +51,20 @@ export function QuoteView({ quote, pending }: { quote: Quotation; pending: boole
       {warnings.map((w, i) => (
         <Card key={i}><Text variant="small" color={w.level === "warning" ? c.danger : c.textDim}>{w.message}</Text></Card>
       ))}
+
+      <View style={{ gap: space.sm }}>
+        <Text variant="heading">Your route</Text>
+        <Card>
+          {entry ? <Text variant="small" dim>{entry}</Text> : null}
+          {stops.map((st, i) => (
+            <View key={`${st.placeId}-${i}`} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 6 }}>
+              <Text>{i + 1}. {st.placeName}</Text>
+              <Text dim>{st.nights} night{st.nights === 1 ? "" : "s"}</Text>
+            </View>
+          ))}
+          <Text variant="small" dim>{stops.length === 1 ? "One stop for the whole stay" : `${stops.length} stops, in this order`} · back home to {quote.gateways?.home.code ?? request.departureCity}</Text>
+        </Card>
+      </View>
 
       <View style={{ gap: space.sm }}>
         <Text variant="heading">Where the money goes</Text>
@@ -71,6 +97,7 @@ export function QuoteView({ quote, pending }: { quote: Quotation; pending: boole
               {isOpen ? (
                 <View style={{ paddingHorizontal: space.md, paddingBottom: space.md, gap: space.sm }}>
                   {day.transfer ? <Text variant="small" dim>Travel: {day.transfer.from} to {day.transfer.to}, {String(day.transfer.mode).replace(/_/g, " ")}</Text> : null}
+                  {day.notes.map((n, i) => <Text key={i} variant="small" dim>{n}</Text>)}
                   {day.activities.map((a, i) => {
                     const off = a.code ? excluded.has(a.code) : false;
                     return (
@@ -95,23 +122,34 @@ export function QuoteView({ quote, pending }: { quote: Quotation; pending: boole
         })}
       </View>
 
-      {request.excludedActivityCodes.length === 0 && quote.suggestions.length ? (
-        <View style={{ gap: space.sm }}>
-          <Text variant="heading">You might also like</Text>
-          {quote.suggestions.slice(0, 5).map((s) => (
-            <Card key={s.code ?? s.title}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
-                <View style={{ flex: 1 }}><Text>{s.title}</Text><Text variant="small" dim>+{inr(s.pricePerPersonInr)} per person</Text></View>
-                {s.code ? (
-                  <Pressable accessibilityRole="button" accessibilityLabel={`Add ${s.title}`} onPress={() => patch({ addedActivityCodes: [...request.addedActivityCodes, s.code!] })} style={{ minHeight: 44, minWidth: 56, alignItems: "center", justifyContent: "center" }}>
-                    <Text color={c.accent} style={{ fontWeight: "700" }}>Add</Text>
-                  </Pressable>
-                ) : null}
-              </View>
-            </Card>
-          ))}
-        </View>
-      ) : null}
+      {[{ title: "You might also like", list: outingIdeas }, { title: `Day trips from ${stops[0]?.placeName ?? "your stop"}`, list: dayTripIdeas }].map((group) =>
+        group.list.length ? (
+          <View key={group.title} style={{ gap: space.sm }}>
+            <Text variant="heading">{group.title}</Text>
+            {group.list.map((s) => {
+              const pinned = s.clusterId ? request.pinnedClusterIds.includes(s.clusterId) : false;
+              return (
+                <Card key={s.clusterId ?? s.code ?? s.title}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
+                    <View style={{ flex: 1 }}>
+                      <Text>{s.dayTrip ? s.dayTrip.placeName : s.title}</Text>
+                      {s.dayTrip ? (
+                        <Text variant="small" dim>Day trip · {formatDuration(s.dayTrip.driveMinutes)} each way · {s.dayTrip.carIncluded ? "in your car with driver" : "car & driver included"}</Text>
+                      ) : null}
+                      <Text variant="small" dim>+{inr(s.pricePerPersonInr)} per person{pinned ? " · requested: needs a free whole day" : ""}</Text>
+                    </View>
+                    {(s.clusterId || s.code) && !pinned ? (
+                      <Pressable accessibilityRole="button" accessibilityLabel={`Add ${s.title}`} onPress={() => addSuggestion(s)} style={{ minHeight: 44, minWidth: 56, alignItems: "center", justifyContent: "center" }}>
+                        <Text color={c.accent} style={{ fontWeight: "700" }}>Add</Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
+                </Card>
+              );
+            })}
+          </View>
+        ) : null,
+      )}
     </ScrollView>
   );
 }

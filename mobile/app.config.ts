@@ -7,17 +7,30 @@ import type { ExpoConfig } from "expo/config";
  */
 const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "https://retroholidays.in/api/v1";
 
+/**
+ * A store build (eas.json "production") must carry the values only the store accounts provide; failing here is
+ * better than shipping a build that cannot receive push or be submitted (docs/mobile/08, Gate A).
+ */
+if (process.env.EAS_ENV === "production") {
+  const missing = ["EAS_PROJECT_ID"].filter((k) => !process.env[k]);
+  if (missing.length) throw new Error(`Production build needs ${missing.join(", ")} (set it in EAS secrets at Gate A).`);
+}
+
 const config: ExpoConfig = {
   name: "Retro Holidays",
   slug: "retro-holidays",
   scheme: "retro",
   version: "1.0.0",
+  // Over-the-air updates only reach builds of the same app version, so a JS update can never meet native code it was not built for.
+  runtimeVersion: { policy: "appVersion" },
   orientation: "portrait",
   userInterfaceStyle: "automatic",
   icon: "./assets/images/icon.png",
   ios: {
     supportsTablet: false,
     bundleIdentifier: process.env.IOS_BUNDLE_ID ?? "in.retroholidays.app",
+    // No encryption beyond HTTPS: answers the export-compliance question on every TestFlight upload.
+    config: { usesNonExemptEncryption: false },
   },
   android: {
     package: process.env.ANDROID_PACKAGE ?? "in.retroholidays.app",
