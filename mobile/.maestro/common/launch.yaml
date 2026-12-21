@@ -1,0 +1,16 @@
+# Shared start: fresh app, wait for the catalogue (first launch downloads it behind the plane game).
+appId: in.retroholidays.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Start exploring|Where to next\\?"
+    timeout: 180000
+- runFlow:
+    when:
+      visible: "Start exploring"
+    commands:
+      - tapOn: "Start exploring"
+- extendedWaitUntil:
+    visible: "Where to next\\?"
+    timeout: 30000

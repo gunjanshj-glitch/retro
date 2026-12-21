@@ -1,0 +1,18 @@
+# The planner prices a single stop (the 2026-12-21 crash: no quote could be priced) and search forgives spelling.
+appId: in.retroholidays.app
+name: Plan one stop and see a price
+---
+- runFlow: common/launch.yaml
+- tapOn: "Plan your own trip"
+- tapOn: "Search places"
+- inputText: "banglore"
+- assertVisible: "Bengaluru"
+- tapOn: "Bengaluru"
+- tapOn: "Continue"
+- tapOn: "Continue"
+- tapOn: "Build my quote"
+- extendedWaitUntil:
+    visible: "Send to Retro for final quote"
+    timeout: 60000
+- assertNotVisible: "We could not price this trip"
+- assertVisible: ".*₹.*"

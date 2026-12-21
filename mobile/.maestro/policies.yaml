@@ -1,0 +1,23 @@
+# Policies open natively (no browser) and link to each other; the privacy link once pointed at a page that did not exist.
+appId: in.retroholidays.app
+name: Read the policies in the app
+---
+- runFlow: common/launch.yaml
+- tapOn: "More"
+- scrollUntilVisible:
+    element: "Privacy policy"
+- tapOn: "Privacy policy"
+- assertVisible: "Privacy Policy"
+- assertVisible: "Last updated:.*"
+- back
+- tapOn: "Terms & conditions"
+- scrollUntilVisible:
+    element: "Claims & Refund Policy"
+- tapOn: "Claims & Refund Policy"
+- assertVisible: "Last updated:.*"
+- back
+- back
+- scrollUntilVisible:
+    element: "Delete my data"
+- tapOn: "Delete my data"
+- assertVisible: ".*In the app:.*"

@@ -1,0 +1,23 @@
+# Explore → Browse destinations → India → Kerala → Munnar → Add to my trip → the planner holds Munnar.
+appId: in.retroholidays.app
+name: Browse a destination and add it to a trip
+---
+- runFlow: common/launch.yaml
+- tapOn: "Browse destinations"
+- assertVisible: "Destinations"
+- scrollUntilVisible:
+    element: "India"
+- tapOn: "India"
+- tapOn: "Filter places"
+- inputText: "kerala"
+- assertVisible: "Munnar"
+- assertVisible: "Thekkady"
+- tapOn: "Munnar"
+- assertVisible: "Kerala, India"
+- scrollUntilVisible:
+    element: "Things to do"
+- scrollUntilVisible:
+    element: "Add to my trip"
+    direction: UP
+- tapOn: "Add to my trip"
+- assertVisible: "Munnar"

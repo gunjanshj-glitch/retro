@@ -1,0 +1,5 @@
+# Maestro end-to-end flows for the phone app (docs/mobile/05). Not yet run: this container has no emulator (no KVM)
+# and no macOS. Run on a dev or preview build:  maestro test mobile/.maestro
+# Only the top-level flows run; common/ holds the shared launch step they call.
+flows:
+  - "*"
