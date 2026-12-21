@@ -6,19 +6,15 @@ import type { ExpoConfig } from "expo/config";
  * in Expo Go with none of them (docs/mobile/08, Gate A).
  */
 const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "https://retroholidays.in/api/v1";
-
-/**
- * A store build (eas.json "production") must carry the values only the store accounts provide; failing here is
- * better than shipping a build that cannot receive push or be submitted (docs/mobile/08, Gate A).
- */
-if (process.env.EAS_ENV === "production") {
-  const missing = ["EAS_PROJECT_ID"].filter((k) => !process.env[k]);
-  if (missing.length) throw new Error(`Production build needs ${missing.join(", ")} (set it in EAS secrets at Gate A).`);
-}
+// The website the catalogue, photos and policies links come from. Not always the API's origin: a preview build talks to
+// the preview API Worker but reads the live site's published catalogue (read-only).
+const SITE_URL = process.env.EXPO_PUBLIC_SITE_URL ?? new URL(API_URL).origin;
+// The Expo project (expo.dev, slug "retro"). Not a secret: it names the project, it grants nothing.
+const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? "5aa670ad-93df-40a3-9241-c3d7ffc0f90f";
 
 const config: ExpoConfig = {
   name: "Retro Holidays",
-  slug: "retro-holidays",
+  slug: "retro",
   scheme: "retro",
   version: "1.0.0",
   // Over-the-air updates only reach builds of the same app version, so a JS update can never meet native code it was not built for.
@@ -61,8 +57,9 @@ const config: ExpoConfig = {
   experiments: { typedRoutes: true, reactCompiler: true },
   extra: {
     apiUrl: API_URL,
+    siteUrl: SITE_URL,
     whatsapp: "916290855027",
-    ...(process.env.EAS_PROJECT_ID ? { eas: { projectId: process.env.EAS_PROJECT_ID } } : {}),
+    eas: { projectId: EAS_PROJECT_ID },
   },
 };
 
