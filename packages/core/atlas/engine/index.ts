@@ -266,11 +266,15 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   const tripTours = tourClustersForTrip(request.placeIds);
   for (const [id, bundle] of fxBundles) {
     const tours = tripTours.get(id);
-    if (tours) bundles.set(id, { ...bundle, clusters: tours });
-    else {
-      const kept = nightlife ? bundle.clusters : bundle.clusters.filter((c) => !isAdultZone(c));
-      bundles.set(id, { ...bundle, clusters: kept.map((c) => ({ ...c, name: readableAreaName(c.name) })) });
-    }
+    const kept = (nightlife ? bundle.clusters : bundle.clusters.filter((c) => !isAdultZone(c))).map((c) => ({ ...c, name: readableAreaName(c.name) }));
+    if (tours) {
+      // The tours are planned; the destination file's areas follow as add-ons only (rank 950: never planned
+      // unasked, so a quote's plan and price are what the tours make them). Without them a long stay whose tours
+      // run out (Hanoi has three) shows free days with nothing to offer. Areas a tour already visits are left out.
+      // Only where the tours cannot fill a usual stay (three full days): Phuket's dozens of tours need no help.
+      const tourHours = tours.reduce((h, t) => h + t.durationHours, 0);
+      bundles.set(id, { ...bundle, clusters: tourHours < 24 ? [...tours, ...areaAddOns(kept, tours)] : tours });
+    } else bundles.set(id, { ...bundle, clusters: kept });
   }
   for (const id of request.placeIds) {
     // A stop with tours but no destination file at all still gets a day plan.
@@ -1516,4 +1520,24 @@ function learningSummary(
       matched: learned.matched,
     },
   };
+}
+
+/** Words of five letters or more, for telling whether a tour already visits an area. */
+const sightWords = (text: string) => new Set(text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z]{5,}/g) ?? []);
+const GENERIC = new Set(["temple", "museum", "market", "street", "river", "beach", "garden", "gardens", "night", "world", "island", "islands", "palace", "village", "centre", "center", "valley", "views", "viewpoint", "lake", "national", "quarter", "district", "tour", "cruise", "walk", "half", "full", "local", "visit", "including", "with", "trip", "private", "shared", "transfer", "lunch", "dinner", "hotel"]);
+
+/**
+ * A tour stop's own areas, offered after its tours as add-ons only. An area is left out when a tour already
+ * names most of its sights (two-thirds of the distinctive words in its name and attractions).
+ */
+export function areaAddOns(areas: Cluster[], tours: Cluster[]): Cluster[] {
+  const toured = new Set(tours.flatMap((t) => [...sightWords(`${t.name} ${t.attractions.join(" ")}`)]));
+  return areas
+    .filter((a) => !a.dayTrip)
+    .filter((a) => {
+      const words = [...sightWords(`${a.name} ${a.attractions.join(" ")}`)].filter((w) => !GENERIC.has(w));
+      if (!words.length) return true;
+      return words.filter((w) => toured.has(w)).length / words.length < 2 / 3;
+    })
+    .map((a) => ({ ...a, rank: 950 }));
 }

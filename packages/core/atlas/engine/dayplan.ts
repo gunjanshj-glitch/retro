@@ -622,7 +622,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
         if (placed.some((a) => a.dayTrip)) return false;
         if (c.dayTrip) return kind === "full" && !placed.length && c.durationHours <= sightseeingCap + 1e-9;
         if (!isTour(c)) return used + c.durationHours <= allowanceFor(c);
-        if (c.rank! >= 900) return false; // add-on only, never planned on its own
+        if (c.rank! >= 900 && !pinnedClusterIds.has(c.id)) return false; // add-on only: planned when the traveller picks it, never on its own
         if (kind === "departure") return false; // the last morning is check-out and the airport
         const evenings = placedTours.filter((p) => p.evening).length;
         const daytime = placedTours.filter((p) => !p.evening);
