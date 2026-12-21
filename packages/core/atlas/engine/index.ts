@@ -350,6 +350,16 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     });
   }
 
+  // No cap on places: past 15 days the traveller is told it is a long trip, and decides.
+  const longTripDays = (policy.guardrails as { longTripWarningDays?: number }).longTripWarningDays ?? 15;
+  if (nights + 1 > longTripDays) {
+    warnings.push({
+      level: "warning",
+      audience: "traveller",
+      message: `This trip runs ${nights + 1} days, longer than ${longTripDays}. Long trips are tiring and harder to book as one package; you can go ahead, or drop a place or two to shorten it.`,
+    });
+  }
+
   for (const id of placeIds) {
     const place = core.places.find((p) => p.id === id);
     if (place && !place.hasContent) {

@@ -1300,16 +1300,13 @@ describe("realistic combination caps", () => {
     expect(cairo?.reason).toMatch(/maximum of 2 regions/);
   });
 
-  it("disables any further place once the 12-place cap is reached", () => {
+  it("has no place cap: a 13th place can still be added", () => {
     const twelve = [
       "ha-noi", "ha-long-bay", "danang", "hochiminh",
       "bangkok", "pattaya", "phuket", "krabi",
       "sentosa-island", "universal-studios", "garden-by-bay", "marina-bay-sands",
     ];
-    const selectability = evaluatePlaceSelectability(core, twelve);
-    const kualaLumpur = selectability.get("kuala-lumpur");
-    expect(kualaLumpur?.allowed).toBe(false);
-    expect(kualaLumpur?.reason).toMatch(/maximum of 12 places/);
+    expect(evaluatePlaceSelectability(core, twelve).get("kuala-lumpur")?.allowed).toBe(true);
   });
 
   it("filterRealisticSelection keeps the realistic prefix and drops the rest, in order, with reasons", () => {

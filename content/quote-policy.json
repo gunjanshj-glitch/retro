@@ -577,7 +577,7 @@
     "maxFloorOverQuote": 3,
     "_maxFloorOverQuote": "A published from-price more than 3x the bottom-up land quote is treated as a data error and is not used as a floor (Maharashtra was once keyed as Rs 5,00,000 against a quote near Rs 46,000; it is now Rs 50,000).",
     "minNightsPerPlace": 1,
-    "maxPlacesPerTrip": 12,
+    "longTripWarningDays": 15,
     "maxNights": 28,
     "_realisticComment": "Grounded in the agency's own 75 published packages, not guessed: only 1 of 75 ever spans two regions (Kailash Mansarovar, Nepal/India + Tibet/China — a deliberate pilgrimage circuit, not a general precedent), the most any package ever combines is 4 countries (the Europe multi-country packages), and the longest any package ever runs is 26 nights (the Trans-Siberian rail circuit). Nothing in the catalogue resembles an unlimited round-the-world itinerary, so the planner should not let a traveller build one either.",
     "maxRegionsPerTrip": 2,

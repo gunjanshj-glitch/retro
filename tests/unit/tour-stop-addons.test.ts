@@ -64,3 +64,19 @@ describe("tour stops", () => {
     expect(base.days.some((d) => d.activities.some((a) => a.clusterId === premium.id))).toBe(false);
   });
 });
+
+describe("long trips", () => {
+  const MP = ["indore", "bhopal", "jabalpur", "gwalior", "ujjain", "khajuraho", "panna-national-park", "sanchi", "pachmarhi", "satpura-national-park", "pench-national-park", "mandu", "bandhavgarh-and-kanha", "omkareshwar"];
+  const long = (q: ReturnType<typeof quote>) => q.warnings.find((w) => /longer than 15/.test(w.message));
+
+  it("keeps every place of the agency's 14-place Madhya Pradesh package", () => {
+    const q = quote(MP, 26, []);
+    expect(new Set(q.stays.map((s) => s.placeId))).toEqual(new Set(MP));
+  });
+
+  it("warns past 15 days, and only then", () => {
+    expect(long(quote(MP, 26, []))?.message).toMatch(/27 days/);
+    expect(long(quote(["ha-noi"], 14, []))).toBeUndefined(); // 15 days
+    expect(long(quote(["ha-noi"], 15, []))).toBeDefined(); // 16 days
+  });
+});

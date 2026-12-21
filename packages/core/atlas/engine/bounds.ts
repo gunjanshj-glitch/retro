@@ -40,7 +40,6 @@ export type TripProfile = {
 const MIN_TRIP_NIGHTS_BY_REGION = policy.guardrails.minTripNightsByRegion as Record<string, number>;
 const MAX_REGIONS_PER_TRIP = policy.guardrails.maxRegionsPerTrip;
 const MAX_COUNTRIES_PER_TRIP = policy.guardrails.maxCountriesPerTrip;
-const MAX_PLACES_PER_TRIP = policy.guardrails.maxPlacesPerTrip;
 
 const PROFILES = policy.travellerProfiles;
 const BY_TRAVELLER = PROFILES.byTraveller as Record<
@@ -239,8 +238,8 @@ function buildNote(
 //  - at most `MAX_REGIONS_PER_TRIP` distinct regions (only 1 of 75 packages
 //    ever spans two, and it is one specific proven pair, not a general rule)
 //  - at most `MAX_COUNTRIES_PER_TRIP` distinct countries (the real max is 4)
-//  - at most `MAX_PLACES_PER_TRIP` distinct places (already existed, now
-//    enforced live instead of silently trimmed after the fact)
+// There is no cap on the number of places: a long trip gets a warning in the quote (over 15 days) and the
+// traveller decides. A cap silently dropped places from the agency's own 14-place Madhya Pradesh package.
 // ...layered on top of the pre-existing pairwise country-compatibility graph
 // (`core.countryCompatibility`), which decides *which* second region/country
 // is allowed, not how many.
@@ -347,7 +346,6 @@ export function evaluatePlaceSelectability(
     allowedCountries = allowedCountries ? intersectSets(allowedCountries, reachable) : reachable;
   }
 
-  const atPlaceCap = selectedPlaceIds.length >= MAX_PLACES_PER_TRIP;
   const atCountryCap = countriesUsed.size >= MAX_COUNTRIES_PER_TRIP;
   const atRegionCap = regionsUsed.size >= MAX_REGIONS_PER_TRIP;
 
@@ -357,10 +355,6 @@ export function evaluatePlaceSelectability(
     const overlap = overlapReason(core, selectedPlaceIds, p.id);
     if (overlap) {
       result.set(p.id, { allowed: false, reason: containers.has(p.id) ? containerReason(p.name) : overlap });
-      continue;
-    }
-    if (atPlaceCap) {
-      result.set(p.id, { allowed: false, reason: `Trip already has the maximum of ${MAX_PLACES_PER_TRIP} places` });
       continue;
     }
     const regionId = regionOf.get(p.countryId);
@@ -424,10 +418,6 @@ export function filterRealisticSelection(
     const overlap = overlapReason(core, kept, placeId);
     if (overlap) {
       dropped.push({ placeId, reason: overlap.toLowerCase().startsWith('you') ? 'it overlaps a city already chosen' : 'it is already part of a whole-country place chosen' });
-      continue;
-    }
-    if (kept.length >= MAX_PLACES_PER_TRIP) {
-      dropped.push({ placeId, reason: `trip already has the maximum of ${MAX_PLACES_PER_TRIP} places` });
       continue;
     }
     const regionId = regionOf.get(countryId);
