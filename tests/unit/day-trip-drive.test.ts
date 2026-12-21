@@ -55,8 +55,10 @@ describe("day-trip drive times", () => {
     expect(isDayTripHill(place("munnar"))).toBe(true); // a hill station in a plains state
     expect(isDayTripHill(place("gulmarg"))).toBe(true); // Kashmir
     expect(isDayTripHill(place("patna"))).toBe(false);
-    // No confirmed time for this pair (its only source contradicted itself), so it is never offered.
-    expect(dayTripDrive(place("pahalgam"), place("daksum"), workbook)).toBeNull();
+    // No confirmed time for this pair (one leg had no source), so it is never offered.
+    expect(dayTripDrive(place("pahalgam"), place("yusmarg"), workbook)).toBeNull();
+    // A researched time is used: Pahalgam to Daksum is about three hours.
+    expect(dayTripDrive(place("pahalgam"), place("daksum"), workbook)).toMatchObject({ source: "agency", minutes: 180 });
     // A confirmed time is used as given: Munnar to Thekkady is about four hours, too far for a day out.
     expect(dayTripDrive(place("munnar"), place("thekkady"), workbook)).toMatchObject({ source: "agency" });
   });
