@@ -1,0 +1,5 @@
+{
+  "_note": "States for places the master workbook names only inside a package, so the ETL cannot tell their state. Keyed by place id; value is the state's name as in the master. scripts/etl/build.ts fails on an unknown state.",
+  "lolab-valley": "Kashmir",
+  "daksum": "Kashmir"
+}

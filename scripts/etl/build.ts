@@ -160,6 +160,19 @@ async function main() {
   for (const p of supplement.newPlaces) geo.placeByName.set(normalise(p.name), p);
   console.log(`  cities      ${supplement.newPlaces.length} new Europe place(s), ${supplement.cities.length - supplement.newPlaces.length} existing supplemented`);
 
+  // Indian places the master names only inside a package carry no state; content/place-states.json supplies it, so
+  // browsing by state and the hill-country rules (day trips) see them.
+  const placeStates = JSON.parse(readFileSync("content/place-states.json", "utf8")) as Record<string, string>;
+  for (const [placeId, stateName] of Object.entries(placeStates)) {
+    if (placeId.startsWith("_")) continue;
+    const place = geo.places.find((p) => p.id === placeId);
+    const state = geo.states.find((st) => st.name === stateName && (!place || st.countryId === place.countryId));
+    if (!place || !state) throw new Error(`content/place-states.json: unknown ${!place ? `place "${placeId}"` : `state "${stateName}"`}`);
+    if (!place.stateId) place.stateId = state.id;
+  }
+  const stateless = geo.places.filter((p) => !p.stateId && geo.states.some((st) => st.countryId === p.countryId));
+  if (stateless.length) console.warn(`  ! ${stateless.length} place(s) in a country with states but no state: ${stateless.map((p) => p.id).join(", ")} (add to content/place-states.json)`);
+
   // --- 2. pricing workbook ------------------------------------------------
   const pricing = parsePricing(IN.pricing, geo.places, aliasOverrides);
   // Hand-entered rates fill a code the workbook does not price; they never override it.

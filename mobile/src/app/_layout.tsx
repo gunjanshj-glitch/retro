@@ -78,6 +78,9 @@ function Shell() {
           <Stack.Screen name="staff/leads" options={{ title: "Leads" }} />
           <Stack.Screen name="staff/quote/[id]" options={{ title: "Quote editor" }} />
           <Stack.Screen name="policy/[slug]" options={{ title: "Policy" }} />
+          <Stack.Screen name="regions" options={{ title: "Destinations" }} />
+          <Stack.Screen name="region/[id]" options={{ title: "" }} />
+          <Stack.Screen name="place/[id]" options={{ title: "" }} />
         </Stack>
         </StaffGuard>
         </CatalogueGate>
