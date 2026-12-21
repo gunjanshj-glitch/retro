@@ -4,11 +4,19 @@ import { useState } from "react";
 import { Alert } from "react-native";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { api } from "@/lib/api";
-import { SITE_URL, WHATSAPP, APP_VERSION } from "@/lib/env";
+import { WHATSAPP, APP_VERSION } from "@/lib/env";
 import { messageOf } from "@/lib/errors";
 import { Button, Card, ErrorBox, Field, Screen, Text } from "@/ui";
 
-const LEGAL = [["Privacy policy", "/privacy-policy"], ["Terms of service", "/terms"], ["Refund policy", "/refund-policy"], ["Cancellation policy", "/cancellation-policy"], ["Delete my data", "/data-deletion"]] as const;
+// Read natively from the same words as the website (packages/core/legal); they work offline.
+const LEGAL = [
+  ["Privacy policy", "privacy"],
+  ["Terms & conditions", "terms"],
+  ["Payment policy", "payment-policy"],
+  ["Cancellation policy", "cancellation-policy"],
+  ["Claims & refund policy", "refund-policy"],
+  ["Delete my data", "data-deletion"],
+] as const;
 
 export default function More() {
   const { user, signOut } = useAuth();
@@ -44,7 +52,7 @@ export default function More() {
 
       <Card>
         <Text variant="heading">Policies</Text>
-        {LEGAL.map(([label, path]) => <Button key={path} label={label} kind="secondary" onPress={() => void Linking.openURL(`${SITE_URL}${path}`)} />)}
+        {LEGAL.map(([label, slug]) => <Button key={slug} label={label} kind="secondary" onPress={() => router.push({ pathname: "/policy/[slug]", params: { slug } })} />)}
       </Card>
 
       {user ? (

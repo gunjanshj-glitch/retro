@@ -52,7 +52,7 @@ describe("phone staff editor ↔ Worker contract", () => {
     const detail = (await call("admin", "GET", `/admin/requests/${id}`)).json;
     const request = startingRequest(detail);
     expect(request.placeIds).toEqual(["paris", "rome"]);
-    const adj = { ...startingAdjustments(detail), lines: [{ id: "l-1", label: "Airport lounge", amountInr: 4_000 }] };
+    const adj = { ...startingAdjustments(detail), lines: [{ id: "l-1", label: "Airport lounge", amountInr: 4_000, optional: false }] };
     const validUntil = startingValidity(detail);
     const quote = fakeQuotation();
     expect(sendProblems(quote, adj, validUntil)).toEqual([]);

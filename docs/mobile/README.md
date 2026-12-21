@@ -50,7 +50,7 @@ Updated: 2026-12-21. **Done** = built, type-checked and covered by tests where l
 | App | My trips: quotation requests and package requests | Done | |
 | App | Trip screen: quote, optional extras, accept, ask for changes, decline, withdraw, messages, pay | Done | Quote requests are now created by the planner |
 | App | Talk to us: scripted chat, lead, WhatsApp hand-off | Done | |
-| App | More: contact, policies, sign out, delete account | Done | Policies open the website |
+| App | More: contact, policies, sign out, delete account | Done | Policies are native screens (row below) |
 | App | Staff: queue, request detail, reply, private note, start review, leads | Done (S1, S2, S3) | Quote editor ships in S3 (row below) |
 | App | Push registration | Done in code | Needs an Expo project id and a real phone |
 | App | Planner: where, when and who, style, live quote, send to Retro | Done in code | 4 steps with a live price bar; draft survives an app kill. **Fixed 2026-12-21: no quote could be priced** (the starting request lacked fields the engine reads); requests now go through the engine schema, tested. Same forgiving search as the website; route card, day notes and day trips on the quote. Not run on a device. Live hotel rates (second pricing pass) and the explore questionnaire are Pending |
@@ -64,7 +64,7 @@ Updated: 2026-12-21. **Done** = built, type-checked and covered by tests where l
 | App | Sign in with Apple button | Done in code | Apple's own button on iPhones, shown once the backend has `APPLE_BUNDLE_ID` (Gate A step 4); entitlement in app.config. iOS bundle exports; not run on an iPhone |
 | App | Push tap routing (open the right trip) | Done | `routeForPush`, tested; opens the trip (traveller) or request (staff) |
 | App | Analytics events (Phase 2) | Pending | |
-| App | Policies as native screens | Pending | Websites links for now |
+| App | Policies as native screens | Done in code | Six policies read natively and offline from `@retro/core/legal`, the same words the website now renders (web HTML checked byte-identical before the text update). Fixed: the app's privacy link went to `/privacy-policy`, a page that does not exist. Privacy policy and data-deletion page updated 2026-12-21 to cover the app (Apple sign-in, push token, payments, in-app deletion and what it keeps): **review this wording** |
 | Quality | Device spike (engine speed on Hermes, map fps, `@expo/ui` in Expo Go) | **Pending** | Needs your iPhone |
 | Quality | Golden-fixture engine parity (Node vs Hermes) | Pending | |
 | Quality | Maestro end-to-end flows, app unit tests | Pending | No app tests exist yet |

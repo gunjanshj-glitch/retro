@@ -14,3 +14,6 @@ export function whatsappLink(text?: string): string {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
+
+/** Registered office, as printed on the policies. */
+export const ADDRESS = "Retro Holidays, 16 Raipur Road, Lotus Park, Sree Colony, Regent Estate, Kolkata, West Bengal 700047";

@@ -1,13 +1,8 @@
 import Link from "next/link";
-import { whatsappLink } from "@retro/core/contact";
+import { ADDRESS, whatsappLink } from "@retro/core/contact";
+import { RELATED_POLICIES } from "@retro/core/legal";
 
-export const POLICY_LINKS = [
-  { href: "/terms", label: "Terms & Conditions" },
-  { href: "/payment-policy", label: "Payment Policy" },
-  { href: "/cancellation-policy", label: "Cancellation Policy" },
-  { href: "/refund-policy", label: "Claims & Refund Policy" },
-  { href: "/privacy", label: "Privacy Policy" },
-];
+export const POLICY_LINKS = RELATED_POLICIES.map((p) => ({ href: `/${p.slug}`, label: p.label }));
 
 /** Company contact block plus cross-links to the other booking policies. */
 export function PolicyFooter({ current }: { current: string }) {
@@ -23,7 +18,7 @@ export function PolicyFooter({ current }: { current: string }) {
       </ul>
       <h2>Company contact details</h2>
       <p>
-        Retro Holidays, 16 Raipur Road, Lotus Park, Sree Colony, Regent Estate, Kolkata, West Bengal 700047
+        {ADDRESS}
         <br />
         Tel: <a href="tel:+919804786498">+91 98047 86498</a>
         <br />
