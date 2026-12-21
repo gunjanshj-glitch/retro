@@ -15,6 +15,7 @@ import { APP_VERSION } from "@/lib/env";
 import { routeForPush } from "@/lib/push-route";
 import { Button, Empty, Screen } from "@/ui";
 import { useTheme } from "@/theme";
+import { StaffGuard } from "@/features/staff/StaffGuard";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -64,6 +65,7 @@ function Shell() {
       <StatusBar style="auto" />
       <ConfigGate>
         <CatalogueGate>
+        <StaffGuard>
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="auth" options={{ presentation: "modal", title: "Sign in" }} />
@@ -76,6 +78,7 @@ function Shell() {
           <Stack.Screen name="staff/leads" options={{ title: "Leads" }} />
           <Stack.Screen name="staff/quote/[id]" options={{ title: "Quote editor" }} />
         </Stack>
+        </StaffGuard>
         </CatalogueGate>
       </ConfigGate>
     </ThemeProvider>

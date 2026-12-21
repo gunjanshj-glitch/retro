@@ -42,8 +42,6 @@ const config: ExpoConfig = {
       "android.permission.SYSTEM_ALERT_WINDOW",
       "android.permission.READ_EXTERNAL_STORAGE",
       "android.permission.WRITE_EXTERNAL_STORAGE",
-      "android.permission.USE_BIOMETRIC",
-      "android.permission.USE_FINGERPRINT",
     ],
     adaptiveIcon: {
       backgroundColor: "#0e1411",
@@ -56,6 +54,7 @@ const config: ExpoConfig = {
     "expo-router",
     "expo-secure-store",
     "expo-apple-authentication",
+    ["expo-local-authentication", { faceIDPermission: "Retro uses Face ID to unlock staff mode, so only you can see travellers' details." }],
     ["expo-splash-screen", { backgroundColor: "#0e1411", image: "./assets/images/splash-icon.png", imageWidth: 120 }],
     ["expo-notifications", { color: "#c9a24a" }],
   ],

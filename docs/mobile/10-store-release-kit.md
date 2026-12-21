@@ -18,8 +18,10 @@ Not collected: location (the "Location" control is a hotel-zone choice, not GPS)
 microphone, advertising id, health, crash logs (no Sentry yet; add it to both forms if it is added). No third-party
 analytics SDK. So **no App Tracking Transparency prompt** and "No" to tracking everywhere.
 
-Permissions requested at runtime: **notifications only**, asked when the traveller sends their first request, not
-at launch.
+Permissions requested at runtime: **notifications**, asked when the traveller sends their first request, not
+at launch; and, **for staff accounts only**, Face ID on iPhone (Android biometrics are an install-time permission,
+no prompt). Biometric checks run on the phone through the OS; the app never receives or stores biometric data, so
+nothing is declared for it in either form.
 
 ## Apple: App Privacy ("nutrition label")
 
@@ -87,7 +89,8 @@ beyond our own pages and the payment page).
 > account below; a sample quotation is waiting under My trips.
 >
 > Staff mode: users flagged as staff by our server see a Staff tab to answer travellers. It is not hidden
-> functionality for regular users; to review it, sign in with the demo staff account below.
+> functionality for regular users; to review it, sign in with the demo staff account below. Staff mode blocks
+> screenshots and asks for Face ID or the passcode after two minutes away, because it shows travellers' details.
 >
 > Payments go to Razorpay's hosted page in the browser for a specific holiday the user has accepted (a real-world
 > service, so In-App Purchase does not apply, guideline 3.1.3(e)).
