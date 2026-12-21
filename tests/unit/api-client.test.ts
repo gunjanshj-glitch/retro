@@ -80,4 +80,22 @@ describe("api-client", () => {
     await api.config("ios", "1.2.3");
     expect(calls[0].url).toBe("https://x.test/api/v1/app-config?platform=ios&version=1.2.3");
   });
+
+  it("saves a staff draft and sends a quote with the lock stamp, the send idempotently", async () => {
+    const { api, calls } = setup(() => ok({ ok: true, savedAt: "2026-12-21T10:00:00.000Z" }));
+    const body = { request: { placeIds: ["jaipur"] }, quotation: { totals: { total: 1 } }, adjustments: null, validUntil: null, note: null, baseUpdatedAt: "2026-12-21T09:00:00.000Z" };
+    await api.staff.saveDraft("REQ-1", body);
+    await api.staff.send("REQ-1", body, "send-key");
+    expect(calls[0].url).toBe("https://x.test/api/v1/admin/requests/REQ-1/draft");
+    expect(JSON.parse(String(calls[0].init.body)).baseUpdatedAt).toBe("2026-12-21T09:00:00.000Z");
+    expect(calls[1].url).toBe("https://x.test/api/v1/admin/requests/REQ-1/send");
+    expect(hdr(calls[1])["Idempotency-Key"]).toBe("send-key");
+  });
+
+  it("keeps the error body, so a draft conflict can say who saved first", async () => {
+    const { api } = setup(() => ok({ error: "A colleague changed this quote.", code: "DRAFT_CHANGED", draft: { updatedAt: "t2", savedBy: "priya@retroholidays.in", version: 3 } }, 409));
+    const err = await api.staff.saveDraft("REQ-1", { request: {}, quotation: {}, adjustments: null, validUntil: null, note: null, baseUpdatedAt: "t1" }).catch((e) => e);
+    expect(err.code).toBe("DRAFT_CHANGED");
+    expect((err.details as { draft: { savedBy: string } }).draft.savedBy).toBe("priya@retroholidays.in");
+  });
 });

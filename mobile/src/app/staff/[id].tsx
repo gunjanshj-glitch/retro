@@ -1,14 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
-import { STATUS_COPY, type RequestEvent } from "@retro/core/quote-workflow";
+import { STATUS_COPY, isQuotable, type RequestEvent } from "@retro/core/quote-workflow";
 import { api } from "@/lib/api";
 import { messageOf } from "@/lib/errors";
 import { inr, timeAgo } from "@/lib/format";
 import { Button, Card, ErrorBox, Field, Loading, Row, Screen, StatusPill, Text } from "@/ui";
 import { useTheme } from "@/theme";
 
-/** S1/S2 (docs/mobile/07): read the request, answer the traveller, keep private notes. Pricing edits stay on the web editor until S3. */
+/** S1/S2 (docs/mobile/07): read the request, answer the traveller, keep private notes; S3 opens the quote editor. */
 export default function StaffRequest() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const c = useTheme();
@@ -44,7 +44,13 @@ export default function StaffRequest() {
       </Card>
       {data.status === "pending" ? <Button label="Start preparing the quote" onPress={() => act.mutate("review")} busy={act.isPending && act.variables === "review"} /> : null}
       {data.quote ? <Text>Latest quote v{data.quote.version}: {inr(data.quote.baseTotalInr)}{data.quote.current ? " (sent)" : ""}</Text> : null}
-      <Text variant="small" dim>To change prices or send a new quote revision, open this request in the web admin.</Text>
+      {isQuotable(data.status) ? (
+        <Button
+          label={data.workingCopy?.kind === "draft" ? `Continue the draft (v${data.workingCopy.version})` : data.quote ? "Revise and send a new quote" : "Prepare and send the quote"}
+          onPress={() => router.push(`/staff/quote/${id}` as never)}
+        />
+      ) : null}
+      {data.workingCopy?.kind === "draft" && data.workingCopy.savedBy ? <Text variant="small" dim>Draft last saved by {data.workingCopy.savedBy}</Text> : null}
 
       <Text variant="label" dim>Conversation</Text>
       {[...data.events].reverse().map((e: RequestEvent) => (

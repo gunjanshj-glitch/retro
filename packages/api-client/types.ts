@@ -55,6 +55,31 @@ export type AppConfig = {
   catalogueVersion: string | null;
 };
 
+/** The staff editor's starting point: the draft if one exists, else the last sent quote (workers/api request-admin). */
+export type WorkingCopy = {
+  kind: "draft" | "sent";
+  version: number;
+  /** Echo back as `baseUpdatedAt` when saving or sending; null when there is no draft yet. */
+  updatedAt: string | null;
+  savedBy: string | null;
+  request: unknown;
+  adjustments: { fixedPackageInr: number | null; lines: { id: string; label: string; amountInr: number; optional: boolean }[]; depositInr: number | null } | null;
+  validUntil: string | null;
+  note: string | null;
+};
+
+export type StaffRequestDetail = RequestDetail & { workingCopy: WorkingCopy | null };
+
+/** What the draft and send endpoints take: the priced trip, the agency's adjustments, and the lock stamp. */
+export type QuoteBody = {
+  request: unknown;
+  quotation: unknown;
+  adjustments: WorkingCopy["adjustments"];
+  validUntil: string | null;
+  note: string | null;
+  baseUpdatedAt: string | null;
+};
+
 export type AdminRequestSummary = RequestSummary & { travellerName?: string; travellerEmail?: string };
 
 export type Enquiry = {

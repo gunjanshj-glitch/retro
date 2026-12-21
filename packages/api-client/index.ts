@@ -9,9 +9,9 @@
  * and reused on retry, so a flaky connection can never make a duplicate
  * request, message or quote revision.
  */
-import type { PackageRequestSummary, PackageRequestPayload, AdminRequestSummary, AppConfig, Enquiry, RequestDetail, RequestSummary, User } from "./types";
+import type { PackageRequestSummary, PackageRequestPayload, AdminRequestSummary, AppConfig, Enquiry, QuoteBody, RequestDetail, RequestSummary, StaffRequestDetail, User } from "./types";
 
-export type { PackageRequestPayload, PaymentState, AdminRequestSummary, AppConfig, Enquiry, RequestDetail, RequestEvent, RequestSummary, User } from "./types";
+export type { PackageRequestPayload, PaymentState, AdminRequestSummary, AppConfig, Enquiry, QuoteBody, RequestDetail, RequestEvent, RequestSummary, StaffRequestDetail, User, WorkingCopy } from "./types";
 
 export class ApiError extends Error {
   constructor(
@@ -19,6 +19,8 @@ export class ApiError extends Error {
     /** Machine-readable (`NOT_FOUND`, `RATE_LIMITED`, …); `NETWORK` when no response arrived. */
     readonly code: string,
     message: string,
+    /** The error body as the server sent it: `DRAFT_CHANGED` carries who saved the newer draft and when. */
+    readonly details: unknown = null,
   ) {
     super(message);
     this.name = "ApiError";
@@ -73,7 +75,7 @@ export function createClient(options: ClientOptions) {
     const data = (await res.json().catch(() => null)) as (T & { error?: string; code?: string }) | null;
     if (!res.ok) {
       if (res.status === 401 && token) options.onUnauthorised?.();
-      throw new ApiError(res.status, data?.code ?? "ERROR", data?.error ?? `Request failed (${res.status}).`);
+      throw new ApiError(res.status, data?.code ?? "ERROR", data?.error ?? `Request failed (${res.status}).`, data);
     }
     return data as T;
   }
@@ -128,7 +130,14 @@ export function createClient(options: ClientOptions) {
 
     staff: {
       requests: () => call<{ requests: AdminRequestSummary[] }>("/admin/requests").then((r) => r.requests),
-      request: (id: string) => call<RequestDetail>(`/admin/requests/${id}`),
+      request: (id: string) => call<StaffRequestDetail>(`/admin/requests/${id}`),
+      /**
+       * Saves the working draft (S3). `body.baseUpdatedAt` is the draft stamp this editor loaded; a colleague's newer
+       * save makes it fail with `DRAFT_CHANGED` (409) and `details.draft` says who and when.
+       */
+      saveDraft: (id: string, body: QuoteBody) => call<{ ok: true; savedAt: string }>(`/admin/requests/${id}/draft`, { body }),
+      /** Sends the quote as the next revision. Idempotent: a retry with the same key never sends twice. */
+      send: (id: string, body: QuoteBody, idempotencyKey: string) => call<{ ok: true }>(`/admin/requests/${id}/send`, { body, idempotencyKey }),
       startReview: (id: string) => call<{ ok: true }>(`/admin/requests/${id}/review`, { body: {} }),
       reply: (id: string, text: string, idempotencyKey: string) => call<{ ok: true }>(`/admin/requests/${id}/messages`, { body: { text }, idempotencyKey }),
       note: (id: string, text: string) => call<{ ok: true }>(`/admin/requests/${id}/note`, { body: { text } }),

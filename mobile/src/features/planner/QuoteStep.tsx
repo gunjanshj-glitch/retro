@@ -1,16 +1,30 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { allocateMarkup, COMPONENT_LABEL } from "@retro/core/quote-pricing";
-import type { Quotation } from "@retro/core/atlas/engine/types";
+import type { Quotation, QuoteRequest } from "@retro/core/atlas/engine/types";
 import { formatDuration } from "@retro/core/atlas/engine/text";
 import { inr, shortDate } from "@/lib/format";
 import { Card, Text } from "@/ui";
 import { radius, space, useTheme } from "@/theme";
 import { usePlanner } from "./state";
 
-export function QuoteView({ quote, pending }: { quote: Quotation; pending: boolean }) {
+/**
+ * The priced trip: route, money, day by day, add-ons. Edits the planner's draft by default; the staff quote editor
+ * passes its own request and patch so the same screen edits a traveller's quote.
+ */
+export function QuoteView({ quote, pending, request: given, patch: givenPatch, header = true, before }: {
+  quote: Quotation;
+  pending: boolean;
+  request?: QuoteRequest;
+  patch?: (p: Partial<QuoteRequest>) => void;
+  header?: boolean;
+  /** Shown first inside the scroll (the staff editor's trip controls). */
+  before?: ReactNode;
+}) {
   const c = useTheme();
-  const { request, patch } = usePlanner();
+  const planner = usePlanner();
+  const request = given ?? planner.request;
+  const patch = givenPatch ?? planner.patch;
   const [open, setOpen] = useState<number | null>(1);
   const nights = quote.stays.reduce((a, s) => a + s.nights, 0);
 
@@ -41,12 +55,13 @@ export function QuoteView({ quote, pending }: { quote: Quotation; pending: boole
 
   return (
     <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: 140, opacity: pending ? 0.55 : 1 }}>
-      <View style={{ gap: space.xs }}>
+      {before}
+      {header ? <View style={{ gap: space.xs }}>
         <Text variant="label" color={c.accent}>Your estimate</Text>
         <Text variant="title" accessibilityLabel={`Total ${inr(quote.totals.total)}`}>{inr(quote.totals.total)}</Text>
         <Text dim>{inr(quote.totals.perPerson)} per person · {quote.pax.total} traveller{quote.pax.total > 1 ? "s" : ""} · {nights} nights</Text>
         <Text variant="small" dim>This is an estimate from our pricing engine. Our team checks availability and confirms the final price before you pay anything.</Text>
-      </View>
+      </View> : null}
 
       {warnings.map((w, i) => (
         <Card key={i}><Text variant="small" color={w.level === "warning" ? c.danger : c.textDim}>{w.message}</Text></Card>
