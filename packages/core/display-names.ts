@@ -67,3 +67,12 @@ export function outingTitle(name: string): string {
   });
   return fixSpelling(out);
 }
+
+/**
+ * A destination file's area name as a customer reads it: the internal suffix dropped and capitals re-cased
+ * ("WASKADUWA BEACH CORE" → "Waskaduwa Beach", "CASTLE AND MONASTERY QUARTER" → "Castle and Monastery Quarter").
+ * The engine names every area outing with this, so the quote, emails and the phone's place screen agree.
+ */
+export function readableAreaName(name: string): string {
+  return outingTitle(name.replace(/\s+(CORE|ZONE|CLUSTER)\s*$/i, "").trim());
+}

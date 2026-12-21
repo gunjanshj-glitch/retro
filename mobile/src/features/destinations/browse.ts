@@ -3,7 +3,7 @@
  * Pure: reads the on-device catalogue only, so it works offline and is tested against the real build.
  */
 import type { CoreBundle, DestinationBundle, Package, Place } from "@retro/core/atlas/schema";
-import { fixSpelling, outingTitle } from "@retro/core/display-names";
+import { fixSpelling, readableAreaName } from "@retro/core/display-names";
 
 export type RegionSummary = { id: string; name: string; places: number; countries: number; packages: number };
 
@@ -68,7 +68,7 @@ export function placeProfile(core: CoreBundle, place: Place, bundle: Destination
   const outings = (bundle?.clusters ?? [])
     .filter((c) => !c.dayTrip)
     .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))
-    .map((c) => ({ id: c.id, name: outingTitle(c.name), hours: c.durationHours, attractions: c.attractions.map(fixSpelling) }));
+    .map((c) => ({ id: c.id, name: readableAreaName(c.name), hours: c.durationHours, attractions: c.attractions.map(fixSpelling) }));
   return {
     place,
     where: fixSpelling([state?.name, country?.name].filter(Boolean).join(", ")),

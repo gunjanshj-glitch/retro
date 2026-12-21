@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { outingTitle } from "@retro/core/display-names";
+import { outingTitle, readableAreaName } from "@retro/core/display-names";
+import { readableAreaName as fromEngine } from "@retro/core/atlas/engine/dmc";
 
 describe("outingTitle", () => {
   it.each([
@@ -19,4 +20,14 @@ describe("outingTitle", () => {
     expect(outingTitle("Eiffel Tower and Seine Icons")).toBe("Eiffel Tower and Seine Icons");
     expect(outingTitle("GALTaji")).toBe("GALTaji");
   });
+});
+
+describe("readableAreaName (what quotes and the phone call an area)", () => {
+  it("drops the file's internal suffix and re-cases", () => {
+    expect(readableAreaName("WASKADUWA BEACH CORE")).toBe("Waskaduwa Beach");
+    expect(readableAreaName("CASTLE AND MONASTERY QUARTER")).toBe("Castle and Monastery Quarter");
+    expect(readableAreaName("MCG / SPORTS CORE")).toBe("MCG / Sports");
+    expect(readableAreaName("Eiffel Tower and Seine Icons")).toBe("Eiffel Tower and Seine Icons");
+  });
+  it("is the one the engine uses", () => expect(fromEngine).toBe(readableAreaName));
 });

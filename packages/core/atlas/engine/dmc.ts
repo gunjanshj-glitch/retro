@@ -359,14 +359,5 @@ export function dmcHotelRate(placeId: string, countryId: string | null | undefin
   return HOTELS[placeId]?.[star] ?? (countryId ? HOTELS[countryId]?.[star] : undefined) ?? null;
 }
 
-/**
- * Turns a destination file's internal area code into something a customer can read:
- * "WASKADUWA BEACH CORE" becomes "Waskaduwa Beach".
- */
-export function readableAreaName(name: string): string {
-  let out = name.replace(/\s+(CORE|ZONE|CLUSTER)\s*$/i, "").trim();
-  if (out === out.toUpperCase() && /[A-Z]/.test(out)) {
-    out = out.toLowerCase().replace(/(^|[\s(/-])([a-z])/g, (_m, a, b) => a + b.toUpperCase());
-  }
-  return out;
-}
+/** Moved to display-names so the phone's place screen names areas exactly as quotes do. */
+export { readableAreaName } from "../../display-names";

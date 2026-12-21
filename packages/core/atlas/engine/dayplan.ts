@@ -14,7 +14,6 @@ import type { AirportRef } from "./gateway";
 import { formatDuration } from "./text";
 import { arrivalDay, clock } from "./entry";
 import { tourForCluster } from "./dmc";
-import { outingTitle } from "../../display-names";
 
 const DAY = policy.dayPlanning;
 const SPLURGE = new RegExp(DAY.splurgePattern, "i");
@@ -156,7 +155,7 @@ function toActivity(
   return {
     clusterId: cluster.id,
     code,
-    title: outingTitle(cluster.name),
+    title: cluster.name,
     hours: cluster.durationHours,
     attractions: cluster.attractions,
     walkingIntensity: cluster.walkingIntensity,
@@ -795,7 +794,7 @@ export function planDays(input: DayPlanInput): DayPlanResult {
   const stayDays = new Map<string, number[]>();
   for (const d of days) stayDays.set(d.placeId, [...(stayDays.get(d.placeId) ?? []), d.dayNumber]);
   const everyCluster = new Map<string, { placeId: string; title: string; dayTrip: boolean }>();
-  for (const [placeId, st] of planned) for (const c of st.available) everyCluster.set(c.id, { placeId, title: outingTitle(c.name), dayTrip: !!c.dayTrip });
+  for (const [placeId, st] of planned) for (const c of st.available) everyCluster.set(c.id, { placeId, title: c.name, dayTrip: !!c.dayTrip });
   for (const [clusterId, day] of Object.entries(dayChoice)) {
     const c = everyCluster.get(clusterId);
     if (!c) continue;
