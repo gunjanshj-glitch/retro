@@ -88,8 +88,14 @@ for (const r of rows) {
 }
 
 // --- 2. places still stuck -------------------------------------------------
-const stuckList = [...stuck].sort((a, b) => (soldIn.get(b[0]) ?? 0) - (soldIn.get(a[0]) ?? 0) || b[1] - a[1] || a[0].localeCompare(b[0]));
-console.log(`\nStill free days and nothing to add at 4 nights: ${stuckList.length} places. Most-sold first (write more outings for these):`);
+// A place whose own file says nobody stays 4 nights (maxNights under 4) is not a gap: the planner warns about the
+// length instead. Only places that should hold 4 nights are the to-do list.
+const maxNights = (id: string) => bundles.get(id)?.destination?.maxNights ?? null;
+const sorted = [...stuck].sort((a, b) => (soldIn.get(b[0]) ?? 0) - (soldIn.get(a[0]) ?? 0) || b[1] - a[1] || a[0].localeCompare(b[0]));
+const stuckList = sorted.filter(([id]) => (maxNights(id) ?? 99) >= 4);
+const overStay = sorted.length - stuckList.length;
+console.log(`\nStill free days and nothing to add at 4 nights: ${stuckList.length} places that should hold 4 nights` +
+  ` (plus ${overStay} whose own file puts the stay under 4 nights, so 4 is longer than anyone goes). Most-sold first (write more outings for these):`);
 console.log("packages  free days  place");
 for (const [id, free] of stuckList.slice(0, LIST)) {
   console.log(`${String(soldIn.get(id) ?? 0).padStart(8)}  ${String(free).padStart(9)}  ${placeById.get(id)?.name ?? id}`);

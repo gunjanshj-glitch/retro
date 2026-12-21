@@ -1418,6 +1418,234 @@
       "to": "losar",
       "minutes": 600,
       "note": "Web research 2026-12 (second pass), agency to confirm: Sum of sourced legs via Manali: Kullu-Manali ~1h (Thomas Cook, Rome2Rio ~40 min) + Manali-Losar 7-9h via Atal Tunnel, Batal, Kunzum La (TrekGo). Used 10h. Rome2Rio has no Losar (India) page. Seasonal: Jun-mid Oct (Atal Tunnel side open, but Gramphu-Batal-Kunzum La-Losar closed to vehicles roughly Dec-May). https://www.thomascook.in/blog/india-holidays/kullu-to-manali-distance-best-route-train-timings-road-trip-guide/ ; https://trekgo.in/blog/manali-to-kaza-spiti-road-trip-guide"
+    },
+    {
+      "from": "pahalgam",
+      "to": "daksum",
+      "minutes": 180,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 78 km via Anantnag (or the Achabal link road), Kokernag and Vailoo. Pahalgam–Anantnag is 41 km/~1.3 h and Anantnag–Daksum is ~42 km/~1.5 h, so about 2.75–3 h in total. Rome2rio's 1h09 is too optimistic. Snow can block the upper road to Daksum from about Dec to Mar, and Sinthan Top beyond Daksum is closed in winter. https://vargiskhan.com/log/?p=2660 ; https://cabbazar.com/taxi/cab/anantnag-to-pahalgam ; https://en.wikipedia.org/wiki/Daksum ; https://www.rome2rio.com/s/Pahalgam/Daksum"
+    },
+    {
+      "from": "pahalgam",
+      "to": "aharbal",
+      "minutes": 150,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 85 km via Anantnag and Kulgam. A travel guide lists 85 km/2 h 30 min; Rome2rio says ~87 km/1h20, which is optimistic. I used the higher figure. https://tripmore.in/?p=14453 ; https://vargiskhan.com/log/?p=12681 ; https://www.rome2rio.com/s/Pahalgam/Aharbal"
+    },
+    {
+      "from": "namchi",
+      "to": "singtam",
+      "minutes": 90,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 44 km on the Namchi–Damthang–Temi–Singtam road (Namchi–Temi alone is ~20 km). Rome2rio says 42 min, which is unrealistic on this road. The 1.5 h figure is my own estimate for a winding hill road; agency to confirm. https://www.rome2rio.com/s/Namchi/Singtam ; https://namchi.nic.in/?p=25749 ; https://en.wikipedia.com/wiki/Singtam"
+    },
+    {
+      "from": "namchi",
+      "to": "rangpo",
+      "minutes": 105,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 38–42 km via Melli: Namchi–Melli ~18–19 km at ~1–1.25 h, then Melli–Rangpo 19 km on NH10. Rome2rio says 42 km/48 min; I used the higher composite. Rangpo is where foreigners get their Sikkim ILP checked. https://www.rome2rio.com/s/Namchi/Rangpo ; https://villageinfo.in/sikkim/namchi/jorethang/mellidara/ ; https://www.darjeeling-tourism.com/darj_000189.htm"
+    },
+    {
+      "from": "jang",
+      "to": "mago",
+      "minutes": 180,
+      "note": "Web research 2026-12 (third pass), agency to confirm: 59–64 km on the new blacktopped Jang–Mago road (upgraded from a mule track) through the Mago Chu gorge. One tour operator gives Tawang–Mago as 1.5–2 h on a bumpy road; another source puts Tawang–Mago at ~104 km/~3 h. I used the higher figure. Arunachal ILP is needed (PAP for foreigners); Mago is near the LAC, so check with DC Tawang about extra army/DC permission. Snow is likely Dec–Mar. https://en.wikipedia.org/wiki/Mago,_Tawang ; https://villageinfo.in/arunachal-pradesh/tawang/thingbu-circle/mago/ ; https://thelandofwanderlust.com/tour/6n-7d-offbeat-tawang-road-trip/ ; https://setmytrip.in/?p=8418"
+    },
+    {
+      "from": "singtam",
+      "to": "pelling",
+      "minutes": 240,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 95–100 km via Damthang, Ravangla and Legship. A guide gives Gangtok–Pelling on this route as 130 km/4.5–5 h, and Gangtok–Singtam as 28 km/1 h, which leaves about 3.5–4 h from Singtam. Rome2rio's 1h21 is unrealistic. Some stretches are rough. https://trekgo.in/blog/how-to-reach-pelling-from-gangtok-and-bagdogra ; https://www.darjeeling-tourism.com/darj_00022d.htm ; https://www.rome2rio.com/s/Singtam/Pelling"
+    },
+    {
+      "from": "yusmarg",
+      "to": "aharbal",
+      "minutes": 150,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 67 km via Charar-e-Sharief/Pulwama side roads to Shopian (Aharbal is ~15 km past Shopian). Rome2rio says 1h07, which is optimistic; 2–2.5 h is my composite for rural hill roads. Yusmarg and the upper Aharbal road can be snowbound from about Dec to Feb. https://www.rome2rio.com/s/Yusmarg/Aharbal ; https://tripmore.in/?p=14453"
+    },
+    {
+      "from": "singtam",
+      "to": "lachen-and-lachung",
+      "minutes": 360,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 110–120 km via Dikchu, Mangan and Chungthang. Gangtok–Lachung is 118 km/~6 h, Mangan–Lachung is 51 km/~2 h, and Singtam joins this road via Dikchu. Not realistic as a day trip. A Protected Area Permit is required, arranged through a registered Sikkim operator (foreigners in groups of 2+). Avoid mid-Jun to Sep (landslides); snow can block late Dec–Feb. The Lachen side has had repeated closures since the 2023 Teesta flood, so check current status. https://www.darjeeling-tourism.com/darj_00018b.htm ; https://www.darjeeling-tourism.com/darj_000236.htm ; https://www.rome2rio.com/s/Singtam/Lachung"
+    },
+    {
+      "from": "darjeeling",
+      "to": "rangpo",
+      "minutes": 180,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 59 km via Lopchu, Teesta Bazaar and Melli. Darjeeling–Gangtok is 98 km/~4 h and Rangpo–Gangtok is 39 km/~1 h, which leaves about 3 h. Rome2rio and distancebetween2 give ~1 h, which is unrealistic. NH10 is often blocked by landslides in the monsoon. https://www.darjeeling-tourism.com/darj_000100.htm ; https://distancebetween2.com/darjeeling/rangpo ; https://www.rome2rio.com/s/Darjeeling/Rangpo"
+    },
+    {
+      "from": "darjeeling",
+      "to": "singtam",
+      "minutes": 195,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 70 km: Darjeeling–Gangtok is 98 km/~4 h and Singtam is 28 km before Gangtok (11 km past Rangpo), so roughly 3–3.25 h. NH10 is prone to landslides in the monsoon. Foreigners need a Sikkim ILP, issued at Rangpo. https://www.darjeeling-tourism.com/darj_000100.htm ; https://www.savaari.com/blog/gangtok/gangtok-to-darjeeling/"
+    },
+    {
+      "from": "rangpo",
+      "to": "pelling",
+      "minutes": 210,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 85–92 km via Melli, Jorethang and Legship. Rome2rio gives 84 km/1h17, but sources put Jorethang–Pelling alone at 43 km/1h20 to ~2 h. I used the higher figure for a total of about 3.5 h. https://www.rome2rio.com/s/Pelling/Rangpo ; https://www.distancesfrom.com/in/travel-time-from-Jorethang-to-Pelling---Dentam-Rd-Pelling-City/TravelTimeHistory/43535238.aspx ; https://www.darjeeling-tourism.com/darj_000119.htm"
+    },
+    {
+      "from": "bangus-valley",
+      "to": "lolab-valley",
+      "minutes": 180,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 55–60 km via Chowkibal and Kupwara (Bangus is 42 km from Kupwara; the Lolab gate is ~3 km past Kupwara). Sources give Kupwara–Bangus as ~2 h up to 5–6 h; Rome2rio gives 1h14. The direct Bangus–Lolab link is a 6 h trek only. Bangus roads are still being upgraded, small cars only. Snowbound roughly Nov–Apr. https://en.wikipedia.org/wiki/Bangus_Valley ; https://vargiskhan.com/log/srinagar-to-lolab-valley/ ; https://www.rome2rio.com/s/Bangus-Valley/Lolab-Valley"
+    },
+    {
+      "from": "dirang",
+      "to": "mago",
+      "minutes": 480,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 160 km via Sela Pass and Jang, then the Jang–Mago road. Dirang–Jang is ~100 km/4–5 h; Jang–Mago is 59 km/~3 h. Not a day trip. Arunachal ILP (PAP for foreigners), and Mago may need extra DC/army permission. Sela can get snow Dec–Mar; the Sela tunnel helps. https://www.aoc.nrao.edu/~sbhatnag/Nature/warunachal/wapLocDirangTawang.htm ; https://en.wikipedia.org/wiki/Mago,_Tawang ; https://villageinfo.in/arunachal-pradesh/tawang/thingbu-circle/mago/"
+    },
+    {
+      "from": "gurez-valley",
+      "to": "lolab-valley",
+      "minutes": 390,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 160 km via Razdan Pass, Bandipora, Sopore and Kupwara. Bandipora–Gurez is 3–4.5 h on its own; Rome2rio gives 161 km/3h03, which is unrealistic. The Razdan road is closed about 6 months a year in winter (roughly Nov/Dec–Apr/May). Border area: ID and registration at several army checkpoints. https://vargiskhan.com/log/srinagar-to-gurez-valley ; https://cliffhangersindia.com/bandipora-to-gurez-taxi-fare ; https://www.rome2rio.com/s/Gurez/Lolab-Valley"
+    },
+    {
+      "from": "gulmarg",
+      "to": "bangus-valley",
+      "minutes": 300,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 80 km via Tangmarg and Sopore/Handwara. Rome2rio says 1h49; Kupwara–Bangus alone is quoted at 2 h to 5–6 h. I used the higher realistic total of ~5 h. The last stretch is small cars only. Bangus is snowbound roughly Nov–Apr. https://www.rome2rio.com/s/Gulmarg/Bangus-Valley ; https://en.wikipedia.org/wiki/Bangus_Valley ; https://vargiskhan.com/log/?p=7613"
+    },
+    {
+      "from": "gulmarg",
+      "to": "lolab-valley",
+      "minutes": 210,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 92 km via Tangmarg, Pattan/Sopore and Kupwara. Rome2rio says 1h45, but Srinagar–Kupwara on the same single-lane road is quoted at 3–4 h, so I used ~3.5 h. Going past Kalaroos toward Machil needs DC Kupwara permission. https://www.rome2rio.com/s/Gulmarg/Lolab-Valley ; https://vargiskhan.com/log/srinagar-to-lolab-valley/"
+    },
+    {
+      "from": "bomdila",
+      "to": "mago",
+      "minutes": 570,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 200 km: Bomdila–Dirang is 38–43 km/1–2 h, then Dirang–Jang ~100 km/4–5 h via Sela, then Jang–Mago 59 km/~3 h. Not a day trip. ILP/PAP needed; Mago may need extra DC/army permission. Sela and Mago get snow Dec–Mar. https://www.kiomoi.com/attractions/dirang-valley-in-bomdila/distance-3112 ; https://www.aoc.nrao.edu/~sbhatnag/Nature/warunachal/wapLocDirangTawang.htm ; https://en.wikipedia.org/wiki/Mago,_Tawang"
+    },
+    {
+      "from": "kinnaur-and-kalpa",
+      "to": "hurling",
+      "minutes": 420,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 150–160 km on NH5 via Pooh, Nako, Malling Nala and Sumdo. Kalpa–Nako alone is 100–120 km/4–6 h; Nako–Hurling (just before Tabo) adds ~1.5 h. Not a day trip. Foreigners need an ILP for the Jangi–Sumdo stretch. The road is open most of the year but landslides/snow (Malling Nala) cause closures, especially in winter and monsoon. https://vargiskhan.com/log/?p=13727 ; https://discoverwithdheeraj.com/kinnaur-spiti-circuit-itinerary-2026/ ; https://www.tripoto.com/trip/the-middle-land-ii-57bb3a5b2ec7e"
+    },
+    {
+      "from": "shergaon",
+      "to": "mago",
+      "minutes": 690,
+      "note": "Web research 2026-12 (third pass), agency to confirm: About 260 km: Shergaon–Bomdila is ~60 km/~1.7–2 h, then Bomdila–Dirang, Sela, Jang and Mago, about 9.5 h more. A full day or more of driving, not a day trip. ILP/PAP needed; Mago may need extra DC/army permission. Snow Dec–Mar. https://villageinfo.in/arunachal-pradesh/west-kameng/shergaon-circle/shergaon/ ; https://www.aoc.nrao.edu/~sbhatnag/Nature/warunachal/wapLocDirangTawang.htm ; https://en.wikipedia.org/wiki/Mago,_Tawang"
+    },
+    {
+      "from": "aharbal",
+      "to": "daksum",
+      "minutes": 180,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Route Aharbal-Kulgam-Anantnag-Kokernag-Daksum, ~80-95 km; Rome2rio gives 78 km/1h17 but that is optimistic for Kashmir rural roads (Srinagar-Daksum ~95 km is quoted at 2.5-4 h), so the higher realistic figure of ~3 h is used. Daksum road (NH244 to Sinthan) gets snowbound in winter. https://www.rome2rio.com/s/Aharbal/Daksum ; https://en.wikipedia.org/wiki/Daksum ; https://vargiskhan.com/log/?p=13126"
+    },
+    {
+      "from": "narkanda",
+      "to": "morni-hills",
+      "minutes": 300,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Via Shimla-Solan-Parwanoo/Panchkula then Morni road, ~157 km. Rome2rio says 2h47, but Narkanda-Chandigarh alone is ~3 h and the last Morni stretch is steep and narrow (~1 h from Chandigarh/Panchkula), so 4.5-5 h is realistic; higher figure used. https://www.rome2rio.com/s/Narkanda/Morni ; https://www.rome2rio.com/s/Chand%C4%ABgarh/N%C4%81rkanda ; https://en.wikipedia.org/wiki/Morni"
+    },
+    {
+      "from": "losar",
+      "to": "tso-moriri",
+      "deny": true,
+      "note": "Web research 2026-12 (third pass), agency to confirm: No direct motorable road from Spiti to Tso Moriri: the direct link (Kibber/Parang La-Korzok) is a multi-day trek and the Sumdo-Kaurik road is restricted. The drivable route is Kunzum-Gramphu-Keylong-Sarchu-Tso Kar (~450 km, Kunzum/Baralacha open only ~Jun-Oct), a 2-3 day drive. https://www.outlookindia.com/traveller/ot-getaway-guides/trek-kibber-korzok/ ; https://indian-roadie.blogspot.com/2017/08/road-route-with-distance-from-kaza.html ; https://discoverwithdheeraj.com/hindustan-tibet-road-nh-22/"
+    },
+    {
+      "from": "katra-vaishno-devi",
+      "to": "aharbal",
+      "minutes": 390,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Via NH44 Udhampur-Banihal-Navyug tunnel-Qazigund-Kulgam-Aharbal, roughly 190-225 km. Rome2rio says ~3 h, which is unrealistic for NH44 traffic, convoys and the Kulgam-Aharbal hill road; Jammu-Qazigund alone is quoted at ~4 h, so 6-6.5 h is used (higher realistic). Mughal Road via Shopian is an alternative but is shut in winter (~Dec-Apr). https://www.rome2rio.com/s/Katra/Aharbal ; https://www.rome2rio.com/s/Q%C4%81zigund/Jammu ; https://vargiskhan.com/log/?p=13126"
+    },
+    {
+      "from": "yusmarg",
+      "to": "bangus-valley",
+      "minutes": 360,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Yusmarg-Chadoora-(Srinagar outskirts)-Sopore-Handwara-Mawer-Bangus, ~155-170 km. Rome2rio says 2h44 but Yusmarg-Srinagar is 2-3 h on narrow roads and Srinagar-Bangus via Handwara is ~4-5 h (last 29-35 km partly unmetalled, small cars only); ~6 h used. Bangus is snowbound roughly Nov-Apr. https://www.rome2rio.com/s/Yusmarg/Bangus-Valley ; https://vargiskhan.com/log/srinagar-to-yusmarg/ ; https://en.wikipedia.org/wiki/Bangus_Valley"
+    },
+    {
+      "from": "sangla",
+      "to": "hurling",
+      "minutes": 540,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Sangla-Karcham-Reckong Peo-Pooh-Khab-Nako-Sumdo-Hurling, ~170 km (Nako ~126 km from Sangla, Nako-Tabo ~70 km). A Chitkul-Nako drive took ~10.75 h with stops; Nako-Tabo ~3 h, so ~8-9 h one way (full-day drive, higher figure used). Foreigners need an Inner Line Permit (checks at Akpa/Jangi and Sumdo); Malling Nala landslides can close the road. https://vargiskhan.com/log/?p=35125 ; https://discoverwithdheeraj.com/hindustan-tibet-road-nh-22/ ; https://discoverwithdheeraj.com/deadly-drive-nako-snow-white-spiti"
+    },
+    {
+      "from": "gurez-valley",
+      "to": "bangus-valley",
+      "minutes": 450,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Dawar-Razdan Pass-Bandipora-Sopore-Handwara-Bangus, ~180 km. Rome2rio says 3h07, unrealistic: Srinagar-Dawar is 5-7 h and Handwara-Bangus ~2 h; ~7.5 h used. Razdan Pass is closed roughly Nov/Dec-Apr/May and Bangus is snowbound in winter. https://www.rome2rio.com/s/Gurez/Bangus-Valley ; https://vargiskhan.com/log/srinagar-to-gurez-valley ; https://en.wikipedia.org/wiki/Bangus_Valley"
+    },
+    {
+      "from": "kaza",
+      "to": "tso-moriri",
+      "deny": true,
+      "note": "Web research 2026-12 (third pass), agency to confirm: No tourist-usable direct road: Kibber-Korzok over Parang La is a multi-day trek and the Sumdo-Kaurik road is restricted. Driving via Kunzum-Keylong-Sarchu (Kaza-Leh ~525-545 km, 2-3 days; passes open ~Jun-Oct) makes it multi-day. https://www.outlookindia.com/traveller/ot-getaway-guides/trek-kibber-korzok/ ; https://indian-roadie.blogspot.com/2017/08/road-route-with-distance-from-kaza.html"
+    },
+    {
+      "from": "yusmarg",
+      "to": "daksum",
+      "minutes": 210,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Yusmarg-Chadoora-Pulwama-Awantipora/Bijbehara-Anantnag-Kokernag-Daksum, ~110-120 km (estimated from legs: Yusmarg ~47 km from Srinagar on narrow roads, Daksum ~40 km from Anantnag). Rome2rio's 57 km/57 min uses a wrong Yusmarg location and is ignored; leg times give ~3-3.5 h, higher used. Agency to confirm. https://vargiskhan.com/log/srinagar-to-yusmarg/ ; https://en.wikipedia.org/wiki/Daksum ; https://www.rome2rio.com/s/Yusmarg/Daksum"
+    },
+    {
+      "from": "chandratal",
+      "to": "tso-moriri",
+      "deny": true,
+      "note": "Web research 2026-12 (third pass), agency to confirm: No direct road: from Chandratal/Batal the only drive is via Gramphu-Keylong-Baralacha-Sarchu-Pang-Tso Kar to Tso Moriri (~400+ km, Gramphu-Leh alone 408 km), a 2-day drive open only ~Jun-Oct. https://indian-roadie.blogspot.com/2017/08/road-route-with-distance-from-kaza.html ; https://lehladakhtaxis.com/travel-guide/tso-moriri-lake/how-to-reach"
+    },
+    {
+      "from": "katra-vaishno-devi",
+      "to": "daksum",
+      "minutes": 390,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Via NH44 Udhampur-Banihal-Qazigund-Anantnag-Kokernag-Daksum, ~210-240 km. Rome2rio shows 173 km/2h48, which looks too fast; Jammu-Kokernag taxis are quoted at ~179 km/~3 h before traffic and convoy delays, plus ~1 h to Daksum; 6-6.5 h used (higher realistic). https://www.rome2rio.com/s/Katra/Daksum ; https://www.rome2rio.com/s/Jammu/Kokernag ; https://en.wikipedia.org/wiki/Daksum"
+    },
+    {
+      "from": "hurling",
+      "to": "losar",
+      "minutes": 240,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Hurling-Tabo-Kaza-Losar, ~120-125 km (Tabo-Kaza ~47 km, Kaza-Losar ~57 km, about an easy 2 h). Roughly 3.5-4 h total, higher used. Roads past Kaza can be snowbound Dec-Mar. https://travelcoffee.in/places-to-visit/losar-village ; https://distancebetween2.com/kaza/losar ; https://www.wikipedia.org/wiki/Tabo,_Himachal_Pradesh"
+    },
+    {
+      "from": "bhalukpong",
+      "to": "mago",
+      "deny": true,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Bhalukpong-Bomdila-Sela-Tawang alone is ~270-295 km and 10-13 h (the official Guwahati-Tawang figure is 14-16 h), and Mago is a further ~35-104 km/~3 h beyond Tawang, making it a 2-day drive. Requires an Arunachal ILP (PAP for foreigners) plus local permission for Mago. https://tawang.nic.in/?p=2807 ; https://wikipedia.com/wiki/Mago,_Tawang ; https://villageinfo.in/arunachal-pradesh/tawang/thingbu-circle/mago/"
+    },
+    {
+      "from": "tabo",
+      "to": "tso-moriri",
+      "deny": true,
+      "note": "Web research 2026-12 (third pass), agency to confirm: No tourist-usable direct road: the Sumdo-Kaurik route into Ladakh is restricted and Spiti-Korzok is trek-only over Parang La. The drivable route is via Kaza-Kunzum-Keylong-Sarchu (2-3 days, Jun-Oct only). https://discoverwithdheeraj.com/hindustan-tibet-road-nh-22/ ; https://www.outlookindia.com/traveller/ot-getaway-guides/trek-kibber-korzok/ ; https://indian-roadie.blogspot.com/2017/08/road-route-with-distance-from-kaza.html"
+    },
+    {
+      "from": "hurling",
+      "to": "hanle",
+      "deny": true,
+      "note": "Web research 2026-12 (third pass), agency to confirm: No tourist-usable direct road from Spiti to Hanle (Kaurik border road restricted). Hanle is reached from Leh (~255-275 km, 9-12 h) or Tso Moriri-Mahe (~150 km, 9-10 h), so from Spiti it is a multi-day drive via Kunzum/Sarchu. https://travelcoffee.in/blog/leh-to-hanle-to-tso-moriri-route-guide ; https://discoverwithdheeraj.com/hindustan-tibet-road-nh-22/ ; https://www.rome2rio.com/s/Shimla/Hanle"
+    },
+    {
+      "from": "tabo",
+      "to": "hanle",
+      "deny": true,
+      "note": "Web research 2026-12 (third pass), agency to confirm: No tourist-usable direct road: Sumdo-Kaurik is restricted, so Tabo-Hanle has to go via Kaza-Kunzum-Keylong-Sarchu-Leh/Tso Moriri, which takes several days. https://discoverwithdheeraj.com/hindustan-tibet-road-nh-22/ ; https://travelcoffee.in/blog/leh-to-hanle-to-tso-moriri-route-guide ; https://indian-roadie.blogspot.com/2017/08/road-route-with-distance-from-kaza.html"
+    },
+    {
+      "from": "hurling",
+      "to": "sarahan",
+      "minutes": 600,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Hurling-Sumdo-Nako-Pooh-Reckong Peo-Karcham-Jeori-Sarahan, ~230 km (Sarahan-Nako ~186 km, Google says ~7 h but travellers report longer; Nako-Hurling ~1.5-2 h). About 9-10 h, a full-day drive; higher used. Foreigners need an Inner Line Permit for the Jangi-Sumdo stretch; Malling Nala landslides possible. https://discoverwithdheeraj.com/deadly-drive-nako-snow-white-spiti ; https://discoverwithdheeraj.com/hindustan-tibet-road-nh-22/ ; https://vargiskhan.com/log/?p=35125"
+    },
+    {
+      "from": "hurling",
+      "to": "tso-moriri",
+      "deny": true,
+      "note": "Web research 2026-12 (third pass), agency to confirm: No tourist-usable direct road: the Sumdo-Kaurik road is restricted and Spiti-Korzok (Parang La) is trek-only. Driving via Kaza-Kunzum-Keylong-Sarchu-Tso Kar is 2-3 days (Jun-Oct only). https://discoverwithdheeraj.com/hindustan-tibet-road-nh-22/ ; https://www.outlookindia.com/traveller/ot-getaway-guides/trek-kibber-korzok/ ; https://indian-roadie.blogspot.com/2017/08/road-route-with-distance-from-kaza.html"
+    },
+    {
+      "from": "ranikhet",
+      "to": "chopta-valley",
+      "minutes": 420,
+      "note": "Web research 2026-12 (third pass), agency to confirm: Assumes Chopta (Tungnath, Uttarakhand). Ranikhet-Chaukhutiya-Karnaprayag-Gopeshwar-Chopta is ~218 km (Haldwani-Chopta 298 km minus ~80 km to Ranikhet); Ranikhet-Karnaprayag alone is ~131 km/2.5 h+ on maps, about 6-7 h in total, higher used. In winter snow (about Dec/Jan-Mar) the Gopeshwar side closes and the longer Ukhimath route (+24 km) is needed. https://chopta.in/?p=987 ; https://distancebetween2.com/ranikhet/karnaprayag"
     }
   ]
 }
