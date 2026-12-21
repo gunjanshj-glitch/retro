@@ -66,7 +66,7 @@ Updated: 2026-12-21. **Done** = built, type-checked and covered by tests where l
 | App | Analytics events (Phase 2) | Pending | |
 | App | Policies as native screens | Done in code | Six policies read natively and offline from `@retro/core/legal`, the same words the website now renders (web HTML checked byte-identical before the text update). Fixed: the app's privacy link went to `/privacy-policy`, a page that does not exist. Privacy policy and data-deletion page updated 2026-12-21 to cover the app (Apple sign-in, push token, payments, in-app deletion and what it keeps): **review this wording** |
 | Quality | Device spike (engine speed on Hermes, map fps, `@expo/ui` in Expo Go) | **Pending** | Needs your iPhone |
-| Quality | Golden-fixture engine parity (Node vs Hermes) | Pending | |
+| Quality | Golden-fixture engine parity (Node vs Hermes) | Pending (partly checked) | The shipped Hermes compiler (260318099.0.5) accepts the engine's Unicode regexes (`\p{L}`, `\p{Lu}`) and rejects bad property names, so it parses them for real. A runtime comparison needs a Hermes VM: on a device (device spike) or a Hermes build |
 | Quality | Maestro end-to-end flows, app unit tests | Flows written, not run; unit tests done | `mobile/.maestro`: browse a destination into a trip, plan and price one stop (misspelt search), policies. Not run: no emulator here. App logic has unit tests in `tests/unit/mobile-*` (planner request, push routing, staff editor and its Worker contract, staff lock, destinations, policies) |
 | Quality | CI for the app | Done | `mobile` job in ci.yml: install, typecheck, Expo config |
 | Release | Gate A: Apple and Google accounts, signing, TestFlight, Play internal | Pending | Needs accounts |
