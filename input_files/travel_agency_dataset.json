@@ -1779,7 +1779,9 @@
             "Vijayawada",
             "Guntur",
             "Nellore",
-            "Kurnool"
+            "Kurnool",
+            "Araku",
+            "Srisailam"
           ]
         },
         {
@@ -1799,7 +1801,10 @@
             "Ooty",
             "Rameswaram",
             "Kodaikanal",
-            "Madurai"
+            "Madurai",
+            "Pondicherry",
+            "Chennai",
+            "Mahabalipuram"
           ]
         },
         {
@@ -1856,7 +1861,12 @@
             "Haridwar",
             "Auli",
             "Kuari Pass",
-            "Garhwal Range"
+            "Garhwal Range",
+            "Joshimath",
+            "Khulara Base Camp",
+            "Pangarchulla Base Camp",
+            "Mt. Pangarchulla",
+            "Dhak"
           ]
         },
         {
@@ -2053,6 +2063,7 @@
             "Surat",
             "Vadodara",
             "Rajkot",
+            "Bhavnagar",
             "Gandhinagar",
             "Bhuj",
             "Dhordo"
@@ -2068,8 +2079,11 @@
             "Gwalior",
             "Ujjain",
             "Khajuraho",
+            "Panna National Park",
             "Sanchi",
             "Pachmarhi",
+            "Satpura National Park",
+            "Pench National Park",
             "Mandu",
             "Bandhavgarh & Kanha",
             "Omkareshwar"
@@ -2126,6 +2140,7 @@
             "Haldia",
             "Kharagpur",
             "Darjeeling",
+            "Kurseong",
             "Alipurduar",
             "Midnapore",
             "Bangaon",
@@ -2135,6 +2150,7 @@
             "Krishnanagar",
             "Chandannagore",
             "Digha",
+            "Tajpur",
             "Mandarmani"
           ]
         },
@@ -2315,15 +2331,19 @@
             "Vijayawada",
             "Guntur",
             "Nellore",
-            "Kurnool"
+            "Kurnool",
+            "Araku",
+            "Srisailam"
           ],
-          "description": "8 days trip built around Visakhapatnam, Vijayawada, Guntur, Nellore, Kurnool at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "8 days trip built around Visakhapatnam, Vijayawada, Guntur, Nellore, Kurnool, Araku, Srisailam at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Visakhapatnam: Enjoy golden beaches, Kailasagiri's hilltop views, Borra Caves and the city's refreshing Bay of Bengal charm.",
             "Vijayawada: Visit the sacred Kanaka Durga Temple and admire the Krishna River from Prakasam Barrage.",
             "Guntur: Discover the ancient Buddhist legacy of Amaravati, Kondaveedu Fort and the tranquil Uppalapadu Bird Sanctuary.",
             "Nellore: Experience serene wetlands, birdlife and coastal charm through Pulicat Lake, Nellapattu Sanctuary and Mypadu Beach.",
-            "Kurnool: Explore Konda Reddy Fort, the dramatic Orvakal Rock Garden and the spiritual landscapes of Mantralayam."
+            "Kurnool: Explore Konda Reddy Fort, the dramatic Orvakal Rock Garden and the spiritual landscapes of Mantralayam.",
+            "Araku: Wander through the misty Eastern Ghats valley of tribal culture, coffee plantations, the Tribal Museum, Padmapuram Gardens and the Borra Caves.",
+            "Srisailam: Seek blessings at the Mallikarjuna Jyotirlinga and Bhramaramba Shakti Peetha, then explore Pathala Ganga, the Krishna backwaters and the Nallamala forest."
           ]
         },
         {
@@ -2358,14 +2378,20 @@
             "Ooty",
             "Rameswaram",
             "Kodaikanal",
-            "Madurai"
+            "Madurai",
+            "Pondicherry",
+            "Chennai",
+            "Mahabalipuram"
           ],
-          "description": "7 days trip built around Ooty, Rameswaram, Kodaikanal, Madurai at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "7 days trip built around Ooty, Rameswaram, Kodaikanal, Madurai, Pondicherry, Chennai, Mahabalipuram at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Ooty: Relax among tea gardens, emerald hills, Ooty Lake and the charming Nilgiri Mountain Railway.",
             "Rameswaram: Experience the spiritual beauty of Ramanathaswamy Temple, sacred Agnitheertham, Dhanushkodi and the sea-linked Pamban Bridge.",
             "Kodaikanal: Wander through misty forests, serene Kodai Lake, Coaker's Walk, waterfalls and dramatic hill viewpoints.",
-            "Madurai: Admire the magnificent Meenakshi Amman Temple and immerse yourself in the vibrant soul of Tamil Nadu's cultural capital."
+            "Madurai: Admire the magnificent Meenakshi Amman Temple and immerse yourself in the vibrant soul of Tamil Nadu's cultural capital.",
+            "Pondicherry: Stroll through the French Quarter's colonial lanes, Promenade Beach and Auroville's Matrimandir viewpoint on a slow, café-lined coast.",
+            "Chennai: Start with Marina Beach, Fort St George and Mylapore's Kapaleeshwarar Temple, then settle into filter coffee and banana-leaf meals.",
+            "Mahabalipuram: See the UNESCO-listed Shore Temple, Five Rathas and Arjuna's Penance, carved by the Pallavas beside the Bay of Bengal."
           ]
         },
         {
@@ -2459,13 +2485,25 @@
           "places": [
             "Adi Kailash",
             "Om Parvat",
-            "Haridwar"
+            "Haridwar",
+            "Joshimath",
+            "Khulara Base Camp",
+            "Kuari Pass",
+            "Pangarchulla Base Camp",
+            "Mt. Pangarchulla",
+            "Dhak"
           ],
-          "description": "6 days trip built around Adi Kailash, Om Parvat, Haridwar at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for minimum 4 PAX travelling together",
+          "description": "6 days trip built around Adi Kailash, Om Parvat, Haridwar, Joshimath, Khulara Base Camp, Kuari Pass, Pangarchulla Base Camp, Mt. Pangarchulla, Dhak at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for minimum 4 PAX travelling together",
           "highlights": [
             "Adi Kailash: Experience the spiritual majesty of this sacred Himalayan peak, revered as a replica of Mount Kailash and surrounded by breathtaking, untouched alpine scenery.",
             "Om Parvat: Witness the awe-inspiring natural formation of the 'Om' symbol on this snow-capped peak, a deeply spiritual destination in the remote Himalayas.",
-            "Haridwar: Immerse yourself in the spiritual energy of this ancient holy city, where the Ganges flows from the mountains, famous for its mesmerizing evening Ganga Aarti at Har Ki Pauri."
+            "Haridwar: Immerse yourself in the spiritual energy of this ancient holy city, where the Ganges flows from the mountains, famous for its mesmerizing evening Ganga Aarti at Har Ki Pauri.",
+            "Joshimath: Visit the Narsingh Temple and Shankaracharya Math in the winter seat of Badrinath, the gateway town to Auli, Badrinath and the high Garhwal treks.",
+            "Khulara Base Camp: Camp on the high meadow that serves as the base for both the Kuari Pass and Pangarchulla treks, with sweeping Himalayan views.",
+            "Kuari Pass: Walk the Curzon Trail to a high pass with panoramic views of Dronagiri, Nanda Devi and the Garhwal Himalayas.",
+            "Pangarchulla Base Camp: Acclimatise at the high camp below Pangarchulla, the staging point for the summit push through snow and ridge.",
+            "Mt. Pangarchulla: Attempt this 15,000 ft summit through oak and rhododendron forest and snow slopes, with views of Nanda Devi, Kamet and Chaukhamba.",
+            "Dhak: Start the Garhwal treks from this quiet village near Joshimath, with wooden-carved houses and views of Nanda Devi, Trishul and Nar Parbat."
           ]
         },
         {
@@ -2772,8 +2810,8 @@
         },
         {
           "name": "Gujarat",
-          "duration": "13N, 14D",
-          "price": "40000",
+          "duration": "15N, 16D",
+          "price": "70000",
           "countries": [
             "India"
           ],
@@ -2782,16 +2820,18 @@
             "Surat",
             "Vadodara",
             "Rajkot",
+            "Bhavnagar",
             "Gandhinagar",
             "Bhuj",
             "Dhordo"
           ],
-          "description": "14 days trip built around Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, Bhuj, Dhordo at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
+          "description": "14 days trip built around Ahmedabad, Surat, Vadodara, Rajkot, Bhavnagar, Gandhinagar, Bhuj, Dhordo at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
           "highlights": [
             "Ahmedabad: Explore the UNESCO-listed old city, Sabarmati Ashram, Adalaj Stepwell and vibrant Gujarati street-food culture.",
             "Surat: Experience the city's textile and diamond heritage, lively markets, Dutch Garden and relaxing Dumas Beach.",
             "Vadodara: Admire the grandeur of Laxmi Vilas Palace, Sayaji Garden and the city's rich art and royal heritage.",
             "Rajkot: Discover Gandhi's legacy at Kaba Gandhi No Delo, explore Watson Museum and enjoy the city's warm cultural spirit.",
+            "Bhavnagar: Explore Takhteshwar Temple, Nilambag Palace and Gaurishankar Lake, then add Velavadar's blackbuck grasslands and the Jain temple hill of Palitana.",
             "Gandhinagar: Visit the magnificent Akshardham Temple and enjoy the capital's peaceful gardens, wide avenues and modern architecture.",
             "Bhuj: Step into Kutch's heritage through historic walled streets, colourful handicrafts, traditional textiles and nearby desert landscapes.",
             "Dhordo: Experience the ethereal White Rann, vibrant Rann Utsav, Banni culture and breathtaking salt-desert sunsets."
@@ -2799,8 +2839,8 @@
         },
         {
           "name": "Madhya Pradesh",
-          "duration": "20N, 21D",
-          "price": "88000",
+          "duration": "26N, 27D",
+          "price": "1,18,000",
           "countries": [
             "India"
           ],
@@ -2811,13 +2851,16 @@
             "Gwalior",
             "Ujjain",
             "Khajuraho",
+            "Panna National Park",
             "Sanchi",
             "Pachmarhi",
+            "Satpura National Park",
+            "Pench National Park",
             "Mandu",
             "Bandhavgarh & Kanha",
             "Omkareshwar"
           ],
-          "description": "21 days trip built around Indore, Bhopal, Jabalpur, Gwalior, Ujjain, Khajuraho, Sanchi, Pachmarhi, Mandu, Bandhavgarh & Kanha, Omkareshwar at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
+          "description": "21 days trip built around Indore, Bhopal, Jabalpur, Gwalior, Ujjain, Khajuraho, Panna National Park, Sanchi, Pachmarhi, Satpura National Park, Pench National Park, Mandu, Bandhavgarh & Kanha, Omkareshwar at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
           "highlights": [
             "Indore: Savour the city's vibrant food culture, grand Rajwada Palace and the beautiful Lal Bagh Palace.",
             "Bhopal: Discover the City of Lakes through Upper Lake, Taj-ul-Masajid and its rich cultural heritage.",
@@ -2825,8 +2868,11 @@
             "Gwalior: Explore the majestic Gwalior Fort, ornate Jai Vilas Palace and the city's regal musical legacy.",
             "Ujjain: Seek blessings at the revered Mahakaleshwar Jyotirlinga and experience the spiritual rhythm of the Shipra River.",
             "Khajuraho: Admire UNESCO-listed temples adorned with exquisite sculptures and timeless architectural artistry.",
+            "Panna National Park: Join jeep safaris on the Ken River in a tiger reserve close to Khajuraho, with waterfalls, gorges and a gharial sanctuary nearby.",
             "Sanchi: Step into India's Buddhist heritage at the magnificent Great Stupa, Ashoka Pillar and ancient monasteries.",
             "Pachmarhi: Escape to the \"Queen of Satpura,\" surrounded by forested hills, waterfalls, caves and peaceful viewpoints.",
+            "Satpura National Park: Go beyond the jeep with boat, canoe and guided walking safaris through forested hills near Madhai.",
+            "Pench National Park: Track tigers and other wildlife on jeep safaris in the Satpura foothills, a forest that inspired Kipling's Jungle Book.",
             "Mandu: Wander through romantic Afghan-style ruins, including Jahaz Mahal, Hindola Mahal and Rupmati Pavilion.",
             "Bandhavgarh & Kanha: Venture into lush tiger country, where thrilling safaris reveal Bengal tigers, sal forests and rich wildlife.",
             "Omkareshwar: Visit the sacred Omkareshwar Jyotirlinga, beautifully set on an island formed by the Narmada River."
@@ -2917,6 +2963,7 @@
             "Haldia",
             "Kharagpur",
             "Darjeeling",
+            "Kurseong",
             "Alipurduar",
             "Midnapore",
             "Bangaon",
@@ -2924,9 +2971,12 @@
             "Sundarbans",
             "Nabadwip",
             "Krishnanagar",
-            "Chandannagore"
+            "Chandannagore",
+            "Digha",
+            "Tajpur",
+            "Mandarmani"
           ],
-          "description": "20 days trip built around Kolkata, Howrah, Durgapur, Bolpur, Purulia, Bankura, Siliguri, Bardhaman, Malda, Murshidabad, Haldia, Kharagpur, Darjeeling, Alipurduar, Midnapore, Bangaon, Cooch Behar, Sundarbans at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
+          "description": "20 days trip built around Kolkata, Howrah, Durgapur, Bolpur, Purulia, Bankura, Siliguri, Bardhaman, Malda, Murshidabad, Haldia, Kharagpur, Darjeeling, Kurseong, Alipurduar, Midnapore, Bangaon, Cooch Behar, Sundarbans, Digha, Tajpur, Mandarmani at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
           "highlights": [
             "Kolkata: Experience Bengal's cultural soul through Victoria Memorial, St Peters Church, colonial streets, art, literature and vibrant Durga Puja traditions.",
             "Howrah: Pause beside the Hooghly River for iconic views of Howrah Bridge, riverside ghats and the serene greenery of Santragachi Jheel and Botanical Garden.",
@@ -2941,11 +2991,15 @@
             "Haldia: Enjoy riverside views where the Hooghly meets the Haldi, complemented by peaceful parks, temples and port-city scenery.",
             "Kharagpur: Experience the energy of a major railway town, with nearby forests, lakes and quiet weekend escapes into rural Bengal.",
             "Darjeeling: Wake to Kanchenjunga vistas, misty tea gardens, the historic toy train and the timeless charm of the Queen of the Hills.",
+            "Kurseong: Sip first-flush tea at Makaibari, climb to Eagle's Crag and ride the toy train through the Land of White Orchids.",
             "Alipurduar: Enter the Dooars through tea gardens, Buxa Tiger Reserve, Jaldapara's wildlife and Bhutan-facing mountain landscapes.",
             "Midnapore: Explore the cultural landscapes of West Bengal (Paschimbanga) through ancient temples, rural heritage, forests and the peaceful Subarnarekha region.",
             "Bangaon: Discover a vibrant border town enriched by local markets, cultural traditions and its connection to the Petrapole frontier.",
             "Cooch Behar: Admire the regal Cooch Behar Palace, historic temples, Sagardighi and the bird-rich waters of Rasik Beel.",
-            "Sundarbans: Cruise through a UNESCO-listed mangrove wilderness of winding creeks, island villages and elusive Royal Bengal tigers."
+            "Sundarbans: Cruise through a UNESCO-listed mangrove wilderness of winding creeks, island villages and elusive Royal Bengal tigers.",
+            "Digha: West Bengal's oldest beach resort with a shallow shoreline, the Marine Aquarium and Regional Centre, Amarabati Park, the Science Centre and the Mohona fish market.",
+            "Tajpur: A quiet crescent beach fringed with casuarina and tamarisk, with red crabs, fishing villages and few hotels.",
+            "Mandarmani: A resort beach with a roughly 13 km motorable shoreline, red crabs near the Mohana estuary, water sports and seafood shacks."
           ]
         },
         {
@@ -2980,8 +3034,8 @@
         },
         {
           "name": "Assam",
-          "duration": "7N, 8D",
-          "price": "48000",
+          "duration": "11N, 12D",
+          "price": "65000",
           "countries": [
             "India"
           ],

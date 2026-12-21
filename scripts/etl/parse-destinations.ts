@@ -35,6 +35,28 @@ import type {
 
 type Section = { number: number | null; title: string; body: string };
 
+/**
+ * The template's section numbers, by title. A file in a shorter layout numbers its sections from 1 ("# 7.
+ * GEOGRAPHICAL CLUSTERS", "# 1. ARRIVAL INFORMATION"); read by number alone, its arrival notes would be taken for
+ * the summary and its itineraries for the monthly scores. A known title always means its template section.
+ */
+const TEMPLATE_SECTIONS: Record<string, number> = {
+  "DESTINATION SUMMARY": 1, "DESTINATION SUITABILITY": 2, "BEST FOR": 3, "NOT IDEAL FOR": 4, "BEST TRIP PURPOSES": 5,
+  "IDEAL TRIP LENGTH": 6, "MONTHLY DESTINATION SCORE": 8, "BUDGET POSITIONING": 9, "ARRIVAL INFORMATION": 11,
+  "AIRPORT TRANSFER LOGIC": 12, "GETTING AROUND": 13, "IMPORTANT AREAS": 14, "MAJOR ATTRACTIONS": 15,
+  "FIRST-TIME VISITOR PRIORITY": 16, "ACTIVITIES BY PURPOSE": 17, "FOOD": 24, "SHOPPING": 25, "NIGHTLIFE": 26,
+  "GEOGRAPHICAL CLUSTERS": 27, "SAMPLE ITINERARY PATTERNS": 28, "TRAVEL AGENT INSIGHTS": 32,
+  "DESTINATION DECISION RULES": 33, "DATA QUALITY": 36,
+};
+export function templateSectionNumber(title: string, given: number | null): number | null {
+  const t = title.toUpperCase().replace(/\s+/g, " ").trim();
+  if (TEMPLATE_SECTIONS[t] != null) return TEMPLATE_SECTIONS[t];
+  if (/HONEYMOON ITINERARY$/.test(t)) return 29;
+  if (/FAMILY ITINERARY$/.test(t)) return 30;
+  if (/LUXURY ITINERARY$/.test(t)) return 31;
+  return given;
+}
+
 function splitSections(md: string): Section[] {
   const lines = md.split(/\r?\n/);
   const out: Section[] = [];
@@ -45,7 +67,8 @@ function splitSections(md: string): Section[] {
     // Only treat as a section break at h1 level (a single leading '#').
     if (h1 && !/^##/.test(line)) {
       if (current) out.push(current);
-      current = { number: h1[1] ? Number(h1[1]) : null, title: h1[2].trim(), body: "" };
+      const title = h1[2].trim();
+      current = { number: h1[1] ? templateSectionNumber(title, Number(h1[1])) : null, title, body: "" };
       continue;
     }
     if (current) current.body += line + "\n";
@@ -312,6 +335,10 @@ function walkingIntensity(text: string | null): WalkingIntensity | null {
   if (/\bHIGH\b/.test(t)) return "HIGH";
   if (/\bMEDIUM\b/.test(t)) return "MEDIUM";
   if (/\bLOW\b/.test(t)) return "LOW";
+  // Plain-language effort ("Easy walking on sand", "Moderate climb", "Strenuous trek").
+  if (/\b(STRENUOUS|DIFFICULT|STEEP|TREK|SUMMIT|CLIMB)/.test(t)) return "HIGH";
+  if (/\bMODERATE/.test(t)) return "MEDIUM";
+  if (/\b(EASY|GENTLE|LIGHT|SHORT)/.test(t)) return "LOW";
   return null;
 }
 
@@ -353,7 +380,10 @@ export type DestinationContent = {
 export function parseFile(raw: string, placeId: string): DestinationContent {
   // A third of the corpus writes fields as `**key:** value` (the Arunachal files use `*****key:*****`) rather than
   // `key:`. Flatten that first so every downstream reader sees one form.
-  const md = raw.replace(
+  const md = raw
+    // Research citations ("[web:9223]", "[web:12, web:40]") are for the author, not the traveller.
+    .replace(/[^\S\r\n]*\[web:\d+(?:,\s*web:\d+)*\]/g, "")
+    .replace(
     /^([^\S\r\n]*)\*{2,}[^\S\r\n]*([A-Za-z][A-Za-z0-9_ /-]{1,40}?)[^\S\r\n]*:?[^\S\r\n]*\*{2,}[^\S\r\n]*:?[^\S\r\n]*/gm,
     "$1$2: ",
   );
@@ -515,9 +545,14 @@ export function parseFile(raw: string, placeId: string): DestinationContent {
       "duration",
       "suggested_duration",
       "time_needed",
+      "suggested time",
     ]);
     const attractionNames = listAny(sub.body, ["attractions", "highlights", "sites", "includes"]);
     if (!attractionNames.length) continue;
+    // A "Gateway" entry is a night stop on the way in, not something to do here.
+    if (/^gateway$/i.test(sub.title.trim())) continue;
+    // "Reference" lists booking-led extras the file itself marks "Not scheduled": nothing to plan.
+    if (/not scheduled/i.test(recommendedDuration ?? "") || /^reference$/i.test(sub.title.trim())) continue;
     // "CLUSTER 1 — GIZA PYRAMIDS AND SPHINX" -> "Giza Pyramids And Sphinx"
     const name = sub.title.replace(/^CLUSTER\s*\d+\s*[—–-]\s*/i, "").trim() || sub.title;
     const price = Number((fieldAny(sub.body, ["price_per_person_inr", "cost_per_person_inr"]) ?? "").replace(/[^0-9.]/g, ""));
@@ -530,7 +565,7 @@ export function parseFile(raw: string, placeId: string): DestinationContent {
       recommendedDuration,
       durationHours: durationToHours(recommendedDuration),
       walkingIntensity: walkingIntensity(
-        fieldAny(sub.body, ["walking_intensity", "walking", "walk"]),
+        fieldAny(sub.body, ["walking_intensity", "walking", "walk", "walking/effort"]),
       ),
     });
   }

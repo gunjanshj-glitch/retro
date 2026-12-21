@@ -100,7 +100,7 @@ export function Footer() {
             </h3>
             <div className="mt-5 flex flex-col items-start gap-3 text-sm text-[var(--muted)]">
               <a href="tel:+919804786498" className="transition hover:text-[var(--accent)]">
-                +91 98047 86498
+                Call +91 98047 86498
               </a>
               <a
                 href="mailto:info@retroholidays.in"

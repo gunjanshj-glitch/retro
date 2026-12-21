@@ -35,7 +35,8 @@ const FEATURES: Feature[] = [
   },
   {
     label: "Flexible Bookings",
-    description: "Free date changes up to 30 days out",
+    // Must agree with the cancellation policy: a date change is a rebooking unless the supplier allows it free.
+    description: "We help you change dates, on the supplier's terms",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...S}>
         <rect x="4" y="5" width="16" height="16" rx="2.5" />

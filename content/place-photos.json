@@ -6,12 +6,26 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:San_Stefano_Grand_Plaza.JPG"
   },
+  "africa/amboseli-national-park": {
+    "src": "/places/africa/amboseli-national-park.webp",
+    "description": "Amboseli National Park, formerly Maasai Amboseli Game Reserve, is a national park in Loitoktok District in Kajiado County, Kenya.",
+    "credit": "Amoghavarsha JS amoghavarsha.com",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephants_at_Amboseli_national_park_against_Mount_Kilimanjaro.jpg"
+  },
   "africa/anse-lazio": {
     "src": "/places/africa/anse-lazio.webp",
     "description": "Anse Lazio is a beach situated in the northwest of Praslin Island, Seychelles, considered by Lonely Planet to be the \"best beach on Praslin\", and one of the \"best in the archipelago\".",
     "credit": "Bjørn Christian Tørrissen",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Anse_Lazio-rama_2015.JPG"
+  },
+  "africa/aswan": {
+    "src": "/places/africa/aswan.webp",
+    "description": "Aswan is a city in Upper Egypt and the capital of the Aswan Governorate. The city of Aswan is among the oldest continuously inhabited cities, with its recorded history spanning over 2,600 years.",
+    "credit": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg"
   },
   "africa/cairo": {
     "src": "/places/africa/cairo.webp",
@@ -26,6 +40,13 @@
     "credit": "Der Berzerker from Washington, DC, USA",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Camps_bay_(53460319478)_(cropped).jpg"
+  },
+  "africa/hurghada": {
+    "src": "/places/africa/hurghada.webp",
+    "description": "Hurghada is a coastal city that serves as the largest city and capital of the Red Sea Governorate of Egypt.",
+    "credit": "Marc Ryckaert",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hurghada_Hotels_R03.jpg"
   },
   "africa/ile-aux-cerfs": {
     "src": "/places/africa/ile-aux-cerfs.webp",
@@ -187,6 +208,13 @@
     "credit": "663highland",
     "license": "CC BY 2.5",
     "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg"
+  },
+  "east-asia/seoul": {
+    "src": "/places/east-asia/seoul.webp",
+    "description": "Seoul, officially Seoul Special Metropolitan City, is the capital and largest city of South Korea, and the largest city in the whole of Korea.",
+    "credit": "Eunmi Park",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%A4%91%ED%99%94%EC%A0%84%EC%9D%98_%EB%82%AE.jpg"
   },
   "east-asia/shanghai": {
     "src": "/places/east-asia/shanghai.webp",
@@ -692,6 +720,13 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:EchternachFromAboveLookingEast.jpg"
   },
+  "europe/edinburgh": {
+    "src": "/places/europe/edinburgh.webp",
+    "description": "Edinburgh is the capital city of Scotland and one of its 32 council areas. It is located in southeast Scotland and is bounded to the north by the Firth of Forth and to the south by the Pentland Hills.",
+    "credit": "Andrew Colin",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Edinburgh.jpg"
+  },
   "europe/eindhoven": {
     "src": "/places/europe/eindhoven.webp",
     "description": "Eindhoven is a city and municipality in the Netherlands. It is the largest city in the southern province of North Brabant, and is located in the Dutch part of the Campine natural region.",
@@ -894,6 +929,13 @@
     "credit": "HTME",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:H%C3%A9v%C3%ADz.jpg"
+  },
+  "europe/hungary": {
+    "src": "/places/europe/hungary.webp",
+    "description": "Hungary is a landlocked country in Central Europe.",
+    "credit": "Zsolt Horváth",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pannonia_t%C3%A9rk%C3%A9p_2._sz%C3%A1zad.jpg"
   },
   "europe/innsbruck": {
     "src": "/places/europe/innsbruck.webp",
@@ -1833,6 +1875,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Adi_Kailash.jpg"
   },
+  "india/agartala": {
+    "src": "/places/india/agartala.webp",
+    "description": "Agartala is the capital and the largest city of the Indian state of Tripura, situated on the banks of Haora/Saidra River, about 2 kilometres (1.2 mi) east of the border with Bangladesh and about 2,499 km (1,552 mi) from ",
+    "credit": "Sharada Prasad CS",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg"
+  },
   "india/agatti": {
     "src": "/places/india/agatti.webp",
     "description": "Agatti Island is a 7.6 km long island, situated on a coral atoll called Agatti atoll in the Union Territory of Lakshadweep, India. It is 459 km (285 mi) west of the city of Kochi.",
@@ -1860,6 +1909,13 @@
     "credit": "Tarun802",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sabarmati_riverside.jpg"
+  },
+  "india/aizawl": {
+    "src": "/places/india/aizawl.webp",
+    "description": "Aizawl, formerly known as Aijal, is the capital city and the most populous city of Mizoram, India. It is also the third largest city in northeast India.",
+    "credit": "The Crazy Biker",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DowntownAizawl.png"
   },
   "india/akola": {
     "src": "/places/india/akola.webp",
@@ -1945,6 +2001,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:View_from_Visvesvaraya_Industrial_and_Technological_Museum_(2025)_02.jpg"
   },
+  "india/berhampur": {
+    "src": "/places/india/berhampur.webp",
+    "description": "Brahmapur, also known as Berhampur, is a city on the eastern coastline of Odisha, India, famously known as the Silk City of Odisha. It ranks as the 4th most populous city of Odisha.",
+    "credit": "Unknown authorUnknown author",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IISER_BPR.jpg"
+  },
   "india/bhalukpong": {
     "src": "/places/india/bhalukpong.webp",
     "description": "Bhalukpung is a small town located along the southern reaches of the Himalayas in West Kameng district of Arunachal Pradesh in India.",
@@ -1958,6 +2021,13 @@
     "credit": "Sainiikshank1410",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Bharatpur_museums.jpg"
+  },
+  "india/bhavnagar": {
+    "src": "/places/india/bhavnagar.webp",
+    "description": "Bhavnagar is a city and the headquarters of Bhavnagar district in the Indian state of Gujarat. Bhavnagar was founded in 1723 by Bhavsinhji Gohil.",
+    "credit": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shri_Swaminarayan_Mandir_gate.jpg"
   },
   "india/bhilai": {
     "src": "/places/india/bhilai.webp",
@@ -2015,6 +2085,20 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Binsar_Oak_Forests.JPG"
   },
+  "india/bishnupur": {
+    "src": "/places/india/bishnupur.webp",
+    "description": "Bishnupur is a town in the Bishnupur district in the state of Manipur, India. It derived its name from an ancient Vishnu temple located in the town.",
+    "credit": "Anilkumar Yumnam",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vishnu_temple%2C_Bishnupur_02.jpg"
+  },
+  "india/bodh-gaya": {
+    "src": "/places/india/bodh-gaya.webp",
+    "description": "Bodh Gayā is a religious town and global heritage site of pilgrimage associated with the Mahabodhi Temple complex, situated in Gaya in the Indian state of Bihar.",
+    "credit": "Andrew Moore from Johannesburg, South Africa",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Buddha_Statue%2C_Bodh_Gaya.jpg"
+  },
   "india/bolpur": {
     "src": "/places/india/bolpur.webp",
     "description": "Bolpur is a city and a municipality in Birbhum district in the state of West Bengal, India. It is the headquarters of the Bolpur subdivision. Bolpur municipal area includes Santiniketan.",
@@ -2028,6 +2112,13 @@
     "credit": "TassoRija",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Bomdila.jpg"
+  },
+  "india/chandannagore": {
+    "src": "/places/india/chandannagore.webp",
+    "description": "Chandannagar, also known by its nickname Farasdanga, is a city in the Hooghly district in the Indian state of West Bengal.",
+    "credit": "Biswarup Ganguly",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Church_-_Chandan_Nagar_-_Hooghly_-_2013-05-19_7893-7894.JPG"
   },
   "india/chandigarh": {
     "src": "/places/india/chandigarh.webp",
@@ -2043,6 +2134,13 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Chandratal_1.JPG"
   },
+  "india/chennai": {
+    "src": "/places/india/chennai.webp",
+    "description": "Chennai, also known as Madras, is the capital and largest city of Tamil Nadu, the southernmost state of India. It is located on the Coromandel Coast of the Bay of Bengal.",
+    "credit": "jamal haider from india",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chennai_Central.jpg"
+  },
   "india/chhatrapati-sambhajinagar": {
     "src": "/places/india/chhatrapati-sambhajinagar.webp",
     "description": "Aurangabad, officially renamed as Chhatrapati Sambhajinagar in 2023, is a city in the Indian state of Maharashtra.",
@@ -2056,6 +2154,13 @@
     "credit": "Ssjoshi111",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Chittorgarh_fort.JPG"
+  },
+  "india/chopta-valley": {
+    "src": "/places/india/chopta-valley.webp",
+    "description": "Chopta is a small region of meadows and evergreen forest area, a part of Kedarnath wildlife sanctuary located in Uttarakhand state, India and a base for trekking to Tungnath, the third temple of Panch Kedar which lies 3.",
+    "credit": "Alok",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chopta%2C_starting_point_for_treks_to_Tungnath_and_Chandrashila.jpg"
   },
   "india/cochin": {
     "src": "/places/india/cochin.webp",
@@ -2106,6 +2211,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Umngot_river%2C_Dawki.jpg"
   },
+  "india/deoghar": {
+    "src": "/places/india/deoghar.webp",
+    "description": "Deoghar is a city and a municipal corporation in Deoghar district in the Indian state of Jharkhand. It is also the administrative headquarters of Deoghar district. It is a holy place of Hinduism.",
+    "credit": "Flashthomsom",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baba_Baidyanath_Jyotirlinga_Temple.jpg"
+  },
   "india/dharamshala": {
     "src": "/places/india/dharamshala.webp",
     "description": "Dharamshala is a town in the Indian state of Himachal Pradesh. It serves as the winter capital of the state and the administrative headquarters of the Kangra district since 1855.",
@@ -2126,6 +2238,20 @@
     "credit": "NandaMunish",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Rann_of_Kutch%2C_Dhordo%2C_Gujarat.jpg"
+  },
+  "india/digha": {
+    "src": "/places/india/digha.webp",
+    "description": "Digha is a seaside resort town located in the Purba Medinipur district in the state of West Bengal, India.",
+    "credit": "User:Ne0Freedom",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Digha_Tourist_Lodge_front_yard_1.jpg"
+  },
+  "india/dimapur": {
+    "src": "/places/india/dimapur.webp",
+    "description": "Dimapur is a municipality and the headquarters of the Dimapur district in the Indian state of Nagaland. As of 2024, the municipality had a population of 172,000.",
+    "credit": "Mithun Katula",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kachari_Ruins_(a_piece_of_history_waiting_to_be_explored).jpg"
   },
   "india/dirang": {
     "src": "/places/india/dirang.webp",
@@ -2148,6 +2274,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:NIT_Durgapur_front_.jpg"
   },
+  "india/dzukou-valley": {
+    "src": "/places/india/dzukou-valley.webp",
+    "description": "The Dzukou Valley is a high-altitude valley in Northeast India, straddling the inter-state border of the states of Nagaland and Manipur.",
+    "credit": "GuruBidya",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dzuko_Valley_Guest_House.jpg"
+  },
   "india/gandhinagar": {
     "src": "/places/india/gandhinagar.webp",
     "description": "Gandhinagar in India is the capital of the state of Gujarat and of Gandhinagar district.",
@@ -2161,6 +2294,13 @@
     "credit": "Ashinpt at enwiki",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Kangch-Goechala.jpg"
+  },
+  "india/gaya": {
+    "src": "/places/india/gaya.webp",
+    "description": "Gaya is a city, municipal corporation and the administrative headquarters of Gaya district and Magadh division of the Indian state of Bihar.",
+    "credit": "Surajkumar12111",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vishnupad_temple_gaya_bihar.jpg"
   },
   "india/gulmarg": {
     "src": "/places/india/gulmarg.webp",
@@ -2182,6 +2322,13 @@
     "credit": "Zahid samoon",
     "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Habba_Khatoon.jpg"
+  },
+  "india/gurugram": {
+    "src": "/places/india/gurugram.webp",
+    "description": "Gurgaon, officially named Gurugram, is a satellite city of Delhi and administrative headquarters of Gurgaon district, located in the northern Indian state of Haryana.",
+    "credit": "Tarun4u",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyber_City_View.jpg"
   },
   "india/guwahati": {
     "src": "/places/india/guwahati.webp",
@@ -2225,6 +2372,20 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Havelock%2C_Andaman_%26_Nicobar_Islands.JPG"
   },
+  "india/hazaribagh": {
+    "src": "/places/india/hazaribagh.webp",
+    "description": "Hazaribagh is a city and a municipal corporation in Hazaribagh district, Jharkhand, India. It is the administrative headquarters of Hazaribagh district and divisional headquarters of North Chotanagpur division.",
+    "credit": "Goongun Singj",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hazaribagh_night_scene.jpg"
+  },
+  "india/hmuifang": {
+    "src": "/places/india/hmuifang.webp",
+    "description": "Hmuifang is a tourist spot about 50 km from Aizawl, Mizoram, India. With an elevation of 1,619 metres, the mountain is covered with forest reserves since all the Mizo Chief's time.",
+    "credit": "Coolcolney",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hmuifang_Mountain_Side.jpg"
+  },
   "india/howrah": {
     "src": "/places/india/howrah.webp",
     "description": "Howrah is a city in the Indian state of West Bengal. Howrah is located on the western bank of the Hooghly River, opposite to its twin city of Kolkata.",
@@ -2245,6 +2406,13 @@
     "credit": "iMahesh",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg"
+  },
+  "india/imphal": {
+    "src": "/places/india/imphal.webp",
+    "description": "Imphal is the capital city of the Indian state of Manipur. The metropolitan centre of the city contains the ruins of Kangla Palace, the royal seat of the former Kingdom of Manipur, surrounded by a moat.",
+    "credit": "DeepanjanGhosh",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Imphal_At_Dusk.jpg"
   },
   "india/indore": {
     "src": "/places/india/indore.webp",
@@ -2295,6 +2463,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_sanhita.jpg"
   },
+  "india/joshimath": {
+    "src": "/places/india/joshimath.webp",
+    "description": "Joshimath, also known as Jyotirmath, is a town and a municipal board in Chamoli District in the state of Uttarakhand.",
+    "credit": "Rohanshah657",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+  },
   "india/jowai": {
     "src": "/places/india/jowai.webp",
     "description": "Jowai is the headquarters of the West Jaintia Hills district of the state of Meghalaya, India, and is home to the Pnar, a sub-tribe of the Khasi people.",
@@ -2308,6 +2483,13 @@
     "credit": "Manvendra Bhangui from Chennai, India",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:A_beach_side_resort_at_Kadmat_Island%2C_Lakshadweep.jpg"
+  },
+  "india/kalpeni": {
+    "src": "/places/india/kalpeni.webp",
+    "description": "Kalpeni is an inhabited atoll in the Union Territory of Lakshadweep, India. It has a distance of 287 km (178 mi) west of the city of Kochi.",
+    "credit": "Earth Science and Remote Sensing Unit, Lyndon B. Johnson Space Center",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS002-E-7261_-_View_of_Lakshadweep.jpg"
   },
   "india/kanpur": {
     "src": "/places/india/kanpur.webp",
@@ -2372,6 +2554,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Beauty_of_Kaziranga_National_Park.jpg"
   },
+  "india/keibul-lamjao-national-park": {
+    "src": "/places/india/keibul-lamjao-national-park.webp",
+    "description": "The Keibul Lamjao National Park is a national park in the Bishnupur district of the state of Manipur in Northeast India.",
+    "credit": "ideonexus",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CervusEldiAMNH.jpg"
+  },
   "india/khajuraho": {
     "src": "/places/india/khajuraho.webp",
     "description": "Khajuraho is a city, near Chhatarpur in Chhatarpur district of the Indian state of Madhya Pradesh.",
@@ -2386,12 +2575,33 @@
     "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Main_Building_-_Indian_Institute_of_Technology_-_Kharagpur_-_West_Midnapore_2013-01-26_3692.JPG"
   },
+  "india/khonoma": {
+    "src": "/places/india/khonoma.webp",
+    "description": "Khonoma is a Western Angami Naga village located about 20 km west from Kohima, the capital of the Indian state of Nagaland. The village is referred to as Khwüno-ra.",
+    "credit": "Ly.n0m",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Khonoma_(2024).jpg"
+  },
+  "india/kiltan": {
+    "src": "/places/india/kiltan.webp",
+    "description": "Kiltan or Kilthān Island is a coral island in the Amindivi subgroup of the Indian Union Territory of Lakshadweep.",
+    "credit": "Babu Kiltan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kiltan_20150107081937_mobile_camera_seen_from_chopper_kiltan.jpg"
+  },
   "india/kodaikanal": {
     "src": "/places/india/kodaikanal.webp",
     "description": "Kodaikanal is a town and hill station in Dindigul district in the state of Tamil Nadu, India. It is situated at an altitude of 2,225 m (7,300 ft) in the Palani Hills of the Western Ghats.",
     "credit": "Ramkumar",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Terraced_farming-_Kodaikanal.jpg"
+  },
+  "india/kohima": {
+    "src": "/places/india/kohima.webp",
+    "description": "Kohima is the capital of the North East Indian state of Nagaland. With a resident population of almost 100,000, it is the second largest city in the state. Kohima constitutes both a district and a municipality.",
+    "credit": "Ly.n0m",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kohima_skyline_from_Bara_Basti_(2024).jpg"
   },
   "india/kolhapur": {
     "src": "/places/india/kolhapur.webp",
@@ -2428,12 +2638,33 @@
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:23_-_Telugu_Talli_Statue_with_Kondareddy_Buruju_as_background.JPG"
   },
+  "india/kurseong": {
+    "src": "/places/india/kurseong.webp",
+    "description": "Kurseong is a town and a municipality in Darjeeling district in the Indian state of West Bengal. It is the headquarters of the Kurseong subdivision.",
+    "credit": "Mayukh Ghose",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kurseong_panorama_by_Mayukh_Ghose.jpg"
+  },
+  "india/kurukshetra": {
+    "src": "/places/india/kurukshetra.webp",
+    "description": "Kurukshetra is a historical region in India, also known as Dharmakshetra and as the \"Land of the Bhagavad Gita\".",
+    "credit": "Sid Sharma5911",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kurukshetra_junction_kkde.jpg"
+  },
   "india/leh": {
     "src": "/places/india/leh.webp",
     "description": "Leh is a city in Indian-administered Ladakh in the disputed Kashmir region. It is the largest city and the joint capital of Ladakh.",
     "credit": "Anirvan Shukla",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Leh_City_seen_from_Shanti_Stupa.JPG"
+  },
+  "india/loktak-lake": {
+    "src": "/places/india/loktak-lake.webp",
+    "description": "Loktak Lake is the largest freshwater lake in Northeast India. It is a pulsating lake, with a surface area varying from 250 km2 to 500 km2 during the rainy season with a typical area of 287 km2.",
+    "credit": "Sudiptorana",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Loktak_Lake.jpg"
   },
   "india/lolab-valley": {
     "src": "/places/india/lolab-valley.webp",
@@ -2442,6 +2673,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Lolab_Valley-Kupwara.JPG"
   },
+  "india/longleng": {
+    "src": "/places/india/longleng.webp",
+    "description": "Longleng is a town in the state of Nagaland. It is the headquarters of the Longleng District. The town is inhabited by the Phom Nagas with Phom as the main dialect spoken by the people.",
+    "credit": "Truthfullyserve1202",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Longleng_Town_Baptist_Church_%26_townscape.jpg"
+  },
   "india/lucknow": {
     "src": "/places/india/lucknow.webp",
     "description": "Lucknow is a metropolis and the second largest city of the Indian state of Uttar Pradesh where it serves as the capital and the administrative headquarters of the eponymous district and division.",
@@ -2449,12 +2687,26 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Harzratganj_Market%2C_Lucknow.jpg"
   },
+  "india/lunglei": {
+    "src": "/places/india/lunglei.webp",
+    "description": "Lunglei, formerly rendered Lungleh, is the second-largest town in Mizoram, northeastern India, situated in the south-central part of the state.",
+    "credit": "tluanga colney",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thuamluaia_ground.jpg"
+  },
   "india/madurai": {
     "src": "/places/india/madurai.webp",
     "description": "Madurai is a major city in the Indian state of Tamil Nadu.",
     "credit": "KennyOMG",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Meenakshi_Amman_West_Tower.jpg"
+  },
+  "india/mahabalipuram": {
+    "src": "/places/india/mahabalipuram.webp",
+    "description": "Mamallapuram is a town in Chengalpattu district in the southeastern Indian state of Tamil Nadu, best known for the UNESCO World Heritage Site of 7th- and 8th-century Hindu Group of Monuments at Mahabalipuram.",
+    "credit": "Ssriram mt",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pancha_Ratha_Panorama_(1).jpg"
   },
   "india/majuli": {
     "src": "/places/india/majuli.webp",
@@ -2476,6 +2728,20 @@
     "credit": "AmAnand",
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Manas_landscape_rhino.jpg"
+  },
+  "india/mandarmani": {
+    "src": "/places/india/mandarmani.webp",
+    "description": "Mandarmoni is a seaside resort village in the state of West Bengal, India, and lies in East Midnapore district, at the northern end of the Bay of Bengal.",
+    "credit": "Joydeep",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mandarmani_Sea_Beach.jpg"
+  },
+  "india/mandu": {
+    "src": "/places/india/mandu.webp",
+    "description": "Mandu or Mandavgad is an ancient city in the present-day Mandav area of the Dhar district. It is located in the Malwa and Nimar region of western Madhya Pradesh, India, at 35 km from Dhar city.",
+    "credit": "Aamin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:JahazMahal.jpg"
   },
   "india/mawlynnong": {
     "src": "/places/india/mawlynnong.webp",
@@ -2504,6 +2770,27 @@
     "credit": "Anand.himani18",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Minicoy_Island%2C_Lakshadweep.jpg"
+  },
+  "india/moirang": {
+    "src": "/places/india/moirang.webp",
+    "description": "Moirang is a town in the Indian state of Manipur, best known for the tentatively listed UNESCO World Heritage Sites of the Keibul Lamjao Conservation Area (KLCA), covering Keibul Lamjao National Park (KLNP), the world's ",
+    "credit": "PP Yoonus",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:INA_Memorial%2C_Moirang%2C_Manipur_(12).jpeg"
+  },
+  "india/mokokchung": {
+    "src": "/places/india/mokokchung.webp",
+    "description": "Mokokchung is a municipality in the Mokokchung District of the Indian state of Nagaland. It serves as the district headquarters as well as the main urban hub of Mokokchung District.",
+    "credit": "User:Wantnothing",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mokokchung.jpg"
+  },
+  "india/morni-hills": {
+    "src": "/places/india/morni-hills.webp",
+    "description": "Morni is a village and tourist attraction in the Morni Hills in the Panchkula district of the northern Indian state of Haryana.",
+    "credit": "Sid Sharma5911",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mornihills.jpg"
   },
   "india/mount-abu": {
     "src": "/places/india/mount-abu.webp",
@@ -2546,6 +2833,13 @@
     "credit": "Rithwik",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Chamundeshwari_Temple_Mysore.jpg"
+  },
+  "india/nabadwip": {
+    "src": "/places/india/nabadwip.webp",
+    "description": "Nabadwip, also spelt Navadwip (নবদ্বীপ), historically known as Nadia, is a heritage city in Nadia district in the Indian state of West Bengal under the Presidency division.",
+    "credit": "Biswas Dibyendu",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Samaj_Bari_Ashram_7.jpg"
   },
   "india/nagpur": {
     "src": "/places/india/nagpur.webp",
@@ -2596,6 +2890,20 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sri_Ranganathaswamy_Temple%2C_Galigopuram%2C_Nellore_(4).jpg"
   },
+  "india/new-delhi": {
+    "src": "/places/india/new-delhi.webp",
+    "description": "New Delhi is the capital city of India, part of the National Capital Territory of Delhi (NCT).",
+    "credit": "Ronakshah1990",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg"
+  },
+  "india/old-delhi": {
+    "src": "/places/india/old-delhi.webp",
+    "description": "Shahjahanabad, colloquially known as Old Delhi, is a place in the Central Delhi district of Delhi, India.",
+    "credit": "Theartkaar",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_and_Blue.jpg"
+  },
   "india/om-parvat": {
     "src": "/places/india/om-parvat.webp",
     "description": "Om Parvat is a mountain located on the India–Nepal border between Darchula district, Sudurpashchim Province, Nepal, and the disputed Kalapani territory administered by India within the Pithoragarh district, Uttarakhand.",
@@ -2638,12 +2946,33 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Panaji_City.JPG"
   },
+  "india/panipat": {
+    "src": "/places/india/panipat.webp",
+    "description": "Panipat historically known as Pandavprastha is an industrial city, located 95 km north of Delhi and 169 km south of Chandigarh on NH-44 in Panipat district, Haryana, India.",
+    "credit": "L&amp;T Panipat Elevated Corridor Limited",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panipat-elevated-corridor.jpg"
+  },
+  "india/panna-national-park": {
+    "src": "/places/india/panna-national-park.webp",
+    "description": "Panna National Park is a national park in Panna and Chhatarpur Districts in the Indian state of Madhya Pradesh with an area of 542.67 km2 (209.53 sq mi).",
+    "credit": "Mehaknoni",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peaceful_time_away_from_the_wild_hustle._01.jpg"
+  },
   "india/patiala": {
     "src": "/places/india/patiala.webp",
     "description": "Patiala is a city in southeastern Punjab, northwestern India. It is the fourth largest city in the state and is the administrative capital of Patiala district.",
     "credit": "Journojp",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Qila_Mubarak%2C_Patiala_(Cropped).jpg"
+  },
+  "india/patna": {
+    "src": "/places/india/patna.webp",
+    "description": "Patna, historically known as Pāṭaliputra, is the capital and largest city of the Indian state of Bihar.",
+    "credit": "Patel95",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Patna_high_court1.jpg"
   },
   "india/pelling": {
     "src": "/places/india/pelling.webp",
@@ -2652,6 +2981,20 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sunrise_over_Kangchenjunga.jpg"
   },
+  "india/pench-national-park": {
+    "src": "/places/india/pench-national-park.webp",
+    "description": "Pench National Park is a national park in the Indian state of Madhya Pradesh. It was created in 1983 with an area of 292.85 km2 (113.07 sq mi) in the Seoni and Chhindwara districts.",
+    "credit": "ChanchalJhanwar",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pench_Safari.jpg"
+  },
+  "india/pfutsero": {
+    "src": "/places/india/pfutsero.webp",
+    "description": "Pfütsero is a town in the Phek District of Nagaland state, India. It is inhabited mostly by Khezhas and Chokris.",
+    "credit": "Galacticlights",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pfutsero_town.jpg"
+  },
   "india/pimpri-chinchwad": {
     "src": "/places/india/pimpri-chinchwad.webp",
     "description": "Pimpri-Chinchwad, also known as PCMC, is a city in the Indian state of Maharashtra. The city is about 15 km (9.3 mi) northwest of the historic city of Pune, at an altitude of 590 m (1,940 ft) above sea level.",
@@ -2659,12 +3002,26 @@
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Closeup_of_Pimpri-Chinchwad_Municipal_Corporation.jpg"
   },
+  "india/pinjore": {
+    "src": "/places/india/pinjore.webp",
+    "description": "Pinjore is a town in Panchkula district in the Indian state of Haryana.",
+    "credit": "Shahnoor Habib Munmun",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinjore_City_Chandigarh_India.JPG"
+  },
   "india/pithoragarh": {
     "src": "/places/india/pithoragarh.webp",
     "description": "Pithoragarh is a Himalayan town and a municipal corporation in Pithoragarh district, Kumaon division, Uttarakhand state, northern India. It is the largest hill town in Uttarakhand.",
     "credit": "Sachin Bhatt",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Pithoragarh_Sunrise.jpg"
+  },
+  "india/pondicherry": {
+    "src": "/places/india/pondicherry.webp",
+    "description": "Pondicherry, officially known as Puducherry, is the capital and most populous city of the Union Territory of Puducherry in India.",
+    "credit": "Karthik Easvur",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pondicherry-Rock_beach_aerial_view.jpg"
   },
   "india/port-blair": {
     "src": "/places/india/port-blair.webp",
@@ -2708,6 +3065,13 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sri_Ram_Mandir_raipur_.jpg"
   },
+  "india/rajgir": {
+    "src": "/places/india/rajgir.webp",
+    "description": "Rajgir is an ancient city and university town in the Nalanda district of Bihar, India. It is also considered a cultural capital of Magadh.",
+    "credit": "Photo Dharma from Penang, Malaysia",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shanti_Stupa_at_Rajgir_(cropped).jpg"
+  },
   "india/rajkot": {
     "src": "/places/india/rajkot.webp",
     "description": "Rajkot is the fourth-largest city in the western Indian state of Gujarat, after Ahmedabad, Surat, and Vadodara. It is in the centre of the Saurashtra region of Gujarat.",
@@ -2722,12 +3086,26 @@
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Rameswaram_Morning.jpg"
   },
+  "india/ranchi": {
+    "src": "/places/india/ranchi.webp",
+    "description": "Ranchi is the capital city and largest district by population in the Indian state of Jharkhand.",
+    "credit": "Sankara Subramanian",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ranchi_Cityscape.jpg"
+  },
   "india/rangpo": {
     "src": "/places/india/rangpo.webp",
     "description": "Rangpo is a Municipal town in India shared by Pakyong district of the state Sikkim and Kalimpong district of the state West Bengal. The town is situated along the Teesta River and Rangpo River.",
     "credit": "Bernard Gagnon",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Rangpo%2C_Sikkim.jpg"
+  },
+  "india/reiek": {
+    "src": "/places/india/reiek.webp",
+    "description": "Reiek is a mountain and tourist spot 29 km from Aizawl, Mizoram, India. It rests at an elevation of 1,465 metres overlooking Aizawl and offers a view of the surrounding valleys and hills.",
+    "credit": "Coolcolney",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reiek.JPG"
   },
   "india/rourkela": {
     "src": "/places/india/rourkela.webp",
@@ -2756,6 +3134,27 @@
     "credit": "Sanyam Bahga",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Kinnaur_048.jpg"
+  },
+  "india/satpura-national-park": {
+    "src": "/places/india/satpura-national-park.webp",
+    "description": "Satpura Tiger Reserve is a tiger reserve located in the Narmadapuram district of Madhya Pradesh in India. Its name is derived from the Satpura range.",
+    "credit": "BSSKrishnaS",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amazing_Landscape_%40Satpura_Tiger_Reserve.jpg"
+  },
+  "india/sepahijala": {
+    "src": "/places/india/sepahijala.webp",
+    "description": "Sepahijala Wildlife Sanctuary is a wildlife sanctuary in the West Tripura district of the Indian state of Tripura.",
+    "credit": "Pritamg24",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Deer%2C_Sepahijala_WLS.jpg"
+  },
+  "india/shergaon": {
+    "src": "/places/india/shergaon.webp",
+    "description": "Shergaon is a Gram Panchayat and Sub-division in West Kameng district, Arunachal Pradesh, India.",
+    "credit": "SaniyaChaplod",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Landscape_Shergaon_Arunachal_Pradesh_DSCN7780.jpg"
   },
   "india/shillong": {
     "src": "/places/india/shillong.webp",
@@ -2813,6 +3212,13 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Red_and_Yellow_Tulips.JPG"
   },
+  "india/srisailam": {
+    "src": "/places/india/srisailam.webp",
+    "description": "Srisailam is a census town in Nandyal district of the Indian state of Andhra Pradesh. It is the mandal headquarters of Srisailam mandal in Atmakur revenue division.",
+    "credit": "Saisumanth532",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Srisailam.jpg"
+  },
   "india/sumur": {
     "src": "/places/india/sumur.webp",
     "description": "Nubra, also called Dumra, is a historical region of Ladakh, India in the Nubra district. Its inhabited areas form a tri-armed valley cut by the Nubra and Shyok rivers. Its Tibetan name Dumra means \"valley of flowers\".",
@@ -2841,6 +3247,13 @@
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Tabo_Gompa%2C_Spiti.jpg"
   },
+  "india/tamenglong": {
+    "src": "/places/india/tamenglong.webp",
+    "description": "Tamenglong is a town in the Naga hills of Manipur and the district headquarter of the Tamenglong district.",
+    "credit": "Dangmei",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Tamenglong_Town.jpg"
+  },
   "india/tawang": {
     "src": "/places/india/tawang.webp",
     "description": "Tawang is a town and administrative headquarter of Tawang district in the Indian state of Arunachal Pradesh. It lies on NH-13 section of Trans-Arunachal Highway.",
@@ -2861,6 +3274,13 @@
     "credit": "Jigyasu",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Thekkady.jpg"
+  },
+  "india/thoubal": {
+    "src": "/places/india/thoubal.webp",
+    "description": "Thoubal is a town and municipal council with 18 wards, serving as the district headquarters in Thoubal district, in the Indian state of Manipur.",
+    "credit": "Herojit th",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_thoubal.jpg"
   },
   "india/trivandrum": {
     "src": "/places/india/trivandrum.webp",
@@ -2890,6 +3310,20 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mahakaleshwar_Temple%2C_Ujjain.jpg"
   },
+  "india/ukhrul": {
+    "src": "/places/india/ukhrul.webp",
+    "description": "Ukhrul (Tangkhul pronunciation:/ˈuːkˌɹəl or ˈuːkˌɹʊl/ is the headquarters of Ukhrul district, one of the hilly district in the state of Manipur, India. Ukhrul is the home of the Tangkhul Nagas.",
+    "credit": "Ac apam",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Partial_View_of_North-Eastern_Ukhrul_Town_01.JPG"
+  },
+  "india/unakoti": {
+    "src": "/places/india/unakoti.webp",
+    "description": "Unakoti or Subrai Khung is a sculptural emblem and ancient Shaivite place that hosts rock carvings, figures and images of gods and goddesses.",
+    "credit": "Barunghosh",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Unakoti_3.jpg"
+  },
   "india/vadodara": {
     "src": "/places/india/vadodara.webp",
     "description": "Vadodara, also known as Baroda, is a city on the banks of the Vishwamitri River in the Indian state of Gujarat. It serves as the administrative headquarters of the Vadodara district.",
@@ -2903,6 +3337,13 @@
     "credit": "Original: Rohit Sharma Derivative work: UnpetitproleX",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Valley_of_flowers_national_park%2C_Uttarakhand%2C_India_03_(edit).jpg"
+  },
+  "india/vantawng-falls": {
+    "src": "/places/india/vantawng-falls.webp",
+    "description": "The Vantawng Khawhthla is located 5 kilometres (3.1 mi) south of Thenzawl in Serchhip district in the Indian state of Mizoram. It is the highest uninterrupted waterfall in Mizoram.",
+    "credit": "Georgeluvpotato",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vantawng_Falls_in_1990s.jpg"
   },
   "india/vijayawada": {
     "src": "/places/india/vijayawada.webp",
@@ -2925,12 +3366,26 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Kakatiya_Kala_Toranam_also_called_Warangal_Gate_at_Warangal_Fort_Telangana.jpg"
   },
+  "india/wokha": {
+    "src": "/places/india/wokha.webp",
+    "description": "Wokha is a town and municipality in the Indian state of Nagaland. It is the headquarters of Wokha District and is located about 75 km north of the state capital, Kohima.",
+    "credit": "Abs odyuo",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wokha_Town.jpg"
+  },
   "india/yusmarg": {
     "src": "/places/india/yusmarg.webp",
     "description": "Yusmarg or Yousmarg is a hill station in the western part of the Budgam district of Jammu and Kashmir, India. It is situated 43 km from Budgam town and 53 km (33 mi) south of Srinagar, the summer capital of the state.",
     "credit": "Suhail Skindar Sofi",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Yousmarg.jpg"
+  },
+  "india/zunheboto": {
+    "src": "/places/india/zunheboto.webp",
+    "description": "Zünheboto, also known as Zünhebo, is a town in Zünheboto district in the Indian state of Nagaland. Zünheboto is inhabited by the Sümi Nagas.",
+    "credit": "Achumi",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Centre_Point_Zunheboto.jpg"
   },
   "middle-east/abu-dhabi": {
     "src": "/places/middle-east/abu-dhabi.webp",
@@ -3184,6 +3639,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Vladivostok._GUM_Department_Store_P8070703_2200.jpg"
   },
+  "russia/yekaterinburg": {
+    "src": "/places/russia/yekaterinburg.webp",
+    "description": "Yekaterinburg, alternatively romanized as Ekaterinburg, and formerly known as Sverdlovsk (1924–1991), is the largest city and the administrative centre of Sverdlovsk Oblast and the Ural Federal District in Russia.",
+    "credit": "Vyacheslav Bukharov",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Church_on_the_Blood%2C_Yekaterinburg-121.jpg"
+  },
   "south-asia/bentota": {
     "src": "/places/south-asia/bentota.webp",
     "description": "Bentota is a coastal town in Sri Lanka, located in the Galle District of the Southern Province. It is approximately 65 kilometres (40 mi) south of Colombo and 56 kilometres (35 mi) north of Galle.",
@@ -3254,12 +3716,26 @@
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Naifaru_Town.jpg"
   },
+  "south-asia/nuwara-eliya": {
+    "src": "/places/south-asia/nuwara-eliya.webp",
+    "description": "Nuwara Eliya is a city in the hill country of the Central Province, Sri Lanka. Its name means \"city on the plain \" or \"city of light\".",
+    "credit": "Abdul malik77",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NuwaraEliya_from_top.jpg"
+  },
   "south-asia/paro": {
     "src": "/places/south-asia/paro.webp",
     "description": "Paro is a town and seat of Paro District, in the Paro Valley of Bhutan. It is a historic town with many sacred sites and historical buildings scattered throughout the area.",
     "credit": "Christopher Michel",
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Paro%2C_Paro%2C_Bhutan_(8026008882).jpg"
+  },
+  "south-asia/phuentsholing": {
+    "src": "/places/south-asia/phuentsholing.webp",
+    "description": "Phuntsholing, also spelled as Phuentsholing, is a border town in southern Bhutan and is the administrative seat of Chukha District. The town occupies parts of both Phuentsholing Gewog and Sampheling Gewog.",
+    "credit": "Christopher J. Fynn",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Phuentsoling-051215.JPG"
   },
   "south-asia/pokhara": {
     "src": "/places/south-asia/pokhara.webp",
@@ -3317,6 +3793,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Boracay_White_Beach.png"
   },
+  "south-east-asia/borneo-island": {
+    "src": "/places/south-east-asia/borneo-island.webp",
+    "description": "Borneo is the third-largest island in the world, with an area of 748,168 km2 (288,869 sq mi), and population of 23,053,723.",
+    "credit": "Avoini",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jack_fish_and_reef_sharks.jpg"
+  },
   "south-east-asia/cameron-highlands": {
     "src": "/places/south-east-asia/cameron-highlands.webp",
     "description": "The Cameron Highlands is a district in Pahang, Malaysia, occupying an area of 712.18 square kilometres (274.97 sq mi).",
@@ -3351,6 +3834,20 @@
     "credit": "Quangnlnhe182394",
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Hanoi_skyline_with_Ba_Vi_Mountain.jpg"
+  },
+  "south-east-asia/ho-chi-minh-city": {
+    "src": "/places/south-east-asia/ho-chi-minh-city.webp",
+    "description": "Ho Chi Minh City, formerly officially known as Saigon, and still commonly referred to by that name in everyday usage, is the most populous city of Vietnam, with a population of more than 14 million in 2025.",
+    "credit": "Steffen Schmitz (more photos)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg"
+  },
+  "south-east-asia/koh-samui": {
+    "src": "/places/south-east-asia/koh-samui.webp",
+    "description": "Ko Samui or Koh Samui, often locally shortened to Samui, is an island off the east coast of Thailand.",
+    "credit": "Manfred Werner",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koh_Samui_Lipa_Noi2.jpg"
   },
   "south-east-asia/krabi": {
     "src": "/places/south-east-asia/krabi.webp",
@@ -3400,6 +3897,13 @@
     "credit": "Bùi Thụy Đào Nguyên",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_Cao_L%C3%A3nh.jpg"
+  },
+  "south-east-asia/nha-trang": {
+    "src": "/places/south-east-asia/nha-trang.webp",
+    "description": "Nha Trang is a ward of Khánh Hòa province, Vietnam. It is one of the 65 new wards, communes and special zones of the province following the reorganization in 2025.",
+    "credit": "Kaz Ish",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nha_Trang_%2C_Vietnam_-_panoramio_(35).jpg"
   },
   "south-east-asia/night-safari": {
     "src": "/places/south-east-asia/night-safari.webp",
@@ -3457,6 +3961,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:1_sentosa_aerial_2016.jpg"
   },
+  "south-east-asia/singapore": {
+    "src": "/places/south-east-asia/singapore.webp",
+    "description": "Singapore, officially the Republic of Singapore, is an island country and city-state in Southeast Asia. Its territory comprises a main island, over 60 satellite islands and islets, and one outlying islet.",
+    "credit": "William Farquhar",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Letter_from_William_Farquhar_to_Sultan_Muhammad_Kanzul_Alam%2C_the_Sultan_of_Brunei%2C_dated_28_November_1819.jpg"
+  },
   "south-east-asia/vang-vieng": {
     "src": "/places/south-east-asia/vang-vieng.webp",
     "description": "Vang Vieng is a city in the Vientiane Province of Laos. It is popular with tourists, specifically backpackers, seeking adventure sports as well as its karst topography.",
@@ -3470,5 +3981,33 @@
     "credit": "Chainwit.",
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Jogja_-_Tugu_Monument_(2025)_-_img_06.jpg"
+  },
+  "india/dhak": {
+    "src": "/places/india/joshimath.webp",
+    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Dhak is reached from here via the Dhak roadhead. Stand-in until a photo of Dhak itself is sourced.",
+    "credit": "Rohanshah657",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+  },
+  "india/khulara-base-camp": {
+    "src": "/places/india/joshimath.webp",
+    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Khulara Base Camp is reached from here via the Dhak roadhead. Stand-in until a photo of Khulara Base Camp itself is sourced.",
+    "credit": "Rohanshah657",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+  },
+  "india/pangarchulla-base-camp": {
+    "src": "/places/india/joshimath.webp",
+    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Pangarchulla Base Camp is reached from here via the Dhak roadhead. Stand-in until a photo of Pangarchulla Base Camp itself is sourced.",
+    "credit": "Rohanshah657",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+  },
+  "india/mt-pangarchulla": {
+    "src": "/places/india/joshimath.webp",
+    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Mt. Pangarchulla is reached from here via the Dhak roadhead. Stand-in until a photo of Mt. Pangarchulla itself is sourced.",
+    "credit": "Rohanshah657",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
   }
 }

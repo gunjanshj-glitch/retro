@@ -131,7 +131,7 @@ export function ContactForm() {
             <option value="2 travellers">2 travellers</option>
             <option value="3–5 travellers">3–5 travellers</option>
             <option value="6–10 travellers">6–10 travellers</option>
-            <option value="10+ travellers">10+ travellers</option>
+            <option value="11+ travellers">11+ travellers</option>
           </select>
         </label>
       </div>

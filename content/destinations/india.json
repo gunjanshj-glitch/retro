@@ -3196,6 +3196,118 @@
         "lng": 87.709,
         "type": "city",
         "country": "West Bengal (Paschimbanga)"
+      },
+      {
+        "name": "Araku",
+        "lat": 18.333,
+        "lng": 82.865,
+        "type": "city",
+        "country": "Andhra Pradesh"
+      },
+      {
+        "name": "Srisailam",
+        "lat": 16.075,
+        "lng": 78.873,
+        "type": "city",
+        "country": "Andhra Pradesh"
+      },
+      {
+        "name": "Pondicherry",
+        "lat": 11.934,
+        "lng": 79.83,
+        "type": "city",
+        "country": "Tamil Nadu"
+      },
+      {
+        "name": "Chennai",
+        "lat": 13.08,
+        "lng": 80.281,
+        "type": "city",
+        "country": "Tamil Nadu"
+      },
+      {
+        "name": "Mahabalipuram",
+        "lat": 12.62,
+        "lng": 80.194,
+        "type": "city",
+        "country": "Tamil Nadu"
+      },
+      {
+        "name": "Joshimath",
+        "lat": 30.556,
+        "lng": 79.561,
+        "type": "city",
+        "country": "Uttarakhand"
+      },
+      {
+        "name": "Khulara Base Camp",
+        "lat": 30.46,
+        "lng": 79.587,
+        "type": "city",
+        "country": "Uttarakhand"
+      },
+      {
+        "name": "Pangarchulla Base Camp",
+        "lat": 30.456,
+        "lng": 79.583,
+        "type": "city",
+        "country": "Uttarakhand"
+      },
+      {
+        "name": "Mt. Pangarchulla",
+        "lat": 30.424,
+        "lng": 79.592,
+        "type": "city",
+        "country": "Uttarakhand"
+      },
+      {
+        "name": "Dhak",
+        "lat": 30.499,
+        "lng": 79.611,
+        "type": "city",
+        "country": "Uttarakhand"
+      },
+      {
+        "name": "Bhavnagar",
+        "lat": 21.772,
+        "lng": 72.142,
+        "type": "city",
+        "country": "Gujarat"
+      },
+      {
+        "name": "Panna National Park",
+        "lat": 24.616,
+        "lng": 79.94,
+        "type": "city",
+        "country": "Madhya Pradesh"
+      },
+      {
+        "name": "Satpura National Park",
+        "lat": 22.483,
+        "lng": 78.322,
+        "type": "city",
+        "country": "Madhya Pradesh"
+      },
+      {
+        "name": "Pench National Park",
+        "lat": 21.695,
+        "lng": 79.249,
+        "type": "city",
+        "country": "Madhya Pradesh"
+      },
+      {
+        "name": "Kurseong",
+        "lat": 26.882,
+        "lng": 88.278,
+        "type": "city",
+        "country": "West Bengal (Paschimbanga)"
+      },
+      {
+        "name": "Tajpur",
+        "lat": 21.653,
+        "lng": 87.629,
+        "type": "city",
+        "country": "West Bengal (Paschimbanga)"
       }
     ]
   }

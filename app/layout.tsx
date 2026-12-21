@@ -7,6 +7,8 @@ import { ADS_ID, GA_ID } from "@/lib/analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Social previews (og:image, twitter:image) need absolute URLs; without this they pointed at localhost:3000.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://retroholidays.in"),
   title: "Retro Holidays",
   description: "Retro Holidays — trips people still talk about.",
   verification: {

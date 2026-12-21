@@ -39,6 +39,10 @@
     "lat": 31.2299862,
     "lon": 76.5005778
   },
+  "Araku|India": {
+    "lat": 18.3329216,
+    "lon": 82.8652583
+  },
   "Aswan|Egypt": {
     "lat": 24.091071,
     "lon": 32.897306
@@ -84,6 +88,10 @@
     "lat": 27.0246959,
     "lon": 77.2920116
   },
+  "Bhavnagar|India": {
+    "lat": 21.7718836,
+    "lon": 72.1416449
+  },
   "Bhitarkanika|India": {
     "lat": 20.7195382,
     "lon": 86.8619116
@@ -120,6 +128,10 @@
     "lat": 32.4826179,
     "lon": 77.6157428
   },
+  "Chennai|India": {
+    "lat": 13.0800915,
+    "lon": 80.2807978
+  },
   "Chhatrapati Sambhajinagar|India": {
     "lat": 19.877263,
     "lon": 75.3390241
@@ -152,6 +164,10 @@
   "Deoghar|India": {
     "lat": 24.4898318,
     "lon": 86.6990182
+  },
+  "Dhak|India": {
+    "lat": 30.498861,
+    "lon": 79.6113429
   },
   "Dharamshala|India": {
     "lat": 32.2143039,
@@ -239,6 +255,10 @@
     "lat": 32.6353735,
     "lon": 77.176779
   },
+  "Joshimath|India": {
+    "lat": 30.5555752,
+    "lon": 79.5612607
+  },
   "Kadmat|India": {
     "lat": 11.219255,
     "lon": 72.7751186
@@ -280,6 +300,7 @@
     "lat": 34.2786625,
     "lon": 77.6046891
   },
+  "Khulara Base Camp|India": null,
   "Kinnaur & Kalpa|India": {
     "lat": 31.53648,
     "lon": 78.35476
@@ -312,6 +333,10 @@
     "lat": 15.8309251,
     "lon": 78.0425373
   },
+  "Kurseong|India": {
+    "lat": 26.8818268,
+    "lon": 88.2783637
+  },
   "Lachen & Lachung|India": {
     "lat": 27.4930121,
     "lon": 88.5297397
@@ -328,6 +353,10 @@
   "Madurai|India": {
     "lat": 9.9261153,
     "lon": 78.1140983
+  },
+  "Mahabalipuram|India": {
+    "lat": 12.6195981,
+    "lon": 80.1936497
   },
   "Malda|India": {
     "lat": 25.0057449,
@@ -357,6 +386,7 @@
     "lat": 24.592433,
     "lon": 72.7081876
   },
+  "Mt. Pangarchulla|India": null,
   "Munsiyari|India": {
     "lat": 30.1224907,
     "lon": 80.2415348
@@ -397,14 +427,23 @@
     "lat": 34.0322048,
     "lon": 75.3226479
   },
+  "Pangarchulla Base Camp|India": null,
   "Pangong Lake|India": {
     "lat": 33.8210504,
     "lon": 78.6087514
   },
   "Panjtarni|India": null,
+  "Panna National Park|India": {
+    "lat": 24.6160809,
+    "lon": 79.940037
+  },
   "Pelling|India": {
     "lat": 27.3003722,
     "lon": 88.2356503
+  },
+  "Pench National Park|India": {
+    "lat": 21.6950552,
+    "lon": 79.2487702
   },
   "Pimpri-Chinchwad|India": {
     "lat": 18.6279288,
@@ -462,6 +501,10 @@
     "lat": 20.5871728,
     "lon": 84.8616266
   },
+  "Satpura National Park|India": {
+    "lat": 22.4831472,
+    "lon": 78.3217234
+  },
   "Siliguri|India": {
     "lat": 26.7164127,
     "lon": 88.4309916
@@ -481,6 +524,10 @@
   "South Goa|India": {
     "lat": 15.2197327,
     "lon": 74.1147213
+  },
+  "Srisailam|India": {
+    "lat": 16.0750457,
+    "lon": 78.8725703
   },
   "Sumur|India": {
     "lat": 34.6185594,
