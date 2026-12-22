@@ -69,9 +69,12 @@ describe("domestic route planning: Ladakh with Srinagar", () => {
     expect(at("jispa")).toBeLessThan(at("manali"));
   });
 
-  it("is cheaper than the old one-port loop", () => {
+  it("is cheaper per night than the old one-port loop", () => {
     expect(loop.portOfEntry?.exit).toBeUndefined();
-    expect(q.totals.total).toBeLessThan(loop.totals.total);
+    // The one-way trip ends 8 hours from Chandigarh, so it carries one more night near the airport (agency rule).
+    const perNight = (x: typeof q) => x.totals.total / x.stays.reduce((n, st) => n + st.nights, 0);
+    expect(perNight(q)).toBeLessThan(perNight(loop));
+    expect(q.stays[q.stays.length - 1].placeId).toBe("chandigarh");
   });
 
   it("keeps a hand-set order and flies in and out of that order's own ends", () => {

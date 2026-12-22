@@ -602,8 +602,8 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       }
     }
   }
-  // A route the planner already built to end elsewhere (Ladakh in at Srinagar, home from Chandigarh) is left as it is:
-  // adding a night there changes which candidate route is cheapest, and the quote already says to book the next day.
+  // Going home from another terminal than the arrival one, however that was decided: still too far, sleep near it.
+  if (port && exitPort && stays.length && exitPort.airport.code !== port.airport.code) nightNearExit(exitPort);
   // An island trip ends where the airport is. Port Blair > Havelock > Neil used to fly home from Neil, with
   // the 40 km of sea back to the airport billed as a road. Published Andaman circuits all spend the last
   // night back in Port Blair, so the port city's nights are split around the islands (or, with one night
@@ -1439,7 +1439,20 @@ export function generateQuotation(requested: QuoteRequest, data: EngineData): Qu
   const outingsOf = (q: Quotation) => q.days.reduce((n, d) => n + d.activities.filter((a) => a.clusterId).length, 0);
   const sightseeingOf = (q: Quotation) => q.lineItems.filter((l) => l.component === "sightseeing").reduce((a, l) => a + l.totalInr, 0);
   const plans: Quotation[] = [base];
-  const scoreOf = (q: Quotation) => q.totals.total + (minutesOf(q, q.routePlan?.currentId ?? null) / 60) * rate * q.pax.total;
+  // Routes are compared on the nights the traveller asked for. A last night the planner adds near the terminal home
+  // (Chandigarh after Manali) follows from where a route ends; counting its hotel against the route made Ladakh
+  // prefer a cheaper loop that doubles back from Manali to Tso Moriri. It stays in the quote's price.
+  const addedEndNight = (q: Quotation) => {
+    const added = q.portOfEntry?.portNight?.place;
+    const last = q.stays[q.stays.length - 1];
+    return Boolean(added && last && last.placeName === added);
+  };
+  const tripNights = (q: Quotation) => q.stays.reduce((n, st) => n + st.nights, 0);
+  // Price per night of the trip, times the nights asked for: an average night's hotel, meals and car come off.
+  const comparablePrice = (q: Quotation) =>
+    addedEndNight(q) && tripNights(q) > 1 ? (q.totals.total * (tripNights(q) - 1)) / tripNights(q) : q.totals.total;
+  const scoreOf = (q: Quotation) =>
+    comparablePrice(q) + (minutesOf(q, q.routePlan?.currentId ?? null) / 60) * rate * q.pax.total;
 
   const priced = new Map<string, number>();
   let best = base;
