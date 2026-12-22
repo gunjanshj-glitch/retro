@@ -1245,7 +1245,7 @@
             "Qasr al Sarab",
             "Babal Shams"
           ],
-          "description": "8 days trip built around Dubai, Abu Dhabi, Ras Al-Khaimah, Sharjah, Qasr al Sarab, Babal Shams at your pace — no rushed coaches, no fixed groups. It's one of the Middle East journeys we shape by hand through Middle East, and every detail here is a starting point we'll tailor to you.",
+          "description": "11 days trip built around Dubai, Abu Dhabi, Ras Al-Khaimah, Sharjah, Qasr al Sarab, Babal Shams at your pace — no rushed coaches, no fixed groups. It's one of the Middle East journeys we shape by hand through Middle East, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Rise above the city at Burj Khalifa, explore Dubai Mall and enjoy the mesmerising Dubai Fountain beside Burj Lake.",
             "Admire the serene Sheikh Zayed Grand Mosque, explore the artistic world of Louvre Abu Dhabi and enjoy the Corniche's graceful waterfront views.",
@@ -1857,6 +1857,7 @@
             "Valley of Flowers",
             "Chopta Valley",
             "Adi Kailash",
+            "Adi Kailash",
             "Om Parvat",
             "Haridwar",
             "Auli",
@@ -2008,7 +2009,10 @@
             "Kanpur",
             "Agra",
             "Varanasi",
-            "Ayodhya"
+            "Ayodhya",
+            "Prayagraj",
+            "Mathura",
+            "Meerut"
           ]
         },
         {
@@ -2310,7 +2314,7 @@
             "Baratang Island",
             "Ross Island"
           ],
-          "description": "6 days trip built around Port Blair, Havelock Island, Neil Island, Baratang Island, Ross Island at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "7 days trip built around Port Blair, Havelock Island, Neil Island, Baratang Island, Ross Island at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Port Blair: Step into colonial history at the Cellular Jail, explore the Anthropological Museum and enjoy the sound-and-light show retelling India's freedom struggle.",
             "Havelock Island: Relax on the powdery sands of Radhanagar Beach, dive among vibrant coral reefs and enjoy world-class snorkelling in the Andaman Sea.",
@@ -2321,8 +2325,8 @@
         },
         {
           "name": "Andhra Pradesh",
-          "duration": "7N, 8D",
-          "price": "40000",
+          "duration": "10N, 11D",
+          "price": "60000",
           "countries": [
             "India"
           ],
@@ -2335,7 +2339,7 @@
             "Araku",
             "Srisailam"
           ],
-          "description": "8 days trip built around Visakhapatnam, Vijayawada, Guntur, Nellore, Kurnool, Araku, Srisailam at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "11 days trip built around Visakhapatnam, Vijayawada, Guntur, Nellore, Kurnool, Araku, Srisailam at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Visakhapatnam: Enjoy golden beaches, Kailasagiri's hilltop views, Borra Caves and the city's refreshing Bay of Bengal charm.",
             "Vijayawada: Visit the sacred Kanaka Durga Temple and admire the Krishna River from Prakasam Barrage.",
@@ -2369,8 +2373,8 @@
         },
         {
           "name": "Tamil Nadu",
-          "duration": "6N, 7D",
-          "price": "40000",
+          "duration": "10N, 11D",
+          "price": "75000",
           "countries": [
             "India"
           ],
@@ -2383,7 +2387,7 @@
             "Chennai",
             "Mahabalipuram"
           ],
-          "description": "7 days trip built around Ooty, Rameswaram, Kodaikanal, Madurai, Pondicherry, Chennai, Mahabalipuram at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "11 days trip built around Ooty, Rameswaram, Kodaikanal, Madurai, Pondicherry, Chennai, Mahabalipuram at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Ooty: Relax among tea gardens, emerald hills, Ooty Lake and the charming Nilgiri Mountain Railway.",
             "Rameswaram: Experience the spiritual beauty of Ramanathaswamy Temple, sacred Agnitheertham, Dhanushkodi and the sea-linked Pamban Bridge.",
@@ -2486,24 +2490,14 @@
             "Adi Kailash",
             "Om Parvat",
             "Haridwar",
-            "Joshimath",
-            "Khulara Base Camp",
-            "Kuari Pass",
-            "Pangarchulla Base Camp",
-            "Mt. Pangarchulla",
-            "Dhak"
+            "Joshimath"
           ],
-          "description": "6 days trip built around Adi Kailash, Om Parvat, Haridwar, Joshimath, Khulara Base Camp, Kuari Pass, Pangarchulla Base Camp, Mt. Pangarchulla, Dhak at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for minimum 4 PAX travelling together",
+          "description": "8 days trip built around Adi Kailash, Om Parvat, Haridwar, Joshimath, Khulara Base Camp, Kuari Pass, Pangarchulla Base Camp, Mt. Pangarchulla, Dhak at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for minimum 4 PAX travelling together",
           "highlights": [
             "Adi Kailash: Experience the spiritual majesty of this sacred Himalayan peak, revered as a replica of Mount Kailash and surrounded by breathtaking, untouched alpine scenery.",
             "Om Parvat: Witness the awe-inspiring natural formation of the 'Om' symbol on this snow-capped peak, a deeply spiritual destination in the remote Himalayas.",
             "Haridwar: Immerse yourself in the spiritual energy of this ancient holy city, where the Ganges flows from the mountains, famous for its mesmerizing evening Ganga Aarti at Har Ki Pauri.",
-            "Joshimath: Visit the Narsingh Temple and Shankaracharya Math in the winter seat of Badrinath, the gateway town to Auli, Badrinath and the high Garhwal treks.",
-            "Khulara Base Camp: Camp on the high meadow that serves as the base for both the Kuari Pass and Pangarchulla treks, with sweeping Himalayan views.",
-            "Kuari Pass: Walk the Curzon Trail to a high pass with panoramic views of Dronagiri, Nanda Devi and the Garhwal Himalayas.",
-            "Pangarchulla Base Camp: Acclimatise at the high camp below Pangarchulla, the staging point for the summit push through snow and ridge.",
-            "Mt. Pangarchulla: Attempt this 15,000 ft summit through oak and rhododendron forest and snow slopes, with views of Nanda Devi, Kamet and Chaukhamba.",
-            "Dhak: Start the Garhwal treks from this quiet village near Joshimath, with wooden-carved houses and views of Nanda Devi, Trishul and Nar Parbat."
+            "Joshimath: Visit the Narsingh Temple and Shankaracharya Math in the winter seat of Badrinath, the gateway town to Auli, Badrinath and the high Garhwal treks."
           ]
         },
         {
@@ -2516,19 +2510,28 @@
           "places": [
             "Auli",
             "Kuari Pass",
-            "Garhwal Range"
+            "Garhwal Range",
+            "Khulara Base Camp",
+            "Pangarchulla Base Camp",
+            "Mt. Pangarchulla",
+            "Dhak"
           ],
           "description": "Adventurous trekking trip built around Auli, Kuari Pass, Garhwal Range at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for minimum 8 PAX travelling together",
           "highlights": [
             "Auli: Experience India's premier skiing destination, offering pristine snowy slopes and stunning vistas of Nanda Devi and other towering Himalayan peaks.",
             "Kuari Pass: Embark on the legendary 'Curzon Trail,' a breathtaking trek that winds through ancient forests and high meadows, rewarding hikers with panoramic views of the Garhwal Himalayas.",
-            "Garhwal Range: Immerse yourself in the majestic beauty of this iconic mountain region, home to some of the world's most spectacular trekking routes, high-altitude lakes, and spiritual landscapes."
+            "Garhwal Range: Immerse yourself in the majestic beauty of this iconic mountain region, home to some of the world's most spectacular trekking routes, high-altitude lakes, and spiritual landscapes.",
+            "Khulara Base Camp: Camp on the high meadow that serves as the base for both the Kuari Pass and Pangarchulla treks, with sweeping Himalayan views.",
+            "Kuari Pass: Walk the Curzon Trail to a high pass with panoramic views of Dronagiri, Nanda Devi and the Garhwal Himalayas.",
+            "Pangarchulla Base Camp: Acclimatise at the high camp below Pangarchulla, the staging point for the summit push through snow and ridge.",
+            "Mt. Pangarchulla: Attempt this 15,000 ft summit through oak and rhododendron forest and snow slopes, with views of Nanda Devi, Kamet and Chaukhamba.",
+            "Dhak: Start the Garhwal treks from this quiet village near Joshimath, with wooden-carved houses and views of Nanda Devi, Trishul and Nar Parbat."
           ]
         },
         {
           "name": "Kashmir Delights",
           "duration": "8N, 9D",
-          "price": "32000",
+          "price": "48000",
           "countries": [
             "India"
           ],
@@ -2541,7 +2544,7 @@
             "Amarnath",
             "Katra (Vaishno Devi)"
           ],
-          "description": "6 days trip built around Srinagar, Sonmarg, Gulmarg, Pahalgam, Panjtarni, Amarnath, Katra (Vaishno Devi) at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "9 days trip built around Srinagar, Sonmarg, Gulmarg, Pahalgam, Panjtarni, Amarnath, Katra (Vaishno Devi) at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Srinagar: Glide across Dal Lake by shikara, surrounded by Mughal gardens, houseboats and the timeless beauty of Kashmir.",
             "Sonmarg: Discover the \"Meadow of Gold,\" framed by alpine valleys, Thajiwas Glacier and snow-dusted mountain trails.",
@@ -2554,7 +2557,7 @@
         },
         {
           "name": "Kashmir Off Beat",
-          "duration": "6N, 7D",
+          "duration": "8N, 9D",
           "price": "45000",
           "countries": [
             "India"
@@ -2568,7 +2571,7 @@
             "Daksum",
             "Sinthan Top"
           ],
-          "description": "6 days trip built around Yusmarg, Gurez Valley, Bangus Valley, Lalab Valley, Aharbal, Sinthan Top at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "9 days trip built around Yusmarg, Gurez Valley, Bangus Valley, Lalab Valley, Aharbal, Sinthan Top at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Yusmarg: Discover the \"Meadow of Jesus,\" a serene hill station offering vast green pastures, pine-covered slopes, and the tranquil Doodh Ganga river.",
             "Gurez Valley: Experience the remote, pristine beauty of this border valley, famed for its dramatic Habba Khatoon peak, crystal-clear Kishanganga river, and traditional wooden architecture.",
@@ -2610,7 +2613,7 @@
         {
           "name": "Arunachal Pradesh",
           "duration": "10N, 11D",
-          "price": "75000",
+          "price": "50000",
           "countries": [
             "India"
           ],
@@ -2669,8 +2672,8 @@
         },
         {
           "name": "Manipur",
-          "duration": "6N, 7D",
-          "price": "45000",
+          "duration": "9N, 10D",
+          "price": "47000",
           "countries": [
             "India"
           ],
@@ -2683,7 +2686,7 @@
             "Shirui Kashong",
             "Senapati"
           ],
-          "description": "7 days trip built around Imphal, Loktak Lake, Moirang, Keibul Lamjao National Park, Ukhrul, Shirui Kashong, Senapati at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "10 days trip built around Imphal, Loktak Lake, Moirang, Keibul Lamjao National Park, Ukhrul, Shirui Kashong, Senapati at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Imphal: Explore Kangla Fort, Ima Keithel (the all-women market), the INA Memorial and Manipur State Museum.",
             "Loktak Lake: Glide across the largest freshwater lake in the Northeast, dotted with floating phumdi islands.",
@@ -2696,8 +2699,8 @@
         },
         {
           "name": "Uttar Pradesh",
-          "duration": "7N, 8D",
-          "price": "45000",
+          "duration": "10N, 11D",
+          "price": "50000",
           "countries": [
             "India"
           ],
@@ -2706,15 +2709,21 @@
             "Kanpur",
             "Agra",
             "Varanasi",
-            "Ayodhya"
+            "Ayodhya",
+            "Prayagraj",
+            "Mathura",
+            "Meerut"
           ],
-          "description": "8 days trip built around Lucknow, Kanpur, Agra, Varanasi, Ayodhya at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "11 days trip built around Lucknow, Kanpur, Agra, Varanasi, Ayodhya, Prayagraj, Mathura, Meerut at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Lucknow: Explore the city of Nawabs, famed for its rich cultural heritage, architectural wonders like the Bara Imambara, and exquisite Awadhi cuisine.",
             "Kanpur: Discover the industrial and historical significance of this riverside city, with its blend of colonial history, spiritual sites like Jajmau, and bustling markets.",
             "Agra: Witness the timeless beauty of the Taj Mahal, explore the majestic Agra Fort and soak in the Mughal-era history of this iconic destination.",
             "Varanasi: Immerse yourself in the spiritual heartbeat of India, with sacred Ganges ghats, ancient temples like Kashi Vishwanath and mesmerizing evening aarti ceremonies.",
-            "Ayodhya: Visit the birthplace of Lord Rama, a city steeped in mythology, featuring the grand Ram Mandir and serene banks of the Saryu River."
+            "Ayodhya: Visit the birthplace of Lord Rama, a city steeped in mythology, featuring the grand Ram Mandir and serene banks of the Saryu River.",
+            "Prayagraj: Bathe in the sacred Triveni Sangam where the Ganga and Yamuna meet, explore Akbar's Allahabad Fort, Anand Bhawan and Khusro Bagh, and taste the city's kachori and samosa street food.",
+            "Mathura: Visit the Krishna Janmasthan complex, Dwarkadhish Temple and Vishram Ghat in the birthplace of Lord Krishna, with Vrindavan and Govardhan close by.",
+            "Meerut: Trace the 1857 uprising at Shaheed Smarak and Augarnath Temple, browse the sports-goods markets and add a day trip to the Mahabharata town of Hastinapur."
           ]
         },
         {
@@ -2811,7 +2820,7 @@
         {
           "name": "Gujarat",
           "duration": "15N, 16D",
-          "price": "70000",
+          "price": "65000",
           "countries": [
             "India"
           ],
@@ -2825,7 +2834,7 @@
             "Bhuj",
             "Dhordo"
           ],
-          "description": "14 days trip built around Ahmedabad, Surat, Vadodara, Rajkot, Bhavnagar, Gandhinagar, Bhuj, Dhordo at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
+          "description": "16 days trip built around Ahmedabad, Surat, Vadodara, Rajkot, Bhavnagar, Gandhinagar, Bhuj, Dhordo at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
           "highlights": [
             "Ahmedabad: Explore the UNESCO-listed old city, Sabarmati Ashram, Adalaj Stepwell and vibrant Gujarati street-food culture.",
             "Surat: Experience the city's textile and diamond heritage, lively markets, Dutch Garden and relaxing Dumas Beach.",
@@ -2860,7 +2869,7 @@
             "Bandhavgarh & Kanha",
             "Omkareshwar"
           ],
-          "description": "21 days trip built around Indore, Bhopal, Jabalpur, Gwalior, Ujjain, Khajuraho, Panna National Park, Sanchi, Pachmarhi, Satpura National Park, Pench National Park, Mandu, Bandhavgarh & Kanha, Omkareshwar at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
+          "description": "27 days trip built around Indore, Bhopal, Jabalpur, Gwalior, Ujjain, Khajuraho, Panna National Park, Sanchi, Pachmarhi, Satpura National Park, Pench National Park, Mandu, Bandhavgarh & Kanha, Omkareshwar at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
           "highlights": [
             "Indore: Savour the city's vibrant food culture, grand Rajwada Palace and the beautiful Lal Bagh Palace.",
             "Bhopal: Discover the City of Lakes through Upper Lake, Taj-ul-Masajid and its rich cultural heritage.",
@@ -2880,8 +2889,8 @@
         },
         {
           "name": "Chhattisgarh",
-          "duration": "7N, 8D",
-          "price": "32500",
+          "duration": "10N, 11D",
+          "price": "52500",
           "countries": [
             "India"
           ],
@@ -2894,7 +2903,7 @@
             "Jagdalpur",
             "Ambikapur"
           ],
-          "description": "8 days trip built around Raipur, Bhilai, Bilaspur, Korba, Raigarh, Jagdalpur, Ambikapur at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 10 PAX travelling together",
+          "description": "11 days trip built around Raipur, Bhilai, Bilaspur, Korba, Raigarh, Jagdalpur, Ambikapur at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 10 PAX travelling together",
           "highlights": [
             "Raipur: Explore Chhattisgarh's lively capital through museums, temples, lakes and vibrant local culture.",
             "Bhilai: Discover the city's green side at Maitri Bagh, with peaceful gardens, a zoo and family-friendly attractions.",
@@ -2944,8 +2953,8 @@
         },
         {
           "name": "West Bengal (Paschimbanga)",
-          "duration": "19N, 20D",
-          "price": "70000",
+          "duration": "28N, 29D",
+          "price": "78000",
           "countries": [
             "India"
           ],
@@ -2976,7 +2985,7 @@
             "Tajpur",
             "Mandarmani"
           ],
-          "description": "20 days trip built around Kolkata, Howrah, Durgapur, Bolpur, Purulia, Bankura, Siliguri, Bardhaman, Malda, Murshidabad, Haldia, Kharagpur, Darjeeling, Kurseong, Alipurduar, Midnapore, Bangaon, Cooch Behar, Sundarbans, Digha, Tajpur, Mandarmani at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
+          "description": "29 days trip built around Kolkata, Howrah, Durgapur, Bolpur, Purulia, Bankura, Siliguri, Bardhaman, Malda, Murshidabad, Haldia, Kharagpur, Darjeeling, Kurseong, Alipurduar, Midnapore, Bangaon, Cooch Behar, Sundarbans, Digha, Tajpur, Mandarmani at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you. Rate Valid for Group travel of minimum 15 PAX travelling together",
           "highlights": [
             "Kolkata: Experience Bengal's cultural soul through Victoria Memorial, St Peters Church, colonial streets, art, literature and vibrant Durga Puja traditions.",
             "Howrah: Pause beside the Hooghly River for iconic views of Howrah Bridge, riverside ghats and the serene greenery of Santragachi Jheel and Botanical Garden.",
@@ -3047,7 +3056,7 @@
             "Tezpur",
             "Manas National Park"
           ],
-          "description": "8 days trip built around Guwahati, Kaziranga, Majuli, Sivasagar, Tezpur, Manas National Park at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
+          "description": "12 days trip built around Guwahati, Kaziranga, Majuli, Sivasagar, Tezpur, Manas National Park at your pace — no rushed coaches, no fixed groups. It's one of the India journeys we shape by hand through India, and every detail here is a starting point we'll tailor to you.",
           "highlights": [
             "Guwahati: Visit the sacred Kamakhya Temple, cruise the mighty Brahmaputra and explore the city's riverside markets and museums.",
             "Kaziranga: Venture on jeep and elephant safaris through a UNESCO World Heritage park famed for its one-horned rhinos, wild elephants and tigers.",

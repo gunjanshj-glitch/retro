@@ -15,8 +15,13 @@ const lookup = buildRouteLookup(routes, core.places, core.countries);
 
 function stays(packageName: string): string[] {
   const pkg = core.packages.find((p) => p.name === packageName)!;
+  return staysOf(pkg.placeIds, pkg.nights, pkg.priceIncludesFlight);
+}
+
+function staysOf(placeIds: string[], nights: number, includeFlight = false): string[] {
+  const pkg = { priceIncludesFlight: includeFlight };
   const request = QuoteRequest.parse({
-    placeIds: pkg.placeIds, nights: pkg.nights, startDate: "2026-11-05", adults: 2, childAges: [],
+    placeIds, nights, startDate: "2026-11-05", adults: 2, childAges: [],
     travellerType: "couple", tripStyle: STYLE_FOR_TRAVELLER.couple, nationality: "IND", departureCity: "DEL",
     hotelStar: "3 Star", hotelZone: "Outskirts", carrier: "LCC", cabin: "Economy", mealPlan: "breakfast",
     food: "no-preference", pace: "balanced", includeVisa: true, includeInsurance: false, includeFlight: pkg.priceIncludesFlight,
@@ -73,7 +78,8 @@ describe("India routes follow the published-itinerary pattern", () => {
   });
 
   it("puts the airport night after a long drive back at the end, not the start", () => {
-    const ids = stays("Uttarakhand Pilgrimage");
+    // The Kumaon circuit the Uttarakhand Pilgrimage package was built on (the package itself now adds Joshimath).
+    const ids = staysOf(["adi-kailash", "om-parvat", "haridwar"], 7);
     expect(ids[ids.length - 1]).toBe("nainital");
     expect(ids[0]).not.toBe("nainital");
   });
@@ -82,8 +88,11 @@ describe("India routes follow the published-itinerary pattern", () => {
 describe("the port city is a soft start, not a rule", () => {
   it("does not make Uttar Pradesh jump back 500 km because Lucknow, its port, sits mid-line", () => {
     const ids = stays("Uttar Pradesh");
-    // Varanasi - Ayodhya - Lucknow - Kanpur - Agra is one line; Lucknow must stay in the middle of it.
-    expect(ids).toEqual(["varanasi", "ayodhya", "lucknow", "kanpur", "agra"]);
+    // Varanasi - Ayodhya - Lucknow - Kanpur - Agra is one line; Lucknow must stay in the middle of it (the package
+    // now adds Prayagraj, Mathura and Meerut around that line).
+    const line = ["varanasi", "ayodhya", "lucknow", "kanpur", "agra"];
+    expect(ids.filter((id) => line.includes(id))).toEqual(line);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("runs Ladakh the way published circuits do: Leh, Nubra, Pangong, Hanle, Tso Moriri, back to Leh", () => {

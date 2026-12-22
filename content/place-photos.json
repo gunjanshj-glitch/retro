@@ -2218,6 +2218,13 @@
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Baba_Baidyanath_Jyotirlinga_Temple.jpg"
   },
+  "india/dhak": {
+    "src": "/places/india/joshimath.webp",
+    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Dhak is reached from here via the Dhak roadhead. Stand-in until a photo of Dhak itself is sourced.",
+    "credit": "Rohanshah657",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+  },
   "india/dharamshala": {
     "src": "/places/india/dharamshala.webp",
     "description": "Dharamshala is a town in the Indian state of Himachal Pradesh. It serves as the winter capital of the state and the administrative headquarters of the Kangra district since 1855.",
@@ -2582,6 +2589,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:View_of_Khonoma_(2024).jpg"
   },
+  "india/khulara-base-camp": {
+    "src": "/places/india/joshimath.webp",
+    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Khulara Base Camp is reached from here via the Dhak roadhead. Stand-in until a photo of Khulara Base Camp itself is sourced.",
+    "credit": "Rohanshah657",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+  },
   "india/kiltan": {
     "src": "/places/india/kiltan.webp",
     "description": "Kiltan or Kilthān Island is a coral island in the Amindivi subgroup of the Indian Union Territory of Lakshadweep.",
@@ -2743,6 +2757,13 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:JahazMahal.jpg"
   },
+  "india/mathura": {
+    "src": "/places/india/mathura.webp",
+    "description": "Mathura is a city and the administrative headquarters of Mathura district in the Indian state of Uttar Pradesh.",
+    "credit": "Umang108",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vishram_Ghat.jpg"
+  },
   "india/mawlynnong": {
     "src": "/places/india/mawlynnong.webp",
     "description": "Mawlynnong is a village in the East Khasi Hills district of the Meghalaya state in North East India. It is notable for its cleanliness and also was chosen by Discover India magazine as Asia's cleanest village.",
@@ -2756,6 +2777,13 @@
     "credit": "Rignam Wangkhang",
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:McLeod_Ganj_Dharamkot_Dharmsala_Himachal_Pradesh_India_April_2014.jpg"
+  },
+  "india/meerut": {
+    "src": "/places/india/meerut.webp",
+    "description": "Meerut is a city that serves as the administrative headquarters of the Meerut district in the Indian state of Uttar Pradesh. The city lies in western Uttar Pradesh and is part of the Indian National Capital Region (NCR).",
+    "credit": "MMKhan22",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mustafa_Castle_--_night_shot.jpg"
   },
   "india/midnapore": {
     "src": "/places/india/midnapore.webp",
@@ -2798,6 +2826,13 @@
     "credit": "Andreas Kleemann",
     "license": "CC BY-SA 3.0 de",
     "source": "https://commons.wikimedia.org/wiki/File:Mount_Abu.jpg"
+  },
+  "india/mt-pangarchulla": {
+    "src": "/places/india/joshimath.webp",
+    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Mt. Pangarchulla is reached from here via the Dhak roadhead. Stand-in until a photo of Mt. Pangarchulla itself is sourced.",
+    "credit": "Rohanshah657",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
   },
   "india/mumbai": {
     "src": "/places/india/mumbai.webp",
@@ -2946,6 +2981,13 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Panaji_City.JPG"
   },
+  "india/pangarchulla-base-camp": {
+    "src": "/places/india/joshimath.webp",
+    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Pangarchulla Base Camp is reached from here via the Dhak roadhead. Stand-in until a photo of Pangarchulla Base Camp itself is sourced.",
+    "credit": "Rohanshah657",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+  },
   "india/panipat": {
     "src": "/places/india/panipat.webp",
     "description": "Panipat historically known as Pandavprastha is an industrial city, located 95 km north of Delhi and 169 km south of Chandigarh on NH-44 in Panipat district, Haryana, India.",
@@ -3029,6 +3071,13 @@
     "credit": "(WT-en) Prateek4 at English Wikivoyage",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:View_from_South_Point%2C_(Port_Blair%2C_India).jpg"
+  },
+  "india/prayagraj": {
+    "src": "/places/india/prayagraj.webp",
+    "description": "Prayagraj, formerly and colloquially known as Allahabad, is a metropolis in the Indian state of Uttar Pradesh.",
+    "credit": "Expectopatronum30",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Footprints_of_Rishabha.jpg"
   },
   "india/pune": {
     "src": "/places/india/pune.webp",
@@ -3981,33 +4030,5 @@
     "credit": "Chainwit.",
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Jogja_-_Tugu_Monument_(2025)_-_img_06.jpg"
-  },
-  "india/dhak": {
-    "src": "/places/india/joshimath.webp",
-    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Dhak is reached from here via the Dhak roadhead. Stand-in until a photo of Dhak itself is sourced.",
-    "credit": "Rohanshah657",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
-  },
-  "india/khulara-base-camp": {
-    "src": "/places/india/joshimath.webp",
-    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Khulara Base Camp is reached from here via the Dhak roadhead. Stand-in until a photo of Khulara Base Camp itself is sourced.",
-    "credit": "Rohanshah657",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
-  },
-  "india/pangarchulla-base-camp": {
-    "src": "/places/india/joshimath.webp",
-    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Pangarchulla Base Camp is reached from here via the Dhak roadhead. Stand-in until a photo of Pangarchulla Base Camp itself is sourced.",
-    "credit": "Rohanshah657",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
-  },
-  "india/mt-pangarchulla": {
-    "src": "/places/india/joshimath.webp",
-    "description": "Joshimath, the base town for the Kuari Pass and Pangarchulla treks; Mt. Pangarchulla is reached from here via the Dhak roadhead. Stand-in until a photo of Mt. Pangarchulla itself is sourced.",
-    "credit": "Rohanshah657",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
   }
 }

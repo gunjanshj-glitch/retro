@@ -370,9 +370,17 @@
     "lat": 27.7497442,
     "lon": 88.5212055
   },
+  "Mathura|India": {
+    "lat": 27.4955539,
+    "lon": 77.6855554
+  },
   "McLeod Ganj|India": {
     "lat": 32.2352666,
     "lon": 76.326238
+  },
+  "Meerut|India": {
+    "lat": 29.0018557,
+    "lon": 77.7679671
   },
   "Midnapore|India": {
     "lat": 22.4207025,
@@ -452,6 +460,10 @@
   "Pithoragarh|India": {
     "lat": 29.585871,
     "lon": 80.215167
+  },
+  "Prayagraj|India": {
+    "lat": 25.4381302,
+    "lon": 81.8338005
   },
   "Puri|India": {
     "lat": 19.8076083,

@@ -3308,6 +3308,27 @@
         "lng": 87.629,
         "type": "city",
         "country": "West Bengal (Paschimbanga)"
+      },
+      {
+        "name": "Prayagraj",
+        "lat": 25.438,
+        "lng": 81.834,
+        "type": "city",
+        "country": "Uttar Pradesh"
+      },
+      {
+        "name": "Mathura",
+        "lat": 27.496,
+        "lng": 77.686,
+        "type": "city",
+        "country": "Uttar Pradesh"
+      },
+      {
+        "name": "Meerut",
+        "lat": 29.002,
+        "lng": 77.768,
+        "type": "city",
+        "country": "Uttar Pradesh"
       }
     ]
   }

@@ -57,13 +57,14 @@ describe("India: one all-in vehicle per day", () => {
     expect(at(40)).toMatchObject({ count: 1, dayRateInr: 9000 });
   });
 
-  it("Gujarat 13 nights for a group of 10 lands on the brochure's 40,000 a head, a couple pays more", () => {
-    const gujarat = ["ahmedabad", "surat", "vadodara", "rajkot", "gandhinagar", "bhuj", "dhordo"];
-    const group = quote({ placeIds: gujarat, nights: 13, adults: 10, travellerType: "friends", hotelZone: "Outskirts" });
-    const couple = quote({ placeIds: gujarat, nights: 13, adults: 2, travellerType: "couple", hotelZone: "Outskirts" });
-    expect(group.totals.perPerson).toBeGreaterThan(38_000);
-    expect(group.totals.perPerson).toBeLessThan(44_000);
-    expect(couple.totals.perPerson).toBeGreaterThan(group.totals.perPerson * 1.4);
+  it("Gujarat 15 nights for a group of 10 lands on the brochure's 65,000 a head, a couple pays more", () => {
+    const gujarat = ["ahmedabad", "surat", "vadodara", "rajkot", "bhavnagar", "gandhinagar", "bhuj", "dhordo"];
+    const group = quote({ placeIds: gujarat, nights: 15, adults: 10, travellerType: "friends", hotelZone: "Outskirts" });
+    const couple = quote({ placeIds: gujarat, nights: 15, adults: 2, travellerType: "couple", hotelZone: "Outskirts" });
+    expect(group.totals.perPerson).toBeGreaterThan(62_000);
+    expect(group.totals.perPerson).toBeLessThan(71_500);
+    // The group sits on the brochure floor, so a couple's premium is smaller than at the old 40,000 brochure.
+    expect(couple.totals.perPerson).toBeGreaterThan(group.totals.perPerson * 1.15);
   });
 
   it("charges 5 travellers an SUV for each of the 8 days, and nothing else for road transport", () => {
