@@ -403,7 +403,7 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     ? { entry: portOfStop(core, literalOrder[0]), exit: portOfStop(core, literalOrder[literalOrder.length - 1]) }
     : null;
   const port = endPorts?.entry ?? classicPort;
-  const exitPort = endPorts?.exit ?? port;
+  let exitPort = endPorts?.exit ?? port;
   const portPoint = port ? { lat: port.airport.lat, lon: port.airport.lon } : null;
   // Rule: two cities within 200 km share an arrival airport (land at the
   // airport city, visit the other, come back through it). Farther places are
@@ -449,34 +449,35 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
       : undefined;
 
   // The airport city as a place a traveller can sleep in: the catalogue place nearest the port, within 40 km.
-  const portCityId = (() => {
-    if (!port) return null;
+  const cityNextTo = (hub: { lat: number; lon: number } | null | undefined, maxKm = 40): string | null => {
+    if (!hub) return null;
     let best: { id: string; km: number } | null = null;
     for (const p of core.places) {
       if (p.lat == null || p.lon == null) continue;
-      const km = haversineKm({ lat: p.lat, lon: p.lon }, port.airport);
-      if (km <= 40 && (!best || km < best.km)) best = { id: p.id, km };
+      const km = haversineKm({ lat: p.lat, lon: p.lon }, hub);
+      if (km <= maxKm && (!best || km < best.km)) best = { id: p.id, km };
     }
     return best?.id ?? null;
-  })();
+  };
+  const portCityId = cityNextTo(port?.airport);
   let portNight: { place: string | null; why: string } | null = null;
   // Where the added port night sits: before the drive out (late arrival) or after the drive back (long last road).
   let portNightSide: "start" | "end" | "either" = "either";
-  const addPortNight = (why: string, side: "start" | "end"): boolean => {
+  const addPortNight = (why: string, side: "start" | "end", cityId: string | null = portCityId): boolean => {
     if (portNight) return false;
     portNightSide = side;
-    if (portCityId && !placeIds.includes(portCityId)) {
-      placeIds = [...placeIds, portCityId];
+    if (cityId && !placeIds.includes(cityId)) {
+      placeIds = [...placeIds, cityId];
       nights += 1;
-      portNight = { place: names.get(portCityId) ?? portCityId, why };
+      portNight = { place: names.get(cityId) ?? cityId, why };
       warnings.push({
         level: "info",
         audience: "traveller",
-        message: `${why} A night in ${names.get(portCityId)} near the airport is added (the trip is ${nights} nights), so the drive starts in the morning.`,
+        message: `${why} A night in ${names.get(cityId)} near the ${side === "end" ? "station or airport home" : "airport"} is added (the trip is ${nights} nights), so ${side === "end" ? "the journey home is not a race" : "the drive starts in the morning"}.`,
       });
       return true;
     }
-    if (!portCityId) {
+    if (!cityId) {
       portNight = { place: null, why };
       warnings.push({
         level: "warning",
@@ -562,14 +563,47 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
   ] as const;
   let stays = buildStays(...stayArgs());
   // The last road home is too long for a flight or train the same day: spend the last night near the port.
+  // The trip's last night goes near the terminal home when the last road there is too long for a same-day
+  // train or flight. Appended, not re-planned: the route already runs toward that terminal, and re-planning around
+  // a new end city reshuffles it as if that city were the arrival.
+  const nightNearExit = (exit: NonNullable<typeof port>): void => {
+    const last = stays[stays.length - 1];
+    const leg = roadLeg(core, exit.airport, last.placeId);
+    if (leg.minutes == null || leg.minutes <= 360 || portNight) return;
+    // The hotel town nearest the terminal, a little farther than the arrival rule allows (Nainital, 45 km from Pantnagar).
+    const exitCity = cityNextTo(exit.airport, 70);
+    if (!exitCity || placeIds.includes(exitCity)) return;
+    const why = `The road from ${last.placeName} to ${exit.rail ? `${exit.rail.name} or ` : ""}${exit.airport.name} is ${formatDuration(leg.minutes)}, too long to connect to a flight or train the same day.`;
+    placeIds = [...placeIds, exitCity];
+    nights += 1;
+    portNight = { place: names.get(exitCity) ?? exitCity, why };
+    stays = [...stays, { placeId: exitCity, placeName: names.get(exitCity) ?? exitCity, nights: 1, position: stays.length }];
+    warnings.push({ level: "info", audience: "traveller", message: `${why} The last night is in ${names.get(exitCity)}, near it (the trip is ${nights} nights).` });
+  };
   if (port && stays.length && (exitPort ?? port).airport.code === port.airport.code) {
-    const lastLeg = roadLeg(core, (exitPort ?? port).airport, stays[stays.length - 1].placeId);
-    if (lastLeg.minutes != null && lastLeg.minutes > 360 && portCityId && !placeIds.includes(portCityId)) {
+    const last = stays[stays.length - 1];
+    const lastLeg = roadLeg(core, port.airport, last.placeId);
+    // The agency's rule: when the arrival station or airport is over six hours from where the trip ends, go home from
+    // the one nearest the end instead (in at Haridwar, home from Kumaon's), a one-way trip rather than a long drive back.
+    const nearest = lastLeg.minutes != null && lastLeg.minutes > 360 ? portOfStop(core, last.placeId) : null;
+    const nearestLeg = nearest && nearest.airport.code !== port.airport.code ? roadLeg(core, nearest.airport, last.placeId) : null;
+    if (nearest && nearestLeg?.minutes != null && nearestLeg.minutes < lastLeg.minutes!) {
+      exitPort = nearest;
+      warnings.push({
+        level: "info",
+        audience: "traveller",
+        message: `Home from ${nearest.rail ? `${nearest.rail.name} or ` : ""}${nearest.airport.name} rather than back to ${port.rail ? `${port.rail.name} or ` : ""}${port.airport.name}: the trip ends ${formatDuration(nearestLeg.minutes)} from there, against ${formatDuration(lastLeg.minutes!)} back.`,
+      });
+      // Still too far for the same day: the last night is near it (Nainital for Kathgodam and Pantnagar).
+      nightNearExit(nearest);
+    } else if (lastLeg.minutes != null && lastLeg.minutes > 360 && portCityId && !placeIds.includes(portCityId)) {
       if (addPortNight(`The road from ${stays[stays.length - 1].placeName} back to ${(exitPort ?? port).airport.name} is ${formatDuration(lastLeg.minutes)}, too long to connect to a flight or train the same day.`, "end")) {
         stays = buildStays(...stayArgs());
       }
     }
   }
+  // A route the planner already built to end elsewhere (Ladakh in at Srinagar, home from Chandigarh) is left as it is:
+  // adding a night there changes which candidate route is cheapest, and the quote already says to book the next day.
   // An island trip ends where the airport is. Port Blair > Havelock > Neil used to fly home from Neil, with
   // the 40 km of sea back to the airport billed as a road. Published Andaman circuits all spend the last
   // night back in Port Blair, so the port city's nights are split around the islands (or, with one night
@@ -704,16 +738,18 @@ function generateOnce(requested: QuoteRequest, data: EngineData, forcedPlan: For
     const inbound = chosen?.door ? { km: chosen.km, minutes: 0 as number | null, via: undefined as string | undefined } : roadLeg(core, hub, firstStay.placeId);
     // Flying home from a different airport than the one landed at: the exit has its own hub, in the same mode where
     // that port offers it, and its own road to the last stay.
-    const openJaw = !homeNearPort && Boolean(exitPort && exitPort.airport.code !== port.airport.code);
+    // Even a traveller who lives next to the arrival port goes home from the far end when the trip finishes there
+    // (Delhi to Meerut by road, home from Varanasi by train or plane).
+    const openJaw = Boolean(exitPort && exitPort.airport.code !== port.airport.code);
     const exitOptions = openJaw && homePoint
       ? entryOptions(homePoint, exitPort!, { roadMinutes: roadLeg(core, exitPort!.airport, lastStay.placeId).minutes, hill: isHillPlace(core, lastStay.placeId) })
       : [];
     const exitChosen = openJaw ? (exitOptions.find((o) => o.mode === chosen?.mode) ?? exitOptions.find((o) => o.mode === "flight") ?? exitOptions[0] ?? null) : null;
     const lastPoint = stayPoint(lastStay.placeId);
-    const exitHub: Hub = chosen?.door && lastPoint
+    const exitHub: Hub = chosen?.door && !openJaw && lastPoint
       ? { code: lastPoint.id.replace(/[^a-z0-9]/gi, "").slice(0, 8).toUpperCase(), kind: "rail", name: lastPoint.name, lat: lastPoint.lat, lon: lastPoint.lon }
       : exitChosen?.hub ?? (openJaw ? exitPort!.airport : hub);
-    const outbound = chosen?.door ? { km: null as number | null, minutes: 0 as number | null, via: undefined as string | undefined } : roadLeg(core, exitHub, lastStay.placeId);
+    const outbound = chosen?.door && !openJaw ? { km: null as number | null, minutes: 0 as number | null, via: undefined as string | undefined } : roadLeg(core, exitHub, lastStay.placeId);
     const homeLabel = homeCity ? `${homeCity.label} (${homeCity.code})` : request.departureCity;
     domesticGateways = {
       arrival: { iata: hub.code, name: hub.name, kind: hub.kind },

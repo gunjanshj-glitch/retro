@@ -19,6 +19,10 @@ function stays(packageName: string): string[] {
 }
 
 function staysOf(placeIds: string[], nights: number, includeFlight = false): string[] {
+  return quoteOf(placeIds, nights, includeFlight).stays.map((s) => s.placeId);
+}
+
+function quoteOf(placeIds: string[], nights: number, includeFlight = false) {
   const pkg = { priceIncludesFlight: includeFlight };
   const request = QuoteRequest.parse({
     placeIds, nights, startDate: "2026-11-05", adults: 2, childAges: [],
@@ -26,7 +30,7 @@ function staysOf(placeIds: string[], nights: number, includeFlight = false): str
     hotelStar: "3 Star", hotelZone: "Outskirts", carrier: "LCC", cabin: "Economy", mealPlan: "breakfast",
     food: "no-preference", pace: "balanced", includeVisa: true, includeInsurance: false, includeFlight: pkg.priceIncludesFlight,
   });
-  return generateQuotation(request, { core, routes, visaRules, bundles: new Map(), ignorePackageFloor: true }).stays.map((s) => s.placeId);
+  return generateQuotation(request, { core, routes, visaRules, bundles: new Map(), ignorePackageFloor: true });
 }
 
 describe("India routes follow the published-itinerary pattern", () => {
@@ -91,7 +95,9 @@ describe("the port city is a soft start, not a rule", () => {
     // Varanasi - Ayodhya - Lucknow - Kanpur - Agra is one line; Lucknow must stay in the middle of it (the package
     // now adds Prayagraj, Mathura and Meerut around that line).
     const line = ["varanasi", "ayodhya", "lucknow", "kanpur", "agra"];
-    expect(ids.filter((id) => line.includes(id))).toEqual(line);
+    const onLine = ids.filter((id) => line.includes(id));
+    // Either direction: it now starts near Delhi and ends at Varanasi, going home from there.
+    expect([line.join(">"), [...line].reverse().join(">")]).toContain(onLine.join(">"));
     expect(new Set(ids).size).toBe(ids.length);
   });
 
@@ -158,5 +164,21 @@ describe("orders taken from published circuits", () => {
     before(o, "puri", "bhitarkanika");
     before(o, "bhitarkanika", "similipal");
     before(o, "similipal", "daringbadi");
+  });
+});
+
+describe("going home from the terminal nearest the end (agency rule: over six hours back, use the nearer one)", () => {
+  it("Uttarakhand Pilgrimage: in at Haridwar, home from Kumaon with the last night in Nainital", () => {
+    const ids = stays("Uttarakhand Pilgrimage");
+    expect(ids[0]).toBe("haridwar");
+    expect(ids[ids.length - 1]).toBe("nainital");
+    expect(ids.filter((id) => id === "haridwar")).toHaveLength(1);
+  });
+
+  it("Uttar Pradesh: no 17-hour drive back to Delhi; the trip goes home from Varanasi", () => {
+    const pkg = core.packages.find((p) => p.name === "Uttar Pradesh")!;
+    const q = quoteOf(pkg.placeIds, pkg.nights);
+    expect(q.warnings.some((w) => /Home from .*Lal Bahadur Shastri/.test(w.message))).toBe(true);
+    expect(q.warnings.some((w) => /17h/.test(w.message) && /Book it for the next day/.test(w.message))).toBe(false);
   });
 });
