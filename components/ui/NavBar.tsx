@@ -142,6 +142,7 @@ export function NavBar() {
 function AccountControl({ compact = false }: { compact?: boolean }) {
   const { user, loading, openLogin, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [photoFailed, setPhotoFailed] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -169,6 +170,7 @@ function AccountControl({ compact = false }: { compact?: boolean }) {
   }
 
   const initial = user.name.trim().charAt(0).toUpperCase() || "?";
+  const showPhoto = Boolean(user.avatarUrl) && !photoFailed;
 
   return (
     <div ref={rootRef} className="relative">
@@ -178,10 +180,24 @@ function AccountControl({ compact = false }: { compact?: boolean }) {
         aria-haspopup="menu"
         aria-expanded={menuOpen}
         aria-label={`Account menu for ${user.name}`}
-        className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold"
+        className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full text-sm font-bold"
         style={{ background: "var(--sun)", color: "var(--on-sun)" }}
       >
-        {initial}
+        {showPhoto ? (
+          // A plain <img>: the site is a static export, and provider hosts vary (Google, Facebook).
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={user.avatarUrl!}
+            alt=""
+            width={40}
+            height={40}
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover"
+            onError={() => setPhotoFailed(true)}
+          />
+        ) : (
+          initial
+        )}
       </button>
       {menuOpen && (
         <div

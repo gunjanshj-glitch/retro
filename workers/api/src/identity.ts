@@ -30,7 +30,13 @@ export async function signInWithProfile(env: Env, provider: string, profile: Pro
   const known = await env.DB.prepare(`SELECT id FROM user WHERE auth_provider = ? AND provider_id = ?`)
     .bind(provider, profile.providerId)
     .first<{ id: string }>();
-  if (known) return { ok: true, userId: known.id };
+  if (known) {
+    // Provider picture links change (Facebook's expire), so take the latest one on every sign-in.
+    if (profile.avatarUrl) {
+      await env.DB.prepare(`UPDATE user SET avatar_url = ? WHERE id = ?`).bind(profile.avatarUrl, known.id).run();
+    }
+    return { ok: true, userId: known.id };
+  }
 
   const byEmail = hasRealEmail
     ? await env.DB.prepare(`SELECT id, password_hash, password_verified_at FROM user WHERE email = ?`)
@@ -53,7 +59,7 @@ export async function signInWithProfile(env: Env, provider: string, profile: Pro
         env.DB.prepare(`DELETE FROM session WHERE user_id = ?`).bind(byEmail.id),
       ]);
     }
-    await env.DB.prepare(`UPDATE user SET auth_provider = ?, provider_id = ?, avatar_url = COALESCE(avatar_url, ?) WHERE id = ?`)
+    await env.DB.prepare(`UPDATE user SET auth_provider = ?, provider_id = ?, avatar_url = COALESCE(?, avatar_url) WHERE id = ?`)
       .bind(provider, profile.providerId, profile.avatarUrl, byEmail.id)
       .run();
     return { ok: true, userId: byEmail.id };
