@@ -31,6 +31,7 @@ import { priceQuote } from "@retro/core/quote-pricing";
 import { STATUS_COPY } from "@retro/core/quote-workflow";
 import { btnGhost, btnPrimary, cardClass, fieldClass, toneStyle } from "@/components/plan/theme";
 import { QuoteOffer } from "./QuoteOffer";
+import { ExperienceAlbum } from "@/components/plan/ExperienceAlbum";
 import { daysLeft, daysLeftLabel, formatDate, ProgressTracker, StatusBadge, Timeline } from "./status";
 
 const AGENCY_EMAIL = "info@retroholidays.in";
@@ -194,6 +195,10 @@ export function RequestSummary() {
             </div>
           </div>
         </section>
+      )}
+
+      {snapshot && Array.isArray(snapshot.quotation.days) && snapshot.quotation.days.length > 0 && (
+        <ExperienceAlbum quote={snapshot.quotation} title="Your trip album" id="trip-album" />
       )}
 
       <section className="flex flex-col gap-4">

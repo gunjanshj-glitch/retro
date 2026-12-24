@@ -25,6 +25,7 @@ import { LivePrice } from "./trip/LivePrice";
 import { PhotoPeek } from "./trip/PhotoPeek";
 import { InfoTip, Sheet } from "./trip/Sheet";
 import { useTripPhotos } from "@/lib/atlas/trip-photos";
+import { ExperienceAlbum } from "./ExperienceAlbum";
 
 const roundBtn =
   "flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] text-lg font-semibold transition-colors enabled:hover:border-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-35";
@@ -1320,10 +1321,10 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
             border: "1px solid color-mix(in srgb, var(--sun-deep) 35%, transparent)",
           }}
         >
-          <h3 className="font-display text-2xl md:text-3xl">Ready to lock this in?</h3>
+          <h3 className="font-display text-2xl md:text-3xl">Ready to live it?</h3>
           <p className="max-w-2xl text-sm leading-relaxed" style={{ color: "var(--ink)" }}>
-            Everything above is an estimate. Send it for review and a person on our team will check
-            every rate against real availability, including flights and hotels, adjust anything that
+            The price above is an estimate. Reserve this experience and a person on our team will check
+            every rate against real availability, including flights and hotels, fine-tune anything that
             needs it, and email you the final price. Nothing is booked or charged until you accept it.
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -1335,11 +1336,11 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
             >
               {sentId ? (
                 <>
-                  Sent for review <CheckIcon size={14} />
+                  Experience reserved for review <CheckIcon size={14} />
                 </>
               ) : (
                 <>
-                  Send for final price review <span aria-hidden="true">→</span>
+                  Reserve my experience <span aria-hidden="true">→</span>
                 </>
               )}
             </button>
@@ -1482,7 +1483,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
               What you&apos;re paying for
             </button>
             <a href="#send-for-review" className={`${btnInk} hidden sm:inline-flex`}>
-              Send for review <span aria-hidden="true">→</span>
+              Reserve my experience <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -1581,9 +1582,9 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
           <button type="button" onClick={() => setSheet("price")} className={`${btnGhost} max-md:hidden`} tabIndex={pastOverview ? 0 : -1}>
             What you&apos;re paying for
           </button>
-          <a href="#send-for-review" className={btnInk} aria-label="Send for review" tabIndex={pastOverview ? 0 : -1}>
+          <a href="#send-for-review" className={btnInk} aria-label="Reserve my experience" tabIndex={pastOverview ? 0 : -1}>
             <span>
-              Send<span className="hidden sm:inline"> for review</span>
+              Reserve<span className="hidden sm:inline"> my experience</span>
             </span>
             <span aria-hidden="true">→</span>
           </a>
@@ -1805,6 +1806,7 @@ export function QuotationView({ quote, request, onChange, onBack, destinationSum
         {daysPreview}
         {fineTune}
       </div>
+      <ExperienceAlbum quote={quote} />
       {sendPart}
       {backPart}
       {open && sheet && (

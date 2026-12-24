@@ -167,7 +167,7 @@ describe("the summary bar on the quotation page", () => {
     scroll({ isIntersecting: false, top: -240 });
     expect(bar.getAttribute("aria-hidden")).toBe("false");
     expect(within(bar).getByText("Bangkok · Pattaya · Bangkok")).toBeTruthy();
-    expect(within(bar).getByRole("link", { name: "Send for review" }).getAttribute("href")).toBe("#send-for-review");
+    expect(within(bar).getByRole("link", { name: "Reserve my experience" }).getAttribute("href")).toBe("#send-for-review");
 
     // Back at the top the real overview is on screen again, so the bar goes.
     scroll({ isIntersecting: true, top: 12 });

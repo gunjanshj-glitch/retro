@@ -100,7 +100,7 @@ export function SendForApprovalModal({ user, request, quote, destinationSummary,
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Send for final price review" className="fixed inset-0 z-[90] flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-label="Reserve my experience" className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 backdrop-blur-[2px]" style={{ background: "var(--scrim)" }} />
       <div
         className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border p-6 md:p-8"
@@ -157,7 +157,7 @@ export function SendForApprovalModal({ user, request, quote, destinationSummary,
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
             <div>
               <p className="eyebrow">Final approval</p>
-              <h2 className="mt-2 pr-10 font-display text-2xl md:text-3xl">Send this to our team</h2>
+              <h2 className="mt-2 pr-10 font-display text-2xl md:text-3xl">Reserve this experience</h2>
             </div>
 
             <div className="rounded-2xl border p-4 text-sm" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
@@ -212,7 +212,7 @@ export function SendForApprovalModal({ user, request, quote, destinationSummary,
             )}
 
             <button type="submit" disabled={submitting} className={`${btnPrimary} w-full text-base`}>
-              {submitting ? "Sending…" : "Send for final price review"}
+              {submitting ? "Sending…" : "Reserve my experience"}
             </button>
             <p className="text-center text-xs" style={{ color: "var(--muted)" }}>
               Sending is free and commits you to nothing — you decide after you see the final quote. Bookings are subject to our{" "}

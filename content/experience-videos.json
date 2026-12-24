@@ -1,0 +1,4 @@
+{
+  "_about": "Short experience clips shown in a trip's day-by-day album (lib/experience-album.ts pickVideo). Empty until the owner supplies videos. Each entry: src (a file under public/, e.g. /experiences/video/shikara.mp4), optional poster, title, and any of clusterIds (an exact outing, strongest), keywords (words in the day's plan, e.g. \"shikara\", \"rafting\", \"paragliding\") and placeIds (weakest). The best match per day wins; a day with no match shows its photo.",
+  "videos": []
+}
