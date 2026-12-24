@@ -33,34 +33,20 @@ export function AtlasScene({ heroCardRegions }: Props) {
   const active = cards[activeIndex];
 
   return (
-    // h-screen: the hero stays a single viewport tall. The fixed white NavBar
-    // (72px) sits over its top padding, and the media lives in an inset,
-    // rounded photo card below it rather than bleeding under the bar.
+    // Full-bleed: the footage spans the whole window and melts into the page on every edge (a CSS mask), instead
+    // of sitting in a boxed card. The top fade runs under the white NavBar; the bottom fade hands over to the page.
     <section
       ref={sectionRef}
-      className="relative h-screen min-h-[780px] w-full px-3 pb-3 pt-[80px] sm:px-5 md:px-8 md:pb-6 md:pt-[88px]"
+      className="relative h-[100svh] min-h-[720px] w-full overflow-hidden"
       style={{ background: "var(--bg)" }}
     >
-      <div
-        className="relative mx-auto flex h-full max-w-[1320px] flex-col justify-between gap-6 overflow-hidden rounded-[24px] md:rounded-[28px]"
-        style={{
-          background: active.palette.deep,
-          boxShadow: "var(--shadow-lg)",
-        }}
-      >
+      <div className="hero-bleed absolute inset-0" style={{ background: active.palette.deep }} data-testid="hero-media">
         <MediaLayer cards={cards} activeIndex={activeIndex} inView={inView} onVideoEnded={handleVideoEnded} />
-
-        {/* Navy legibility scrim: white copy on the left, white card rail below */}
+        {/* Navy legibility scrims: white copy on the left, white card rail below */}
         <div className="scrim-hero pointer-events-none absolute inset-0 z-[5]" aria-hidden="true" />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[55%]"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(11,34,56,0.78) 0%, rgba(11,34,56,0.35) 55%, rgba(11,34,56,0) 100%)",
-          }}
-          aria-hidden="true"
-        />
+      </div>
 
+      <div className="relative mx-auto flex h-full max-w-[1320px] flex-col justify-between gap-6 pb-[9vh] pt-[96px] md:pt-[112px]">
         {/* Hero copy */}
         <div
           // In normal flow (not absolute) so the copy and the card rail below
@@ -108,8 +94,8 @@ export function AtlasScene({ heroCardRegions }: Props) {
           </div>
         </div>
 
-        {/* Bottom region: card rail */}
-        <div className="relative z-30 px-3 pb-4 sm:px-5 md:px-10 md:pb-7">
+        {/* Bottom region: card rail, kept above the bottom fade */}
+        <div className="relative z-30 px-3 sm:px-5 md:px-10">
           <CardRail cards={cards} activeIndex={activeIndex} onSelect={select} />
         </div>
       </div>

@@ -48,7 +48,9 @@ describe("Footer", () => {
   it("provides primary navigation and direct contact links", () => {
     render(<Footer />);
 
-    expect(screen.getAllByRole("link", { name: /plan your trip/i })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: /plan your trip/i })).toHaveLength(1);
+    expect(screen.getByRole("link", { name: /design my experience/i })).toHaveAttribute("href", "/plan");
+    expect(screen.getByRole("link", { name: /chat on whatsapp/i }).getAttribute("href")).toMatch(/^https:\/\/wa\.me\//);
     expect(screen.getAllByRole("link", { name: /plan your trip/i })[0]).toHaveAttribute(
       "href",
       "/plan",

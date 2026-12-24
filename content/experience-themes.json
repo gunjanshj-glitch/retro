@@ -1,0 +1,72 @@
+{
+  "_about": "Hand-picked trip themes for the homepage tiles and /experiences pages. Our own editorial picks: each lists real package ids from public/atlas/core.json (tests/unit/experience-themes.test.ts checks they exist). Order matters: the first package with a photo becomes the theme's cover, unless \"cover\" names a photo under public/.",
+  "themes": [
+    {
+      "slug": "pilgrimage",
+      "title": "Pilgrimage & spiritual journeys",
+      "short": "Pilgrimage",
+      "line": "Darshan without the scramble. We handle the queues, the roads and the rest, so you can be present.",
+      "feel": "Peace",
+      "packages": ["india-uttarakhand-pilgrimage", "east-asia-kailash-mansarovar-tour", "india-uttar-pradesh", "india-kashmir-delights", "india-odisha", "india-punjab", "india-bihar", "india-tamil-nadu", "india-madhya-pradesh", "south-asia-nepal", "south-asia-bhutan", "india-tripura"]
+    },
+    {
+      "slug": "mountains",
+      "cover": "/packages/india/kashmir-delights/image-3.webp",
+      "title": "Mountains & hill stations",
+      "short": "Mountains",
+      "line": "Pine air, snow lines and slow mornings with a view. The Himalaya and beyond, at your pace.",
+      "feel": "Awe",
+      "packages": ["india-kashmir-delights", "india-himachal-gateway", "india-sikkim", "india-ladakh", "india-himachal-delights", "india-uttarakhand-long-holiday", "india-kashmir-off-beat", "india-arunachal-pradesh", "india-meghalaya", "europe-european-delights", "south-asia-bhutan", "eurasia-cis-georgia"]
+    },
+    {
+      "slug": "beaches",
+      "cover": "/packages/south-asia/maldives/image-2.webp",
+      "title": "Beaches & islands",
+      "short": "Beaches",
+      "line": "Turquoise water, barefoot days and sunsets you will keep talking about.",
+      "feel": "Unwind",
+      "packages": ["south-asia-maldives", "india-andaman-island", "india-goa", "india-lakshadweep", "africa-seychelles", "south-east-asia-thailand", "south-east-asia-indonesia", "africa-mauritius", "europe-greece", "south-east-asia-philippines", "oceania-fiji", "south-asia-sri-lanka"]
+    },
+    {
+      "slug": "honeymoon",
+      "cover": "/packages/europe/greece/image-1.webp",
+      "title": "Honeymoons & romantic escapes",
+      "short": "Honeymoon",
+      "line": "Private moments, beautiful stays and nothing for you two to organise.",
+      "feel": "Romance",
+      "packages": ["south-asia-maldives", "india-kashmir-delights", "india-kerala", "india-andaman-island", "africa-seychelles", "south-east-asia-indonesia", "europe-greece", "europe-european-delights", "europe-italy", "africa-mauritius", "india-himachal-gateway", "middle-east-and-gulf-turkey"]
+    },
+    {
+      "slug": "adventure",
+      "title": "Adventure & treks",
+      "short": "Adventure",
+      "line": "High passes, base camps and wild roads, with the logistics handled by people who know them.",
+      "feel": "Thrill",
+      "packages": ["india-great-uttarakhand-outdoors", "india-ladakh", "india-himachal-delights", "east-asia-kailash-mansarovar-tour", "south-asia-nepal", "oceania-new-zealand", "india-nagaland", "india-arunachal-pradesh", "europe-nordic-adventure", "middle-east-and-gulf-oman"]
+    },
+    {
+      "slug": "family",
+      "title": "Family holidays",
+      "short": "Family",
+      "line": "Something for every age, easy travel days, and rooms that work for the whole family.",
+      "feel": "Together",
+      "packages": ["south-east-asia-singapore", "middle-east-and-gulf-uae", "india-kerala", "india-rajasthan", "oceania-australia", "south-east-asia-malaysia", "south-east-asia-thailand", "europe-european-delights", "india-goa", "east-asia-japan", "india-sikkim", "india-karnataka"]
+    },
+    {
+      "slug": "heritage",
+      "title": "Heritage & culture",
+      "short": "Heritage",
+      "line": "Forts, temples and old cities, told by guides who bring them to life.",
+      "feel": "Wonder",
+      "packages": ["india-rajasthan", "india-uttar-pradesh", "africa-mystic-egypt", "europe-italy", "india-madhya-pradesh", "middle-east-and-gulf-jordan", "middle-east-and-gulf-turkey", "india-gujarat", "russia-jewels-of-russia", "east-asia-japan", "south-east-asia-cambodia", "india-karnataka"]
+    },
+    {
+      "slug": "wildlife",
+      "title": "Wildlife & safaris",
+      "short": "Wildlife",
+      "line": "Tigers at dawn, rhinos in the grass and the great migration, with naturalist-led drives.",
+      "feel": "Wild",
+      "packages": ["africa-kenya-safari", "africa-south-africa", "india-assam", "india-madhya-pradesh", "india-uttarakhand-long-holiday", "india-rajasthan", "south-asia-sri-lanka", "south-asia-nepal", "india-odisha", "india-manipur"]
+    }
+  ]
+}

@@ -15,6 +15,8 @@ const POLICY_LINKS = [
 ];
 
 const FOOTER_LINKS = [
+  { href: "/experiences", label: "Experiences" },
+  { href: "/experiences/pilgrimage", label: "Pilgrimage trips" },
   { href: "/destinations", label: "Destinations" },
   { href: "/plan", label: "Plan your trip" },
   { href: "/contact", label: "Contact" },
@@ -37,25 +39,36 @@ export function Footer() {
               Have a place in mind? Let&apos;s make it unforgettable.
             </h2>
           </div>
-          {isPlanPage ? (
-            <span
-              aria-disabled="true"
-              className="inline-flex min-h-12 w-fit shrink-0 cursor-not-allowed items-center gap-3 rounded-full px-7 py-3 font-bold opacity-50"
-              style={{ background: "var(--ink)", color: "#fff" }}
+          <div className="flex flex-wrap items-center gap-3">
+            {isPlanPage ? (
+              <span
+                aria-disabled="true"
+                className="inline-flex min-h-12 w-fit shrink-0 cursor-not-allowed items-center gap-3 rounded-full px-7 py-3 font-bold opacity-50"
+                style={{ background: "var(--ink)", color: "#fff" }}
+              >
+                Plan your trip
+                <span aria-hidden="true">→</span>
+              </span>
+            ) : (
+              <Link
+                href="/plan"
+                className="inline-flex min-h-12 w-fit shrink-0 items-center gap-3 rounded-full px-7 py-3 font-bold transition hover:-translate-y-0.5"
+                style={{ background: "var(--ink)", color: "#fff", boxShadow: "var(--shadow-lg)" }}
+              >
+                Design my experience
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
+            <a
+              href={whatsappLink("Hi Retro Holidays, I'd like help planning a trip.")}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-12 w-fit shrink-0 items-center gap-2 rounded-full border-2 px-6 py-3 font-bold transition-colors hover:bg-white/40"
+              style={{ borderColor: "var(--ink)", color: "var(--ink)" }}
             >
-              Plan your trip
-              <span aria-hidden="true">→</span>
-            </span>
-          ) : (
-            <Link
-              href="/plan"
-              className="inline-flex min-h-12 w-fit shrink-0 items-center gap-3 rounded-full px-7 py-3 font-bold transition hover:-translate-y-0.5"
-              style={{ background: "var(--ink)", color: "#fff", boxShadow: "var(--shadow-lg)" }}
-            >
-              Plan your trip
-              <span aria-hidden="true">→</span>
-            </Link>
-          )}
+              Chat on WhatsApp
+            </a>
+          </div>
         </div>
 
         <div className="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.65fr_1fr_1fr] lg:gap-8">

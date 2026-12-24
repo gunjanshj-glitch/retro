@@ -133,6 +133,28 @@ h3 {
 }
 
 /* Legibility scrim for white text over full-bleed photos */
+.hero-bleed {
+  /* Fade the footage out on all four edges: soft on the sides, longer top (under the nav) and bottom. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 14%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 14%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+@media (max-width: 640px) {
+  .hero-bleed {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%);
+  }
+}
+
 .scrim-hero {
   background:
     linear-gradient(105deg, rgba(11, 34, 56, 0.7) 0%, rgba(11, 34, 56, 0.32) 45%, rgba(11, 34, 56, 0) 72%),

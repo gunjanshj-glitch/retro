@@ -96,18 +96,7 @@ export function CardRail({ cards, activeIndex, onSelect }: Props) {
                   />
                   <div className="card-overlay absolute inset-0" aria-hidden="true" />
 
-                  <div
-                    className="absolute right-2.5 top-2.5 flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums"
-                    style={{
-                      background: "rgba(255,255,255,0.95)",
-                      color: "var(--ink)",
-                    }}
-                  >
-                    <span aria-hidden="true" style={{ color: "var(--sun-deep)" }}>
-                      ★
-                    </span>
-                    {card.rating.toFixed(1)}
-                  </div>
+                  {/* No star badge: the old figure was a fixed per-region number, not anyone's rating. */}
 
                   <div className="absolute inset-x-0 bottom-0 p-3">
                     <p

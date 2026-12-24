@@ -49,11 +49,11 @@ describe("CardRail", () => {
     expect(activeLink).toHaveAttribute("aria-current", "true");
   });
 
-  it("renders each card's poster image and star rating", () => {
+  it("renders each card's poster image, with no made-up star rating", () => {
     render(<CardRail cards={cards} activeIndex={0} onSelect={vi.fn()} />);
     const link = screen.getByRole("link", { name: /Bali/ });
     expect(link.querySelector("img")).toHaveAttribute("src", "/media/bali/poster.webp");
-    expect(link).toHaveTextContent("4.7");
+    expect(link).not.toHaveTextContent("4.7");
   });
 
   it("calls onSelect with the card index and prevents default navigation on click", () => {

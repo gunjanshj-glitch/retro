@@ -7,6 +7,8 @@ import { Button } from "./Button";
 import { useAuth } from "@/components/auth/AuthProvider";
 
 const LINKS = [
+  { href: "/experiences", label: "Experiences" },
+  { href: "/experiences/pilgrimage", label: "Pilgrimage" },
   { href: "/destinations", label: "Destinations" },
   { href: "/contact", label: "Contact" },
 ];
@@ -40,7 +42,10 @@ export function NavBar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) => !!pathname && (pathname === href || pathname.startsWith(`${href}/`));
+  const matches = (href: string) => !!pathname && (pathname === href || pathname.startsWith(`${href}/`));
+  // The most specific link wins: on /experiences/pilgrimage, "Pilgrimage" is current, not "Experiences".
+  const isActive = (href: string) =>
+    matches(href) && !LINKS.some((o) => o.href !== href && o.href.startsWith(`${href}/`) && matches(o.href));
 
   return (
     <header

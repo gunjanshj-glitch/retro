@@ -47,9 +47,10 @@ describe("AtlasScene", () => {
     expect(cta).toHaveAttribute("href", "/destinations/kashmir/packages/pkg-x");
   });
 
-  it("renders the hero as a normal single-viewport section, not a tall scroll-spacer", () => {
+  it("renders the hero as one full-bleed viewport, with the footage faded at the edges", () => {
     render(<AtlasScene heroCardRegions={heroCardRegions} />);
     const section = screen.getByTestId("hero-panel").closest("section");
-    expect(section).toHaveClass("h-screen");
+    expect(section).toHaveClass("h-[100svh]");
+    expect(screen.getByTestId("hero-media")).toHaveClass("hero-bleed", "absolute", "inset-0");
   });
 });
