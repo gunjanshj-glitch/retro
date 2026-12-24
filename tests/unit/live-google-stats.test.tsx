@@ -31,3 +31,28 @@ describe("LiveGoogleStats", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("GoogleReviewsSection", () => {
+  it("shows the live Google review cards once the API answers, and nothing before", async () => {
+    vi.resetModules();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            available: true,
+            rating: 4.7,
+            total: 50,
+            reviews: [{ name: "Real Person", date: "a week ago", stars: 5, text: "Lovely trip", initial: "R" }],
+          }),
+        ),
+      ),
+    );
+    const { GoogleReviewsSection } = await import("@/components/home/GoogleReviewsSection");
+    const { container } = render(<GoogleReviewsSection initialReviews={[]} initial={null} />);
+    expect(container.textContent).toBe("");
+    await waitFor(() => expect(screen.getByText("Real Person")).toBeTruthy());
+    expect(screen.getByText("4.7 · 50 reviews")).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+});

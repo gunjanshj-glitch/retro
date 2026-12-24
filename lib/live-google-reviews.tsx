@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import type React from "react";
 
-type Stats = { rating: number; total: number };
+export type LiveReview = { name: string; date: string; stars: number; text: string; initial: string };
+type Stats = { rating: number; total: number; reviews: LiveReview[] };
 
 // One request per page load, shared by every component that shows the figures
 // (homepage stats, reviews badge, footer).
@@ -17,11 +18,26 @@ function loadStats(): Promise<Stats | null> {
       d.available &&
       typeof d.rating === "number" &&
       typeof d.total === "number"
-        ? { rating: d.rating, total: d.total }
+        ? { rating: d.rating, total: d.total, reviews: Array.isArray(d.reviews) ? d.reviews : [] }
         : null,
     )
     .catch(() => null);
   return inflight;
+}
+
+/** Live Google review cards from the Worker, starting from any fetched at build time. */
+export function useGoogleReviews(initial: LiveReview[]) {
+  const [reviews, setReviews] = useState(initial);
+  useEffect(() => {
+    let live = true;
+    loadStats().then((s) => {
+      if (live && s && s.reviews.length) setReviews(s.reviews);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return reviews;
 }
 
 /** Live Google rating/count from the Worker, starting from the build-time figures. */
