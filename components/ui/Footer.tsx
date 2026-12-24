@@ -65,7 +65,7 @@ export function Footer() {
                 src="/brand/logo-ink.png"
                 alt="Retro Holidays"
                 width={640}
-                height={209}
+                height={216}
                 className="h-12 w-auto object-contain"
               />
             </Link>

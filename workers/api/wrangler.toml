@@ -48,8 +48,13 @@ compatibility_date = "2026-08-05"
 workers_dev = false
 
 # Keeps logs and invocation traces in the dashboard. Free.
+# Keep variables added in the Cloudflare dashboard. Without this, every `wrangler deploy` replaces them
+# with only the [vars] below, which silently removed dashboard-added settings such as the Google Places key.
+keep_vars = true
+
 [observability]
 enabled = true
+
 
 [vars]
 ENVIRONMENT = "production"

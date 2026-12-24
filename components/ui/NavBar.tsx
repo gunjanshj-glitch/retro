@@ -59,7 +59,7 @@ export function NavBar() {
             src="/brand/logo-ink.png"
             alt="Retro Holidays"
             width={640}
-            height={209}
+            height={216}
             loading="eager"
             className="h-10 w-auto sm:h-11"
           />
