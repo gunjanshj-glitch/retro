@@ -13,4 +13,21 @@ describe("LiveGoogleStats", () => {
     await waitFor(() => expect(screen.getByText("4.8 ★ from 120 Google reviews")).toBeTruthy());
     vi.unstubAllGlobals();
   });
+
+  it("shows nothing, not made-up figures, when Google has no data", async () => {
+    vi.resetModules();
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ available: false })));
+    vi.stubGlobal("fetch", fetchMock);
+    const { LiveGoogleStats, WhenGoogleStats } = await import("@/lib/live-google-reviews");
+    const { container } = render(
+      <WhenGoogleStats initial={null}>
+        <span>Google rating</span>
+        <LiveGoogleStats variant="footer" initial={null} />
+      </WhenGoogleStats>,
+    );
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 0));
+    expect(container.textContent).toBe("");
+    vi.unstubAllGlobals();
+  });
 });

@@ -6,42 +6,11 @@ import { NavBar } from "@/components/ui/NavBar";
 import { Footer } from "@/components/ui/Footer";
 import { Button } from "@/components/ui/Button";
 import { ReviewText } from "@/components/ui/ReviewText";
-import { LiveGoogleStats } from "@/lib/live-google-reviews";
+import { LiveGoogleStats, WhenGoogleStats } from "@/lib/live-google-reviews";
 import { PackagesRow, type PackageCardData } from "@/components/destinations/PackagesRow";
 import { loadDestinations } from "@/lib/destinations";
 import { getPackagesForDestination } from "@/lib/packages";
 import { getPackageImages } from "@/lib/package-images";
-
-const REVIEWS = [
-  {
-    name: "Sarah Mitchell",
-    date: "October 2024",
-    stars: 5,
-    text: "We did Kashmir in October. My husband had planned dozens of trips himself before — this was the first time he didn't need to. Every detail was handled, and the guide knew places we'd never have found on our own. Still talking about the night in Sonamarg.",
-    initial: "S",
-  },
-  {
-    name: "James Okafor",
-    date: "August 2024",
-    stars: 5,
-    text: "I usually plan everything myself. They sent me exactly what I asked for, no filler, no padding. And when our flight got delayed, they sorted it before I'd even messaged them. 5 stars feels like an understatement.",
-    initial: "J",
-  },
-  {
-    name: "Elena Vasquez",
-    date: "March 2025",
-    stars: 5,
-    text: "Nordic trip, six countries, three weeks. It should have been a logistical nightmare. The routing made sense in a way I couldn't have figured out on my own. The Aurora viewing in Tromsø was timed perfectly — absolute silence, full sky.",
-    initial: "E",
-  },
-  {
-    name: "David Chen",
-    date: "November 2024",
-    stars: 5,
-    text: "We brought eight people to Peru — three generations of family, completely different interests. What they put together worked for all of us. That felt like a minor miracle. The Machu Picchu timing was especially thoughtful: we had the whole place to ourselves at dawn.",
-    initial: "D",
-  },
-];
 
 /** One priced package per destination, then second picks, up to `limit`. */
 function featuredPackages(limit = 8): PackageCardData[] {
@@ -74,10 +43,9 @@ export default async function HomePage() {
   const heroCardRegions = loadHeroCardRegions();
   const featured = featuredPackages();
   const live = await fetchGoogleReviews();
-  const reviews = (live && live.reviews.length ? live.reviews : REVIEWS).slice(0, 4);
-  const rating = live ? live.rating.toFixed(1) : "4.9";
-  const total = live ? live.total : 77;
-  const initial = { rating, total };
+  // Only real Google reviews are shown; with none, the section is left out rather than filled with examples.
+  const reviews = (live?.reviews ?? []).slice(0, 4);
+  const initial = live ? { rating: live.rating.toFixed(1), total: live.total } : null;
 
   return (
     <>
@@ -147,21 +115,25 @@ export default async function HomePage() {
               { k: "stars" as const, v: "Google rating" },
               { k: "count" as const, v: "Google reviews" },
               { k: null, v: "Planning trips" },
-            ].map((x) => (
-              <div key={x.v}>
-                <dt className="font-display text-3xl tabular-nums md:text-5xl">
-                  {x.k ? <LiveGoogleStats initial={initial} variant={x.k} /> : "12 yrs"}
-                </dt>
-                <dd className="mt-1 text-sm" style={{ color: "var(--ink-2)" }}>
-                  {x.v}
-                </dd>
-              </div>
-            ))}
+            ].map((x) => {
+              const cell = (
+                <div key={x.v}>
+                  <dt className="font-display text-3xl tabular-nums md:text-5xl">
+                    {x.k ? <LiveGoogleStats initial={initial} variant={x.k} /> : "12 yrs"}
+                  </dt>
+                  <dd className="mt-1 text-sm" style={{ color: "var(--ink-2)" }}>
+                    {x.v}
+                  </dd>
+                </div>
+              );
+              return x.k ? <WhenGoogleStats key={x.v} initial={initial}>{cell}</WhenGoogleStats> : cell;
+            })}
           </dl>
         </div>
       </section>
 
       {/* Google Reviews section */}
+      {reviews.length > 0 && (
       <section className="px-5 py-20 md:px-8 md:py-24" style={{ background: "var(--surface)" }}>
         <div className="mx-auto max-w-[1320px]">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -257,6 +229,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       <Footer />
     </>

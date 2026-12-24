@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type React from "react";
 
 type Stats = { rating: number; total: number };
 
@@ -24,8 +25,8 @@ function loadStats(): Promise<Stats | null> {
 }
 
 /** Live Google rating/count from the Worker, starting from the build-time figures. */
-export function useGoogleStats(initial: { rating: string; total: number }) {
-  const [stats, setStats] = useState<{ rating: string; total: number }>(
+export function useGoogleStats(initial: { rating: string; total: number } | null) {
+  const [stats, setStats] = useState<{ rating: string; total: number } | null>(
     initial,
   );
   useEffect(() => {
@@ -40,10 +41,10 @@ export function useGoogleStats(initial: { rating: string; total: number }) {
   return stats;
 }
 
-export const BUILD_RATING = process.env.NEXT_PUBLIC_GOOGLE_RATING ?? "4.9";
-export const BUILD_TOTAL = Number(
-  process.env.NEXT_PUBLIC_GOOGLE_REVIEW_COUNT ?? "77",
-);
+// No made-up fallback: the figures appear only once Google has answered (at build time or live).
+const BUILD_RATING = process.env.NEXT_PUBLIC_GOOGLE_RATING;
+const BUILD_TOTAL = Number(process.env.NEXT_PUBLIC_GOOGLE_REVIEW_COUNT);
+const BUILD_STATS = BUILD_RATING && BUILD_TOTAL > 0 ? { rating: BUILD_RATING, total: BUILD_TOTAL } : null;
 
 type Stats2 = { rating: string; total: number };
 
@@ -58,13 +59,15 @@ const VARIANTS = {
 
 export type GoogleStatVariant = keyof typeof VARIANTS;
 
-/** Shows the Google figures in the given form, starting from the build-time values and updating to live ones. */
-export function LiveGoogleStats({
-  variant,
-  initial = { rating: BUILD_RATING, total: BUILD_TOTAL },
-}: {
-  variant: GoogleStatVariant;
-  initial?: { rating: string; total: number };
-}) {
-  return <>{VARIANTS[variant](useGoogleStats(initial))}</>;
+type Initial = { rating: string; total: number } | null;
+
+/** Shows the Google figures in the given form, or nothing while no real figures are known. */
+export function LiveGoogleStats({ variant, initial = BUILD_STATS }: { variant: GoogleStatVariant; initial?: Initial }) {
+  const stats = useGoogleStats(initial);
+  return stats ? <>{VARIANTS[variant](stats)}</> : null;
+}
+
+/** Renders its children only once real Google figures are known, so no empty "Google rating" box shows. */
+export function WhenGoogleStats({ initial = BUILD_STATS, children }: { initial?: Initial; children: React.ReactNode }) {
+  return useGoogleStats(initial) ? <>{children}</> : null;
 }

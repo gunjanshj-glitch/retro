@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { whatsappLink } from "@retro/core/contact";
-import { LiveGoogleStats } from "@/lib/live-google-reviews";
+import { LiveGoogleStats, WhenGoogleStats } from "@/lib/live-google-reviews";
 
 const POLICY_LINKS = [
   { href: "/terms", short: "Terms" },
@@ -148,7 +148,10 @@ export function Footer() {
             ))}
           </p>
           <p>
-            Kolkata, India <span aria-hidden="true" className="mx-2 text-[var(--line-strong)]">•</span> <LiveGoogleStats variant="footer" />
+            Kolkata, India
+            <WhenGoogleStats>
+              <span aria-hidden="true" className="mx-2 text-[var(--line-strong)]">•</span> <LiveGoogleStats variant="footer" />
+            </WhenGoogleStats>
           </p>
         </div>
       </div>
